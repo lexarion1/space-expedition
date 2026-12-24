@@ -1,0 +1,6 @@
+# macOS and Python leftovers
+.DS_Store
+__pycache__/
+
+# Claude Code settings for this computer only
+.claude/settings.local.json

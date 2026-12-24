@@ -1,0 +1,32 @@
+# Settled decisions - the log
+
+Newest first. A settled choice changes only when a person says so. Then the old row stays, and a new one replaces it.
+
+| Date | Question | Choice | Why |
+|---|---|---|---|
+| 2026-12-24 | Which copy of the design is the home, this workspace or Notion? | This workspace | One place to change a rule. The countdown had to be changed in three |
+| 2026-12-24 | Countdown after the first claim, 10 turns or 8? | 10, on paper too | The paper test now matches the brief: 6 turns to answer a rival, not 4 |
+| by 2026-12-24 | Structure? | Two chapters and a short finale: fly away, fight your way back, first contact | |
+| by 2026-12-24 | End goal? | Take the core planet | |
+| by 2026-12-24 | The core planet's role? | Like the Senate: orders, rewards and trust | |
+| by 2026-12-24 | Delay? | Fixed: 2 turns, or 1 with a satellite chain | |
+| by 2026-12-24 | Focus cards? | Five simple boosts, one per jump | |
+| by 2026-12-24 | The big secret? | The first expedition was an AI civilisation. It helps first and is revealed later | Two big secrets would weaken each other, so it replaced the living planet |
+| by 2026-12-24 | Fights? | Resolved on the map as in Civilization, only in Chapter 2 | The optional drone fights are a separate, [open](open.md) question |
+| by 2026-12-24 | World? | Invented, not Earth | |
+
+The rows marked "by 2026-12-24" come from the brief, which gives no exact dates and few reasons. Fill in "Why" for new rows.
+
+## Alexander's own starting points
+
+The brief names these as Alexander's. Everything else in it is a proposal, including all names and numbers.
+
+- Turn-based, with one ship run like one city in Rome: Total War
+- Companies as factions, and a core planet that works like the Senate
+- A fixed message delay of at most 2 turns, which satellites make shorter
+- Ideas from Twilight Imperium
+- Two chapters: fly away, then civil war, with war only in Chapter 2
+- Returning to conquer the core planet as the end goal
+- An invented world
+- Fights resolved on the map as in Civilization
+- First contact with an AI civilisation that the core planet once created and hid

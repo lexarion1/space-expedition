@@ -1,0 +1,32 @@
+# Signal Delay - game development workspace
+
+The documentation for a turn-based strategy game (working title). You run one company's city-ship, fly away from the core planet, then fight your way back. What leaves this workspace: one playable build per stage, each with a written verdict.
+
+## Where things live
+
+| Folder | What it holds |
+|---|---|
+| `_shared/` | factory: pillars, glossary, rules for writing docs, where it all came from |
+| `design/` | one file per game system, and stubs for documents still to write |
+| `decisions/` | questions still open, choices already settled, ideas parked for later |
+| `builds/` | the roadmap, the risks, and one folder per build stage |
+| `research/` | evidence: closest games, balance simulations |
+| `_templates/` | blank starters: a new system or build is a copy, not a blank page |
+| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input |
+
+## Route by task
+
+| If you are asked to | Go to | Then stop at |
+|---|---|---|
+| say where the project stands | [builds index](builds/_index.md) | report each status as written |
+| work on the current build | that build's `CONTEXT.md`, from the [builds index](builds/_index.md) | the build's check |
+| start the next build | [builds](builds/CONTEXT.md) | the gate of the build before it |
+| explain how a system works | [design index](design/_index.md) | the one file you need |
+| change a rule or a number | [design](design/CONTEXT.md) | its check |
+| settle a question, or handle a new idea | [decisions](decisions/CONTEXT.md) | a person decides |
+| see what is planned after this build | [roadmap](builds/roadmap.md) | report, do not start |
+| judge whether something fits the game | [pillars](_shared/pillars.md) | a yes or no with the pillar named |
+
+## The one rule
+
+Do not start a build stage until a person has written that the one before it passed its gate.

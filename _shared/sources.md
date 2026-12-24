@@ -1,0 +1,29 @@
+# Sources - where this workspace came from
+
+Imported on 2026-12-24.
+
+| Source | Version read | What was taken |
+|---|---|---|
+| [Game Brief: Signal Delay](https://app.notion.com/p/43e5d41f0a078158a5d9e118767482b3) (Notion) | edited 2026-12-24 12:47 UTC | everything in `design/`, `decisions/` and `research/`, plus the roadmap and risks |
+| [Paper Test: Signal Delay](https://app.notion.com/p/43e5d41f0a0781b3bfb9eeb5926ff46b) (Notion) | edited 2026-12-22 23:08 UTC | `builds/01_paper-test/` |
+| [Signal Delay paper test](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) (printable, 8 pages of A4) | version 1798114968-1058 | the limits on the ship sheet, and a check of the rules and cards |
+| [Game Development](https://app.notion.com/p/43c5d41f0a078017b086cbe3ba57964f) (Notion) | edited 2026-12-22 21:48 UTC | nothing. These are the first notes, and the brief replaces them |
+
+**Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page.
+
+**Not part of this game:** Shadow Union, a separate project on the same Notion page.
+
+## What was added during the import
+
+These are not in the brief. Treat them as proposals.
+
+- The `chapter` and `stage` labels on design files.
+- The "blocks" column in [open decisions](../decisions/open.md), and the rows there marked "import".
+- The stubs in `design/`, and the list of documents to write in the [roadmap](../builds/roadmap.md).
+- Notes that start with "Import note".
+
+## Which copy is the home?
+
+This workspace, [settled](../decisions/settled.md) on 2026-12-24. Change rules, numbers and decisions here only. The Notion pages are the original they came from and may fall behind.
+
+The one exception is the printable paper test: it is what gets printed, so a change to `builds/01_paper-test/rules.md` has to reach it too.
