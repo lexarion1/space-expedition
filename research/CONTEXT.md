@@ -8,6 +8,7 @@ One job: hold what was found out, apart from what was decided because of it.
 | [economy simulation](economy-simulation.md) | Do the prices in the design hold together, and which numbers are fragile? |
 | [campaign simulation](campaign-simulation.md) | Does the whole game hold together, from launch to the fall of Cradle? |
 | [mechanics check](mechanics-check.md) | Does each turn, and each claim, ask the player a real question? |
+| [systems check](systems-check.md) | Do trust, neighbours, crises and rivals work as systems, and is each choice a real one? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 
 The scripts behind these files are in [tools](../_tools/CONTEXT.md).

@@ -30,7 +30,7 @@ What the player does, verb by verb, and what happens in one turn: [mechanics](me
 
 ## Core loop, Chapter 1
 
-1. **Pick a focus** for the next jump. See [focus cards](focus-cards.md).
+1. **Pick a focus, then a route** for the next jump. See [focus cards](focus-cards.md) and [star map](star-map.md).
 2. **Run the city.** Assign crews, build on the hull, research, send messages.
 3. **End the turn: one year passes.** Old orders and old news arrive, people are born, something may go wrong.
 4. **Arrive.** Harvest, probe the planet, decide how many people to leave here, and place a satellite if you have one ready.

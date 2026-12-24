@@ -18,7 +18,8 @@ from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ("design/city-ship.md", "design/economy.md", "design/focus-cards.md", "design/star-map.md")
+SOURCES = ("design/city-ship.md", "design/economy.md", "design/focus-cards.md", "design/star-map.md", "design/trust.md",
+           "design/crises.md")
 
 # How each style plays. labs: labs wanted. flaws: most unfixed flaws accepted for a colony. keep: crews
 # that stay aboard. leak: units lost per turn before it builds farms and reactors first. spare: extra
@@ -44,6 +45,7 @@ def read_tables():
     rows = {}
     for name in SOURCES:
         for line in (ROOT / name).read_text(encoding="utf-8").splitlines():
+            line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line)  # links as their text
             cells = [c.strip().replace("**", "") for c in line.strip().strip("|").split("|")]
             if line.startswith("|") and len(cells) > 1 and not set(cells[0]) <= set("-: "):
                 rows.setdefault(cells[0], cells[1])
@@ -68,7 +70,7 @@ class Numbers:
 
 
 def play(style, seed, n):
-    r, luck = random.Random(f"{style}{seed}"), random.Random(f"first{style}{seed}")
+    r, luck, trouble = random.Random(f"{style}{seed}"), random.Random(f"first{style}{seed}"), random.Random(f"crisis{style}{seed}")
     s = STYLES[style] or dict(
         labs=r.randint(1, 3), flaws=r.randint(0, 3), keep=r.randint(6, 13), sats=r.randint(0, 1),
         shield=r.randint(0, 1), leak=r.randint(1, 6), spare=r.randint(1, 4), win=r.uniform(.2, .45), first=r.uniform(.2, .65),
@@ -81,8 +83,12 @@ def play(style, seed, n):
     call_first, call_step = n("First colony call"), n("Each later call")
     load, box = n("One load"), n("One sealed container")
     know = tech = grow = broken = short = strong = joined = failed = sats = calls_made = 0
-    cradle = mood = 5
-    waiting, hungry_lately, hazard = [], False, -1
+    cradle = mood = n("Both bars at launch")
+    top, calm = n("Both bars, at most"), n("A stop with nobody hungry since the last one", 1)
+    waiting, hungry_lately = [], False
+    here, refused = [r.random() < FLAW_CHANCE[0] for _ in range(5)], 0
+    hazard, coming, last, sick, shut = -1, None, None, -1, -1  # sick, shut: the last turn that people rest or a reactor is off
+    lost_beds = 2 if new else 0  # a newcomer builds homes next to loud modules, as in a random layout
     jobs, slot_free = [], 0  # jobs: (turn it is done, what, adds a hull hex). slot_free: the building slot
     log = dict.fromkeys("lost hungry dark forced stops idle stuck all harvest boxes left_behind spent sats mined calls "
                         "answered at12 at14".split(), 0)
@@ -115,11 +121,13 @@ def play(style, seed, n):
         engines = -(-(size or hull) // n("Engines", 1))
         per_farm = n("Farm") + (n("Better farms") if tech >= FARM_TECH else 0)
         f = a = lab = w = 0
-        for _ in range(crews):
+        hands = crews + (mood >= n("Devoted")) - (mood <= n("Unrest")) - (n("Crews that do not work while sick") if t <= sick else 0)
+        reactors = built["reactor"] - (t <= shut)
+        for _ in range(max(0, hands)):
             food, energy = f * per_farm - crews, a * n("Reactor") - always - f - lab - w - engines
-            if food < 0 and f < built["farm"] and (food <= energy or a >= built["reactor"]):
+            if food < 0 and f < built["farm"] and (food <= energy or a >= reactors):
                 f += 1
-            elif energy < 0 and a < built["reactor"]:
+            elif energy < 0 and a < reactors:
                 a += 1
             elif lab < built["lab"]:
                 lab += 1
@@ -127,7 +135,7 @@ def play(style, seed, n):
                 w += 1
             else:
                 break
-        return dict(farms=f, reactors=a, labs=lab, shop=w, idle=crews - f - a - lab - w, per_farm=per_farm,
+        return dict(farms=f, reactors=a, labs=lab, shop=w, idle=max(0, hands - f - a - lab - w), per_farm=per_farm,
                     food=f * per_farm - crews, energy=a * n("Reactor") - always - f - lab - w - engines)
 
     def store(kind, amount):
@@ -164,8 +172,9 @@ def play(style, seed, n):
                 focus = "grow" if crews < 9 else r.choice(["build", "research", "grow"])
             elif focus == "any":
                 focus = r.choice(["build", "research", "grow", "scout", "rest"])
-            worlds = [[r.random() < FLAW_CHANCE[zone] for _ in range(5)] for _ in range(2)]
-
+            if not new and mood <= n("Unrest") + 1:
+                focus = "rest"
+            mood = min(top, mood + n("Rest")) if focus == "rest" else mood
             def unfixed(w):
                 return max(0, sum(w[:4]) - fixes()) + w[4]  # the fifth trait is gravity
 
@@ -175,17 +184,18 @@ def play(style, seed, n):
             def can_settle(w):
                 return t > 1 and unfixed(w) <= flaws and crews - max(3, unfixed(w) + 2) >= keep
 
-            world = r.choice(worlds) if new else max(
-                worlds, key=lambda w: sum(w) + (6 - 1.5 * unfixed(w) if can_settle(w) else 0))
-            know += n("Probe a planet")
+            world = here  # the end of the route it took
+            near = not new and before["labs"] and built["antenna"]
+            know += n("Probe a planet") * (n("A working lab next to the antenna") if near else 1)
             if can_settle(world):
                 people = 3 if new else max(3, unfixed(world) + 2)
                 crews -= people
                 if people - unfixed(world) >= 2:
-                    strong, mood = strong + 1, min(12, mood + 1)
+                    clean = "A strong colony, nobody died" if not unfixed(world) else "A strong colony, but people died"
+                    strong, mood = strong + 1, min(top, mood + n(clean))
                     waiting.append(t + r.randint(6, 14))
                 else:
-                    failed, mood = failed + 1, mood - 1
+                    failed, mood = failed + 1, mood - n("A struggling or dead colony")
             elif style == "Miner" and crews > keep:
                 crews -= 1
                 log["mined"] += 1
@@ -220,8 +230,8 @@ def play(style, seed, n):
             # Buy until nothing is wanted or the next thing is too expensive. Everything is paid here, then
             # the ship makes one building at a time. Satellites and repairs do not wait for that slot.
             worried = hungry_lately if new else any(have[k] < nice[k] - 2 for k in must)
-            if not hungry_lately and mood < 5:
-                mood += 1
+            if not hungry_lately and mood < calm:
+                mood += n("A stop with nobody hungry since the last one")
             hungry_lately = False
             bought = wanted = 0
             missed = sat_here = False
@@ -274,11 +284,48 @@ def play(style, seed, n):
             log["stuck"] += missed and not bought
             log["idle"] += not wanted
             log["all"] += not missed
-            hazard = t + r.randint(1, 2) if r.random() < .4 else -1
+            # One crisis for each jump at most: the route first, then the ship, never the same trouble twice in a row.
+            posts = sum(built[k] for k in ("farm", "reactor", "workshop", "lab"))
+            storms = [trouble.random() < 1 / n("Routes with meteors", 1) for _ in range(2)]
+            onward = [z for x, z in path if x > t]
+            if onward:  # 2 routes, each to one world with some traits hidden
+                chance = FLAW_CHANCE[onward[0]]
+                two = [[r.random() < chance for _ in range(5)] for _ in range(2)]
+                price = (2 if built["shield"] else n("Hexes that meteors break")) * repair / load
 
-        if t == hazard:
-            hit = r.randint(1, 3)
+                def worth(k):
+                    known, total = set(looks[k]), 0
+                    hidden = [x for x in range(5) if x not in known]
+                    for bits in range(1 << len(hidden)):
+                        w, p = list(two[k]), 1
+                        for j, x in enumerate(hidden):
+                            w[x] = bool(bits >> j & 1)
+                            p *= chance if w[x] else 1 - chance
+                        total += p * (sum(w) + (6 - 1.5 * unfixed(w) if can_settle(w) else 0))
+                    return total - price * storms[k]
+
+                looks = [r.sample(range(5), n("Traits you see before you choose a route")) for _ in two]
+                route = r.randrange(2) if new else max((0, 1), key=worth)
+                here = two[route]
+            last = ("meteors" if storms[route if onward else 0] else
+                    "sickness" if crews >= built["homes"] * n("Homes") - lost_beds and last != "sickness" else
+                    "breakdown" if crews < posts and last != "breakdown" else None)
+            hazard, coming = t + 1, last
+
+        if t == hazard and coming == "meteors":
+            hit = n("Hexes that meteors break")
             broken += (hit + 1) // 2 if built["shield"] else hit
+        elif t == hazard and coming == "sickness":  # rest, or lose a crew: whatever costs less
+            off = n("Crews that do not work while sick") - staff()["idle"]
+            if trouble.random() < .5 if new else off * n("Farm") * n("Sickness lasts") <= n("Mine") + 6:
+                sick = t + n("Sickness lasts")
+            else:
+                crews, mood = crews - 1, mood - n("A crew dies of sickness")
+        elif t == hazard and coming == "breakdown":  # run the reactor and lose a neighbour, or shut it down
+            if trouble.random() < .5 if new else have["energy"] >= n("Reactor") * n("A reactor stays shut"):
+                shut = t + n("A reactor stays shut")
+            else:
+                broken += 1
         for due in [c for c in waiting if c <= t]:
             waiting.remove(due)
             price = call_first + call_step * calls_made
@@ -287,11 +334,15 @@ def play(style, seed, n):
             kind = max(have, key=have.get)
             if have[kind] >= price + (0 if new else 5):
                 have[kind] -= price
-                joined, mood = joined + 1, min(12, mood + 1)
+                joined, mood = joined + 1, min(top, mood + n("You answer a call"))
             else:
-                mood -= 1
-        if t in order_turns and r.random() < s["win"]:
-            cradle = min(12, cradle + 1)
+                mood -= n("You ignore a call")
+        if not new and mood <= n("Unrest") and cradle >= n("An order is refused") and any(x > t for x in order_turns) and not refused:
+            mood, cradle, refused = mood + n("You refuse an order"), cradle - n("An order is refused"), 1
+        if t in order_turns and refused:  # the order it refused
+            refused = 0
+        elif t in order_turns and r.random() < s["win"]:
+            cradle = min(top, cradle + n("You win an order"))
             for _ in range(r.choice([1, 2, 2, 3])):
                 log["boxes"] += store(min(have, key=have.get), box)
         if t in order_turns and luck.random() < s["first"]:  # one container for being first, even if it loses
@@ -330,7 +381,7 @@ def play(style, seed, n):
                 store("food", food)
             else:
                 have["food"] += food
-            if crews < built["homes"] * n("Homes"):
+            if crews < built["homes"] * n("Homes") - lost_beds:
                 grow += 1
                 if grow >= n("New crew") - (n("Grow") if focus == "grow" else 0):
                     grow, crews = 0, crews + 1

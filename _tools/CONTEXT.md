@@ -12,6 +12,7 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | I changed a price, an output, a building time or a flight length. Does Chapter 1 still hold together? | `economy.py` | 10 seconds | [economy simulation](../research/economy-simulation.md) |
 | Can a whole campaign be won? What does a rule do to orders, rivals or the war? | `campaign.py` | 10 seconds | [campaign simulation](../research/campaign-simulation.md) |
 | Does a player with no friends still have a way back in the war? | `campaign_tables.py target` | 10 seconds | The last target in [economy](../design/economy.md) |
+| What do trust, neighbours, crises and the growth of rivals change? Is each answer to a crisis right for somebody? What did 2 routes, refusing and trust that buys time change? | `campaign_tables.py systems answers choices forcing` | 2 minutes | [systems check](../research/systems-check.md) |
 | The same as a comparison: many rows, one table | `campaign_tables.py` | 5 to 60 seconds for each table | [campaign simulation](../research/campaign-simulation.md) |
 | How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
 | Is "claim now or wait" a real choice, for one order? | `claims.py` | 15 seconds | [mechanics check, part 2](../research/mechanics-check.md) |
@@ -37,7 +38,7 @@ python3 -I _tools/economy.py --try "Farm=4"
 cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no raise" raise=0
 ```
 
-**Old reports stay repeatable.** `campaign_tables.py` starts from the design as it is now. With `--before` it starts from the design that the [campaign simulation](../research/campaign-simulation.md) was written about. After a big change, do the same: keep the old numbers in `BEFORE`, and say so in the report.
+**Old reports stay repeatable.** `campaign_tables.py` starts from the design as it is now. With `--before` it starts from the design that the [campaign simulation](../research/campaign-simulation.md) was written about, without the rules of the [systems check](../research/systems-check.md). After a big change, do the same: keep the old numbers in `BEFORE`, and say so in the report.
 
 ## Where the numbers come from
 

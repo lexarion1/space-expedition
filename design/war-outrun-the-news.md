@@ -28,6 +28,8 @@ stage: 4
 
 **Do not wait too long:** Cradle builds a new fleet every 5 turns.
 
+**But at first it does not believe the news.** For each point of [Cradle's trust](trust.md) you had left when the last order came, no new fleet comes for 2 turns. With 6 points that is 12 turns, so the first one comes on turn 15 of the war.
+
 ## Example: one strike
 
 1. **Turn 75, Middle zone.** You switch off your own satellites. From now on, news needs 2 turns.
@@ -42,4 +44,4 @@ In the [war simulation](../research/balance-simulations.md), switching satellite
 
 ## Touches
 
-[Messages and satellites](messages-and-satellites.md), [war: fights](war-fights.md), [taking Cradle](war-taking-cradle.md), [enemy AI](enemy-ai.md)
+[Messages and satellites](messages-and-satellites.md), [war: fights](war-fights.md), [taking Cradle](war-taking-cradle.md), [enemy AI](enemy-ai.md), [trust](trust.md)

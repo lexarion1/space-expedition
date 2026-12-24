@@ -29,6 +29,10 @@ One meaning per word. Numbers live in the linked design file, not here.
 | Relay station | Cradle's. Carries its news near home. The paper test's "relay" is something else: its stand-in for a satellite | [taking Cradle](../design/war-taking-cradle.md) |
 | Standard, patience | The grade a rival waits for, and how many turns until it accepts one grade less | [companies](../design/companies-and-rivals.md) |
 | Broadcast | A report you send to rivals, true or false | [companies](../design/companies-and-rivals.md) |
+| Post, bed | A module that needs a crew, and a place in the homes. Together they say how many crews a ship should have | [crises](../design/crises.md) |
+| Crisis | Something that goes wrong in flight: meteors, sickness or a breakdown | [crises](../design/crises.md) |
+| Loud | A module nobody wants to sleep next to: reactor, workshop, cannon, drone bay | [city-ship](../design/city-ship.md) |
+| Unrest, devoted | Your crew's trust is so low that a module stands still, or so high that one works without a crew | [trust](../design/trust.md) |
 | Focus | The card you pick for one jump | [focus cards](../design/focus-cards.md) |
 | Flaw | A bad planet trait that your tech has not fixed | [planets](../design/planets-and-colonies.md) |
 | Strong, struggling | The two states of a living colony | [planets](../design/planets-and-colonies.md) |

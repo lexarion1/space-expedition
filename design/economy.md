@@ -62,6 +62,8 @@ One price to remember: **12 materials is one module, and one container is worth 
 | Energy at launch | 15 | |
 | Materials at launch | 12 | One module, so turn 1 starts with a choice |
 
+**Discounts add up, but nothing ever costs less than 2.** Satellites and squadrons get no discount. Without this rule a repair with a workshop and the Build card would pay you 1.
+
 ## Building takes time
 
 **The ship makes one building and one unit at a time.** A unit is something that leaves the ship: a satellite, later a squadron. **Repairs are fast:** they need no slot, and every broken hex you pay for works again next turn. This is [settled](../decisions/settled.md). The turns below are a proposal.
@@ -104,7 +106,7 @@ The same resources, with new uses. **These prices are a first guess. Only the tw
 | Newcomers who lose the ship | At most 15% | A first run should reach the last order |
 | Newcomers who go hungry | At least 25% | Scarcity must be felt |
 | Stops with nothing worth building | At most 20% | More means materials are dead weight |
-| Stops where you can afford nothing | At most 30% | More means the player only watches |
+| Stops where you can afford nothing | At most 35% | More means the player only watches. Paying for a repair counts as affording something |
 | Supplies that come from containers | 10% to 25% | Less, and orders do not matter. More, and winners run away |
 | Colony calls a Settler can answer | 50% to 85% | You must have to break some promise |
 | Play styles that are best at something | At least 3 | No obvious best way to play |
@@ -123,7 +125,7 @@ Both are [settled](../decisions/settled.md) for the first build only. The turn l
 
 ## Touches
 
-[City-ship](city-ship.md), [orders](orders.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [focus cards](focus-cards.md), [star map](star-map.md), [messages and satellites](messages-and-satellites.md), [companies and rivals](companies-and-rivals.md), [war: fights](war-fights.md)
+[City-ship](city-ship.md), [orders](orders.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [focus cards](focus-cards.md), [star map](star-map.md), [messages and satellites](messages-and-satellites.md), [companies and rivals](companies-and-rivals.md), [trust](trust.md), [crises](crises.md), [war: fights](war-fights.md)
 
 ## Not tested yet
 

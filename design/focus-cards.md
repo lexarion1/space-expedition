@@ -16,8 +16,8 @@ From the strategy cards in Twilight Imperium. At every jump, pick one of five. *
 | Build | Everything you build costs 3 less |
 | Research | Labs give double knowledge |
 | Grow | The next new crew arrives 2 turns sooner |
-| Scout | See one more trait of the next planets |
-| Rest | Your crew's trust goes up |
+| Scout | See one more trait of the next planets, before you choose the [route](star-map.md) |
+| Rest | Your crew's trust goes up by 1 |
 
 **Examples:** the next stop looks good for a colony, so you pick Grow and arrive with more people. The hull is damaged and a meteor storm is ahead, so you pick Build.
 
@@ -25,4 +25,4 @@ From the strategy cards in Twilight Imperium. At every jump, pick one of five. *
 
 ## Touches
 
-[City-ship](city-ship.md), [economy](economy.md), [tech and scientists](tech-and-scientists.md), [planets and colonies](planets-and-colonies.md), [trust](trust.md)
+[City-ship](city-ship.md), [economy](economy.md), [tech and scientists](tech-and-scientists.md), [planets and colonies](planets-and-colonies.md), [trust](trust.md), [star map](star-map.md)

@@ -15,12 +15,13 @@ stage: 3
 | Two masters | 1 | Cradle and your crew want different things | Choose whom to disappoint this time |
 | Scarcity | 1 and 2 | Food and energy run down every turn | Plan stops, win orders, force a container open |
 | The void | 1 and 2 | Empty turns between Middle and Far | Stockpile before you enter |
-| Space hazards | 1 and 2 | Meteor showers and black holes, always shown before you choose the route | Shield up, go around, or take the dangerous shortcut |
+| Space hazards | 1 and 2 | [Meteors](crises.md) and black holes, always shown before you choose the route | Shield up, go around, or take the dangerous shortcut |
+| Your own ship | 1 | Too many people bring sickness, too few bring a [breakdown](crises.md) | Leave a crew, keep a crew, or build beds before posts |
 | Alien ruins | 1 | Powerful tech with an unknown side effect, guarded by old drones | Use it, study it first, or leave it |
 | Cradle's fleets | 2 | New ones keep coming | Outrun the news, cut the relays |
 | The first expedition | Finale | It judges you, and your colonies may prefer it | A good record, honesty, better offers |
 
-How often a crisis may hit is a pillar rule: see "Calm in Chapter 1" in [pillars](../_shared/pillars.md).
+How often a crisis may hit, and what each one asks: see [crises](crises.md).
 
 ## Drones at the ruins
 
@@ -28,4 +29,4 @@ How often a crisis may hit is a pillar rule: see "Calm in Chapter 1" in [pillars
 
 ## Touches
 
-[Star map](star-map.md), [companies and rivals](companies-and-rivals.md), [outrun the news](war-outrun-the-news.md), [first contact](first-contact.md)
+[Crises](crises.md), [star map](star-map.md), [companies and rivals](companies-and-rivals.md), [outrun the news](war-outrun-the-news.md), [first contact](first-contact.md)

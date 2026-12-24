@@ -17,7 +17,7 @@ After the 6th order, Cradle sends one your people cannot accept, for example:
 - Leave the ship-born behind. Only the Cradle-born are citizens.
 - Cut contact with every weak colony.
 
-**Obey,** and the campaign ends here with its own ending. **Refuse,** and Chapter 2 begins: Cradle switches off its technology on your ship, one company system every 2 turns, until your own scientists replace it.
+**Obey,** and the campaign ends here with its own ending. **Refuse,** and Chapter 2 begins: Cradle switches off its technology on your ship, one company system every 2 turns, until your own scientists replace it. This is not a normal refusal and costs no trust. What you have left of Cradle's trust [buys you time](war-outrun-the-news.md#the-signal-as-a-weapon) instead.
 
 ## Endings
 

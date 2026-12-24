@@ -21,7 +21,7 @@ Proposed during the import. A stub already holds the questions to answer.
 
 | Stage | Write | Complete or extend |
 |---|---|---|
-| 2 | [technical plan](../design/technical.md), [interface](../design/interface.md) | [city-ship](../design/city-ship.md): what good and bad neighbours change. [Economy](../design/economy.md): compare its targets with real turns |
+| 2 | [technical plan](../design/technical.md), [interface](../design/interface.md) | [city-ship](../design/city-ship.md): the hull at launch, hex by hex. Its neighbours have rules now. [Economy](../design/economy.md): compare its targets with real turns |
 | 3 | Style guide for messages and events, `_shared/voice.md`, no stub yet | [orders](../design/orders.md): from 10 to about 15. [Tech](../design/tech-and-scientists.md): all 12 by name and cost |
 | 4 | [enemy AI](../design/enemy-ai.md) | [war: fights](../design/war-fights.md) and [outrun the news](../design/war-outrun-the-news.md): fix the known problems |
 | 5 | | [taking Cradle](../design/war-taking-cradle.md): first real numbers |
@@ -29,4 +29,4 @@ Proposed during the import. A stub already holds the questions to answer.
 | 7 | | [laws and secret orders](../design/laws-and-secret-orders.md): full lists. [Companies](../design/companies-and-rivals.md): Ostara and Quorum as playable |
 | 8 | [art and sound](../design/art-and-sound.md), [Steam page and demo](../design/steam-page.md) | [look and mood](../design/look-and-mood.md) |
 
-**Watch out in stage 2:** colonies arrive in stage 3, so its 2 orders should need none. "Grow" and "Build big" fit.
+**Watch out in stage 2:** colonies arrive in stage 3, so its 2 orders should need none. "Grow" and "Build big" fit. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds and probes.

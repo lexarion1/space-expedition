@@ -18,7 +18,7 @@ Cradle works like the Senate in Rome: Total War. It gives the same order to all 
 5. **Better claims earn more:** 1 sealed container for a valid claim, 2 for a good one, 3 for a perfect one. **The first company to claim gets 1 container more,** even if it loses. The code comes with the result.
 6. **Everyone flies on.** If nobody claims within 30 turns, the order expires and all three lose Cradle's trust.
 
-You may refuse an order. Cradle will not like it, but your crew might.
+**You may refuse an order** that you have not claimed. Cradle likes you less and your crew likes you more: the price is in [trust](trust.md#numbers), and it is [settled](../decisions/settled.md). You cannot claim that order any more, and the others race on.
 
 A campaign uses 6 orders, 2 per zone, so aim for about 15 in the end.
 

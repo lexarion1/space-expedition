@@ -24,8 +24,15 @@ stage: 2
 | Void | 8 | Empty turns between Middle and Far, with nothing to harvest. Stockpile before you enter |
 
 - **The map is made of hexes from the start.** In Chapter 1 you only follow routes across it. In Chapter 2 the same map becomes the battlefield.
-- **Dangers on a route are shown before you choose it.** See [threats](threats.md).
+- **Two routes lead on from every stop,** each to one world. You choose when you leave, after the [focus card](focus-cards.md). This is [settled](../decisions/settled.md). So the good world may lie behind the [meteors](crises.md).
+- **You see the dangers on both routes, and some [traits](planets-and-colonies.md) of both worlds.** The rest you learn when you arrive. How many you see is [settled](../decisions/settled.md):
+
+| What you know | Number |
+|---|---|
+| Traits you see before you choose a route | 3 of the 5. The [Scout card](focus-cards.md) shows one more |
+
+**Example:** the left world shows good air, good water and bad soil, and its route is quiet. The right world shows three good traits, but meteors lie on the way. Do you take the hits for the better world? And what are the two traits you cannot see?
 
 ## Touches
 
-[Messages and satellites](messages-and-satellites.md), [economy](economy.md), [war: fights](war-fights.md), [planets and colonies](planets-and-colonies.md)
+[Messages and satellites](messages-and-satellites.md), [economy](economy.md), [war: fights](war-fights.md), [planets and colonies](planets-and-colonies.md), [crises](crises.md), [focus cards](focus-cards.md)

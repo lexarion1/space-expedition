@@ -39,10 +39,21 @@ TABLES = dict(  # name: (file, first cell of the row, which number in the second
     birth=("city-ship", "New crew"), engine=("city-ship", "Engines", 1), hold=("city-ship", "Hold"),
     card_build=("focus-cards", "Build"), card_grow=("focus-cards", "Grow"),
     jump_min=("star-map", "Jump"), jump_max=("star-map", "Jump", 1), void=("star-map", "Void"),
+    seen=("star-map", "Traits you see before you choose a route"),
     delay_off=("messages-and-satellites", "No satellites"), delay_on=("messages-and-satellites", "With a satellite chain"),
     ship_str=("war-fights", "Your city-ship"), cannon_str=("war-fights", "Your city-ship", 1), squad_str=("war-fights", "Your squadron"),
     foe_far=("war-fights", "Cradle's units"), foe_mid=("war-fights", "Cradle's units", 1), foe_near=("war-fights", "Cradle's units", 2),
     react_on=("war-outrun-the-news", "Switched on"), react_off=("war-outrun-the-news", "Switched off"),
+    near_antenna=("city-ship", "A working lab next to the antenna"), rest_card=("focus-cards", "Rest"),
+    trust0=("trust", "Both bars at launch"), trust_max=("trust", "Both bars, at most"), devoted_at=("trust", "Devoted"),
+    strike_at=("trust", "Unrest"), clean=("trust", "A strong colony, nobody died"), lossy=("trust", "A strong colony, but people died"),
+    weak=("trust", "A struggling or dead colony"), helped=("trust", "You answer a call"), ignored=("trust", "You ignore a call"),
+    calm=("trust", "A stop with nobody hungry since the last one"), calm_to=("trust", "A stop with nobody hungry since the last one", 1),
+    sick_trust=("trust", "A crew dies of sickness"), squad_trust=("trust", "A squadron is lost"), bar_trust=("trust", "You turn homes into barracks"),
+    joins=("trust", "A colony joins you in the war"), order_won=("trust", "You win an order"),
+    refuse_crew=("trust", "You refuse an order"), refuse_cradle=("trust", "An order is refused"), order_expired=("trust", "An order expires"),
+    meteors=("crises", "Routes with meteors", 1), meteor_hits=("crises", "Hexes that meteors break"),
+    sick_crews=("crises", "Crews that do not work while sick"), sick_turns=("crises", "Sickness lasts"), fault_turns=("crises", "A reactor stays shut"),
 )
 TEXT = dict(  # numbers that live in a sentence
     countdown=("orders", r"starts a (\d+)-turn countdown"), expires=("orders", r"within (\d+) turns, the order expires"),
@@ -55,25 +66,27 @@ TEXT = dict(  # numbers that live in a sentence
     colony_str=("war-fights", r"friendly colony:\*\* \+(\d+) strength"), flank=("war-fights", r"same enemy:\*\* \+(\d+)"),
     asteroid=("war-fights", r"Asteroids:\*\* \+(\d+)"), hit=("war-fights", r"damage = (\d+) × e"),
     hit_slope=("war-fights", r"e\^\((0\.\d+)"), fleet_every=("war-outrun-the-news", r"new fleet every (\d+) turns"),
+    grace=("war-outrun-the-news", r"no new fleet comes for (\d+) turns"),
     relays=("war-taking-cradle", r"Destroy the (\d+) relay"), cradle_str=("war-taking-cradle", r"strength (\d+)"),
     cradle_range=("war-taking-cradle", r"shoots (\d+) hexes"), land=("war-taking-cradle", r"Land (\d+) crews"),
     hold_turns=("war-taking-cradle", r"hold for (\d+) turns"), halden_extra=("companies-and-rivals", r"(\d+) more materials when it calls"),
     pat_ostara=("companies-and-rivals", r"Ostara Life \| (\d+) turns"), pat_quorum=("companies-and-rivals", r"Quorum \| (\d+) turns"),
     pat_halden=("companies-and-rivals", r"Halden Works \| (\d+) turns"),
+    rival_keeps=("companies-and-rivals", r"keeps at least (\d+) crews aboard"),
+    **{f"{what}_{who.split()[0].lower()}": ("companies-and-rivals", rf"{who} \| {cells}") for who in ("Ostara Life", "Halden Works", "Quorum")
+       for what, cells in (("crew", r"(\d+) turns \| \d+ crews"), ("cap", r"\d+ turns \| (\d+) crews"), ("hex", r"\d+ turns \| \d+ crews \| (\d+) turns"))},
 )
 ASSUMED = dict(
     # Chapter 1
     flaw_near=.5, flaw_mid=.4, flaw_far=.25,  # the same as in economy.py
-    crisis=.4,                 # chance of a crisis after a stop, 1 to 3 hexes
-    trust0=5, trust_max=12,    # as in the paper test
+    crisis=.4,                 # only with crises="dice": chance of a crisis after a stop, 1 to 3 hexes
+    lost_beds=2,               # beds a newcomer loses to loud neighbours, as in a random layout. Planners lose none
     build_step=2,              # "Build big" asks for this many more hexes in each later zone
-    rival_crews=.85,           # chance that a rival has 3 crews to spare at a stop, as a player ship has
+    rival_crews=.85,           # only with rivals="pace": chance that a rival has 3 crews to spare at a stop, as a player ship has
     rival_slow=0,              # turns added to every rival's work on orders about its ship
-    rest_card=1,               # crew's trust from the Rest card
     # The war
     gap=4, rows=9, sight=3,    # hexes between stops, height of the map, how far units see
     sent=2,                    # how many fleets Cradle sends to where it last saw you
-    squad_trust=1,             # crew's trust lost with a squadron
     squad_rest=10,             # health a squadron gets back in a turn without a fight
     relay_str=40, relay_health=100, cradle_health=100, cradle_heals=0,
     asteroids=.12,             # share of hexes
@@ -84,6 +97,10 @@ RULES = dict(
     repair="fast",    # fast: as settled. calm: not on a turn with a fight. slot: repairs use the building slot
     next="claimed",   # when Cradle sends the next order: at the first claim (as in the design), or when one is decided
     friends=None,     # a test: exactly this many strong colonies got help when they called
+    crises="ship",    # ship: from the route and the state of the ship, as in the design. dice: at random, as before 2026-12-24
+    rivals="count",   # count: crews and hull grow by a clock, as in the design. pace: as fast as player ships were
+    routes="two",     # two: 2 routes lead on, each to one world, chosen when you leave. arrival: 1 of 2 worlds, chosen on arrival
+    refusing="yes",   # may an order be refused? no: as before 2026-12-24
     delay=None,       # a test: a fixed message delay in Chapter 1 and for your own news in the war
 )
 
@@ -92,7 +109,8 @@ def numbers(design=DESIGN, **changes):
     texts, out = {}, dict(ASSUMED)
     for name, (file, label, *nth) in TABLES.items():
         texts.setdefault(file, (Path(design) / f"{file}.md").read_text(encoding="utf-8"))
-        rows = [[c.strip().replace("**", "") for c in l.strip().strip("|").split("|")] for l in texts[file].splitlines() if l.startswith("|")]
+        plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", texts[file])  # links as their text
+        rows = [[c.strip().replace("**", "") for c in l.strip().strip("|").split("|")] for l in plain.splitlines() if l.startswith("|")]
         cell = next((r[1] for r in rows if r[0] == label and re.search(r"\d", r[1])), None)
         if cell is None:
             raise SystemExit(f"no number for '{label}' in {file}.md")
@@ -129,9 +147,12 @@ ALWAYS = ("homes", "antenna", "telescope", "shield", "barracks", "bay")  # 1 ene
 # War: cannons wanted, mass = squadrons wanted before the attack on Cradle, care = health below which it rests,
 # shy: squadrons stay out of Cradle's range.  skip: flies past stops without a friend when the stores are fine.
 # prep: turns to arm before leaving.  dodge: avoids known fleets when weaker.
+# refuse: 0 never, 1 in unrest, if Cradle's trust can pay, 2 also every order it cannot win any more, 3 every order at once.
+# force: opens a container when hungry.
+# answer: judge weighs both answers to a crisis, first and second always give the same one, to compare them.
 # buy: drone bay if short of squadrons, pay: win over neutral colonies, dark: satellites off, help: takes the unknown signal.
 BASE = dict(labs=1, flaws=2, keep=8, sats=1, shield=1, leak=3, spare=2, focus="mix", std=2, pat=8, chase=1, bluff=0,
-            research=(0, 1, 2), help_colonies=1, prep=3, cannons=2, farms=1, mass=4, care=.6, buy=1, pay=1, dark=0, help=1, dodge=1, shy=0, skip=0)
+            research=(0, 1, 2), help_colonies=1, prep=3, cannons=2, farms=1, mass=4, care=.6, buy=1, pay=1, dark=0, help=1, dodge=1, shy=0, skip=0, answer="judge", refuse=1, force=1)
 STYLES = {
     "Steady": {},
     "Settler": dict(flaws=3, keep=6, sats=0, shield=0, leak=5, spare=1, focus="grow", std=1),
@@ -139,7 +160,7 @@ STYLES = {
     "Scholar": dict(labs=3, flaws=1, keep=9, leak=4, focus="research", research=(0, 2, 1)),
     "Turtle": dict(flaws=0, keep=14, sats=0, leak=0, spare=5, std=3, pat=12),
     "Rusher": dict(std=1, sats=2, keep=7, bluff=1),
-    "Newcomer": dict(flaws=3, keep=5, leak=8, spare=0, focus="any", std=1, chase=0, help_colonies=0,
+    "Newcomer": dict(flaws=3, keep=5, leak=8, spare=0, focus="any", std=1, chase=0, help_colonies=0, refuse=0,
                      cannons=2, mass=1, care=.35, buy=0, pay=0, prep=0, dodge=0, shy=0),
 }
 
@@ -149,7 +170,7 @@ class Game:
         self.n, self.log = n, log
         self.s = SimpleNamespace(**{**BASE, **style})
         self.rules = {**RULES, "player": "Halden", **(rules or {})}
-        self.dice = {k: random.Random(f"{seed}-{k}") for k in ("world", "rivals", "orders", "break", "habit", "war")}
+        self.dice = {k: random.Random(f"{seed}-{k}") for k in ("world", "rivals", "orders", "break", "habit", "war", "crisis", "routes")}
         self.t = 0
         self.hull, self.crews = n.hull0, n.crews0
         self.have = dict(food=n.food0, energy=n.energy0, materials=n.mats0)
@@ -162,8 +183,12 @@ class Game:
         self.hungry_lately = self.fought = False
         self.focus, self.before, self.war_on, self.lost = "grow", None, False, None
         self.squads, self.raised = [], 0
+        self.sick_until = self.fault_until = -1
+        self.coming = self.last_crisis = None
+        self.route = 0  # the world you start at, then the route you take to each next one
         self.st = dict.fromkeys("hungry dark forced silent boxes harvest answered_late repairs births jobs "
-                                "calls answered heard now_or_wait".split(), 0)
+                                "calls answered heard now_or_wait meteors sickness breakdown rest_sick die_sick shut_down let_break "
+                                "low high refused".split(), 0)
         self.map_ch1()
 
     def say(self, text):
@@ -204,7 +229,8 @@ class Game:
             self.rivals.append(SimpleNamespace(
                 name=name, patience=getattr(self.n, "pat_" + name.lower()), stops={t + shift: (z, self.worlds(v, z)) for t, z in stops},
                 pace=[v.random() for _ in KINDS],
-                spare=[(v.random(), v.random()) for _ in range(90)], heard={}, claimed=set(), hurry=0, beaten=0))
+                spare=[(v.random(), v.random()) for _ in range(90)], heard={}, claimed=set(), hurry=0, beaten=0,
+                crews=self.n.crews0, hull=self.n.hull0))
         self.send_order(-1)
         self.send_order(-1)
 
@@ -220,10 +246,22 @@ class Game:
                 ship[j["what"]] += 1
         return ship, size
 
+    def hands(self):
+        """Crews that can work this turn. Devoted people run one module more, unhappy ones let one stand still."""
+        sick = self.n.sick_crews if self.t <= self.sick_until else 0
+        return max(0, self.crews - sick + (self.mood >= self.n.devoted_at) - (self.mood <= self.n.strike_at))
+
+    def posts(self):
+        return sum(self.built[k] for k in CREW_JOBS)
+
+    def beds(self):
+        return self.works("homes") * self.n.room - (self.n.lost_beds if self.s.focus == "any" else 0)
+
     def staff(self, ship=None, size=None):
         n, crews = self.n, self.crews
         if ship is None:
             ship = {k: self.built[k] - self.broken[k] for k in self.built}
+            ship["reactor"] = max(0, ship["reactor"] - (self.t <= self.fault_until))
         size = size or self.hull
         always = sum(ship[k] for k in ALWAYS)
         engines = -(-size // n.engine)
@@ -232,7 +270,7 @@ class Game:
         saving = self.short_of_energy(ship, engines, always)
         hot = self.war_on and self.danger
         gun_energy = n.cannon_energy if hot else 0
-        left = crews
+        left = self.hands()
         if self.war_on:
             use["cannon"] = min(ship["cannon"], max(0, left - 3))  # gunners stay at their posts, energy only in a fight
             left -= use["cannon"]
@@ -254,7 +292,7 @@ class Game:
                 use["workshop"] += 1
             else:
                 break
-        use["idle"] = crews - sum(use[k] for k in CREW_JOBS)
+        use["idle"] = max(0, self.hands() - sum(use[k] for k in CREW_JOBS))
         use["per_farm"], use["guns"] = per_farm, gun_energy
         use["food"] = use["farm"] * per_farm - crews
         use["energy"] = use["reactor"] * n.reactor - always - engines - use["farm"] - use["lab"] - use["workshop"] - use["cannon"] * gun_energy
@@ -265,7 +303,8 @@ class Game:
         if self.s.focus == "any" or self.war_on:
             return False
         gap = min([x for x, _ in self.stops if x > self.t] + [self.end]) - self.t
-        farms, reactors = min(self.crews, ship["farm"]), min(max(0, self.crews - ship["farm"]), ship["reactor"])
+        hands = self.hands()
+        farms, reactors = min(hands, ship["farm"]), min(max(0, hands - ship["farm"]), ship["reactor"])
         flow = reactors * self.n.reactor - always - engines - farms - ship["lab"] - ship["workshop"]
         return self.t not in self.stop_at and self.have["energy"] + flow * gap < 0
 
@@ -361,6 +400,65 @@ class Game:
             self.start("repair", cost, 0)
             self.st["repairs"] += 1
 
+    # ---------------------------------------------------------------- crises that come from the route and the ship
+    def crisis_ahead(self, i):
+        """Known when you leave a stop, hits at the end of the next turn. Never the same one from the ship twice in a row."""
+        roll = [self.dice["crisis"].random() for _ in range(3)]
+        meteors = [x < 1 / self.n.meteors for x in roll[:2]]
+        if self.rules["routes"] == "two" and i + 1 < len(self.stops):
+            self.route = self.choose_route(i + 1, meteors)
+            meteors = [meteors[self.route]]
+        kind = ("meteors" if meteors[0] else
+                "sickness" if self.crews >= self.beds() and self.last_crisis != "sickness" else
+                "breakdown" if self.crews < self.posts() and self.last_crisis != "breakdown" else None)
+        self.last_crisis = kind
+        self.coming = (self.t + 1, kind) if kind else None
+
+    def answers(self, first_is_better):
+        """True for the first answer: rest, or shut down. A newcomer flips a coin."""
+        if self.s.answer != "judge":
+            return self.s.answer == "first"
+        return first_is_better if self.s.focus != "any" else self.dice["crisis"].random() < .5
+
+    def crisis(self, kind):
+        n, new = self.n, self.s.focus == "any"
+        self.st[kind] += 1
+        if kind == "meteors":  # you choose which side takes the hits: the best of three random sides, a newcomer takes any
+            worth = dict(empty=1, telescope=2, antenna=3, workshop=3, lab=3, shield=3, homes=4, farm=5, reactor=5)
+            pool = [k for k in self.built for _ in range(self.works(k))]
+            pool += ["empty"] * (self.hull - sum(self.built.values()) - self.broken["empty"])
+            hits = min(len(pool), -(-n.meteor_hits // 2) if self.works("shield") else n.meteor_hits)
+            r = self.dice["crisis"]
+            side = min((r.sample(pool, hits) for _ in range(1 if new else 3)), key=lambda x: sum(worth.get(k, 3) for k in x))
+            for k in side:
+                self.broken[k] += 1
+            self.say(f"meteors break {side}")
+        elif kind == "sickness":  # some rest, or one crew dies
+            idle = self.staff()["idle"]
+            rest = max(0, n.sick_crews - idle) * n.farm * n.sick_turns  # food and energy that is not made
+            if self.answers(rest <= n.mine + (10 if self.mood <= n.strike_at + 2 else 6)):  # a crew is worth a mine, and trust
+                self.sick_until = self.t + n.sick_turns
+                self.st["rest_sick"] += 1
+            else:
+                self.crews -= 1
+                self.trust(mood=-n.sick_trust)
+                self.st["die_sick"] += 1
+            self.say(f"sickness, {idle} crews idle")
+        else:  # a reactor fails: shut it down, or let a neighbour break
+            off = n.reactor * n.fault_turns
+            flow = self.staff()["energy"]
+            empty = self.hull - sum(self.built.values()) - self.broken["empty"] > 0
+            short = self.have["energy"] + min(0, flow) * 3 < off
+            if not self.answers(not (short or self.have["materials"] >= 2 * n.repair and empty)):
+                k = "empty" if empty else next((k for k in ("telescope", "workshop", "lab", "farm") if self.works(k)), None)
+                if k:
+                    self.broken[k] += 1
+                self.st["let_break"] += 1
+            else:
+                self.fault_until = self.t + n.fault_turns
+                self.st["shut_down"] += 1
+            self.say("a reactor fails")
+
     # ---------------------------------------------------------------- one year
     def year(self):
         n = self.n
@@ -387,7 +485,7 @@ class Game:
         self.have["energy"] += energy if energy < 0 else 0
         if energy > 0:
             self.store("energy", energy)
-        if self.have["food"] + food < 0 and self.cradle > n.force + 1 and not self.war_on:
+        if self.have["food"] + food < 0 and self.cradle > n.force + 1 and not self.war_on and self.s.force:
             self.trust(cradle=-n.force)
             self.st["forced"] += 1
             self.store("food", n.box)
@@ -407,7 +505,7 @@ class Game:
                 self.store("food", food)
             else:
                 self.have["food"] += food
-            if self.crews < self.works("homes") * n.room:
+            if self.crews < self.beds():
                 self.grow += 1
                 if self.grow >= n.birth - (n.card_grow if self.focus == "grow" else 0):
                     self.grow, self.crews, born = 0, self.crews + 1, True
@@ -432,7 +530,7 @@ class Game:
         i = len(self.orders)
         if i >= 6:
             return
-        o = SimpleNamespace(i=i, kind=self.kinds[i], zone=i // 2, sent=t, claims=[], first=None, deadline=None, decided=None, winner=None,
+        o = SimpleNamespace(i=i, kind=self.kinds[i], zone=i // 2, sent=t, claims=[], first=None, deadline=None, decided=None, winner=None, refused=False,
                             heard=None, known=0, known_end=None, mine=None, result_known=False, probes=0, sats=0)
         self.orders.append(o)
         self.events.append((max(1, t + self.delay()), "order", o))
@@ -474,6 +572,9 @@ class Game:
         if o.kind in ("colony", "heavy"):
             fixed = min(3, t // 25)
             best = 0
+            if self.rules["rivals"] == "count":  # it leaves 3 crews, more on a heavy world, and keeps enough aboard
+                can = r.crews - n.rival_keeps
+                a, b = (0 if can >= 3 else 1), (0 if can >= 6 else .2 if can >= 4 else 1)
             for w in worlds:
                 flaws = [w[0] and r.name != "Halden", w[1], w[2], w[3]]
                 bad = max(0, sum(flaws) - fixed) + w[4]
@@ -484,6 +585,10 @@ class Game:
                 if o.kind == "heavy" and w[4] and a < n.rival_crews:
                     best = max(best, 3 if b < .15 else 2 if b < .5 else 1)
             return best
+        if self.rules["rivals"] == "count" and o.kind == "build":
+            return max(0, min(3, r.hull - (14 + n.build_step * o.zone) + 1))
+        if self.rules["rivals"] == "count" and o.kind == "grow":
+            return max(0, min(3, r.crews - 11))
         u, waited = r.pace[KINDS.index(o.kind)], t - at - n.rival_slow
         grade = 0
         for q in PACE[o.kind][0 if o.kind in SUITS[r.name] else 1]:
@@ -496,6 +601,9 @@ class Game:
     def rivals_act(self):
         n, t = self.n, self.t
         for r in self.rivals:
+            who = r.name.lower()
+            r.crews = min(getattr(n, "cap_" + who), r.crews + 1) if t % getattr(n, "crew_" + who) == 0 else r.crews
+            r.hull = min(24, r.hull + (t % getattr(n, "hex_" + who) == 0))
             if t not in r.stops:
                 continue
             zone, worlds = r.stops[t]
@@ -520,6 +628,8 @@ class Game:
                 if grade >= want:
                     r.claimed.add(o.i)
                     o.claims.append((t + n.delay_off, r.name, grade))
+                    if o.kind in ("colony", "heavy"):
+                        r.crews -= {2: 4, 3: 6}.get(grade, 3) if o.kind == "heavy" else 3
             r.hurry = 0
 
     def my_grade(self, o, world=None, people=0):
@@ -536,8 +646,20 @@ class Game:
         return max(0, min(3, o.probes - 2))
 
     def open_orders(self):
-        return [o for o in self.orders if o.heard is not None and o.mine is None and not o.result_known
+        return [o for o in self.orders if o.heard is not None and o.mine is None and not o.refused and not o.result_known
                 and not (o.known_end is not None and self.t + self.delay() > o.known_end)]
+
+    def refusals(self):
+        """Refuse an order: Cradle's trust pays for your crew's. The others race on without you."""
+        n, how = self.n, self.s.refuse if self.rules["refusing"] == "yes" else 0
+        for o in self.open_orders():
+            hopeless = o.known == 3
+            sad = self.mood <= n.strike_at and self.cradle >= n.refuse_cradle
+            if how == 3 or how and sad or how == 2 and hopeless:
+                o.refused = True
+                self.trust(mood=n.refuse_crew, cradle=-n.refuse_cradle)
+                self.st["refused"] += 1
+                self.say(f"refuses {o.kind}")
 
     def wants(self, o, grade):
         """Would this player send this claim now?"""
@@ -559,6 +681,55 @@ class Game:
         bad = sum(x and not f for x, f in zip(w, fixed)) + w[4]
         return max(0, bad - 1) if self.rules["player"] == "Ostara" else bad
 
+    def people_for(self, i, w):
+        """How many crews to leave on this world, the orders that claim meets, and what it is worth."""
+        n, s = self.n, self.s
+        relief = self.hungry_lately and s.focus != "any"
+        keep, flaws = (6, max(2, s.flaws)) if relief else (s.keep, s.flaws)
+        bad, best = self.unfixed(w), (0, [], 0)
+        if i == 0 and not any(o.kind in ("colony", "heavy") for o in self.open_orders()):
+            return best
+        for p in range(3, 7):
+            met = [o for o in self.open_orders() if o.kind in ("colony", "heavy") and self.wants(o, self.my_grade(o, w, p))]
+            met = sorted(met, key=lambda o: -self.my_grade(o, w, p))[:1]  # one colony never counts for two orders
+            lives = p - bad
+            fits = self.crews - p >= (max(4, keep - 3) if met else keep)
+            worth = (4 * self.my_grade(met[0], w, p) if met else 0) + (5 if lives >= 2 else 0 if lives == 1 else -3) - 1.5 * (p - 3)
+            if n.lossy < 1 and bad:  # people die here, and the crew remembers
+                worth -= 4 if self.mood <= n.strike_at + 2 else 1
+            if self.rules["crises"] == "ship" and self.crews - p < self.posts():
+                worth -= 1.5
+            if fits and (met or bad <= flaws and lives >= 2 and i > 0) and worth > best[2]:
+                best = (p, met, worth)
+        return best
+
+    def worlds_here(self, i):
+        """The world at the end of the route you took, or both if you choose on arrival."""
+        return self.pairs[i] if self.rules["routes"] == "arrival" else [self.pairs[i][self.route]]
+
+    def choose_route(self, i, meteors):
+        """Which of the 2 routes to stop i: worlds with only some traits known, and the meteors on the way."""
+        n, r = self.n, self.dice["routes"]
+        zone = self.stops[i][1]
+        chance = (n.flaw_near, n.flaw_mid, n.flaw_far)[zone]
+        looks = [set(r.sample(range(5), n.seen)) for _ in self.pairs[i]]
+        coin = r.random()
+        if self.s.focus == "any":
+            return int(coin < .5)
+        cost = (2 if self.works("shield") else n.meteor_hits) * n.repair / n.load  # in loads, like a flaw
+
+        def worth(k):
+            hidden, total = [x for x in range(5) if x not in looks[k]], 0
+            for bits in range(1 << len(hidden)):  # every world this could still be, and how likely it is
+                w, p = list(self.pairs[i][k]), 1
+                for j, x in enumerate(hidden):
+                    w[x] = bool(bits >> j & 1)
+                    p *= chance if w[x] else 1 - chance
+                total += p * (self.people_for(i, w)[2] + sum(w))
+            return total - cost * meteors[k]
+
+        return max((0, 1), key=worth)
+
     def stop(self, i):
         n, s, r = self.n, self.s, self.dice["habit"]
         zone = self.stops[i][1]
@@ -575,32 +746,15 @@ class Game:
             self.focus = "grow" if self.crews < 9 else r.choice(["build", "research", "grow"])
         elif new:
             self.focus = r.choice(["build", "research", "grow", "scout", "rest"])
-        if self.mood <= 3 and not new:
+        if self.mood <= max(3, n.strike_at + 1) and not new:
             self.focus = "rest"
         if self.focus == "rest":
             self.trust(mood=n.rest_card)
-        relief = self.hungry_lately and not new
-        keep, flaws = (6, max(2, s.flaws)) if relief else (s.keep, s.flaws)
-
-        def people_for(w):
-            """How many crews to leave here, and the orders that claim meets."""
-            bad, best = self.unfixed(w), (0, [], 0)
-            if i == 0 and not any(o.kind in ("colony", "heavy") for o in self.open_orders()):
-                return best
-            for p in range(3, 7):
-                met = [o for o in self.open_orders() if o.kind in ("colony", "heavy") and self.wants(o, self.my_grade(o, w, p))]
-                met = sorted(met, key=lambda o: -self.my_grade(o, w, p))[:1]  # one colony never counts for two orders
-                lives = p - bad
-                fits = self.crews - p >= (max(4, keep - 3) if met else keep)
-                worth = (4 * self.my_grade(met[0], w, p) if met else 0) + (5 if lives >= 2 else 0 if lives == 1 else -3) - 1.5 * (p - 3)
-                if fits and (met or bad <= flaws and lives >= 2 and i > 0) and worth > best[2]:
-                    best = (p, met, worth)
-            return best
-
-        pair = self.pairs[i]
-        world = r.choice(pair) if new else max(pair, key=lambda w: people_for(w)[2] + sum(w))
-        people, met, _ = people_for(world)
-        self.know += n.probe
+        pair = self.worlds_here(i)
+        world = r.choice(pair) if new else max(pair, key=lambda w: self.people_for(i, w)[2] + sum(w))
+        people, met, _ = self.people_for(i, world)
+        near = self.before and self.before["lab"] and self.works("antenna") and not new  # a newcomer builds its lab elsewhere
+        self.know += n.probe * (n.near_antenna if near else 1)
         for o in self.open_orders():
             o.probes += 1
         for o in met:
@@ -609,7 +763,7 @@ class Game:
             self.crews -= people
             left = max(0, people - self.unfixed(world))
             self.colonies.append(dict(stop=i, zone=zone, left=left, asked=False, helped=False, order=bool(met)))
-            self.trust(mood=1 if left >= 2 else -1)
+            self.trust(mood=-n.weak if left < 2 else n.clean if left == people else n.lossy)
             if left >= 2:
                 self.events.append((self.t + self.call_after[i], "call", self.colonies[-1]))
             self.say(f"leaves {people} crews, {left} live")
@@ -624,8 +778,8 @@ class Game:
         nice = {k: max(0, -job[k]) * (gap + s.spare + ahead) + (0 if new else gap // 2) for k in must}
         self.nice = nice
         self.fill(must, nice, n.loads + sum(world) * n.flaw_loads, new)
-        if not self.hungry_lately and self.mood < 5:
-            self.trust(mood=1)
+        if not self.hungry_lately and self.mood < n.calm_to:
+            self.trust(mood=n.calm)
         self.hungry_lately = False
 
     def fill(self, must, nice, loads, new=False):
@@ -735,10 +889,11 @@ class Game:
             if t in self.stop_at:
                 asks = True
                 self.stop(self.stop_at[t])
+            self.refusals()
             could = False
             for o in self.open_orders():
                 if o.kind in ("colony", "heavy") and t in self.stop_at:
-                    g = max(self.my_grade(o, w, p) for w in self.pairs[self.stop_at[t]] for p in range(3, 7) if p <= max(3, self.crews - 4))
+                    g = max(self.my_grade(o, w, p) for w in self.worlds_here(self.stop_at[t]) for p in range(3, 7) if p <= max(3, self.crews - 4))
                 else:
                     g = self.my_grade(o)
                 if 0 < g < 3 and not o.known:
@@ -754,13 +909,21 @@ class Game:
             asks = asks or started
             self.rivals_act()
             asks = self.year() or asks
-            if t in self.crises:
+            if self.rules["crises"] == "ship":
+                if self.coming and self.coming[0] == t:
+                    self.crisis(self.coming[1])
+                    asks = True
+                if t in self.stop_at and (t > 1 or self.rules["routes"] == "two"):
+                    self.crisis_ahead(self.stop_at[t])
+            elif t in self.crises:
                 hit = self.crises[t]
                 self.damage((hit + 1) // 2 if self.works("shield") else hit)
                 self.say(f"a crisis breaks {hit} hexes, less with a shield")
                 asks = True
             turns += 1
             silent += not asks
+            self.st["low"] += self.mood <= 3
+            self.st["high"] += self.mood >= 9
             self.check()
             if self.lost:
                 break
@@ -795,14 +958,14 @@ class Game:
         elif kind == "result":
             x.result_known = True
             if x.winner == "you":
-                self.trust(cradle=1)
+                self.trust(cradle=n.order_won)
                 if self.cradle > 0:
                     for _ in range(x.grade):
                         self.st["boxes"] += self.store(min(self.have, key=self.have.get), n.box)
             for _ in range(n.first if x.winner and x.first_by == "you" else 0):
                 self.st["boxes"] += self.store(min(self.have, key=self.have.get), n.box)
-            if x.winner is None:
-                self.trust(cradle=-1)
+            if x.winner is None and not x.refused:
+                self.trust(cradle=-n.order_expired)
             for r in self.rivals:
                 r.beaten += x.winner == "you" and x.i in r.claimed
             self.say(f"{x.kind} won by {x.winner}")
@@ -819,9 +982,9 @@ class Game:
                 self.have["materials"] -= extra
                 x["helped"] = True
                 self.st["answered"] += 1
-                self.trust(mood=1)
+                self.trust(mood=n.helped)
             else:
-                self.trust(mood=-1)
+                self.trust(mood=-n.ignored)
             self.say(f"a colony calls for {price}: {'helped' if x['helped'] else 'ignored'}")
 
     def check(self):
@@ -1072,8 +1235,8 @@ class Campaign(Game):
             if i in self.visited or dist(h, self.ship.pos) > 1:
                 continue
             self.visited.add(i)
-            if not self.hungry_lately and self.mood < 5:  # the same slow recovery as in Chapter 1
-                self.trust(mood=1)
+            if not self.hungry_lately and self.mood < n.calm_to:  # the same slow recovery as in Chapter 1
+                self.trust(mood=n.calm)
             self.hungry_lately = False
             quiet, self.danger = self.danger, True  # plan for a fight, not for a quiet flight
             job, self.danger = self.staff(), quiet
@@ -1086,7 +1249,7 @@ class Campaign(Game):
                 if c["helped"]:
                     c["joined"] = True
                     self.w1["joined"] += 1
-                    self.trust(mood=1)
+                    self.trust(mood=n.joins)
                     for _ in range(4):
                         self.store(min(self.have, key=self.have.get), n.gift // 4)
                     if short:
@@ -1132,7 +1295,7 @@ class Campaign(Game):
                 if self.have["materials"] >= cost + spare:
                     self.start(want, cost, adds, frm)
                     if want == "barracks":
-                        self.trust(mood=-1)
+                        self.trust(mood=-n.bar_trust)
         can = self.works("bay") > 0 and not self.busy("unit") and self.w1["bought"] < self.n.bay_max
         if can and len(self.squads) < min(n.max_squads, s.mass + 1) and self.crews >= 7:
             if self.have["materials"] >= n.bay_price + spare:
@@ -1335,7 +1498,7 @@ class Campaign(Game):
                 self.wound -= gone
                 while self.all_broken() > self.wound // n.per_module:
                     self.broken[max(self.broken, key=self.broken.get)] -= 1
-            if self.w % n.fleet_every == 0 and self.relays_up() and self.w >= self.blind:
+            if self.w % n.fleet_every == 0 and self.relays_up() and self.w >= self.blind and self.w > n.grace * self.cradle:
                 self.add_foe("fleet", self.free(self.home))
                 self.foes[-1].target = self.known_pos
             self.check()

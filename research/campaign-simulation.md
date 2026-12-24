@@ -6,6 +6,8 @@ Run on 2026-12-24 with two scripts that read their numbers from the design files
 
 **The design has changed since.** Alexander applied the suggestions in [What to change](#what-to-change) the same day, as proposals. "As written" below means the design before that. To make these tables again, add `--before` to `campaign_tables.py`. The result with the new design is in [After the change](#after-the-change).
 
+**Rules came later too.** Trust, neighbours, crises and the growth of rivals got rules in the [systems check](systems-check.md). `--before` leaves them out. To make the tables in [After the change](#after-the-change) again, add this to the command: `--try lossy=1 strike_at=0 devoted_at=99 near_antenna=1 lost_beds=0 crises=dice rivals=pace routes=arrival refusing=no grace=0 cradle_str=55`
+
 ## Question
 
 From launch to the fall of Cradle, can each way of playing win, and do the design's main ideas change who wins?

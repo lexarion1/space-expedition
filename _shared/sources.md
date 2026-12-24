@@ -15,6 +15,8 @@ Imported on 2026-12-24.
 
 Also on 2026-12-24: [mechanics](../design/mechanics.md), the grades and the one-claim rule in [orders](../design/orders.md), and how a rival decides in [companies](../design/companies-and-rivals.md). They are proposals, written from a general brief about game mechanics and tested roughly in [a check](../research/mechanics-check.md).
 
+Also on 2026-12-24: the [system web](../design/system-web.md), [crises](../design/crises.md), the numbers of [trust](../design/trust.md), the neighbours in [city-ship](../design/city-ship.md) and how a rival grows in [companies](../design/companies-and-rivals.md). They are proposals, written from a general brief about game systems and tested roughly in [a check](../research/systems-check.md).
+
 **Not part of this game:** Shadow Union, a separate project on the same Notion page.
 
 ## What was added during the import

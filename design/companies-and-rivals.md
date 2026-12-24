@@ -22,7 +22,7 @@ Halden Works is playable first: this is [settled](../decisions/settled.md). The 
 ## Rivals in Chapter 1
 
 - **You do not meet them yet.** They fly in other directions, and you only hear about them.
-- **Each rival is a few numbers:** its zone, crews, tech, trust and patience.
+- **Each rival is a few numbers:** its zone, crews, hull, tech, trust and patience.
 - **You see their last known position,** and how many turns old that news is.
 - **You can influence them.** Once per stop you may broadcast a report, true or false. Rivals hurry or wait because of it. They remember lies, and that decides who hunts you in Chapter 2. (Lies are still [open](../decisions/open.md).)
 
@@ -41,6 +41,21 @@ One rule and one number, so that a player can learn each rival's habit.
 | Ostara Life | 4 turns | Hurries, and claims early with less |
 | Halden Works | 6 turns | In between |
 | Quorum | 8 turns | Waits for a perfect world |
+
+### How a rival grows
+
+It starts like you, with the same [crews and hull](city-ship.md). After that it follows two clocks, and pays for its colonies with people, like you.
+
+| Company as a rival | New crew every | Room for | New hull hex every |
+|---|---|---|---|
+| Ostara Life | 5 turns | 14 crews | 9 turns |
+| Halden Works | 7 turns | 12 crews | 6 turns |
+| Quorum | 7 turns | 12 crews | 7 turns |
+
+- **A colony costs it 3 crews,** and more on a heavy world if it wants a better claim. It keeps at least 6 crews aboard.
+- **News of a rival shows its crews and hull,** as old as the news. The clocks are steady: every 5 turns means turns 5, 10, 15 and so on. So you can count what it has today.
+
+**Example:** turn 32. You read that Ostara claimed "Found a colony". It sent that on turn 28, with 8 crews left aboard. Its new crews come on turns 30, 35, 40 and 45, and "Grow" needs 12. So Ostara cannot claim "Grow" before turn 45, and you have time to wait for a better claim.
 
 In [a rough check](../research/mechanics-check.md) with the poor worlds of the Near zone, a patience of 4 gave a first claim after about 8 turns, and 8 after about 11.
 
@@ -61,4 +76,4 @@ One rival in stage 2, two rivals in stage 3, the other two companies as playable
 
 ## Still missing
 
-How a rival's crews and hull grow over time. Stage 2 needs it, because "Grow" and "Build big" do not depend on worlds.
+How fast a rival places satellites, probes planets and decodes ruins. Stage 3 needs it, for the orders about them.

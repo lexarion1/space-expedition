@@ -27,6 +27,12 @@ PLANNERS = [s for s in STYLES if s != "Newcomer"]
 # (with a weaker Cradle and the order rules, or nobody would win), so its tables can be made again.
 START, START_RULES = {}, {}
 BEFORE = dict(cradle_str=55, squad_str=50, neutral=20, sat_price=6, chain_last=99, bay_max=2, first=1)
+# The rules about trust, neighbours, crises and rivals came later: research/systems-check.md. --before leaves them out too.
+OLD_TRUST = dict(lossy=1, strike_at=0, devoted_at=99)
+OLD_HULL = dict(near_antenna=1, lost_beds=0)
+OLD_RULES = dict(crises="dice", rivals="pace", routes="arrival")
+# Settled after that report's first six results: 2 routes, a price for refusing, and trust that holds back fleets.
+OLD_CHOICES, OLD_CHOICE_RULES = dict(grace=0, cradle_str=55), dict(routes="arrival", refusing="no")
 OPTIONS = dict(size=1.0, first=30000, changes={}, rules={})
 EXPERIMENTS = {}
 
@@ -65,7 +71,7 @@ def play_one(job):
 def play_all(rows, games, kind="war"):
     """rows: (name, habits, numbers, rules). Returns {name: list of results}, one result for each campaign."""
     games = max(1, round(games * OPTIONS["size"]))
-    jobs = [(name, kind, habits, OPTIONS["first"], games, {**ch, **OPTIONS["changes"]}, {**ru, **OPTIONS["rules"]})
+    jobs = [(name, kind, habits, OPTIONS["first"], games, {**ch, **OPTIONS["changes"]}, {**START_RULES, **ru, **OPTIONS["rules"]})
             for name, habits, ch, ru in rows]
     with ProcessPoolExecutor(max(1, min(8, (os.cpu_count() or 2) * 2 // 3))) as pool:
         return dict(pool.map(play_one, jobs))
@@ -245,6 +251,61 @@ def guesses():
         ("rivals have crews less often", dict(rival_crews=.6), {})])
 
 
+@experiment("What did trust, neighbours, crises and rival clocks change, one by one and together? (systems-check.md)")
+def systems():
+    old, rules = {**OLD_TRUST, **OLD_HULL}, OLD_RULES
+    rows = [("without the new rules", old, rules), ("+ trust", OLD_HULL, rules), ("+ neighbours", OLD_TRUST, rules),
+            ("+ crises from the ship", old, dict(rules, crises="ship")), ("+ rivals with clocks", old, dict(rules, rivals="count")),
+            ("all of them, the design now", {}, {})]
+    res = play_all([((name, s), STYLES[s], ch, ru) for name, ch, ru in rows for s in STYLES], 150)
+    for title, get in (("Ships lost in Chapter 1, %", lambda v: share(v, lambda x: x["lost1"])), ("Orders won", lambda v: avg(v, "wins")),
+                       ("Tech levels, of 12", lambda v: avg(v, "tech1")), ("Crew's trust at the last order", lambda v: avg(v, "mood1")),
+                       ("Turns in unrest, %", lambda v: 100 * mean(x["low"] / x["turns1"] for x in v)),
+                       ("Crises in Chapter 1", lambda v: sum(avg(v, k) for k in ("meteors", "sickness", "breakdown"))),
+                       ("Wars won, %", won)):
+        print(f"{title:<34}" + "".join(f"{s:>9}" for s in STYLES))
+        for name, _, _ in rows:
+            print(f"  {name:<32}" + "".join(f"{get(res[name, s]):>9.1f}" for s in STYLES))
+
+
+@experiment("Is each answer to a crisis right for somebody? (systems-check.md)")
+def answers():
+    rows = [((a, s), dict(STYLES[s], answer=a), START, {}) for a in ("first", "second", "judge") for s in PLANNERS]
+    res = play_all(rows, 250)
+    for title, get in (("Wars won, %", won), ("Ships lost in Chapter 1, %", lambda v: share(v, lambda x: x["lost1"])),
+                       ("Sickness: people rest, %", lambda v: 100 * avg(v, "rest_sick") / max(.01, avg(v, "sickness"))),
+                       ("Breakdown: reactor shut, %", lambda v: 100 * avg(v, "shut_down") / max(.01, avg(v, "breakdown")))):
+        print(f"{title:<34}" + "".join(f"{s:>9}" for s in PLANNERS))
+        for a, name in (("first", "always rests, always shuts"), ("second", "always works, always runs it"), ("judge", "weighs each case")):
+            print(f"  {name:<32}" + "".join(f"{get(res[a, s]):>9.1f}" for s in PLANNERS))
+
+
+@experiment("What did the three choices of 2026-12-24 change: 2 routes, refusing, trust that buys time? (systems-check.md, Result 7)")
+def choices():
+    old, rules = OLD_CHOICES, OLD_CHOICE_RULES
+    war_table([("none of the three, Cradle 55", old, rules), ("+ 2 routes", old, dict(rules, routes="two")),
+               ("+ refusing", old, dict(rules, refusing="yes")), ("+ trust buys time", dict(old, grace=2), rules),
+               ("all three, Cradle 55", dict(cradle_str=55), {}), ("all three, Cradle 57", dict(cradle_str=57), {}),
+               ("all three, Cradle 58", dict(cradle_str=58), {})], 150)
+
+
+@experiment("Is forcing a container open still always right? (systems-check.md, Result 7)")
+def forcing():
+    rows = [((g, f, s), dict(STYLES[s], force=f), dict(START, **({} if g else OLD_CHOICES)), {}) for g in (0, 1) for f in (1, 0) for s in PLANNERS]
+    res = play_all(rows, 200)
+    print(f"{'Wars won, %':<42}" + "".join(f"{s:>9}" for s in PLANNERS) + "  average")
+    for g in (0, 1):
+        for f in (1, 0):
+            v = [won(res[g, f, s]) for s in PLANNERS]
+            print(f"{('trust buys time' if g else 'trust is worth nothing') + (', forces' if f else ', never forces'):<42}"
+                  + "".join(f"{x:>9.0f}" for x in v) + f"{mean(v):>9.0f}")
+
+
+@experiment("What could Cradle's trust buy in the war? (systems-check.md, Result 6)")
+def grace():
+    war_table([(f"{g} turns without a new fleet per point", dict(grace=g), {}) for g in (0, 1, 2)], 200)
+
+
 def random_habits(r):
     return dict(prep=r.choice([0, 3, 6, 10]), cannons=r.choice([0, 2, 3, 4, 6]), mass=r.choice([2, 3, 4]), care=r.choice([.3, .45, .6, .75]),
                 dodge=r.choice([0, 1]), buy=r.choice([0, 1]), pay=r.choice([0, 1]), dark=r.choice([0, 1]), help=r.choice([0, 1]),
@@ -318,7 +379,8 @@ def main():
         elif a == "--from":
             OPTIONS["first"] = int(args.pop(0))
         elif a == "--before":
-            START.update(BEFORE)
+            START.update({**BEFORE, **OLD_TRUST, **OLD_HULL, **OLD_CHOICES})
+            START_RULES.update({**OLD_RULES, **OLD_CHOICE_RULES})
         elif a == "--try":
             read_tries(args, OPTIONS["changes"], OPTIONS["rules"])
         elif a in EXPERIMENTS:

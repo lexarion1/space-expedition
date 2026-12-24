@@ -10,7 +10,7 @@ stage: 5
 # War: taking Cradle - the last fight
 
 1. **Cut the signal.** Destroy the 3 relay stations around it. After that, no new fleets come.
-2. **Break the defences.** Cradle fights like a city in Civilization: strength 55, and it shoots 2 hexes far.
+2. **Break the defences.** Cradle fights like a city in Civilization: strength 57, and it shoots 2 hexes far.
 3. **Land and claim.** Land 3 crews from the barracks and hold for 5 turns. It is the same claim you learned in Chapter 1.
 
 Then the secret archive opens, and the finale begins. See [first contact](first-contact.md).
@@ -21,4 +21,4 @@ Then the secret archive opens, and the finale begins. See [first contact](first-
 
 ## Known problem
 
-In the [campaign simulation](../research/campaign-simulation.md), almost nobody took Cradle at strength 70, so it is 55 now. That is a starting point: see [open](../decisions/open.md).
+In the [campaign simulation](../research/campaign-simulation.md), almost nobody took Cradle at strength 70, and 55 worked. It is 57 now, because [trust buys time](war-outrun-the-news.md#the-signal-as-a-weapon) and made the war easier: see the [systems check](../research/systems-check.md#result-7-the-three-choices-settled-on-2026-12-24). That is a starting point, and still [open](../decisions/open.md).

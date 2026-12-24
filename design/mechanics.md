@@ -48,10 +48,10 @@ Late news is the point of this game, but a player who sees nothing happen thinks
 ## One turn
 
 1. **News lands.** Everything due this turn, oldest first. Finished jobs are ready.
-2. **You arrive,** if this turn is a stop. Load, leave people, place a satellite, pick a focus.
+2. **You arrive,** if this turn is a stop. Load, leave people, place a satellite, pick a focus, then a route.
 3. **You act,** as often as you like and in any order. Crews and stores are the limit, not a number of actions. Only building has slots: [one building and one unit at a time](economy.md#building-takes-time).
 4. **The year passes.** Modules work, engines burn, people eat, crews are born, research adds up.
-5. **Danger hits last,** so the player always has a whole turn to answer it.
+5. **Danger hits last:** a [crisis](crises.md) comes at the end of the turn, so the player always has a whole turn to answer it.
 
 - **News comes first,** so nobody decides and then reads in the same turn that it was wrong.
 - **A claim that lands on the last turn of a countdown still counts.**
@@ -87,13 +87,8 @@ One "no" sends it back.
 | Build | Even with one building at a time, only about 1 in 7 turns between stops has a job to start, and starting the wrong one first costs little: see [the check](../research/mechanics-check.md#part-4-how-many-jobs-at-a-time) | Stage 2. If players do not care what comes first, try 3 turns for a module |
 | Claim | The world you found decides the answer, not the situation: see [the check](../research/mechanics-check.md) | "Pay for a better claim" in [open](../decisions/open.md) |
 | Signal | Switching satellites off in the war changed almost nothing | [Outrun the news](war-outrun-the-news.md), stage 4 |
-| Build | Neighbours have no numbers yet, so the hull is a list and not a puzzle | [City-ship](city-ship.md), stage 2 |
+| Build | Neighbours have [rules](city-ship.md#neighbours) now, but nobody has placed a module by hand yet | [City-ship](city-ship.md), stage 2 |
 
 ## Touches
 
-[Overview](overview.md), [orders](orders.md), [economy](economy.md), [city-ship](city-ship.md), [companies and rivals](companies-and-rivals.md), [interface](interface.md), [technical plan](technical.md)
-
-## Still missing
-
-- **What a crisis is.** [Pillars](../_shared/pillars.md) limit how often one comes, but only meteors and black holes are described. Each crisis needs a question of its own.
-- **How much Rest raises your crew's trust:** see [focus cards](focus-cards.md).
+[Overview](overview.md), [system web](system-web.md), [orders](orders.md), [economy](economy.md), [city-ship](city-ship.md), [companies and rivals](companies-and-rivals.md), [interface](interface.md), [technical plan](technical.md)

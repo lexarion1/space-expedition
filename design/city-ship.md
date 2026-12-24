@@ -9,7 +9,7 @@ stage: 2
 
 # City-ship - one city, one hull
 
-**Hull:** a hex grid that can grow to about 24 hexes. Neighbours matter: homes next to the reactor make people unhappy, a lab next to the antenna works faster. Lost hexes leave a visible hole.
+**Hull:** a hex grid that can grow to about 24 hexes. What stands next to what matters: see [neighbours](#neighbours). Lost hexes leave a visible hole.
 
 **People:** you start with 1,000, shown as crews of 100. With enough food and homes, new crews grow up.
 
@@ -34,6 +34,25 @@ One module fills one hex. **One crew runs one working module.** A working module
 
 In Chapter 2 some modules become weapons: see [war: fights](war-fights.md).
 
+## Neighbours
+
+**Loud** modules are the reactor and the workshop, and in the war the cannon and the drone bay.
+
+| Where a module stands | What it changes |
+|---|---|
+| Homes next to a loud module | Room for 1 crew less, for each loud neighbour. Nobody wants to sleep there |
+| A working lab next to the antenna | Every probe brings 2 times the knowledge |
+| Anything on the edge | [Meteors](crises.md) and enemies hit the side that faces them |
+| Anything next to a reactor | It may break when the [reactor fails](crises.md). An empty hex there is a firebreak |
+
+- **A module never moves.** To correct a mistake, you change it for [the price of a new one](economy.md).
+- **The game shows the beds and the bonus before you build,** on every hex you point at.
+- **At launch no module has a bad neighbour.** The mistakes are the player's own.
+- **Neighbours never change food or energy.** One unit more from each farm or reactor and [the ship feeds itself](../research/economy-simulation.md#which-numbers-are-fragile).
+- **In the war this bites.** Each cannon is loud, so a weapon next to homes costs beds too.
+
+A random layout of the launch ship loses 2 of its 12 beds, and only 1 in 40 has no fault with homes or lab. A layout without any fault always exists: see the [systems check](../research/systems-check.md).
+
 ## The ship itself
 
 | What | Number | Note |
@@ -46,8 +65,8 @@ In Chapter 2 some modules become weapons: see [war: fights](war-fights.md).
 
 ## Touches
 
-[Economy](economy.md), [focus cards](focus-cards.md), [trust](trust.md), [tech and scientists](tech-and-scientists.md), [threats](threats.md), [war: fights](war-fights.md)
+[Economy](economy.md), [focus cards](focus-cards.md), [trust](trust.md), [tech and scientists](tech-and-scientists.md), [threats](threats.md), [crises](crises.md), [war: fights](war-fights.md)
 
 ## Still missing
 
-What a good or bad neighbour changes, in numbers. The [economy simulation](../research/economy-simulation.md) left neighbours out.
+The shape of the hull at launch, and where each module stands on it.
