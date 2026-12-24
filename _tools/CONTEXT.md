@@ -17,7 +17,7 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
 | Is "claim now or wait" a real choice, for one order? | `claims.py` | 15 seconds | [mechanics check, part 2](../research/mechanics-check.md) |
 | What would a change of the paper rules do? | `paper_test.c` | 2 seconds for 200 games | [simulated playtest, round 3](../builds/01_paper-test/simulated-playtest.md) |
-| What do AI actors make of the paper test? Can a finished round be counted again? | `table/table.py`, `table/check.py` | A round of 8 actors takes minutes, a check seconds | [simulated playtest, rounds 4 and 5](../builds/01_paper-test/simulated-playtest.md) |
+| What do AI actors make of the paper test? Can a finished round be counted again? | `table/table.py`, `table/check.py` | A round of 8 actors takes minutes, a check seconds | [simulated playtest, rounds 4 to 6](../builds/01_paper-test/simulated-playtest.md) |
 | Does a blind recipe win the paper test, and is a trial rule worth using? | `table/plans.py` | 5 to 20 seconds for each table | The same |
 
 Every file starts with how to run it. `campaign.py --names` lists every number and rule you can change.

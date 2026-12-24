@@ -1,0 +1,76 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 5",
+    "claim B sure=70",
+    "stop 1 take antenna",
+    "pay",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "fix temperature",
+    "stop 2 heavy 4",
+    "claim D sure=60",
+    "pay",
+    "order 1 2 3 4 5",
+    "stop 1 relay",
+    "claim A raise sure=55",
+    "pay",
+    "pay",
+    "fix soil",
+    "stop 2 take",
+    "pay",
+    "stop 1 take",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "2",
+    "again": "yes but only if the upkeep bleed is fixed, I felt broke all game",
+    "best": "the Tessaly colony: I claimed perfect and the rival was good, and the container payout came right after",
+    "boring": "turns 4 to 9 and 16 to 19 where I just paid upkeep and watched supplies drop to zero",
+    "change": "make upkeep 2 flat or give supplies on every stop, I hit zero three times",
+    "losing": "bad luck partly, but I had no supplies for the antenna and that was my mistake",
+    "news": "fine, but hearing a claim without how good it was felt like a coin toss",
+    "first": "yes, a perfect claim as second still scored, but I never knew why I was first",
+    "confused": "the two RESULT turns per claim, and what raising costs versus the trust drop",
+    "new": "orders kept coming and the relay order was the one I could actually reach; antennas made it instant and that felt good"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=60",
+    "stop 2 take",
+    "stop 1 ruins 5",
+    "claim C sure=70",
+    "fix air",
+    "stop 1 take",
+    "fix temperature",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "pay",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "no, not right away, the upkeep bled me out and I lost the ship with no way back",
+    "best": "the colony and ruins claims going my way early, and the first claim paid out at turn 11",
+    "boring": "waiting in upkeep turns where I had no supplies and could only press pay",
+    "change": "lower upkeep or let supplies come at every stop, so I do not lose trust just for being poor",
+    "losing": "mostly my mistake, I spent supplies on ruins and then had nothing for upkeep",
+    "news": "no feel, I just got numbers and did not know how good the rival was",
+    "first": "yes, claiming first was clear and it paid out at turn 11 and 17",
+    "confused": "how the stop ruins spend interacts with claiming, I could not see the supplies drop",
+    "new": "orders kept coming and the heavy world with 4 crews lost 3 to death, which surprised me"
+   }
+  }
+ ]
+}

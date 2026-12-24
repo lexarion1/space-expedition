@@ -1,0 +1,83 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=82",
+    "pay",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim C sure=92",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "claim D sure=97",
+    "stop 1 take",
+    "pay",
+    "fix soil",
+    "fix air",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "Yes, once more, mostly to see other planets and try a bigger colony, though the planets need more than a name and a flaw list before I would keep coming back",
+    "best": "Turn 14 at Ilmar: three people stayed among the ruins, two lived, and it stayed a strong colony even though the rival got there first. Winning that claim at the very end felt like a letter from home",
+    "boring": "The flying turns where the only thing that happened was paying upkeep, and hitting zero supplies again and again",
+    "change": "Let going hungry be an event with a choice, not a silent minus one. Or lower upkeep so a small crew is not always starving",
+    "losing": "I lost only the relay line, which arrived when I had no crew to spare and no time, so it felt like bad luck and timing, not a mistake",
+    "news": "The delayed news was the most atmospheric thing in the game, hearing that someone had been there two turns ago. Results were dry lines though, and the rival never felt like people",
+    "first": "Yes, clearly. It won me two ties and the extra containers",
+    "confused": "I was offered a relay at the turn 20 stop although no claim could count in time. Grow the city sat dead on the table almost the whole game. It was not obvious that a late claim would still cost trust",
+    "new": "New orders kept a little pressure and pushed me somewhere new, which was good, but by turn 15 they were too late to act on. I never built an antenna because 2 supplies always meant someone going hungry"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 8",
+    "claim B sure=99",
+    "stop 1 relay",
+    "wait sure=55",
+    "wait sure=60",
+    "pay",
+    "stop 2 relay",
+    "wait sure=75",
+    "pay",
+    "stop 2 take",
+    "wait sure=65",
+    "wait sure=75",
+    "fix soil",
+    "stop 1 relay",
+    "wait sure=85",
+    "order 1 5 4 3 2",
+    "stop 1 relay",
+    "claim C sure=98",
+    "stop 2 colony 4",
+    "claim D raise sure=60",
+    "pay",
+    "stop 1 take",
+    "fix air",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "Maybe. The relay chain was a nice little story, but the ending was a row of losses and a hungry crew of three, which left me flat",
+    "best": "Stringing four relays across four worlds, one person left behind at each, until the line was complete at turn 13",
+    "boring": "The last turns, watching supplies run out and results arrive for orders I could no longer touch",
+    "change": "A late order that cannot realistically be met should not cost trust, or the orders should stop arriving near the end",
+    "losing": "The relay tie was my own mistake, I waited for perfect and the rival was already there first. The last two orders felt like bad luck and no time",
+    "news": "Instant news was clear but flat. It read like a scoreboard, without the feeling of distance",
+    "first": "Yes. It decided the ties both ways and the extra containers mattered, so losing the relay to it stung in a good way",
+    "confused": "At the Brask stop the colony cost was clear, but at the Kestrel stop a heavy world option was offered that would have left nobody aboard. Also two boxes printed as box 26, and the score says 1 strong colonies",
+    "new": "The new orders kept me moving, but D and E arrived too late to do with care, and with three crew aboard E was impossible. No antennas in this game"
+   }
+  }
+ ]
+}

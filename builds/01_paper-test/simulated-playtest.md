@@ -1,4 +1,4 @@
-# Simulated playtest - four rounds of AI personas, one round of a program, 2026-12-24
+# Simulated playtest - five rounds of AI personas, one round of a program, 2026-12-24
 
 **No person plays this test. Alexander decides from this report,** and writes the verdict in [playtest.md](playtest.md). AI players cannot feel fun or tension, so trust this most about broken rules, dead turns and moves that always win, and least about fun.
 
@@ -10,6 +10,7 @@
 - **Round 3 tested the rules and the choices that were still open.** One new rule helped, and it is now in the rules: pay 4 supplies to raise a claim one grade. See [round 3](#round-3-the-current-rules-and-the-open-choices).
 - **Round 4 played the current rules with 8 new personas: better, but not a clear yes.** 5 of 8 hesitated twice in Game 1 by their own count, and 3 of 8 liked it more than Game 2. The empty middle is mostly gone. The last third is empty again. See [round 4](#round-4-eight-personas-with-the-current-rules).
 - **Round 5 tried three new rules: the first claim stays first, antennas beat the delay, and hunger is a choice.** Again 3 of 8 liked Game 1 more, but not the same three. Antennas won over three of the four casual players. The veterans and rule breakers found the delay too easy to solve, and their game was over by turn 11. See [round 5](#round-5-first-stays-first-antennas-and-hunger).
+- **Round 6 is the best so far: 6 of 8 liked Game 1 more, and 6 of 8 hesitated twice.** Orders keep coming, and two antennas tell how well the rival claimed. The main problem now is hunger: in every fourth turn of Game 1 players could only pay with trust. See [round 6](#round-6-orders-keep-coming-and-antennas-that-tell).
 
 ## Rounds 1 and 2
 
@@ -180,7 +181,7 @@ Rule breaker A left 6 of 7 crews on a heavy world on turn 14 of Game 2, for a pe
 
 ## Round 5: first stays first, antennas, and hunger
 
-Three rules on trial. Alexander added the first one to the [rules](rules.md) after this round. The other two are not in them.
+Three rules on trial. Alexander added the first one to the [rules](rules.md) after this round, and the antennas after round 6. Hunger as a choice is not in them.
 
 | Rule | How it worked | Where it came from |
 |---|---|---|
@@ -255,6 +256,89 @@ Both rule breakers used them in Game 2, and scored 37 and 32. From 23 on a score
 - **It hid a legal move.** On turn 17 of Game 1, explorer B wanted to settle and leave an antenna at the same stop. The antenna would have brought the claim home in time, but the table did not offer the colony. With that move they score 24 instead of 16. The program is fixed, and nobody else lost a move.
 - It did not say that "wait" always asks again on the last turn that counts. Two players were not sure.
 
+## Round 6: orders keep coming, and antennas that tell
+
+Four rules on trial. Alexander added all of them, with the antennas from round 5, to the [rules](rules.md) after this round.
+
+| Rule | How it worked |
+|---|---|
+| **Orders keep coming** | When all 5 are used, shuffle them again, without "Grow the city" |
+| **Antennas tell** | With 2 antennas you hear how well the rival claims, also for claims you already heard of. Never in Game 2 |
+| **One order, one colony** | You settle only once for each order. This closes a [trick from round 5](#two-tricks-that-work) |
+| **Hunger costs trust** | As in the rules. The choice from round 5 is gone |
+
+The same personalities, seats, AI models, cards and dice as rounds 4 and 5. All 16 games were counted twice, and no player opened a file.
+
+### Results of round 6
+
+| Persona and seat | Score, Game 1 / Game 2 | Fun | Hesitated, own count | Liked more | In round 5 |
+|---|---|---|---|---|---|
+| Strategy veteran A | 28 / 21 | 3 / 3 | 2 / 3 | Game 1 | Game 2 |
+| Strategy veteran B | 25 / 23 | 4 / 3 | 2 / 3 | Game 1 | Game 2 |
+| Calm explorer A | 23 / 13 | 3 / 3 | 1 / 3 | Game 1 | Game 1 |
+| Calm explorer B | 22 / 15 | 4 / 3 | 1 / 2 | Game 1 | Game 2 |
+| Impatient newcomer A | 24 / ship lost | 2 / 2 | 3 / 2 | Game 1 | Game 1 |
+| Impatient newcomer B | 18 / 19 | 3 / 3 | 2 / 3 | Game 2 | Game 1 |
+| Rule breaker A | 22 / 45 | 3 / 4 | 2 / 1 | Game 2 | Game 2 |
+| Rule breaker B | 32 / 46 | 4 / 4 | 3 / 2 | Game 1 | Game 2 |
+| **Average** | **24.2 / 22.8** | **3.2 / 3.1** | **2.0 / 2.4** | **6 of 8 liked Game 1 more** | 3 of 8 |
+
+| Pass criteria from [CONTEXT.md](CONTEXT.md) | Round 4 | Round 5 | Round 6 |
+|---|---|---|---|
+| Hesitated at least twice in Game 1, own count | 5 of 8 | 4 of 8 | 6 of 8 |
+| Game 1 was more fun than Game 2 | 3 of 8 | 3 of 8 | 6 of 8 |
+| Want to play Game 1 again | 6 yes, 1 maybe, 1 no | 5 yes, 2 maybe, 1 no | 7 yes, 1 maybe |
+| All three | 1 of 8 | 1 of 8 | 4 of 8 |
+
+| Measured from the logs, Game 1 | Round 4 | Round 5 | Round 6 |
+|---|---|---|---|
+| Turns with nothing left to claim | 23 of 160 | 23 of 160 | 1 of 160 |
+| "Claim or wait" answers less than 65% sure | 7 of 38 | 9 of 31 | 11 of 45 |
+| Turns without enough supplies | 37 of 160 | 34 of 160 | 38 of 160 |
+
+### Antennas that tell: keep
+
+- **Both veterans and rule breaker B changed sides because of them.** Veteran B: "Without grades, the rival is just a die." Veteran A: "raising became a plan".
+- **Knowing pays.** When the rival was first and players knew how well it had claimed, they won 5 of 6 claims, and gave up the sixth on purpose. When they did not know, they won 12 of 24.
+- **The explorers liked the delay itself.** They never paid for an antenna. Explorer A called old news "the most atmospheric thing in the game".
+- **The price is not right for everybody.** For explorers 2 supplies "always meant someone going hungry". Rule breaker B had both antennas on turn 3, and the delay was gone.
+
+### Orders keep coming: keep
+
+- **The end is no longer empty.** Only 1 turn of 160 had nothing left to claim, and no player called the end of the game empty because the orders had run out.
+- **The scores no longer fit the scale.** More orders give more points: both rule breakers passed 44 in Game 2, where 23 is excellent.
+- **A weak claim became a way out.** You are second, you cannot win, but a cheap weak claim saves 1 trust and brings a new order. Players did it 7 times in 16 games. It is not what makes the scores high: rule breaker B never did it in the game with 46 points.
+
+### What is still wrong after round 6
+
+1. **Hungry turns are dead turns.** This is the main problem now. In Game 1, every fourth turn a player had too few supplies, typed "pay" and lost 1 trust. All eight named it as boring or as the rule to change.
+2. **Being 1 supply short costs as much as being 3 short.** So both veterans ran down to zero on purpose.
+3. **"Grow the city" blocks one of the two places.** Nobody claimed it in Game 1, and it lay there for 9 to 19 turns. Six of eight complained.
+4. **Late orders can only cost you.** With 3 crews and 4 turns left, a new heavy world order is 1 trust lost. Both explorers asked to change that.
+5. **If you are first, you claim at once.** Real doubt comes only when the rival is first.
+
+### Ideas tried with simple strategies
+
+2,000 games for each row. They grab everything they can, so they show the danger of a rule better than its use.
+
+| Game 1, with 2 antennas | Score | Ships lost |
+|---|---|---|
+| Round 6 | 22.0 | 17% |
+| 3 orders wait for you instead of 2. Alexander's idea: a stable network brings more work | 20.3 | 30% |
+| A small ship pays 2 supplies, not 3 | 24.4 | 11% |
+| Both | 24.2 | 20% |
+| A small ship pays 2, and trust falls by the supplies you are short, at most 2 | 13.3 | 50% |
+
+- **A third order is tempting, not too strong.** Who takes all three goes hungry. So hunger needs a better rule first.
+- **Do not punish hunger harder.** Both veterans asked for a loss that grows with the shortage. It loses half of the ships.
+- Without antennas, a small ship that pays 2 loses 3% of the ships instead of 9%.
+
+### Faults of the table in round 6
+
+- After "wait" it did not ask again when a container had just filled the hold. Two players noticed. It cost rule breaker B one turn on a claim.
+- It showed a heavy world landing when neither planet or crew allowed one. It would have refused it.
+- Both are fixed for the next round.
+
 ## Rules that still need a sentence
 
 - Both RESULTs on the same turn: who was first?
@@ -276,5 +360,7 @@ Both rule breakers used them in Game 2, and scored 37 and 32. From 23 on a score
 - In round 1 the referee once allowed a claim before the work at a stop (breaker, Game 2, turn 5). Round 2 did not.
 - Round 5 changed three rules at once, so it cannot say for certain which one did what. The clearer referee may explain part of the higher scores too: Game 2 went up almost as much as Game 1.
 - Six of the eight players changed their favourite between rounds 4 and 5. Some of that is the rules, and some may be chance.
-- Rounds 4 and 5 can be counted again: the program and every game are in `_tools/table/`. See [tools](../../_tools/CONTEXT.md).
+- Round 6 changed four rules at once. And in Game 1 the antennas give news that Game 2 never gives, so "liked Game 1 more" is partly about the antennas, not about the delay.
+- The fun scores of round 6 are close: 3.2 against 3.1. Five of eight changed their favourite since round 5, and newcomer A lost the ship in Game 2.
+- Rounds 4, 5 and 6 can be counted again: the program and every game are in `_tools/table/`. See [tools](../../_tools/CONTEXT.md).
 - **Corrected on 2026-12-24:** round 4 first said 8 of 38 unsure answers in Game 1. It was 7.

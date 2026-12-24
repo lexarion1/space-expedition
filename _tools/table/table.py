@@ -16,13 +16,21 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PLAY = HERE / "play"
-SALT = "signal-delay-round-4"  # round 5 keeps the cards and dice of round 4, so the two can be compared
+SALT = "signal-delay-round-4"  # later rounds keep the cards and dice of round 4, so they can be compared
 # first: "news" = news you hear later can still make the rival first; "claim" = the first claim on your track stays first;
 #        "owns" = the first claim also wins the order (only the simple players tried this)
 # antenna: its price in supplies, 0 = there are none. Two antennas make messages instant. slot: it takes the one job at a stop
 # hunger: "trust" = crew's trust -1; "choice" = that, or 1 crew leaves
-ROUNDS = {4: dict(first="news", antenna=0, slot=False, hunger="trust"),
-          5: dict(first="claim", antenna=2, slot=False, hunger="choice")}
+# again: used orders are shuffled again when the pile is empty, all but "Grow the city". once: one colony per order
+# tell: with that many antennas you hear how well the rival claims, 0 = never
+# recall: after "wait" the table also asks again when a RESULT was decided, because containers change what you can pay
+# third: with that many antennas 3 orders wait for you instead of 2, 0 = never. small: what a ship with 4 crews or fewer eats
+# short: hunger costs as much trust as the supplies you are short, at most this. 0 = always 1
+# (third, small and short were tried only by the simple plans so far)
+OLD = dict(slot=False, again=False, once=False, tell=0, recall=False, third=0, small=3, short=0)
+ROUNDS = {4: dict(OLD, first="news", antenna=0, hunger="trust"),
+          5: dict(OLD, first="claim", antenna=2, hunger="choice"),
+          6: dict(OLD, first="claim", antenna=2, hunger="trust", again=True, once=True, tell=2)}
 FLAWS = ("air", "water", "soil", "temperature", "gravity")
 PLANETS = [  # name, flaws, supplies, ruins
     ("Linna", (), 1, 0), ("Orrin", ("soil",), 2, 0), ("Tessaly", ("water",), 2, 1), ("Marrow", ("gravity",), 3, 0),
@@ -50,11 +58,12 @@ QUESTIONS = {
     "news": "How did the news about the rival and your results feel?",
     "first": "Did being first feel worth it?",
     "confused": "Rules that confused you"}
-LATER = {"new": "The choice when supplies ran out, and the antennas if this game had them: how did they play?"}  # asked from round 5 on
+LATER = {5: {"new": "The choice when supplies ran out, and the antennas if this game had them: how did they play?"},
+         6: {"new": "The orders that kept coming, and the antennas if this game had them: how did they play?"}}
 
 
 def questions():
-    return {**QUESTIONS, **LATER} if table_round() is not ROUNDS[4] else QUESTIONS
+    return {**QUESTIONS, **LATER.get(next(n for n, r in ROUNDS.items() if r is table_round()), {})}
 
 
 class Lost(Exception):
@@ -74,7 +83,7 @@ class Game:
         self.v = dict(crews=0, supplies=0, earth=0, mood=0)
         self.top = dict(crews=16, supplies=30, earth=12, mood=12)
         self.turn, self.fixed, self.next_stop, self.score, self.lost = 0, [], 1, None, None
-        self.containers = self.colonies = self.shuffles = self.cards_seen = 0
+        self.containers = self.colonies = self.shuffles = self.reshuffled = 0
         self.stats = dict(no_order=0, silent=0, forced=0, raised=0, close=0)
         self.planets, self.cards = self.shuffled("planets", PLANETS), self.shuffled("cards", CARDS)
         self.pile = self.shuffled("orders", list(ORDERS))
@@ -105,9 +114,14 @@ class Game:
         return [f for f in p[1] if f not in self.fixed]
 
     def open_order(self):
+        if not self.pile and self.trial["again"]:
+            waiting = [o["kind"] for o in self.orders if not o["decided"] and not o["mine"]]
+            self.pile = [k for k in ORDERS if k != "grow" and k not in waiting]
+            self.reshuffled += 1
+            random.Random(f"{self.seed}/orders/again/{self.reshuffled}").shuffle(self.pile)
         if self.pile and self.turn <= 20:
             kind = self.pile.pop(0)
-            o = dict(id="ABCDE"[len(self.orders)], kind=kind, have=0, relays=0, mine=0, rival=None, last=None, result=None,
+            o = dict(id=chr(65 + len(self.orders)), kind=kind, have=0, relays=0, mine=0, rival=None, last=None, result=None,
                      first=None, decided=False, held=None, again=99, opened=self.turn)
             self.orders.append(o)
             self.say(f"NEW ORDER {o['id']}: {ORDERS[kind][0]} ({ORDERS[kind][1]}).")
@@ -132,6 +146,14 @@ class Game:
             return False
         return self.turn <= o["last"] if o["rival"] else self.turn + self.my_time() - 2 * faster <= 30
 
+    def rival_grade(self, o):
+        d = self.die("quality", o["id"])
+        return 1 if d <= 3 else 2 if d <= 5 else 3
+
+    def heard(self, o):
+        """What you know about the rival's claim: its grade, or 0."""
+        return self.rival_grade(o) if o["rival"] and self.trial["tell"] and len(self.antennas) >= self.trial["tell"] else 0
+
     # ---------------------------------------------------------------- talking to the player
     def board(self):
         v = self.v
@@ -146,7 +168,7 @@ class Game:
                 bits.append(f"relays {o['relays']}")
             bits.append(f"you claimed {GRADE[o['mine']]}" if o["mine"] else f"you could claim: {GRADE[self.grade(o)]}")
             if o["rival"]:
-                bits.append(f"rival claim heard on turn {o['rival']}" + ("" if o["mine"] else f", LAST turn to answer {o['last']}" + (" (too late now)" if self.turn > o["last"] else "")))
+                bits.append(f"{GRADE[self.heard(o)] + ' ' if self.heard(o) else ''}rival claim heard on turn {o['rival']}" + ("" if o["mine"] else f", LAST turn to answer {o['last']}" + (" (too late now)" if self.turn > o["last"] else "")))
             if o["result"]:
                 bits.append(f"RESULT turn {o['result']}, first: {o['first']}")
             elif not self.alive(o):
@@ -227,8 +249,7 @@ class Game:
         o["decided"] = True
         rival = 0
         if o["rival"]:
-            d = self.die("quality", o["id"])
-            rival = 1 if d <= 3 else 2 if d <= 5 else 3
+            rival = self.rival_grade(o)
         name = f"RESULT for {o['id']} {ORDERS[o['kind']][0]}"
         if not o["mine"]:
             self.say(f"{name}: the rival wins with a {GRADE[rival]} claim. You never claimed: Earth's trust -1.")
@@ -253,11 +274,15 @@ class Game:
                 self.planets = self.shuffled("planets", [p for p in PLANETS if p not in two])
             two.append(self.planets.pop(0))
         price = self.trial["antenna"] if self.lag else 0
-        opened = {o["kind"]: o for o in self.orders if self.alive(o)}
-        saved = {o["kind"]: o for o in self.orders if price and not self.alive(o) and self.alive(o, 1)}  # an antenna built here brings the claim home in time
+        full = [o for o in self.orders if self.trial["once"] and o["kind"] in ("colony", "heavy") and o["have"]]  # one colony per order
+        opened = {o["kind"]: o for o in self.orders if self.alive(o) and o not in full}
+        saved = {o["kind"]: o for o in self.orders if price and o not in full and not self.alive(o) and self.alive(o, 1)}  # an antenna built here brings the claim home in time
         opened.update(saved)
-        ways = ["take"] + (["colony N"] if "colony" in opened else []) + (["heavy N"] if "heavy" in opened else []) \
-            + (["relay"] if "relay" in opened else []) + (["ruins N"] if "ruins" in opened else [])
+        most = self.v["crews"] - 1  # crews that may leave the ship here
+        can = {"colony": any(most >= max(3, len(self.unfixed(p)) + 1) and len(self.unfixed(p)) <= 2 for p in two),
+               "heavy": any(most >= max(3, len(self.unfixed(p)) + 1) and "gravity" in p[1] for p in two),
+               "relay": most >= 1, "ruins": any(p[3] and self.v["supplies"] + p[2] >= 2 for p in two)}
+        ways = ["take"] + [k if k == "relay" else k + " N" for k in ("colony", "heavy", "relay", "ruins") if k in opened and can[k]]
 
         def check(w):
             ant = bool(price) and len(w) > 3 and w[-1] == "antenna"
@@ -277,7 +302,7 @@ class Game:
 
         def one(p, what, w):
             if what not in [x.split()[0] for x in ways]:
-                raise Bad("Possible here: " + ", ".join(ways) + ". You settle or build only for an open order you have not claimed.")
+                raise Bad("Possible here: " + ", ".join(ways) + ". You settle or build only for an open order you have not claimed" + (", and only once for each colony order." if self.trial["once"] else "."))
             if what in ("take", "relay"):
                 if len(w) != 3:
                     raise Bad(f"Write: stop {w[1]} {what}")
@@ -309,7 +334,7 @@ class Game:
             f"STOP. Choose planet 1 or 2. You always load its supplies. You may also do one thing there for an open order (N = how many crews or supplies).\n{text}\n"
             + (f"  You may also leave an antenna, for {price} supplies: add the word antenna at the end. Messages {'then take 1 turn' if self.lag == 2 else 'are then instant'}.\n" if price else "")
             + "\n".join(f"> stop 1 {x}   (or stop 2 ...)" + ("   only load the supplies" if x == "take" else "") for x in ways), check)
-        self.said.append(dict(turn=self.turn, what="stop", planet=p[0], other=[x[0] for x in two if x != p][0], act=what, n=n, antenna=ant))
+        self.said.append(dict(turn=self.turn, what="stop", planet=p[0], other=[x[0] for x in two if x != p][0], act=what, n=n, antenna=ant, order=opened[what]["id"] if what in opened else None))
         self.add("supplies", p[2], "planet")
         bad = len(self.unfixed(p))
         if what == "relay":
@@ -337,11 +362,17 @@ class Game:
         self.lag -= 1
         self.antennas.append(self.turn)
         self.say(f"{text}: from now on messages " + ("take 1 turn." if self.lag else "are instant."))
+        if self.trial["third"] == len(self.antennas):
+            self.open_order()
+        if self.trial["tell"] == len(self.antennas):
+            known = [f"{o['id']} {ORDERS[o['kind']][0]}: {GRADE[self.heard(o)]}" for o in self.orders if o["rival"] and not o["decided"]]
+            self.say("You now also hear how well the rival claims." + (f" The rival's claims so far: {', '.join(known)}." if known else ""))
 
     def claims(self, stopped):
         while True:
             can = [o for o in self.orders if self.alive(o) and self.grade(o)]
-            now = {o["id"]: (self.grade(o), o["rival"], self.v["supplies"] >= 4) for o in can}
+            news = sum(o["decided"] for o in self.orders) if self.trial["recall"] else 0
+            now = {o["id"]: (self.grade(o), o["rival"], self.v["supplies"] >= 4, news) for o in can}
             final = [o for o in can if self.turn == (o["last"] if o["rival"] else 30 - self.my_time())]
             if not [o for o in can if o["held"] != now[o["id"]] or stopped or o in final or self.turn >= o["again"]]:
                 return
@@ -349,7 +380,7 @@ class Game:
             for o in can:
                 g, res = self.grade(o), self.turn + self.my_time()
                 more = f", or {GRADE[g + 1]} if you raise it for 4 supplies" if g < 3 and self.v["supplies"] >= 4 else ""
-                lines.append(f"  {o['id']}: you can claim {GRADE[g]}{more}. " + (f"The rival is first. LAST turn to answer: {o['last']}." if o["rival"] else f"Its RESULT would come on turn {res}.")
+                lines.append(f"  {o['id']}: you can claim {GRADE[g]}{more}. " + (f"The rival is first{f', with a {GRADE[self.heard(o)]} claim' if self.heard(o) else ''}. LAST turn to answer: {o['last']}." if o["rival"] else f"Its RESULT would come on turn {res}.")
                              + (" THIS IS THE LAST TURN on which a claim counts." if o in final else ""))
             ids = [o["id"] for o in can]
 
@@ -430,14 +461,14 @@ class Game:
                     o["rival"], o["last"] = t, min(20, t + self.answer_time())
                     if not o["result"] or self.trial["first"] == "news" and t + 10 < o["result"]:
                         o["result"], o["first"] = t + 10, "rival"
-                    self.said.append(dict(turn=t, what="news", order=o["id"], after_mine=bool(o["mine"]), first=o["first"], lag=self.lag))
+                    self.said.append(dict(turn=t, what="news", order=o["id"], after_mine=bool(o["mine"]), first=o["first"], lag=self.lag, heard=self.heard(o)))
                     if self.trial["first"] == "owns":
                         o["decided"] = True
                         self.said.append(dict(turn=t, what="result", order=o["id"], mine=0, rival=1, won=False, first="rival"))
                         self.add("earth", -1, "never claimed")
                         self.open_order()
                         continue
-                    self.say(f"NEWS{f', {self.lag} turns old' if self.lag > 1 else ', 1 turn old' if self.lag else ''}: the rival claimed {o['id']} {ORDERS[o['kind']][0]}. You do not hear how well. "
+                    self.say(f"NEWS{f', {self.lag} turns old' if self.lag > 1 else ', 1 turn old' if self.lag else ''}: the rival claimed {o['id']} {ORDERS[o['kind']][0]}{f' with a {GRADE[self.heard(o)]} claim. ' if self.heard(o) else '. You do not hear how well. '}"
                              f"RESULT on turn {o['result']}, first: {o['first']}." + ("" if o["mine"] else f" LAST turn to answer: {o['last']}."))
         for o in list(self.orders):
             if not o["decided"] and o["result"] == t:
@@ -447,11 +478,12 @@ class Game:
             yield from self.stop()
         self.stats["no_order"] += not any(self.alive(o) for o in self.orders)
         yield from self.claims(stopped)
-        cost = 3 if self.v["crews"] <= 4 else 2
+        cost = self.trial["small"] if self.v["crews"] <= 4 else 2
         if self.v["supplies"] >= cost:
             self.add("supplies", -cost, "upkeep")
             self.say(f"Upkeep: -{cost} supplies, {self.v['supplies']} left.")
         else:
+            short = lambda: max(1, min(self.trial["short"], cost - self.v["supplies"]))  # noqa: E731
             leave = self.trial["hunger"] == "choice" and self.v["crews"] > 1
 
             def check(w):
@@ -459,16 +491,17 @@ class Game:
                     return w[0]
                 raise Bad("Write: pay, " + "leave, " * leave + "or force")
             text = (f"UPKEEP is {cost} supplies and you have {self.v['supplies']}. You go to 0, and "
-                    + ("you choose what it costs.\n> pay (crew's trust -1) | leave (1 crew leaves the ship)" if leave else "your crew's trust drops by 1.\n> pay")
+                    + ("you choose what it costs.\n> pay (crew's trust -1) | leave (1 crew leaves the ship)" if leave else f"your crew's trust drops by {short()}.\n> pay")
                     + " | force (open a container first, for 2 of Earth's trust)")
             how = yield from self.ask(text, check)
             if self.v["supplies"] >= cost:  # a forced container paid for it
                 self.add("supplies", -cost, "upkeep")
             else:
+                n = short()
                 self.add("supplies", -self.v["supplies"], "upkeep")
                 self.said.append(dict(turn=t, what="hungry", how=how))
-                self.say("You cannot pay the upkeep: " + ("1 crew leaves the ship." if how == "leave" else "crew's trust -1."))
-                self.add(*(("crews", -1) if how == "leave" else ("mood", -1)), "hunger")
+                self.say("You cannot pay the upkeep: " + ("1 crew leaves the ship." if how == "leave" else f"crew's trust -{n}."))
+                self.add(*(("crews", -1) if how == "leave" else ("mood", -n)), "hunger")
         if stopped:
             self.next_stop = t + (2 if self.die("flight", t) <= 3 else 3)
             if self.next_stop <= 20:
@@ -506,7 +539,10 @@ def table_round():
 
 
 def rules_text(trial):
-    """The rules as the players see them: rules.md, the rules on trial, and how the referee works."""
+    """The rules as the players see them: rules.md, the rules on trial, and how the referee works.
+
+    rules.md has the rules of round 6 now. For the text that rounds 4 and 5 saw, look at rules.md and this file in commit 6cb49a0.
+    """
     text = (HERE.parents[1] / "builds/01_paper-test/rules.md").read_text(encoding="utf-8")
 
     def swap(old, new):
@@ -520,30 +556,6 @@ def rules_text(trial):
     swap("Play two games in one evening: Game 1 with the delay, Game 2 without it.",
          "You play two games: Game 1 with the delay, Game 2 without it. The referee tells you which one comes first.")
     swap("make a mark on the ship sheet. That is what this tests.", "add the word mark to your command.")
-    if trial["first"] == "news":
-        a = text.index("- **Both claimed?**")
-        text = text[:a] + "- **Both claimed?** Keep only the earlier RESULT. Whoever wrote it was first.\n" + text[text.index("\n", a) + 1:]
-    if trial["antenna"]:
-        a, z = text.index("| | Game 1 | Game 2 |"), text.index("- **LAST** is the last turn")
-        text = text[:a] + """| | Game 1, no antenna: messages take 2 turns | Game 1, 1 antenna: 1 turn | Game 1, 2 antennas, and Game 2: instant |
-|---|---|---|---|
-| Rival claims: LAST | +6 turns | +8 turns | +9 turns |
-| Rival claims: RESULT | +10 turns | +10 turns | +10 turns |
-| You claim: RESULT | +14 turns | +12 turns | +10 turns |
-
-""" + text[z:]
-        swap("## Deciding an order", f"""## Antennas, only in Game 1
-
-- **Build one** at any stop, for {trial['antenna']} supplies, also if you do something else there. One per stop. It needs no crew.
-- **Each antenna makes messages 1 turn faster,** so with 2 they are instant. You cannot use more than 2.
-- **It counts for everything you write on the track from then on.** What is already written stays.
-- **A relay** for the order "Build a relay line" also works as an antenna. An antenna does not count for that order.
-
-## Deciding an order""")
-        swap("and every message takes 2 turns.", "and every message takes 2 turns, unless you build antennas.")
-    if trial["hunger"] == "choice":
-        swap("If you cannot pay it all, go to 0 supplies and your crew's trust drops by 1.",
-             "If you cannot pay it all, go to 0 supplies and choose: your crew's trust drops by 1, or 1 crew leaves the ship. The last crew never leaves.")
     return text.rstrip("\n") + """
 
 ## How the table works
@@ -560,6 +572,8 @@ A referee holds the cards, rolls the dice, moves the numbers and passes the quie
 
 
 def setup(folder, number):
+    if number < 6:
+        sys.exit("Rounds 4 and 5 are over, and rules.md has changed since. You can still count them again with check.py.")
     d = Path(folder)
     if d.exists() and any(d.iterdir()):
         sys.exit(f"{d} is not empty")

@@ -1,0 +1,73 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 take",
+    "claim A sure=80",
+    "stop 1 ruins 2",
+    "claim C sure=70",
+    "fix air",
+    "stop 1 relay",
+    "claim D sure=55",
+    "pay",
+    "stop 2 take",
+    "pay",
+    "fix temperature",
+    "stop 2 take",
+    "stop 2 colony 3",
+    "claim E sure=90",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "yes but only if the upkeep bites less and I can see the rival faster",
+    "best": "turn 18 when Corvane had no flaws left and a colony came out perfect with no deaths, that felt like a jackpot",
+    "boring": "turns 6 to 9 when I had nothing to pick and just watched supplies drain by 2 every turn",
+    "change": "make upkeep 1 for the first few turns, or show supplies before the stop choice",
+    "losing": "mostly my fault, I ran out of supplies by turn 12 because I took small stops and wasted turns",
+    "news": "the rival news was just a line with no real feel, I could not tell if I was behind",
+    "first": "yes, being first on A and C gave me the wins, and the first claim staying first made sense",
+    "confused": "the difference between claim, raise and the ruins spend rule was not clear, and ruins were refused after I claimed the order",
+    "new": "the orders kept coming and the new ones were fine, but I could not tell which orders were worth claiming early"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 2 antenna",
+    "claim B sure=60",
+    "stop 1 relay",
+    "claim A sure=60",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "fix air",
+    "stop 1 take",
+    "order 5 2 4 1 3",
+    "stop 1 take",
+    "fix temperature",
+    "stop 2 take",
+    "stop 2 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "maybe, the antennas made it feel less like waiting, but I would want the upkeep to hurt less",
+    "best": "turn 9 when I put three crews on Tessaly and the colony came out strong with no deaths, plus the Star map gave me a choice I liked",
+    "boring": "the long stretches where I just flew and paid two supplies every turn with nothing to do",
+    "change": "lower upkeep early or make it clearer what the 2 supplies are for",
+    "losing": "mostly bad luck with the rival on B and E, but the rival news came in too late to change anything",
+    "news": "hearing how good the rival claim was was nice, it made the claims feel real, though I could not act on it much",
+    "first": "yes, A and C were wins because I was first",
+    "confused": "the two different LAST and RESULT numbers and when a claim is final were hard to hold in my head",
+    "new": "the new orders came fast and I liked that, the antennas made messages instant which made each turn feel quicker"
+   }
+  }
+ ]
+}

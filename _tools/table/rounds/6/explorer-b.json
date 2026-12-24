@@ -1,0 +1,85 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 8",
+    "claim B sure=92",
+    "stop 1 relay",
+    "wait sure=65",
+    "wait sure=72",
+    "pay",
+    "stop 2 relay",
+    "wait sure=78",
+    "pay",
+    "stop 2 take",
+    "wait sure=80",
+    "wait sure=80",
+    "fix temperature",
+    "stop 1 take",
+    "wait sure=65",
+    "order 1 2 3 4 5",
+    "stop 1 take",
+    "claim C raise sure=90",
+    "stop 2 take",
+    "stop 2 colony 4",
+    "claim D sure=99",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, once or twice more, mostly to see planets I have not visited and to found a colony earlier",
+    "best": "The star map showed me Marrow and the planets ahead, and then Linna turned up with no flaws and four people stayed to make a strong colony",
+    "boring": "Turns 9 to 15, where I paid upkeep and flew and only said wait while nothing about the ship or its people changed",
+    "change": "Let the planets and colonies say something: a line of story per planet, and let a founded colony send back a message later",
+    "losing": "Bad luck. I claimed perfect twice and still lost both ties on a rival die I never saw",
+    "news": "Flat. Rival claimed, result later, told as bookkeeping. The win with four containers felt nice, the tie losses felt like a shrug",
+    "first": "Yes on the ruins, where it was a free extra container. It felt harsh on ties when the rival was first",
+    "confused": "Whether a stop choice and a claim can be taken in either order. Grow the city hardly seemed reachable after crews are spent, and it was not clear how it is meant to coexist with settling",
+    "new": "Relays felt like leaving breadcrumbs, which I liked, but they cost people for nothing that stays. Orders that came after turn 16 arrived too late to matter, the heavy world order was dead on arrival. No antennas in this game"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=75",
+    "pay",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim C sure=85",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "wait sure=92",
+    "claim D raise sure=93",
+    "pay",
+    "stop 1 relay",
+    "claim E sure=70",
+    "pay",
+    "pay",
+    "fix soil",
+    "fix air",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "4",
+    "again": "yes, this one had a shape: two colonies, a message from behind, and a final run of results that I was waiting to hear",
+    "best": "Leaving three people on Ilmar with only three staying aboard, then the containers from the ruins waking one frozen volunteer",
+    "boring": "Turns 18 and 19, going hungry with nothing to do but pay upkeep and lose crew trust",
+    "change": "Do not take Earth trust for an order that arrives after it can no longer be met, such as the last heavy world order with three crews aboard",
+    "losing": "The relay loss was my own choice, I claimed weak to avoid the penalty. The last heavy world order was pure bad luck, it could not be done",
+    "news": "Better than in the first game. News that is two turns old made the rival feel far away, though I still never saw what they did",
+    "first": "Yes. It gave me a container on both ruins and heavy world and won the tie on ruins",
+    "confused": "That a relay at turn 17 also became an antenna was a surprise at the moment. It was unclear whether a too late claim still saves Earth trust, and results past box 20 take a moment to understand",
+    "new": "Late orders felt like chores that could only cost me. The antenna mattered to me only once, when the relay one let a late claim count, and I never chose to build one because supplies were always too short to feed the crew"
+   }
+  }
+ ]
+}

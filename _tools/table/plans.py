@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fixed plans against the referee: does one of them always win, and is a trial rule worth using?
 
-    python3 -B -I _tools/table/plans.py antennas | price | hunger | first | recipes | ship | hold     5 to 20 seconds each
+    python3 -B -I _tools/table/plans.py antennas | price | hunger | first | recipes | ship | hold | orders | round6 | next     5 to 20 seconds each
 
 The plans see only what a player sees. They are simple: they never change their mind, so a small gain may be bigger for a person.
 """
@@ -21,8 +21,9 @@ BY = {p[0]: p for p in T.PLANETS}
 N = 2000
 # least: lowest grade it claims. up: raises when it can, and keeps `reserve` supplies. keep: crews kept aboard, `late` from turn 12
 # hold: from this turn it leaves colony orders unclaimed until the last moment, and settles for them again and again
+# listen: with 2 antennas it uses what it hears about the rival
 # antennas: how many it wants, each when it keeps `spare` supplies. hungry: pay (trust), leave (a crew), mix (trust above 3, else a crew)
-BASE = dict(least=1, up=1, reserve=4, keep=4, late=None, hold=99, antennas=0, spare=0, hungry="pay")
+BASE = dict(least=1, up=1, reserve=4, keep=4, late=None, hold=99, antennas=0, spare=0, hungry="pay", listen=1)
 
 
 def choose(g, prompt, s):
@@ -38,7 +39,7 @@ def choose(g, prompt, s):
     if "STOP." in prompt:
         keep = s["late"] if s["late"] and g.turn >= 12 else s["keep"]
         two = [BY[n] for n in re.findall(r"^  [12]: (\w+):", prompt, re.M)]
-        op = {o["kind"]: o for o in g.orders if g.alive(o)}
+        op = {o["kind"]: o for o in g.orders if g.alive(o) and not (g.trial["once"] and o["kind"] in ("colony", "heavy") and o["have"])}
         best = (-99, "", 0)
         for i, p in enumerate(two, 1):
             base, bad = p[2] * (1 if g.v["supplies"] < 8 else .5), len(g.unfixed(p))
@@ -69,6 +70,8 @@ def choose(g, prompt, s):
         if g.alive(o) and g.grade(o):
             gr, final = g.grade(o), g.turn >= (o["last"] if o["rival"] else 30 - g.my_time())
             up = s["up"] and gr < 3 and g.v["supplies"] >= 4 + s["reserve"]
+            if s["listen"] and g.heard(o) and o["first"] == "rival":  # raise only if that beats the claim it heard
+                up = up and gr <= g.heard(o) < gr + 1
             wait = o["kind"] in ("colony", "heavy") and g.turn >= s["hold"] and g.v["crews"] - 3 >= (s["late"] or s["keep"])
             if gr + bool(up) >= s["least"] and not wait or final:
                 return f"claim {o['id']}{' raise' if up else ''} sure=80"
@@ -91,13 +94,14 @@ def run(job):
             pass
         check.check(g)
         res = [d for d in g.said if d["what"] == "result"]
-        out.append((g.score, bool(g.lost), sum(d["won"] for d in res), g.stats["no_order"], len(g.antennas), sum(d["what"] == "hungry" for d in g.said)))
+        out.append((g.score, bool(g.lost), sum(d["won"] for d in res), g.stats["no_order"], len(g.antennas), sum(d["what"] == "hungry" for d in g.said),
+                    max([d["turn"] for d in g.said if d["what"] == "claim"] or [0]), sum(d["what"] == "claim" for d in g.said), sum(e[3] == "never claimed" for e in g.ev)))
     return out
 
 
 def table(title, rows):
     """rows: (name, trial, plan). Two halves with other dice: a difference that shows in only one half is luck."""
-    print(f"\n{title}\n{'':52}Game 1: score (half 1/half 2), lost, won, turns with no order, antennas, hungry   | Game 2: score, lost")
+    print(f"\n{title}\n{'':52}Game 1: score (half 1/half 2), lost, won, turns with no order, antennas, hungry, last claim, claims, never claimed   | Game 2: score, lost, no order, last claim")
     jobs = [(tuple(t.items()), d, tuple(p.items()), a, a + N // 2) for _, t, p in rows for d in (True, False) for a in (0, N // 2)]
     with ProcessPoolExecutor(4) as ex:
         got = list(ex.map(run, jobs))
@@ -105,7 +109,7 @@ def table(title, rows):
         a, b, c, d = got[4 * i:4 * i + 4]
         v, w = a + b, c + d
         m = lambda x, j: mean(e[j] for e in x)  # noqa: E731
-        print(f"{name:52}{m(v, 0):5.1f} ({m(a, 0):.1f}/{m(b, 0):.1f}) {100 * m(v, 1):3.0f}%  {m(v, 2):.1f}  {m(v, 3):4.1f}  {m(v, 4):.1f}  {m(v, 5):.1f}   | {m(w, 0):5.1f} {100 * m(w, 1):3.0f}%")
+        print(f"{name:52}{m(v, 0):5.1f} ({m(a, 0):.1f}/{m(b, 0):.1f}) {100 * m(v, 1):3.0f}%  {m(v, 2):.1f}  {m(v, 3):4.1f}  {m(v, 4):.1f}  {m(v, 5):.1f}  {m(v, 6):4.1f}  {m(v, 7):.1f}  {m(v, 8):.1f}   | {m(w, 0):5.1f} {100 * m(w, 1):3.0f}%  {m(w, 3):4.1f}  {m(w, 6):4.1f}")
 
 
 if __name__ == "__main__":
@@ -135,6 +139,22 @@ if __name__ == "__main__":
     elif what == "hold":
         table("Settle again and again for one unclaimed order", [(f"keep {k}{f', late {l}' if l else ''}: hold from turn {h if h < 99 else 'never'}", five, dict(keep=k, late=l, hold=h, hungry="mix"))
                                                                  for k, l in ((4, None), (4, 1)) for h in (99, 1, 10, 14)])
+    elif what == "orders":
+        steps = [("round 5, hunger costs trust", {**five, "hunger": "trust"}), ("+ orders keep coming", {**five, "hunger": "trust", "again": True}),
+                 ("+ one colony per order", {**five, "hunger": "trust", "again": True, "once": True}), ("+ antennas tell = round 6", T.ROUNDS[6])]
+        table("Round 6, one rule at a time", [(f"{n}: keep {k}, late {l or k}, {a} antennas", r, dict(keep=k, late=l, antennas=a, reserve=6)) for k, l, a in ((4, None, 0), (4, 1, 2)) for n, r in steps])
+    elif what == "round6":
+        six = T.ROUNDS[6]
+        table("Round 6: does a blind recipe win?", [(n, six, p) for n, p in (
+            ("claim at once, raise, go broke", dict(reserve=0, keep=2)), ("claim at once, raise, keep 5 crews", dict(reserve=6, keep=5)),
+            ("the same, empty the ship from turn 12", dict(reserve=6, keep=5, late=1)), ("the same, 1 antenna", dict(reserve=6, keep=5, late=1, antennas=1)),
+            ("the same, 2 antennas", dict(reserve=6, keep=5, late=1, antennas=2)), ("the same, 2 antennas, does not listen", dict(reserve=6, keep=5, late=1, antennas=2, listen=0)),
+            ("wait for good, never raise", dict(least=2, up=0, keep=5)), ("wait for perfect, raise", dict(least=3, keep=5)), ("wait until the last turn", dict(least=4, keep=5)))])
+    elif what == "next":
+        six = T.ROUNDS[6]
+        table("After round 6: a third order with 2 antennas, and small ships that eat less", [
+            (f"{n}: {a} antennas", {**six, **r}, dict(reserve=6, keep=5, late=1, antennas=a))
+            for n, r in (("round 6", {}), ("3 orders", dict(third=2)), ("small ship eats 2", dict(small=2)), ("both", dict(third=2, small=2)), ("eats 2, trust by shortage", dict(small=2, short=2)), ("trust by shortage", dict(short=2))) for a in (0, 1, 2)])
     elif what == "ship":
         table("Emptying the ship from turn 12", [(f"{n}: keep {k}, late {l or k}", t, dict(keep=k, late=l, reserve=6)) for n, t in (("round 4", four), ("round 5", five)) for k in (5, 7) for l in (None, 1)])
     else:

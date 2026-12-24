@@ -1,15 +1,15 @@
 # Paper test rules - the full rules and card lists
 
-You lead a city-ship. Earth sends orders, a rival company wants the same ones, and every message takes 2 turns. Play two games in one evening: Game 1 with the delay, Game 2 without it.
+You lead a city-ship. Earth sends orders, a rival company wants the same ones, and every message takes 2 turns, unless you build antennas. Play two games in one evening: Game 1 with the delay, Game 2 without it.
 
-"Earth" is Cradle in the current design. If a rule changes here, change the [printable pages](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) too.
+"Earth" is Cradle in the current design. The [printable pages](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) are older: they have no antennas, and orders do not come back. Change them when a round has passed.
 
 ## Set up
 
 1. Shuffle planets, orders and containers into three face-down piles. If planets or containers run out, shuffle the used ones again.
 2. Take the Game 1 track and ship sheet. Put coins on **10 crews, 8 supplies, Earth's trust 5, crew's trust 5**. The sheet stops at 16 crews, 30 supplies and 12 for each trust.
 3. Tick one **fix**: air, water, soil or temperature. That flaw no longer counts on any planet. Gravity can never be fixed.
-4. Turn over 2 orders: A and B. The next ones will be C, D and E. You start turn 1 at a stop.
+4. Turn over 2 orders: A and B. The next ones will be C, D, E and so on. You start turn 1 at a stop.
 
 ## Every turn, in this order
 
@@ -35,16 +35,24 @@ Each time you really cannot decide between claiming and waiting, make a mark on 
 
 ## When to write LAST and RESULT
 
-| | Game 1 | Game 2 |
-|---|---|---|
-| Rival claims: LAST | +6 turns | +9 turns |
-| Rival claims: RESULT | +10 turns | +10 turns |
-| You claim: RESULT | +14 turns | +10 turns |
+| | Game 1, no antenna: messages take 2 turns | Game 1, 1 antenna: 1 turn | Game 1, 2 antennas, and Game 2: instant |
+|---|---|---|---|
+| Rival claims: LAST | +6 turns | +8 turns | +9 turns |
+| Rival claims: RESULT | +10 turns | +10 turns | +10 turns |
+| You claim: RESULT | +14 turns | +12 turns | +10 turns |
 
-These numbers follow from the 10-turn countdown in [orders](../../design/orders.md), plus 2 turns for each message in Game 1.
+These numbers follow from the 10-turn countdown in [orders](../../design/orders.md), plus the turns that each message takes.
 
 - **LAST** is the last turn you can still answer the rival's claim. It is never later than turn 20.
 - **Both claimed?** The first claim on your track stays first, whatever you hear later: Earth sees at once who came first. Keep only its RESULT. The better claim still wins.
+
+## Antennas, only in Game 1
+
+- **Build one** at any stop, for 2 supplies, also if you do something else there. One per stop. It needs no crew.
+- **Each antenna makes messages 1 turn faster,** so with 2 they are instant. You cannot use more than 2.
+- **It counts for everything you write on the track from then on.** What is already written stays.
+- **With 2 antennas you also hear how well the rival claims,** and how well it made the claims you already heard of: make that roll now. In Game 2 you never hear that.
+- **A relay** for the order "Build a relay line" also works as an antenna, so you cannot build another one at that stop. An antenna does not count for that order.
 
 ## Deciding an order
 
@@ -54,11 +62,12 @@ These numbers follow from the 10-turn countdown in [orders](../../design/orders.
 - **You were first:** open 1 extra container, even if you lose.
 - **You never claimed:** Earth's trust −1. Turn over the next order.
 
-So 2 orders are always waiting for your claim, until all 5 are used.
+So 2 orders are always waiting for your claim. **Orders keep coming:** when the pile is empty, shuffle the used orders again, without "Grow the city". An order is used when you claim it, or when it is decided. An order that comes back is new: relays, colonies and ruins from before do not count for it.
 
 ## Colonies and containers
 
 - **Settling:** 1 crew dies for each flaw you have not fixed, and at least 1 must survive. If 2 or more survive, the colony is strong: crew's trust +1. If only 1 survives: crew's trust −1.
+- **One order, one colony:** you can settle only once for each order.
 - **Open a container:** take the top card and use it now.
 - **Force one open:** at any time, for 2 of Earth's trust. It scores no point.
 
@@ -69,7 +78,7 @@ So 2 orders are always waiting for your claim, until all 5 are used.
 - **Score:** 1 for each container you won, 2 for each strong colony, plus both trusts.
 - Under 15 is weak, 15–22 is solid, 23 or more is excellent.
 
-## Orders (5)
+## Orders (5, and all but "Grow the city" can come back)
 
 | Order | What to do | Weak | Good | Perfect |
 |---|---|---|---|---|

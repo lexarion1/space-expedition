@@ -1,0 +1,89 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 relay",
+    "claim B raise sure=60",
+    "stop 2 colony 3",
+    "claim A sure=82",
+    "stop 1 heavy 4",
+    "claim D sure=75",
+    "pay",
+    "pay",
+    "fix soil",
+    "stop 2 ruins 2",
+    "claim C sure=78",
+    "pay",
+    "pay",
+    "order 1 3 2 5 4",
+    "stop 1 take",
+    "fix temperature",
+    "stop 1 heavy 4 antenna",
+    "claim F raise sure=92",
+    "pay",
+    "pay",
+    "fix air",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Yes, once or twice more, because the supply and crew budget is a tight puzzle. But claiming at once was nearly always right, so I worry it is solved quickly.",
+    "best": "Turn 16: settling Marrow with 4 of 5 crews, and the second antenna told me at once that the rival had only a good claim, so I knew that paying 4 supplies for perfect would win it.",
+    "boring": "Turns 8, 9, 11, 12, 17 and 18: 3 crews, no supplies, and all I could do was type pay and watch crew trust go down. Force was never worth 2 trust there.",
+    "change": "Make the unpaid upkeep hurt in steps, or give me one real thing to do between stops. Being at zero supplies costs the same 1 trust if I am 1 short or 3 short, so I spend everything down to zero on purpose.",
+    "losing": "I lost the ruins order knowingly. I claimed weak behind the rival only to avoid the trust penalty and to bring up the next order. Grow the city was neither mistake nor luck, it was simply impossible after I had settled colonies.",
+    "news": "With one antenna the news was thin, because the rival claimed but I did not hear how well, so it changed nothing I did. With two antennas the news became a decision. Results arriving were the best beats because containers saved me from starving.",
+    "first": "Yes, clearly, an extra container plus winning ties. Twice good against good went to me because I was first. It is so good that waiting is rarely a real option.",
+    "confused": "The star map came in the middle of opening 3 containers and it was not clear that one more was still to come. Also that a relay plus an antenna at the same stop give 2 antennas on turn 1 took a moment to see.",
+    "new": "Orders that keep coming are good, they make a cheap weak claim useful to clear the slot. But Grow the city blocked one of two slots from turn 7 to turn 19. The antennas were good value, 2 supplies for the second one was an easy yes late in the game."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 2",
+    "claim A sure=72",
+    "stop 2 take",
+    "claim B sure=70",
+    "stop 2 heavy 5",
+    "claim D sure=74",
+    "stop 2 relay",
+    "claim E sure=57",
+    "fix air",
+    "stop 1 colony 3",
+    "claim C sure=55",
+    "stop 2 take",
+    "fix temperature",
+    "stop 2 ruins 5",
+    "claim G sure=95",
+    "pay",
+    "pay",
+    "stop 2 relay",
+    "wait sure=78",
+    "wait sure=95",
+    "pay",
+    "fix soil",
+    "stop 2 relay",
+    "claim H raise sure=80",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "Yes, but mostly to try saving crews longer. I would not play it ten times, because the rival is only dice and I cannot read it or block it.",
+    "best": "Turn 20: I had waited with the relay order since turn 18, the stop came exactly on turn 20, I built the second relay and paid 4 supplies for perfect, and it won.",
+    "boring": "Turns 15 to 17: four results in a row lost, with nothing I could do about any of them any more, then again typing pay with zero supplies.",
+    "change": "Let me react to the rival. For example let me pay something to scout how good its claim is, as the second antenna did in the other game. Raising blind against a hidden die is a gamble and not a plan.",
+    "losing": "Mostly bad luck. The rival claimed 4 orders in 6 turns and rolled perfect 3 times. The weak claims were my choice and I accept losing those, but a good claim that was first lost to a perfect roll, and that was only a die.",
+    "news": "At first tense, because it took 2 orders just before I could claim them. After that the news said only that it claimed, not how well, so it told me the deadline and nothing else. The results in turns 15 to 17 felt like a punishment.",
+    "first": "Yes. Even losing orders gave me a container twice when I was first, and good against good was decided by it both ways. But it is also why I almost never wait.",
+    "confused": "The next order after a reshuffle: I got Build a relay line twice in a row (H and I) while Found a colony had come only once, so I do not understand which cards are in the pile. Also the last two or three claims resolve after play has ended, so their containers are only points.",
+    "new": "The steady orders kept me busy and gave a new reason to claim: once the rival is first, waiting costs nothing, so I really did wait on H, and it paid off. There were no antennas in this game and I missed hearing how well the rival had claimed."
+   }
+  }
+ ]
+}

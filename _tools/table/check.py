@@ -55,6 +55,17 @@ def check(g):
             due = [c + 10 + 2 * lag] + ([n + 10] if n and (n <= c or g.trial["first"] == "news") else [])
             assert r["turn"] == min(due), (r, due)
             assert not n or n > c or c <= min(20, n + min(9, 10 - 2 * (g.start_lag - sum(b < n for b in sorted(built)[:2])))), r
+        if n and c:  # what the player heard about the rival's claim was true, and only with enough antennas
+            assert g.rival_grade(next(o for o in g.orders if o["id"] == r["order"])) == r["rival"]
+    for d in g.said:
+        if d["what"] == "news":
+            tell = g.trial["tell"] and sum(b < d["turn"] for b in sorted(built)[:2]) >= g.trial["tell"]
+            assert bool(d["heard"]) == bool(tell), d
+    settled = [d["order"] for d in stops.values() if d["act"] in ("colony", "heavy")]
+    assert not g.trial["once"] or len(settled) == len(set(settled)), settled
+    waiting = [o["kind"] for o in g.orders if not o["decided"] and not o["mine"]]
+    assert len(waiting) == len(set(waiting)) and sum(o["kind"] == "grow" for o in g.orders) <= 1
+    assert len(g.orders) <= 5 or g.trial["again"]
     hungry = [d for d in g.said if d["what"] == "hungry"]
     assert sum(e[3] == "hunger" for e in g.ev) == len(hungry)
     assert sum(-e[2] for e in g.ev if e[3] == "hunger" and e[1] == "crews") == sum(d["how"] == "leave" for d in hungry)
@@ -73,7 +84,7 @@ def bot(prompt, r):
         w = r.choice(re.findall(r"^> stop 1 (\w+(?: N)?)", prompt, re.M))
         n = r.choice([3, 4, 4, 5]) if "ruins" not in w else r.choice([2, 5, 8])
         return f"stop {r.choice('12')} {w.replace('N', str(n))}" + r.choice([" antenna", ""])
-    i, gr = r.choice(re.findall(r"^  ([A-E]): you can claim (\w+)", prompt, re.M))
+    i, gr = r.choice(re.findall(r"^  ([A-Z]): you can claim (\w+)", prompt, re.M))
     return r.choice([f"claim {i} sure=80", f"claim {i} raise sure=70"]) if gr != "weak" or r.random() < .3 else r.choice(["wait sure=80", "wait 2 sure=60"])
 
 
