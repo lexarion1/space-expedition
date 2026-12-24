@@ -22,7 +22,7 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 
 ## Touches
 
-[Orders](orders.md), [laws and secret orders](laws-and-secret-orders.md), [last order and endings](last-order-and-endings.md), [city-ship](city-ship.md)
+[Orders](orders.md), [laws and secret orders](laws-and-secret-orders.md), [last order and endings](last-order-and-endings.md), [city-ship](city-ship.md), [economy](economy.md)
 
 ## Not tested yet
 

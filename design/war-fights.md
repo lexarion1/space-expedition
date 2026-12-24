@@ -21,7 +21,7 @@ Fights are resolved on the map as in Civilization. This is [settled](../decision
 
 ## Arming the ship
 
-Hull space is limited, so every weapon replaces something your people need. Changing a module takes 2 turns and materials.
+Hull space is limited, so every weapon replaces something your people need. Changing a module takes 2 turns and materials. Prices are in [economy](economy.md).
 
 | War module | Made from | Gives you | You lose |
 |---|---|---|---|
@@ -67,4 +67,4 @@ From the [war simulation](../research/balance-simulations.md): the jump from 2 t
 
 ## Touches
 
-[Planets and colonies](planets-and-colonies.md), [city-ship](city-ship.md), [outrun the news](war-outrun-the-news.md), [taking Cradle](war-taking-cradle.md)
+[Planets and colonies](planets-and-colonies.md), [city-ship](city-ship.md), [economy](economy.md), [outrun the news](war-outrun-the-news.md), [taking Cradle](war-taking-cradle.md)

@@ -12,6 +12,9 @@ One meaning per word. Numbers live in the linked design file, not here.
 | Cradle-born, ship-born | People born before and after launch | [city-ship](../design/city-ship.md) |
 | Stop | A place where the ship harvests, probes and settles | [star map](../design/star-map.md) |
 | Jump | The flight from one stop to the next | [star map](../design/star-map.md) |
+| Load | A fixed amount of food, energy or materials, taken at a stop | [economy](../design/economy.md) |
+| Hold | The space on the ship that food, energy and materials share | [city-ship](../design/city-ship.md) |
+| Call | A colony asking you for help. An answered call is a promise kept | [economy](../design/economy.md) |
 | Zone | Near, Middle or Far | [star map](../design/star-map.md) |
 | The void | The empty stretch between Middle and Far | [star map](../design/star-map.md) |
 | Order | A task Cradle gives to all three companies | [orders](../design/orders.md) |

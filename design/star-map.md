@@ -16,10 +16,16 @@ stage: 2
 | Far | The best planets, alien ruins, strange signals |
 
 - Each zone has **2 orders**. See [orders](orders.md).
-- **The void** lies between Middle and Far: about 8 turns with nothing to harvest. Stockpile before you enter.
+- **Each zone has 4 stops.** The time between them:
+
+| Flight | Turns | Note |
+|---|---|---|
+| Jump | 4 to 6 | Long enough for one crisis and 3 quiet turns |
+| Void | 8 | Empty turns between Middle and Far, with nothing to harvest. Stockpile before you enter |
+
 - **The map is made of hexes from the start.** In Chapter 1 you only follow routes across it. In Chapter 2 the same map becomes the battlefield.
 - **Dangers on a route are shown before you choose it.** See [threats](threats.md).
 
 ## Touches
 
-[Messages and satellites](messages-and-satellites.md), [war: fights](war-fights.md), [planets and colonies](planets-and-colonies.md)
+[Messages and satellites](messages-and-satellites.md), [economy](economy.md), [war: fights](war-fights.md), [planets and colonies](planets-and-colonies.md)

@@ -26,7 +26,7 @@ A campaign uses 6 orders, 2 per zone, so aim for about 15 in the end.
 | Order | Valid claim | A better claim has | Suits |
 |---|---|---|---|
 | Found a colony | 3 crews on a world with 2 flaws or fewer | Fewer flaws | Halden |
-| Build big | A hull of the ordered size | More hexes | Halden |
+| Build big | A hull of the ordered size: 14 hexes in the Near zone | More hexes | Halden |
 | Satellite chain | 1 satellite in this zone | More satellites | Halden |
 | Settle a heavy world | 3 crews on a high-gravity world | More crews | Ostara |
 | Grow | 1,200 people aboard | More people | Ostara |
@@ -43,7 +43,7 @@ A campaign uses 6 orders, 2 per zone, so aim for about 15 in the end.
 There is no money. There is nobody out there to buy from, and supplies do the same job.
 
 - **Sealed containers** have been on your ship since launch. Winning an order makes Cradle send an **unlock code**, which arrives after the normal message delay.
-- **Inside:** food, energy or materials, a star map of the next planets, or extra votes for the next law. All of it is **used up once**. Permanent bonuses would make the winner unstoppable. See [the simulation](../research/balance-simulations.md).
+- **Inside:** [12 units](economy.md) of food, energy or materials, a star map of the next planets, or extra votes for the next law. All of it is **used up once**. Permanent bonuses would make the winner unstoppable. See [the simulation](../research/balance-simulations.md).
 - **You can force a container open.** You get the supplies now, and lose Cradle's trust when it finds out.
 
 ## Example: one order

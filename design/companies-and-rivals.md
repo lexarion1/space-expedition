@@ -13,11 +13,11 @@ You play one company, and the other two are your rivals. Cradle's contract asks 
 
 | Company | Direction | Word it bends | Price |
 |---|---|---|---|
-| Halden Works, engineers | Asteroid belts: rich in materials, few planets | "Habitable": domes count, so bad air is never a flaw | Each colony costs extra materials |
+| Halden Works, engineers | Asteroid belts: rich in materials, few planets | "Habitable": domes count, so bad air is never a flaw | Each colony costs extra: 3 more materials when it calls for help, on top of the [normal price](economy.md) |
 | Ostara Life, biologists | Young stars: many planets, many dangers | "People": settlers can be changed to ignore one flaw, even gravity | Your crew's trust drops |
 | Quorum, run by an AI | Ancient ruins | "Captain": the AI commands and gives one extra action per turn | It refuses orders that would kill people |
 
-The names, the number of companies and which one is playable first are [open](../decisions/open.md).
+Halden Works is playable first: this is [settled](../decisions/settled.md). The names and the number of companies are [open](../decisions/open.md).
 
 ## Rivals in Chapter 1
 
@@ -39,4 +39,4 @@ One rival in stage 2, two rivals in stage 3, the other two companies as playable
 
 ## Touches
 
-[Orders](orders.md), [planets and colonies](planets-and-colonies.md), [war: fights](war-fights.md), [laws and secret orders](laws-and-secret-orders.md)
+[Orders](orders.md), [planets and colonies](planets-and-colonies.md), [war: fights](war-fights.md), [economy](economy.md), [laws and secret orders](laws-and-secret-orders.md)

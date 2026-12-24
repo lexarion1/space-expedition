@@ -15,7 +15,7 @@ stage: 3
 | Ship | Stronger hull, shields, faster engines, fixes for cold or heat | Cannons and armour |
 | Signal | Better telescope, cheaper satellites, alien finds, ways to find water | Jamming, reading enemy messages, fake orders |
 
-Each branch has 4 levels, and stronger tech needs the earlier ones. You can finish about two branches in one campaign, so **your choices in Chapter 1 decide how you fight.**
+Each branch has 4 levels, and stronger tech needs the earlier ones. Later levels cost more: see [economy](economy.md). You can finish about two branches in one campaign, so **your choices in Chapter 1 decide how you fight.**
 
 ## Your scientists or company scientists?
 
@@ -29,8 +29,8 @@ What the switch-off does is in [last order and endings](last-order-and-endings.m
 
 ## Touches
 
-[Planets and colonies](planets-and-colonies.md), [messages and satellites](messages-and-satellites.md), [war: fights](war-fights.md), [outrun the news](war-outrun-the-news.md)
+[Economy](economy.md), [planets and colonies](planets-and-colonies.md), [messages and satellites](messages-and-satellites.md), [war: fights](war-fights.md), [outrun the news](war-outrun-the-news.md)
 
 ## Still missing
 
-The 12 techs by name, their cost in knowledge, and their exact effects.
+The 12 techs by name, and their exact effects.

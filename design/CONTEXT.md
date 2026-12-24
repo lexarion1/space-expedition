@@ -17,7 +17,8 @@ Do NOT load: the whole folder, or files whose `stage` is later than the current 
 3. If the change reverses something settled, stop and ask. Do not edit around it.
 4. Change the rule or number in its one home. Follow the "Touches" links and fix what the change breaks there.
 5. If the file was `tested`, set it back to `proposal` for the part you changed.
-6. Run `python3 -I _tools/index.py design builds`, then `python3 -I _tools/links.py`.
+6. If you changed a price, an output or a length of flight, run `python3 -I _tools/economy.py`. A missed target goes back to step 4, or to a person.
+7. Run `python3 -I _tools/index.py design builds`, then `python3 -I _tools/links.py`.
 
 ## Outputs
 - The edited file, and a rebuilt `_index.md`

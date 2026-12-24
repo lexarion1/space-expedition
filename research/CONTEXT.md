@@ -5,6 +5,7 @@ One job: hold what was found out, apart from what was decided because of it.
 | File | Answers |
 |---|---|
 | [closest games](closest-games.md) | What do similar games do, and what do we do differently? |
+| [economy simulation](economy-simulation.md) | Do the prices in the design hold together, and which numbers are fragile? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 
 ## Inputs

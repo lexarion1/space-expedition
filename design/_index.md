@@ -2,8 +2,9 @@
 # Design
 
 - [Art and sound](art-and-sound.md) - To write in stage 8: how every picture and sound is made, and the list of what is needed (stub)
-- [City-ship](city-ship.md) - The hull, the modules, the people aboard and the four resources (proposal)
+- [City-ship](city-ship.md) - The hull, the modules and what each one makes and uses, and the people aboard (proposal)
 - [Companies and rivals](companies-and-rivals.md) - The three companies, how rivals act on old news, and which one hunts you later (proposal)
+- [Economy](economy.md) - What each resource is for, what everything costs, and what a healthy economy looks like (proposal)
 - [Enemy AI](enemy-ai.md) - To write in stage 4: how Cradle, its fleets and the hunter choose what to do (stub)
 - [First contact](first-contact.md) - The hidden first expedition, from the clues in Chapter 1 to the finale (proposal)
 - [Focus cards](focus-cards.md) - The five boosts you choose from at every jump (proposal)

@@ -1,7 +1,7 @@
 ---
 type: system
 title: City-ship
-description: The hull, the modules, the people aboard and the four resources
+description: The hull, the modules and what each one makes and uses, and the people aboard
 status: proposal
 chapter: all
 stage: 2
@@ -9,27 +9,45 @@ stage: 2
 
 # City-ship - one city, one hull
 
-**Hull:** a hex grid that starts at 12 hexes and can grow to about 24. Neighbours matter: homes next to the reactor make people unhappy, a lab next to the antenna works faster. Lost hexes leave a visible hole.
+**Hull:** a hex grid that can grow to about 24 hexes. Neighbours matter: homes next to the reactor make people unhappy, a lab next to the antenna works faster. Lost hexes leave a visible hole.
 
-**Modules:** homes, farm, reactor, workshop, lab, antenna, telescope, shield. In Chapter 2 some of them become weapons: see [war: fights](war-fights.md).
-
-**People:** you start with 1,000, shown as 10 crews of 100. With enough food and homes, a new crew grows up about every 6 turns.
+**People:** you start with 1,000, shown as crews of 100. With enough food and homes, new crews grow up.
 
 **Generations:** each year more people are ship-born. They care less about Cradle, and more about having a home. By the last order, they are the majority.
 
-## Resources
+## Modules
 
-| Resource | Where it comes from | What it does |
+One module fills one hex. **One crew runs one working module.** A working module without a crew makes nothing and uses no energy. What a module costs is in [economy](economy.md).
+
+**You may move crews on any turn, but a crew makes nothing on its first turn in a new job.** So staff the workshop a turn before you build. This is [settled](../decisions/settled.md).
+
+| Module | Gives each turn | Energy it uses | Crew |
+|---|---|---|---|
+| Homes | Room for 6 crews | 1 | none |
+| Farm | 3 food | 1 | 1 |
+| Reactor | 3 energy | none | 1 |
+| Workshop | Building and repairs cost 2 less | 1 | 1 |
+| Lab | 2 knowledge | 1 | 1 |
+| Antenna | Messages | 1 | none |
+| Telescope | A look at the next planets | 1 | none |
+| Shield | Half the hull damage, rounded up | 1 | none |
+
+In Chapter 2 some modules become weapons: see [war: fights](war-fights.md).
+
+## The ship itself
+
+| What | Number | Note |
 |---|---|---|
-| Energy | [not in the brief yet, probably the reactor] | Moves the ship and powers every module |
-| Food | [not in the brief yet, probably the farm] | Eaten every turn |
-| Materials | Harvested at stops | Building and repairs |
-| Knowledge | Labs, probes and ruins | Spent on tech |
+| Hull at launch | 12 hexes | 10 are filled: 2 homes, 2 farms, 2 reactors, and 1 each of workshop, lab, antenna and telescope |
+| Crews at launch | 10 | 6 have a module to run, 4 do not |
+| New crew | Every 6 turns | Only with food in the hold and a free place in the homes |
+| Engines | 1 energy per 4 hexes | Each turn, rounded up. A bigger ship burns more |
+| Hold | 5 units per hex | Shared by food, energy and materials: see [economy](economy.md) |
 
 ## Touches
 
-[Focus cards](focus-cards.md), [trust](trust.md), [tech and scientists](tech-and-scientists.md), [threats](threats.md), [war: fights](war-fights.md)
+[Economy](economy.md), [focus cards](focus-cards.md), [trust](trust.md), [tech and scientists](tech-and-scientists.md), [threats](threats.md), [war: fights](war-fights.md)
 
 ## Still missing
 
-Costs, outputs and upkeep of each module. Stage 2 cannot be built without them.
+What a good or bad neighbour changes, in numbers. The [economy simulation](../research/economy-simulation.md) left neighbours out.

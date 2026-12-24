@@ -4,6 +4,13 @@ Newest first. A settled choice changes only when a person says so. Then the old 
 
 | Date | Question | Choice | Why |
 |---|---|---|---|
+| 2026-12-24 | How much extra does Halden pay when a colony calls? | 3 materials | With 6, a Settler kept only 38% of its promises in the [simulation](../research/economy-simulation.md). With 3 it keeps 47% |
+| 2026-12-24 | Which company is playable first? | Halden Works | Its rule is the simplest to understand |
+| 2026-12-24 | When may crews change jobs? | On any turn, but a crew makes nothing on its first turn in a new job | Instant moves make the workshop discount free. Moves only at stops would empty the quiet turns |
+| 2026-12-24 | Do food and energy stay two resources? | Yes, both | Food limits the people, energy limits the ship. Look again after stage 2: see "On trial" in [economy](../design/economy.md) |
+| 2026-12-24 | Does the hold need a limit? | Yes in stage 2, as a trial | It changed little in the [simulation](../research/economy-simulation.md), but real players may hoard more. Cut it if it changes nothing |
+| 2026-12-24 | How big a hull does "Build big" ask for in the Near zone? | 14 hexes | A real commitment that a Builder can still reach in time |
+| 2026-12-24 | When does Halden pay its extra materials for a colony? | When the colony calls for help, never when you leave it | Paying first sank 43% of newcomers' ships in the [simulation](../research/economy-simulation.md) |
 | 2026-12-24 | Change three paper rules before the real test? | Yes, all three: the last turn is 20, the rival's quality stays hidden until the order is decided, and claiming an order turns over the next | Two rounds of the [simulated playtest](../builds/01_paper-test/simulated-playtest.md) showed dead turns, and waiting that was too safe |
 | 2026-12-24 | Which copy of the design is the home, this workspace or Notion? | This workspace | One place to change a rule. The countdown had to be changed in three |
 | 2026-12-24 | Countdown after the first claim, 10 turns or 8? | 10, on paper too | The paper test now matches the brief: 6 turns to answer a rival, not 4 |

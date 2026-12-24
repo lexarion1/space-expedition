@@ -18,7 +18,7 @@ Every message has a fixed delay: orders, claims, news and unlock codes. **It is 
 
 The last column follows from the 10-turn countdown in [orders](orders.md). If the countdown changes, it changes too.
 
-- **Place a satellite** at a stop, on an asteroid or a planet. It costs materials, but no people.
+- **Place a satellite** at a stop, on an asteroid or a planet. It costs [materials](economy.md), but no people.
 - **The chain works** as long as at least every second stop behind you has a satellite.
 - **You need one antenna** on the ship. It has no levels.
 - **Your satellites stay there.** In Chapter 2 you meet them again, and they decide who gets news fast. See [outrun the news](war-outrun-the-news.md).
@@ -26,7 +26,7 @@ The last column follows from the 10-turn countdown in [orders](orders.md). If th
 
 ## Touches
 
-[Orders](orders.md), [companies and rivals](companies-and-rivals.md), [outrun the news](war-outrun-the-news.md)
+[Orders](orders.md), [economy](economy.md), [companies and rivals](companies-and-rivals.md), [outrun the news](war-outrun-the-news.md)
 
 ## Not tested yet
 

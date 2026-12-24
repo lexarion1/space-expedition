@@ -12,7 +12,7 @@ The documentation for a turn-based strategy game (working title). You run one co
 | `builds/` | the roadmap, the risks, and one folder per build stage |
 | `research/` | evidence: closest games, balance simulations |
 | `_templates/` | blank starters: a new system or build is a copy, not a blank page |
-| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input |
+| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, `economy.py` plays Chapter 1 with the design's numbers |
 
 ## Route by task
 

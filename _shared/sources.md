@@ -11,6 +11,8 @@ Imported on 2026-12-24.
 
 **Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page. Later that day three more [paper rules](../builds/01_paper-test/rules.md) changed, here and on the printable pages. The Notion page still has the older rules.
 
+**Added later:** on 2026-12-24 the [economy](../design/economy.md) and every price, output and cost in it and in [city-ship](../design/city-ship.md). They are proposals, written in this workspace from a general brief about game economies and tuned with [a simulation](../research/economy-simulation.md).
+
 **Not part of this game:** Shadow Union, a separate project on the same Notion page.
 
 ## What was added during the import

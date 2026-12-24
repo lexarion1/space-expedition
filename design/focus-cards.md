@@ -13,9 +13,9 @@ From the strategy cards in Twilight Imperium. At every jump, pick one of five. *
 
 | Focus | Effect during this jump |
 |---|---|
-| Build | Modules cost less |
+| Build | Everything you build costs 3 less |
 | Research | Labs give double knowledge |
-| Grow | The next new crew arrives sooner |
+| Grow | The next new crew arrives 2 turns sooner |
 | Scout | See one more trait of the next planets |
 | Rest | Your crew's trust goes up |
 
@@ -25,4 +25,4 @@ From the strategy cards in Twilight Imperium. At every jump, pick one of five. *
 
 ## Touches
 
-[City-ship](city-ship.md), [tech and scientists](tech-and-scientists.md), [planets and colonies](planets-and-colonies.md), [trust](trust.md)
+[City-ship](city-ship.md), [economy](economy.md), [tech and scientists](tech-and-scientists.md), [planets and colonies](planets-and-colonies.md), [trust](trust.md)
