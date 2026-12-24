@@ -44,7 +44,7 @@ Each time you really cannot decide between claiming and waiting, make a mark on 
 These numbers follow from the 10-turn countdown in [orders](../../design/orders.md), plus 2 turns for each message in Game 1.
 
 - **LAST** is the last turn you can still answer the rival's claim. It is never later than turn 20.
-- **Both claimed?** Keep only the earlier RESULT. Whoever wrote it was first.
+- **Both claimed?** Keep only the earlier RESULT. Whoever wrote it was first. In Game 1, if you hear of a rival's claim within 3 turns after your own, the rival was first.
 
 ## Deciding an order
 

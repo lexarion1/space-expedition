@@ -1,15 +1,16 @@
-# Simulated playtest - two rounds of AI personas, one round of a program, 2026-12-24
+# Simulated playtest - three rounds of AI personas, one round of a program, 2026-12-24
 
 **This is not the playtest.** AI players cannot feel fun or tension. Use this to find broken rules and dead turns before a person plays. The verdict still comes from [playtest.md](playtest.md), which nobody has filled in yet.
 
 ## In short
 
-- **Both rounds fail the pass criteria.** Nobody hesitated twice in Game 1, and only one persona ever preferred it.
+- **Rounds 1 and 2 fail the pass criteria.** Nobody hesitated twice in Game 1, and only one persona ever preferred it.
 - **Round 2 fixed the ending, not the core problem.** In Game 1 you claim, and then you wait 10 to 14 turns with nothing to do.
-- **What happened next:** Alexander adopted both changes the same day, plus a third: turn over a new order as soon as you claim one. No persona has played with the third.
+- **What happened next:** Alexander adopted both changes the same day, plus a third: turn over a new order as soon as you claim one.
 - **Round 3 tested the rules and the choices that were still open.** One new rule helped, and it is now in the rules: pay 4 supplies to raise a claim one grade. See [round 3](#round-3-the-current-rules-and-the-open-choices).
+- **Round 4 played the current rules with 8 new personas: better, but not a clear yes.** 5 of 8 hesitated twice in Game 1 by their own count, and 3 of 8 liked it more than Game 2. The empty middle is mostly gone. The last third is empty again. See [round 4](#round-4-eight-personas-with-the-current-rules).
 
-## The two rounds
+## Rounds 1 and 2
 
 | | Round 1 | Round 2 |
 |---|---|---|
@@ -44,7 +45,7 @@ Each round had four new players with the same four personalities, shuffles and d
 - **Stop after turn 20: keep.** The dead last third is gone, and the fifth order card no longer turns up when it is useless.
 - **Hide the rival's quality: keep, with less certainty.** Always waiting for the rival now costs about 3 points in Game 1, where it cost about 1 before. But the veteran lost two perfect claims to a hidden perfect and could do nothing about it.
 
-## What is still wrong
+## What was still wrong after round 2
 
 1. **The middle of Game 1 is empty.** With two orders open and 14 turns until a RESULT, both are soon locked. All four personas named these turns as the most boring in Game 1.
 2. **The delay feels like a longer wait,** not like old news. That is the explorer's description, and the others said similar things.
@@ -108,19 +109,91 @@ Also tried in 400 to 500 games each, with no gain: a rival that claims faster, 3
 
 **What happened next:** Alexander added the raise to the [rules](rules.md) the same day. The row "Raise a claim" now shows what to expect from the current rules.
 
+## Round 4: eight personas with the current rules
+
+The same four personalities, twice each. Seat A played Game 1 first, seat B played Game 2 first, with the same cards and dice. The players ran on three different AI models. They knew the rules, but not the pass criteria, the other players or what was tested.
+
+A new referee program ran the games. All 16 games were replayed and counted a second time by separate code, and every score matched. The logs show that no player opened a hidden card.
+
+### Results
+
+| Persona and seat | Score, Game 1 / Game 2 | Fun | Hesitated, own count | Liked more |
+|---|---|---|---|---|
+| Strategy veteran A | 24 / 24 | 3 / 3 | 1 / 1 | Game 1, slightly |
+| Strategy veteran B | 24 / 24 | 3 / 3 | 0 / 2 | Game 1 |
+| Calm explorer A | 12 / 17 | 3 / 3 | 2 / 2 | Game 2 |
+| Calm explorer B | 13 / 11 | 3 / 3 | 3 / 2 | Game 2 |
+| Impatient newcomer A | 16 / 20 | 3 / 4 | 4 / 3 | Game 2 |
+| Impatient newcomer B | 8 / 10 | 1 / 2 | 0 / 1 | Game 2 |
+| Rule breaker A | 20 / 31 | 3 / 3 | 2 / 2 | Game 2 |
+| Rule breaker B | 22 / 24 | 4 / 3 | 3 / 3 | Game 1 |
+| **Average** | **17.4 / 20.1** | **2.9 / 3.0** | **1.9 / 2.0** | **3 of 8 liked Game 1 more** |
+
+| Pass criteria from [CONTEXT.md](CONTEXT.md) | Round 4 |
+|---|---|
+| Hesitated at least twice in Game 1 | 5 of 8 by their own count. During play, all 8 together made only 1 mark in Game 1 |
+| Game 1 was more fun than Game 2 | 3 of 8 |
+| Want to play Game 1 again | 6 yes, 1 maybe, 1 no |
+| All three | 1 of 8, rule breaker B |
+
+| Measured from the logs | Round 2 (G1 / G2) | Round 4 (G1 / G2) |
+|---|---|---|
+| Turns with nothing left to claim | 57% / 24% | 14% / 6% |
+| "Claim or wait" answers less than 65% sure | 3 of 19 / 5 of 35 | 8 of 38 / 5 of 45 |
+
+### What got better
+
+- **The middle of Game 1 is no longer empty of orders.** Opening the next order at once did that.
+- **The delay can make "claim or wait" hard.** Rule breaker B held a ready relay claim for three stops and called it "a real gamble". But this one player gave 4 of the 8 unsure answers, two of them about that order. Veteran B "never had a good reason to hold a ready claim".
+- **Taste mattered more than order.** Both veterans liked Game 1 more, and all explorers and newcomers liked Game 2 more, whichever came first. Only the breakers split, and each liked their second game. In all, 5 of 8 liked their second game more, so practice may play a part.
+- **No blind recipe wins.** Veteran A and rule breaker A suspected that you should claim at once, raise and go broke. Played without thinking in 2,000 games, it loses the ship in 58% of Game 1s. In Game 1, claiming at once and waiting for a good claim score about the same: 14.4 and 14.8, without raising.
+
+### What is still wrong in round 4
+
+1. **The last third is empty.** In Game 1, 6 of 8 players made no claim after turn 14. Supplies, crews and fixes are then worth nothing. In round 3, letting late claims count cut the turns with nothing to claim from 8% to 2%, but did not make choices harder.
+2. **Hunger is not a choice.** Ships went hungry on about 4 turns in a game. Missing 1 supply costs the same trust as missing 3, so a broke player stays broke. Five players asked for another price, or for something to do about it.
+3. **First place can flip after your claim.** In 5 of 8 Game 1s, news that came after the player's claim still made the rival first, 8 times in all. The rule is consistent, but it felt unfair or unclear to four players. The [rules](rules.md) now say it in one sentence, added after this round.
+4. **"Grow the city" hardly works.** It turned up in 15 games and was claimed once. The other orders take the crews it needs, and skipping it costs only 1 trust.
+5. **A perfect claim that is first cannot lose.** Three players said that going for perfect is always the best answer.
+6. **News is one dry sentence.** Both explorers wanted to hear from the people they left behind.
+
+### The empty ship
+
+Rule breaker A left 6 of 7 crews on a heavy world on turn 14 of Game 2, for a perfect claim, and flew on with one. **It pays,** because crews aboard score nothing at the end. Simple strategies that leave all but 1 crew behind from turn 12, in 2,000 games each:
+
+| Rule, keeping 5 crews aboard before turn 12 | Gain in Game 1 / Game 2 |
+|---|---|
+| As written | +2.4 / +2.7 |
+| At least 3 crews must stay aboard | +1.7 / +2.3 |
+| 1 point for every 2 crews aboard at the end | +1.1 / +1.4 |
+| 1 point for every crew aboard at the end | −0.2 / +0.2 |
+
+**No fix is free.** Only the last one stops the trick, but it pays for doing nothing: newcomer B claimed nothing in Game 1 and would go from 8 points to 22. In the full game the trick should be weaker, because Chapter 2 still needs those crews. That is not tested.
+
+### Faults of the referee, not of the rules
+
+- It took upkeep on quiet turns without printing it. Both newcomers thought that supplies had gone missing.
+- It asked about a claim again only when something had changed. Rule breaker B wanted to claim on turn 7 of Game 2 and was not asked.
+- It offered a relay with 1 crew aboard, without a warning that this loses the ship. Nobody did it.
+- Its commands were hard to type. Newcomer B's low scores and low fun are partly about that.
+
 ## Rules that still need a sentence
 
 - Both RESULTs on the same turn: who was first?
+- May you claim between two stops? The rules say so only for Grow the city.
 - May you settle without an open order, or after claiming it? More than one colony per stop, or per order?
 - "3 crews" on a heavy world: left there, or surviving?
 - After you claim Grow the city, may those crews leave the ship?
-- A rival you hear about up to 3 turns after your own claim still counts as first in Game 1. Say so, because it surprises people.
+- From turn 17 a claim in Game 1 does not count, unless the rival claimed first. Say so on the page.
 - What does the Star map do with fewer than 5 cards in the pile?
 
 ## Limits
 
 - Round 3 counts close choices, not fun. Its player knows the odds better than any person does.
-- All personas run on the same AI model, so they are not independent opinions. A change of 1 in fun between rounds may be noise.
-- One shuffle per persona and game, and Game 1 always came first.
-- The referee skipped quiet turns and did the counting. Bookkeeping on paper may feel worse.
+- In rounds 1 and 2 all personas ran on the same AI model, and Game 1 always came first. Round 4 used three models and both orders, but 8 players are still few, and a personality never changed its model.
+- One shuffle per persona and game. In round 4 both seats of a personality shared it. A difference of 1 in fun may be noise.
+- Round 4 is not a clean comparison with round 2: the rules, the referee and the models all changed.
+- The strategies in round 4 are simple and do not adapt to a new rule.
+- The referees skipped quiet turns and did the counting. Bookkeeping on paper may feel worse.
 - In round 1 the referee once allowed a claim before the work at a stop (breaker, Game 2, turn 5). Round 2 did not.
+- The referee and the logs of round 4 are not kept in this workspace.

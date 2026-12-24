@@ -25,7 +25,7 @@ Do NOT load: `../../design/`. The paper rules are complete on their own, and sim
 
 ## Process
 1. Check that no row in `../../decisions/open.md` blocks stage 1.
-2. Print the 8 pages and cut out the cards. The rules page, both tracks and both ship sheets changed on 2026-12-24, so print those five again if yours are older. The three card pages are the same. The rules page and both ship sheets changed once more the same day: step 5 must say "Raise it", and the Supplies line on the ship sheets "Raising a claim costs 4".
+2. Print the 8 pages and cut out the cards. The rules page, both tracks and both ship sheets changed on 2026-12-24, so print those five again if yours are older. The three card pages are the same. The rules page and both ship sheets changed once more the same day: step 5 must say "Raise it", and the Supplies line on the ship sheets "Raising a claim costs 4". The rules page has one more sentence since then: "Both claimed?" must end with "the rival was first".
 3. Play Game 1, 20 turns, where every message takes 2 turns.
 4. Answer the questions on the ship sheet right away, and copy them to `playtest.md`. Its last two questions are not on the printed sheet, so answer them there.
 5. Play Game 2 with the same rules and no delay. Answer the same questions.
@@ -34,7 +34,7 @@ Do NOT load: `../../design/`. The paper rules are complete on their own, and sim
 
 ## Outputs
 - `playtest.md`, filled in by a person
-- `simulated-playtest.md`: three simulated rounds from 2026-12-24. It finds problems, it never decides the gate
+- `simulated-playtest.md`: four simulated rounds from 2026-12-24. It finds problems, it never decides the gate
 
 ## Check
 The player confirms all three. It passes only if every answer is yes.
