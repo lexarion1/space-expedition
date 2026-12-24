@@ -20,6 +20,7 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ("design/city-ship.md", "design/economy.md", "design/focus-cards.md", "design/star-map.md", "design/trust.md",
            "design/crises.md")
+SIGNED = ("A strong colony, but people died",)  # keeps its minus sign. Every other number is read without it
 
 # How each style plays. labs: labs wanted. flaws: most unfixed flaws accepted for a colony. keep: crews
 # that stay aboard. leak: units lost per turn before it builds farms and reactors first. spare: extra
@@ -62,7 +63,7 @@ class Numbers:
             if label in self.tries and nth == 0:
                 self.seen[key] = self.tries[label]
             else:
-                found = re.findall(r"\d+", self.rows.get(label, ""))
+                found = re.findall(r"-?\d+" if label in SIGNED else r"\d+", self.rows.get(label, ""))
                 if len(found) <= nth:
                     sys.exit(f"no number for '{label}' in {' or '.join(SOURCES)}")
                 self.seen[key] = int(found[nth])

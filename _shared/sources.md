@@ -17,6 +17,8 @@ Also on 2026-12-24: [mechanics](../design/mechanics.md), the grades and the one-
 
 Also on 2026-12-24: the [system web](../design/system-web.md), [crises](../design/crises.md), the numbers of [trust](../design/trust.md), the neighbours in [city-ship](../design/city-ship.md) and how a rival grows in [companies](../design/companies-and-rivals.md). They are proposals, written from a general brief about game systems and tested roughly in [a check](../research/systems-check.md).
 
+Also on 2026-12-24: the price of dead settlers in [trust](../design/trust.md), the ending of a [lost war](../design/last-order-and-endings.md) and the easier war in [war: fights](../design/war-fights.md). They came from a general brief about player psychology: see the [check](../research/psychology-check.md).
+
 **Not part of this game:** Shadow Union, a separate project on the same Notion page.
 
 ## What was added during the import

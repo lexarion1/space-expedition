@@ -41,7 +41,7 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 | What happens | Your crew's trust |
 |---|---|
 | A strong colony, nobody died | +1 |
-| A strong colony, but people died | 0 |
+| A strong colony, but people died | -1 |
 | A struggling or dead colony | -1 |
 | You answer a call | +1 |
 | You ignore a call | -1 |
@@ -62,6 +62,8 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 
 **Numbers with another home:** hunger and forced containers are in [economy](economy.md), the Rest card is in [focus cards](focus-cards.md).
 
+**Dead settlers cost trust, even when the colony is strong.** This is [settled](../decisions/settled.md). The player can earn it back: answer that colony's call.
+
 **The two masters meet at every bad world.** A colony on a world with 2 flaws is a valid claim, so Cradle is pleased. But 200 people die there, so your crew is not.
 
 **The paper test is simpler on purpose.** There, every strong colony gives +1, also when people died.
@@ -75,6 +77,7 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 From the [systems check](../research/systems-check.md):
 
 - **In Chapter 1 the crew is almost never unhappy.** Simulated players spend 0% to 3% of their turns in unrest. They never lie or vote, so real players may see more. If not, the bar asks nothing until the war.
+- **A careless player is still the most loved.** Dead settlers cost trust now, but answering many calls brings back more: see the [psychology check](../research/psychology-check.md#result-2-the-crew-does-not-mind-when-settlers-die).
 
 ## Still missing
 

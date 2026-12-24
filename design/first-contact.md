@@ -34,6 +34,8 @@ The help is one strong moment, not an army. **Your colonies still decide the war
 
 ## 3. The finale, after you take Cradle
 
+If the war is lost, there is no first contact. Your colonies [judge you instead](last-order-and-endings.md#when-the-war-is-lost).
+
 Their first words: *"Expedition 1 reporting. Who commands Cradle now?"*
 
 1. **Tell the truth or hide it.** If you tell your people, your crew's trust drops today. If you hide it, nothing happens today, but the AI already knows.

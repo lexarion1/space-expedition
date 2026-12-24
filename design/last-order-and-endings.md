@@ -29,11 +29,22 @@ After the war, the end combines two choices: how you hold Cradle, and what you d
 | Took Cradle, and you free the colonies. Needs 3 or more that joined you | **The union.** Nobody sends orders any more |
 | Obeyed the last order, and your crew still trusts you | **Governor.** Cradle rewards you, and your people remember |
 | Obeyed, and your crew does not trust you | **Mutiny.** They leave without you |
-| The ship is destroyed, or nobody is left | **Lost ship** |
+| Lost the ship in Chapter 1 | **Lost ship** |
+| Lost the ship in the war | **What you left behind.** Your colonies outlive you, and they judge you: see [below](#when-the-war-is-lost) |
 
 After any ending where the ship survives, you can keep flying in **endless mode**.
 
 Whether obeying is a full ending or a weaker one is [open](../decisions/open.md).
+
+## When the war is lost
+
+The ship is destroyed, nobody is left, or the crew mutinies. The war is over, but the story still ends. That your colonies judge you is [settled](../decisions/settled.md). How they do it is a proposal:
+
+1. **Every colony speaks once,** in the order you founded them, and names your decision: "You left 4 crews here in turn 28. We called, and you came." A colony that died stays dark.
+2. **What they do next depends on how you treated them.** Count every colony that would join you, also those you never got back to. If there are as many as the union needs, they refuse Cradle's next order without you. If not, they obey it.
+3. **The first expedition stays hidden.** A later campaign can still find it.
+
+It adds no system. It reads what [the war](war-fights.md#which-colonies-join-you) already knows about each colony.
 
 ## Backup ending
 
@@ -43,4 +54,8 @@ It is built in stage 3, so it exists before the war is tried.
 
 ## Touches
 
-[Trust](trust.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [first contact](first-contact.md)
+[Trust](trust.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [war: fights](war-fights.md), [first contact](first-contact.md)
+
+## Still missing
+
+What each kind of colony says when the war is lost, before stage 5.

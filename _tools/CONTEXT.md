@@ -52,6 +52,8 @@ cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no ra
 
 **If you rename a row or a sentence in the design,** `economy.py` or `campaign.py` stops and names what it cannot find. Fix the label in the script. Never copy the number into it.
 
+**Minus signs are dropped.** A row that says -1 is read as 1, and the script knows that it is a loss. If a number may go up or down, add its name to `SIGNED` in both scripts, or a loss turns into a gain.
+
 ## Add a rule to the campaign
 
 1. Add it to `RULES` in `campaign.py`. The default is the rule as the design has it now.

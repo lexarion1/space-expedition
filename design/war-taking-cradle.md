@@ -13,6 +13,8 @@ stage: 5
 2. **Break the defences.** Cradle fights like a city in Civilization: strength 57, and it shoots 2 hexes far.
 3. **Land and claim.** Land 3 crews from the barracks and hold for 5 turns. It is the same claim you learned in Chapter 1.
 
+**In an [easier war](war-fights.md#an-easier-war)** Cradle has strength 51.
+
 Then the secret archive opens, and the finale begins. See [first contact](first-contact.md).
 
 ## Touches

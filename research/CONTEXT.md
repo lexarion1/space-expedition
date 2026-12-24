@@ -9,6 +9,7 @@ One job: hold what was found out, apart from what was decided because of it.
 | [campaign simulation](campaign-simulation.md) | Does the whole game hold together, from launch to the fall of Cradle? |
 | [mechanics check](mechanics-check.md) | Does each turn, and each claim, ask the player a real question? |
 | [systems check](systems-check.md) | Do trust, neighbours, crises and rivals work as systems, and is each choice a real one? |
+| [psychology check](psychology-check.md) | Does the design respect players, and where may it lose them? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 
 The scripts behind these files are in [tools](../_tools/CONTEXT.md).

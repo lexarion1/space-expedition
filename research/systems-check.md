@@ -4,6 +4,8 @@ Run on 2026-12-24 for the [system web](../design/system-web.md), [trust](../desi
 
 **Results 1 to 6 are older than Result 7.** To make their tables again, add this to the command: `--try routes=arrival refusing=no grace=0 cradle_str=55`. For `grace`, leave out `grace=0`.
 
+**Later the same day, dead settlers began to cost trust.** So add `lossy=0` too, for every table here, Result 7 included. What that rule changed is in the [psychology check](psychology-check.md#after-the-change).
+
 ## Question
 
 Four systems had names but no rules, or rules but no numbers. Trust was the worst case: most systems feed it, and its numbers existed only as guesses inside the simulation. Which rules fill the gaps without breaking what was already tuned?

@@ -55,6 +55,7 @@ TABLES = dict(  # name: (file, first cell of the row, which number in the second
     meteors=("crises", "Routes with meteors", 1), meteor_hits=("crises", "Hexes that meteors break"),
     sick_crews=("crises", "Crews that do not work while sick"), sick_turns=("crises", "Sickness lasts"), fault_turns=("crises", "A reactor stays shut"),
 )
+SIGNED = ("lossy",)  # these keep their minus sign. Every other number is read without it, because the code knows its direction
 TEXT = dict(  # numbers that live in a sentence
     countdown=("orders", r"starts a (\d+)-turn countdown"), expires=("orders", r"within (\d+) turns, the order expires"),
     first=("orders", r"first company to claim gets (\d+) container"), chain_last=("messages-and-satellites", r"Only your last (\d+) stops count"),
@@ -114,7 +115,7 @@ def numbers(design=DESIGN, **changes):
         cell = next((r[1] for r in rows if r[0] == label and re.search(r"\d", r[1])), None)
         if cell is None:
             raise SystemExit(f"no number for '{label}' in {file}.md")
-        out[name] = int(re.findall(r"\d+", cell)[nth[0] if nth else 0])
+        out[name] = int(re.findall(r"-?\d+" if name in SIGNED else r"\d+", cell)[nth[0] if nth else 0])
     for name, (file, pattern) in TEXT.items():
         texts.setdefault(file, (Path(design) / f"{file}.md").read_text(encoding="utf-8"))
         m = re.search(pattern, texts[file])

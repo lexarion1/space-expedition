@@ -58,6 +58,13 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 
 **Already on the map when the war starts:** 1 of Cradle's units in the Far zone, 2 in the Middle and 2 in the Near. The [hunter](companies-and-rivals.md#rivals-in-chapter-2) and the [new fleets](war-outrun-the-news.md#the-signal-as-a-weapon) come on top of these.
 
+## An easier war
+
+At the start of a campaign, the player may choose an easier war. This is [settled](../decisions/settled.md). The numbers are a proposal: 1 of Cradle's units waits in each zone, and [Cradle itself is weaker](war-taking-cradle.md).
+
+- **It is an open choice.** The game never makes the war easier or harder by itself.
+- **Nothing is held back:** the same endings and the same unlocks.
+
 ## Position matters
 
 - **Asteroids:** +5 strength for the defender, slower movement.
