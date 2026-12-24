@@ -12,7 +12,7 @@ The documentation for a turn-based strategy game (working title). You run one co
 | `builds/` | the roadmap, the risks, and one folder per build stage |
 | `research/` | evidence: closest games, balance simulations |
 | `_templates/` | blank starters: a new system or build is a copy, not a blank page |
-| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, `economy.py` plays Chapter 1 with the design's numbers |
+| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, and the simulations try the rules: its `CONTEXT.md` says which one answers what |
 
 ## Route by task
 
@@ -23,6 +23,7 @@ The documentation for a turn-based strategy game (working title). You run one co
 | start the next build | [builds](builds/CONTEXT.md) | the gate of the build before it |
 | explain how a system works | [design index](design/_index.md) | the one file you need |
 | change a rule or a number | [design](design/CONTEXT.md) | its check |
+| try a rule or a number in a simulation | [tools](_tools/CONTEXT.md) | a result, not a change |
 | settle a question, or handle a new idea | [decisions](decisions/CONTEXT.md) | a person decides |
 | see what is planned after this build | [roadmap](builds/roadmap.md) | report, do not start |
 | judge whether something fits the game | [pillars](_shared/pillars.md) | a yes or no with the pillar named |

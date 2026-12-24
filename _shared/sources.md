@@ -9,9 +9,11 @@ Imported on 2026-12-24.
 | [Signal Delay paper test](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) (printable, 8 pages of A4) | version 1798114968-1058 | the limits on the ship sheet, and a check of the rules and cards |
 | [Game Development](https://app.notion.com/p/43c5d41f0a078017b086cbe3ba57964f) (Notion) | edited 2026-12-22 21:48 UTC | nothing. These are the first notes, and the brief replaces them |
 
-**Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page. Later that day three more [paper rules](../builds/01_paper-test/rules.md) changed, here and on the printable pages. The Notion page still has the older rules.
+**Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page. Later that day four more [paper rules](../builds/01_paper-test/rules.md) changed, here and on the printable pages. The Notion page still has the older rules.
 
 **Added later:** on 2026-12-24 the [economy](../design/economy.md) and every price, output and cost in it and in [city-ship](../design/city-ship.md). They are proposals, written in this workspace from a general brief about game economies and tuned with [a simulation](../research/economy-simulation.md).
+
+Also on 2026-12-24: [mechanics](../design/mechanics.md), the grades and the one-claim rule in [orders](../design/orders.md), and how a rival decides in [companies](../design/companies-and-rivals.md). They are proposals, written from a general brief about game mechanics and tested roughly in [a check](../research/mechanics-check.md).
 
 **Not part of this game:** Shadow Union, a separate project on the same Notion page.
 

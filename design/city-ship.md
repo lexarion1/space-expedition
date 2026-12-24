@@ -17,7 +17,7 @@ stage: 2
 
 ## Modules
 
-One module fills one hex. **One crew runs one working module.** A working module without a crew makes nothing and uses no energy. What a module costs is in [economy](economy.md).
+One module fills one hex. **One crew runs one working module.** A working module without a crew makes nothing and uses no energy. What a module costs is in [economy](economy.md), and so is the rule that [the ship makes one building at a time](economy.md#building-takes-time).
 
 **You may move crews on any turn, but a crew makes nothing on its first turn in a new job.** So staff the workshop a turn before you build. This is [settled](../decisions/settled.md).
 

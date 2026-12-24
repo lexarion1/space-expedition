@@ -15,6 +15,7 @@ stage: 2
 - **Tech (suggested, not decided):** TypeScript with Phaser, the engine HEXSTORM uses on all three systems.
 - **Keep the game rules separate from the graphics.**
 - The campaign can be saved at any moment.
+- The order of a turn, as the player sees it, is in [mechanics](mechanics.md).
 
 ## Questions to answer
 

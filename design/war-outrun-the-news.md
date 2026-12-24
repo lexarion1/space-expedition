@@ -38,7 +38,7 @@ stage: 4
 
 ## Known problem
 
-In the [war simulation](../research/balance-simulations.md), switching satellites off changed almost nothing. On a real map it must give a clear advantage, or the choice is empty. Stage 4 has to answer this.
+In the [war simulation](../research/balance-simulations.md), switching satellites off changed almost nothing. On a real map it must give a clear advantage, or the choice is empty. Stage 4 has to answer this. The [campaign simulation](../research/campaign-simulation.md#result-5-late-news-still-does-not-help-in-the-war) has a map and found the same, but its players never plan two strikes at once.
 
 ## Touches
 

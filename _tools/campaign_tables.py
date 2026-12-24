@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""The experiments behind research/campaign-simulation.md. Each one plays campaign.py many times and prints a table.
+
+    python3 -I _tools/campaign_tables.py                 list the experiments
+    python3 -I _tools/campaign_tables.py friends orders  run one or more of them, 5 to 60 seconds each
+    python3 -I _tools/campaign_tables.py friends --before        the same table as in the report, from the older design
+    python3 -I _tools/campaign_tables.py friends --size 2 --from 90000      twice as many games, or other dice
+    python3 -I _tools/campaign_tables.py strength --try cradle_health=150   change something in every row
+
+To add one: write a function with @experiment("the question"), make a list of rows (name, numbers, rules), and
+give it to war_table() or read play_all() yourself. The names of numbers and rules: campaign.py --names.
+Run it again with --from another number: a difference that does not come back was luck. Standard library only.
+"""
+import random
+import re
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from statistics import mean, quantiles
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from campaign import BASE, KINDS, STYLES, Campaign, Game, hit, numbers, os, read_tries  # noqa: E402
+
+PLANNERS = [s for s in STYLES if s != "Newcomer"]
+# The experiments start from the design as it is now. --before starts from the design that the report was written about
+# (with a weaker Cradle and the order rules, or nobody would win), so its tables can be made again.
+START, START_RULES = {}, {}
+BEFORE = dict(cradle_str=55, squad_str=50, neutral=20, sat_price=6, chain_last=99, bay_max=2, first=1)
+OPTIONS = dict(size=1.0, first=30000, changes={}, rules={})
+EXPERIMENTS = {}
+
+
+def experiment(question):
+    def add(f):
+        EXPERIMENTS[f.__name__.rstrip("_")] = (question, f)
+        return f
+    return add
+
+
+# -------------------------------------------------------------------- playing
+def play_one(job):
+    name, kind, habits, first, games, changes, rules = job
+    n, out = numbers(**changes), []
+    for seed in range(first, first + games):
+        if kind == "war":
+            out.append(Campaign(seed, habits, n, rules).play())
+            continue
+        g = Game(seed, habits, n, rules)
+        on, year = [], g.year
+
+        def count(g=g, on=on, year=year):
+            on.append(g.delay() == g.n.delay_on)
+            return year()
+
+        g.year = count
+        g.chapter1()
+        done = [o for o in g.orders if o.decided is not None]
+        g.st.update(chain_on=100 * mean(on or [0]), containers=sum(o.grade for o in done if o.winner == "you"),
+                    first_of=sum(getattr(o, "first_by", "") == "you" for o in done if o.winner))
+        out.append(g.st)
+    return name, out
+
+
+def play_all(rows, games, kind="war"):
+    """rows: (name, habits, numbers, rules). Returns {name: list of results}, one result for each campaign."""
+    games = max(1, round(games * OPTIONS["size"]))
+    jobs = [(name, kind, habits, OPTIONS["first"], games, {**ch, **OPTIONS["changes"]}, {**ru, **OPTIONS["rules"]})
+            for name, habits, ch, ru in rows]
+    with ProcessPoolExecutor(max(1, min(8, (os.cpu_count() or 2) * 2 // 3))) as pool:
+        return dict(pool.map(play_one, jobs))
+
+
+def fought(results):
+    return [x for x in results if x["war_turns"]]
+
+
+def share(results, test):
+    return 100 * mean(bool(test(x)) for x in results) if results else 0
+
+
+def won(results):
+    return share(fought(results), lambda x: x["won"])
+
+
+def avg(results, key):
+    return mean(float(x.get(key) or 0) for x in results)
+
+
+def war_table(rows, games=130, styles=PLANNERS):
+    """rows: (name, numbers, rules), added to START. Prints wars won, in %, for each style."""
+    res = play_all([((name, s), STYLES[s], {**START, **ch}, {**START_RULES, **ru}) for name, ch, ru in rows for s in styles], games)
+    print(f"{'Wars won, %':<36}" + "".join(f"{s:>9}" for s in styles) + "  average   destroyed   mutiny  reached Cradle")
+    for name, _, _ in rows:
+        every = [x for s in styles for x in fought(res[name, s])]
+        print(f"{name:<36}" + "".join(f"{won(res[name, s]):>9.0f}" for s in styles)
+              + f"{mean(won(res[name, s]) for s in styles):>9.0f}{share(every, lambda x: x['lost2'] == 'ship destroyed'):>12.0f}"
+              + f"{share(every, lambda x: x['lost2'] in ('mutiny', 'nobody left')):>9.0f}{share(every, lambda x: x['assault']):>16.0f}")
+
+
+# -------------------------------------------------------------------- the experiments
+@experiment("Do the rules in the simulator still follow the design? Run this first after a change")
+def check():
+    n, wrong = numbers(), 0
+
+    def say(name, good, extra=""):
+        nonlocal wrong
+        wrong += not good
+        print(("  ok     " if good else "  WRONG  ") + name, extra)
+
+    table = [(hit(n, d), hit(n, -d)) for d in (-10, 0, 10, 20)]
+    say("damage is the table in war-fights.md", table == [(20, 45), (30, 30), (45, 20), (67, 13)], table)
+    news = bad = 0
+    for i in range(300):
+        for rules in ({}, dict(next="decided")):
+            g = Game(i, STYLES["Rusher" if i % 2 else "Steady"], n, rules)
+            heard, tell = [], g.news
+
+            def listen(kind, x, g=g, heard=heard, tell=tell):
+                if kind == "claim":
+                    heard.append((g.t, x[0], x[1], x[3]))
+                tell(kind, x)
+
+            g.news = listen
+            g.chapter1()
+            for t, o, who, end in heard:
+                news += 1
+                sent = next(c[0] for c in o.claims if c[1] == who)
+                bad += not n.delay_on <= t - sent <= n.delay_off or end != min(c[0] for c in o.claims) + n.countdown
+            for o in g.orders:
+                bad += len({c[1] for c in o.claims}) != len(o.claims)
+                if o.decided is not None and o.winner:
+                    in_time = [c for c in o.claims if c[0] <= o.deadline]
+                    bad += o.decided != o.deadline or o.grade != max(c[2] for c in in_time)
+    say("news is late, the countdown is right, the best claim wins, one claim each", not bad, f"{news} messages, {bad} wrong")
+    early = 0
+    for i in range(200):  # the same game with two different players: rivals must do the same until news of you arrives
+        a, b = Game(i, dict(std=3, pat=99, chase=0), n), Game(i, dict(std=1, chase=1), n)
+        a.chapter1(), b.chapter1()
+        mine = min([c[0] for g in (a, b) for o in g.orders for c in o.claims if c[1] == "you"] + [999])
+        x, y = ([sorted(c for c in o.claims if c[1] != "you" and c[0] - n.delay_off < mine + n.delay_off) for o in g.orders[:2]]
+                for g in (a, b))
+        early += x != y
+    say("rivals never react before the news", not early, f"{early} of 200 games")
+    a, b = (Campaign(11, STYLES["Steady"], n, {}).play() for _ in range(2))
+    say("the same dice give the same game", a == b)
+    print("  Stores, hull, slots and broken hexes are checked on every turn of every game: a wrong one stops the run.")
+    if wrong:
+        sys.exit(1)
+
+
+@experiment("How strong may Cradle and your squadrons be? (Result 1)")
+def strength():
+    war_table([(f"Cradle {c}, squadron {s}", dict(cradle_str=c, squad_str=s), {})
+               for c, s in ((70, 45), (65, 50), (60, 45), (60, 50), (55, 45), (55, 50), (50, 50))])
+
+
+@experiment("Do kept promises decide the war? (Result 2)")
+def friends():
+    styles, rows = ("Steady", "Settler", "Rusher"), []
+    for bay in (9, 2, 1, 0):
+        for price in (20, 40):
+            rows += [((bay, price, k, s), STYLES[s], dict(START, neutral=price, bay_max=bay), dict(START_RULES, friends=k))
+                     for k in (0, 1, 2, 4) for s in styles]
+    res = play_all(rows, 130)
+    print("Wars won, %, by how many strong colonies got help when they called. Only games with 4 strong colonies or more.")
+    print(f"{'Drone bay raises':<18}{'Neutral colony':<16}" + "".join(f"{k:>3} friends" for k in (0, 1, 2, 4)) + f"{'games':>8}")
+    for bay in (9, 2, 1, 0):
+        for price in (20, 40):
+            v = [[x for s in styles for x in fought(res[bay, price, k, s]) if x["enough"]]
+                 for k in (0, 1, 2, 4)]
+            print(f"{'no limit' if bay == 9 else bay:<18}{price:<16}" + "".join(f"{won(x):>11.0f}" for x in v) + f"{len(v[0]):>8}")
+
+
+@experiment("Can a player with no friends still win? Checks the last target in design/economy.md")
+def target():
+    name, folder = "With no friends, wins the war", Path(__file__).resolve().parent.parent / "design"
+    cell = re.search(rf"^\| {name} \| ([^|]+) \|", (folder / "economy.md").read_text(encoding="utf-8"), re.M)
+    if not cell:
+        sys.exit(f"no target called '{name}' in design/economy.md")
+    low, high = (int(x) for x in re.findall(r"\d+", cell[1]))
+    res = play_all([(s, STYLES[s], START, dict(START_RULES, friends=0)) for s in ("Steady", "Settler", "Rusher")], 400)
+    games = [x for v in res.values() for x in fought(v) if x["enough"]]
+    good = low <= won(games) <= high
+    print(f"  {'ok  ' if good else 'MISS'} {name}: {won(games):.0f} ({cell[1]})")
+    print(f"  {len(games)} wars of Steady, Settler and Rusher. Each left 4 strong colonies or more, and answered no call.")
+    if not good:
+        sys.exit(1)
+
+
+@experiment("When does the next order come, and does being first pay? (Result 3)")
+def orders():
+    rows = [((nx, fi, std), dict(std=std, pat=99), dict(START, first=fi), dict(next=nx))
+            for nx in ("decided", "claimed") for fi in (0, 1) for std in (1, 2, 3)]
+    res = play_all(rows, 1000, "chapter 1")
+    print("The same player, who claims anything valid, waits for good, or waits for perfect, and never gives in.")
+    print(f"{'Next order':<12}{'First gets':<12}{'Waits for':<12}{'decided':>9}{'won':>7}{'containers':>12}")
+    for (nx, fi, std), _, _, _ in rows:
+        v = res[nx, fi, std]
+        print(f"{nx:<12}{fi:<12}{('valid', 'good', 'perfect')[std - 1]:<12}{avg(v, 'decided'):>9.1f}{avg(v, 'wins'):>7.2f}"
+              f"{avg(v, 'containers') + fi * avg(v, 'first_of'):>12.1f}")
+
+
+@experiment("Do satellites pay in Chapter 1? (Result 4)")
+def satellites():
+    kinds = [("none", 0, 99, 6), ("price 6, every stop counts", 1, 99, 6), ("price 6, last 4 stops count", 1, 4, 6),
+             ("price 4, last 4 stops count", 1, 4, 4), ("price 2, last 4 stops count", 1, 4, 2)]
+    rows = [((s, name), dict(STYLES[s], sats=sats), dict(START, sat_price=price, chain_last=last), {})
+            for s in ("Steady", "Settler", "Rusher", "Turtle") for name, sats, last, price in kinds]
+    res = play_all(rows, 1000, "chapter 1")
+    print(f"{'':<10}{'Satellites':<30}{'chain works %':>14}{'orders won':>12}{'containers':>12}{'calls answered':>16}")
+    for (s, name), _, _, _ in rows:
+        v = res[s, name]
+        print(f"{s:<10}{name:<30}{avg(v, 'chain_on'):>14.0f}{avg(v, 'wins'):>12.2f}{avg(v, 'containers'):>12.2f}{avg(v, 'friends'):>16.2f}")
+
+
+@experiment("Does late news help in the war? (Result 5)")
+def news():
+    war_table([(f"Cradle reacts after {q} turns", dict(react_on=q, react_off=q), {}) for q in (0, 2, 4, 8)])
+    rows = [((d, s), dict(STYLES[s], sats=0, dark=d), START, dict(START_RULES, delay=1)) for d in (0, 1) for s in PLANNERS]
+    res = play_all(rows, 130)
+    for d in (0, 1):
+        print(f"{'Your satellites ' + ('off' if d else 'on'):<36}" + "".join(f"{won(res[d, s]):>9.0f}" for s in PLANNERS)
+              + f"{mean(won(res[d, s]) for s in PLANNERS):>9.0f}")
+
+
+@experiment("May the ship repair during a fight? (Result 6)")
+def repairs():
+    war_table([("always", {}, {}), ("not in a fight", {}, dict(repair="calm")),
+               ("not in a fight, Cradle 50", dict(cradle_str=50), dict(repair="calm")),
+               ("in the building slot", {}, dict(repair="slot"))])
+
+
+@experiment("Which guesses matter most? (What was guessed)")
+def guesses():
+    war_table([
+        ("as guessed", {}, {}),
+        ("no enemy units waiting", dict(patrols_far=0, patrols_mid=0, patrols_near=0), {}),
+        ("3 enemy units in each zone", dict(patrols_far=3, patrols_mid=3, patrols_near=3), {}),
+        ("units move 2 hexes", dict(speed=2), {}), ("units move 4 hexes", dict(speed=4), {}),
+        ("Cradle has 150 health", dict(cradle_health=150), {}), ("Cradle heals 10 a turn", dict(cradle_heals=10), {}),
+        ("a lost squadron costs no trust", dict(squad_trust=0), {}), ("a lost squadron costs 2 trust", dict(squad_trust=2), {}),
+        ("Cradle sends 1 fleet", dict(sent=1), {}), ("Cradle sends 4 fleets", dict(sent=4), {}),
+        ("squadrons rest 5 health a turn", dict(squad_rest=5), {}), ("stops are 3 hexes apart", dict(gap=3), {}),
+        ("rivals have crews less often", dict(rival_crews=.6), {})])
+
+
+def random_habits(r):
+    return dict(prep=r.choice([0, 3, 6, 10]), cannons=r.choice([0, 2, 3, 4, 6]), mass=r.choice([2, 3, 4]), care=r.choice([.3, .45, .6, .75]),
+                dodge=r.choice([0, 1]), buy=r.choice([0, 1]), pay=r.choice([0, 1]), dark=r.choice([0, 1]), help=r.choice([0, 1]),
+                shy=r.choice([0, 1]), skip=r.choice([0, 1]), farms=r.choice([0, 1]), std=r.choice([1, 2, 3]), pat=r.choice([4, 8, 12]),
+                keep=r.choice([5, 6, 8, 10, 12]), flaws=r.choice([0, 1, 2, 3]), labs=r.choice([1, 2, 3]), sats=r.choice([0, 1, 2]),
+                focus=r.choice(["mix", "grow", "build", "research"]), bluff=r.choice([0, 1]), chase=r.choice([0, 1]),
+                research=r.choice([(0, 1, 2), (1, 0, 2), (0, 2, 1), (2, 0, 1), (1, 2, 0), (2, 1, 0)]))
+
+
+@experiment("How well can a simulated player do? Searches for good habits. Run it before you blame a number")
+def search():
+    r, first = random.Random(1), OPTIONS["first"]
+
+    def best(habits, games, keep):
+        res = play_all([(i, h, START, START_RULES) for i, h in enumerate(habits)], games)
+        order = sorted(res, key=lambda i: (-won(res[i]), -share(fought(res[i]), lambda x: x["assault"])))
+        return [(habits[i], won(res[i])) for i in order[:keep]]
+
+    pool = best([random_habits(r) for _ in range(160)], 30, 12)
+    for step in range(1, 4):  # keep the best, change three habits at a time, and use new dice in each round
+        OPTIONS["first"] = first + 1000 * step
+        pool = best([h for h, _ in pool] + [{**h, **{k: random_habits(r)[k] for k in r.sample(sorted(BASE.keys() & random_habits(r)), 3)}}
+                                            for h, _ in pool for _ in range(4)], 50, 12)
+    OPTIONS["first"] = first + 9000
+    for habits, wins in best([h for h, _ in pool[:8]], 200, 4):
+        print(f"won {wins:.0f}%  " + " ".join(f"{k}={v}" for k, v in habits.items()))
+    OPTIONS["first"] = first
+
+
+def pace_one(job):
+    style, first, games = job
+    n, out = numbers(), {k: [[], [], []] for k in KINDS}
+    for seed in range(first, first + games):
+        g = Game(seed, STYLES[style], n)
+        reached, build = {}, g.build
+        g.claim = lambda o, grade: None  # it never claims, so every order stays open and can be measured
+
+        def watch(g=g, reached=reached, build=build):
+            for o in g.orders:
+                if o.heard is not None and o.kind not in ("colony", "heavy"):
+                    for k in range(1, g.my_grade(o) + 1):
+                        reached.setdefault((o.kind, k), g.t - o.heard)
+            return build()
+
+        g.build = watch
+        g.chapter1()
+        for o in g.orders:
+            if o.heard is not None and o.heard < 40:
+                for k in (1, 2, 3):
+                    out[o.kind][k - 1].append(reached.get((o.kind, k), 99))
+    return style, {k: [tuple(round(q) for q in quantiles(v, n=4)) if len(v) > 1 else None for v in out[k]] for k in out}
+
+
+@experiment("How fast is a player ship at the orders about the ship? PACE in campaign.py was chosen by hand from this")
+def pace():
+    print("Turns until a quarter, half and three quarters of the ships had a valid / good / perfect claim. 99 = never.")
+    jobs = [(s, OPTIONS["first"], max(20, round(300 * OPTIONS["size"]))) for s in PLANNERS]
+    with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) * 2 // 3))) as pool:
+        for style, out in pool.map(pace_one, jobs):
+            print(style)
+            for kind in ("build", "grow", "satellite", "survey"):
+                print(f"    {kind:<10}", *out[kind])
+
+
+def main():
+    args, names = sys.argv[1:], []
+    while args:
+        a = args.pop(0)
+        if a == "--size":
+            OPTIONS["size"] = float(args.pop(0))
+        elif a == "--from":
+            OPTIONS["first"] = int(args.pop(0))
+        elif a == "--before":
+            START.update(BEFORE)
+        elif a == "--try":
+            read_tries(args, OPTIONS["changes"], OPTIONS["rules"])
+        elif a in EXPERIMENTS:
+            names.append(a)
+        else:
+            sys.exit(f"no experiment called '{a}'. There are: {', '.join(EXPERIMENTS)}")
+    if not names:
+        print(__doc__)
+        for name, (question, _) in EXPERIMENTS.items():
+            print(f"{name:<12}{question}")
+    for name in names:
+        question, run = EXPERIMENTS[name]
+        t = time.time()
+        print(f"\n{name}: {question}\n")
+        run()
+        print(f"\n{time.time() - t:.0f} seconds")
+
+
+if __name__ == "__main__":
+    main()

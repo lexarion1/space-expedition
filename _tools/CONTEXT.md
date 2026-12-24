@@ -1,0 +1,86 @@
+# Tools - indexes, checks and simulations
+
+One job: small programs that check the workspace and try the rules before anyone builds them. None of this is the game's code.
+
+Run everything from the workspace root. The Python scripts need only Python 3.9 or newer. `paper_test.c` needs a C compiler.
+
+## Which one do I need?
+
+| Question | Tool | Takes | What it showed |
+|---|---|---|---|
+| Do all links and indexes work? | `links.py`, `index.py` | 1 second | |
+| I changed a price, an output, a building time or a flight length. Does Chapter 1 still hold together? | `economy.py` | 10 seconds | [economy simulation](../research/economy-simulation.md) |
+| Can a whole campaign be won? What does a rule do to orders, rivals or the war? | `campaign.py` | 10 seconds | [campaign simulation](../research/campaign-simulation.md) |
+| Does a player with no friends still have a way back in the war? | `campaign_tables.py target` | 10 seconds | The last target in [economy](../design/economy.md) |
+| The same as a comparison: many rows, one table | `campaign_tables.py` | 5 to 60 seconds for each table | [campaign simulation](../research/campaign-simulation.md) |
+| How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
+| Is "claim now or wait" a real choice, for one order? | `claims.py` | 15 seconds | [mechanics check, part 2](../research/mechanics-check.md) |
+| What would a change of the paper rules do? | `paper_test.c` | 2 seconds for 200 games | [simulated playtest, round 3](../builds/01_paper-test/simulated-playtest.md) |
+
+Every file starts with how to run it. `campaign.py --names` lists every number and rule you can change.
+
+## Try a number without editing the design
+
+```bash
+python3 -I _tools/campaign.py --try cradle_str=60 squad_str=45
+```
+
+```bash
+python3 -I _tools/campaign_tables.py friends --try next=decided
+```
+
+```bash
+python3 -I _tools/economy.py --try "Farm=4"
+```
+
+```bash
+cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no raise" raise=0
+```
+
+**Old reports stay repeatable.** `campaign_tables.py` starts from the design as it is now. With `--before` it starts from the design that the [campaign simulation](../research/campaign-simulation.md) was written about. After a big change, do the same: keep the old numbers in `BEFORE`, and say so in the report.
+
+## Where the numbers come from
+
+| Tool | Reads the design? | Written inside the script |
+|---|---|---|
+| `economy.py` | Yes, every price and time | Habits of the players, a few guesses named in its report |
+| `campaign.py` | Yes: `TABLES` finds table rows, `TEXT` finds sentences | `ASSUMED`: what the design does not say. `PACE`: how fast rivals are. `STYLES`: habits of the players |
+| `building_limits.py` | Prices and outputs | Slots and building times, in `RULES` |
+| `claims.py` | No | Delay, countdown, worlds and rivals, at the top |
+| `paper_test.c` | No | Every rule and card of the [paper test](../builds/01_paper-test/rules.md) |
+
+**If you rename a row or a sentence in the design,** `economy.py` or `campaign.py` stops and names what it cannot find. Fix the label in the script. Never copy the number into it.
+
+## Add a rule to the campaign
+
+1. Add it to `RULES` in `campaign.py`. The default is the rule as the design has it now.
+2. Use `self.rules["name"]` where the rule acts. `Game` is Chapter 1, `Campaign` is the war. Each method is named after what it does.
+3. If the design gives a number for it, read that number through `TABLES` or `TEXT`. If not, add it to `ASSUMED`.
+4. **Teach the players to use it.** A rule that no simulated player uses will look useless.
+5. Run `campaign_tables.py check`, then compare: `campaign.py` against `campaign.py --try name=value`.
+6. To keep the comparison, add an `@experiment` to `campaign_tables.py`. The comment at its top says how.
+
+If a guess in `ASSUMED` gets a number in the design, move it to `TABLES` or `TEXT`.
+
+## How to read a result
+
+- **Run it twice, with other dice** (`--from`, `--dice` or `seed=`). A difference that does not come back was luck.
+- **Blame the player before the rule.** If nobody wins, run `campaign_tables.py search`, which looks for better habits, and read one game with `campaign.py --log Steady 7`.
+- **Change the guesses too.** A conclusion that turns around with one guess is not a conclusion.
+- **It never says whether something is fun.**
+
+## Inputs
+- Working (this run): a question from `../decisions/open.md`, or a rule somebody wants to change
+- Reference (every run): `../design/`
+
+## Process
+1. Pick the tool in the first table.
+2. Run it as the design is, then with the change, then both with other dice.
+3. Write what you learned in `../research/`, following its [CONTEXT](../research/CONTEXT.md). Say what was guessed.
+4. Do not change the design from a result alone. A person decides, in `../decisions/open.md`.
+
+## Outputs
+- A table on the screen. No tool here changes a design file, and only `index.py` writes files: the indexes.
+
+## Check
+Another person can run the command in the report and get the same table.

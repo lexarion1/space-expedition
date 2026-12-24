@@ -22,15 +22,16 @@ SOURCES = ("design/city-ship.md", "design/economy.md", "design/focus-cards.md", 
 
 # How each style plays. labs: labs wanted. flaws: most unfixed flaws accepted for a colony. keep: crews
 # that stay aboard. leak: units lost per turn before it builds farms and reactors first. spare: extra
-# turns of food and energy it loads. win: chance to win an order (three companies, so 33% is average).
+# turns of food and energy it loads. win: chance to win an order (three companies, so 33% is average). first: chance to
+# be the first to claim it, taken from campaign.py (the Miner's is a guess).
 STYLES = {
-    "Steady":   dict(labs=1, flaws=2, keep=8, sats=1, shield=1, leak=3, spare=2, win=.37, focus="mix"),
-    "Settler":  dict(labs=1, flaws=3, keep=6, sats=0, shield=0, leak=5, spare=1, win=.40, focus="grow"),
-    "Builder":  dict(labs=1, flaws=0, keep=12, sats=1, shield=1, leak=3, spare=2, win=.33, focus="build"),
-    "Scholar":  dict(labs=3, flaws=1, keep=9, sats=1, shield=0, leak=4, spare=2, win=.33, focus="research"),
-    "Turtle":   dict(labs=1, flaws=0, keep=14, sats=0, shield=1, leak=0, spare=5, win=.20, focus="mix"),
-    "Miner":    dict(labs=1, flaws=0, keep=9, sats=0, shield=1, leak=3, spare=2, win=.30, focus="build"),
-    "Newcomer": dict(labs=1, flaws=3, keep=5, sats=1, shield=1, leak=8, spare=0, win=.27, focus="any"),
+    "Steady":   dict(labs=1, flaws=2, keep=8, sats=1, shield=1, leak=3, spare=2, win=.37, first=.58, focus="mix"),
+    "Settler":  dict(labs=1, flaws=3, keep=6, sats=0, shield=0, leak=5, spare=1, win=.40, first=.65, focus="grow"),
+    "Builder":  dict(labs=1, flaws=0, keep=12, sats=1, shield=1, leak=3, spare=2, win=.33, first=.46, focus="build"),
+    "Scholar":  dict(labs=3, flaws=1, keep=9, sats=1, shield=0, leak=4, spare=2, win=.33, first=.55, focus="research"),
+    "Turtle":   dict(labs=1, flaws=0, keep=14, sats=0, shield=1, leak=0, spare=5, win=.20, first=.21, focus="mix"),
+    "Miner":    dict(labs=1, flaws=0, keep=9, sats=0, shield=1, leak=3, spare=2, win=.30, first=.45, focus="build"),
+    "Newcomer": dict(labs=1, flaws=3, keep=5, sats=1, shield=1, leak=8, spare=0, win=.27, first=.48, focus="any"),
     "Anyone":   None,  # a new random mix of the habits above in every game
 }
 PLANNED = [s for s in STYLES if s != "Newcomer"]
@@ -67,10 +68,10 @@ class Numbers:
 
 
 def play(style, seed, n):
-    r = random.Random(f"{style}{seed}")
+    r, luck = random.Random(f"{style}{seed}"), random.Random(f"first{style}{seed}")
     s = STYLES[style] or dict(
         labs=r.randint(1, 3), flaws=r.randint(0, 3), keep=r.randint(6, 13), sats=r.randint(0, 1),
-        shield=r.randint(0, 1), leak=r.randint(1, 6), spare=r.randint(1, 4), win=r.uniform(.2, .45),
+        shield=r.randint(0, 1), leak=r.randint(1, 6), spare=r.randint(1, 4), win=r.uniform(.2, .45), first=r.uniform(.2, .65),
         focus=r.choice(["mix", "grow", "build", "research"]))
     new = style == "Newcomer"
     hull, crews = n("Hull at launch"), n("Crews at launch")
@@ -82,6 +83,7 @@ def play(style, seed, n):
     know = tech = grow = broken = short = strong = joined = failed = sats = calls_made = 0
     cradle = mood = 5
     waiting, hungry_lately, hazard = [], False, -1
+    jobs, slot_free = [], 0  # jobs: (turn it is done, what, adds a hull hex). slot_free: the building slot
     log = dict.fromkeys("lost hungry dark forced stops idle stuck all harvest boxes left_behind spent sats mined calls "
                         "answered at12 at14".split(), 0)
     flow, turns = [0, 0, 0], [0, 0, 0]
@@ -98,10 +100,19 @@ def play(style, seed, n):
     def fixes():
         return min(4, tech // 2)
 
-    def staff():
+    def planned_ship():
+        """The modules and the hull once every job that is paid for is done."""
+        ship, size = dict(built), hull
+        for _, what, adds_hex in jobs:
+            size += adds_hex
+            if what in ship:
+                ship[what] += 1
+        return ship, size
+
+    def staff(built=built, size=None):
         """Farms and reactors first while they are needed, then labs, then the workshop."""
         always = built["homes"] + built["antenna"] + built["telescope"] + built["shield"]
-        engines = -(-hull // n("Engines", 1))
+        engines = -(-(size or hull) // n("Engines", 1))
         per_farm = n("Farm") + (n("Better farms") if tech >= FARM_TECH else 0)
         f = a = lab = w = 0
         for _ in range(crews):
@@ -137,6 +148,14 @@ def play(style, seed, n):
     before = staff()  # at launch everyone is already in place
     for t in range(1, end):
         zone = [z for x, z in path if x <= t][-1]
+        for done in [j for j in jobs if j[0] <= t]:
+            jobs.remove(done)
+            _, what, adds_hex = done
+            hull += adds_hex
+            broken -= what == "repair"
+            sats += what == "satellite"
+            if what in built:
+                built[what] += 1
         if t in stops:
             log["stops"] += 1
             gap = min(x for x in times if x > t) - t
@@ -178,7 +197,8 @@ def play(style, seed, n):
             ahead = 0 if new else {7: 3, 8: 6}.get(log["stops"], 0)  # planners see the void coming
             must = {k: max(0, -job[k]) * gap for k in ("food", "energy")}
             nice = {k: max(0, -job[k]) * (gap + s["spare"] + ahead) + (0 if new else gap // 2) for k in must}
-            goal = 0 if new or not job["idle"] else module + (hull if sum(built.values()) >= hull else 0)
+            ship, size = planned_ship()
+            goal = 0 if new or not staff(ship, size)["idle"] else module + (size if sum(ship.values()) >= size else 0)
             for k in must:
                 extra = have[k] - nice[k] - load
                 if extra > 0:
@@ -197,7 +217,8 @@ def play(style, seed, n):
                     pick = "materials"
                 log["harvest"] += store(pick, load)
 
-            # Buy until nothing is wanted or the next thing is too expensive.
+            # Buy until nothing is wanted or the next thing is too expensive. Everything is paid here, then
+            # the ship makes one building at a time. Satellites and repairs do not wait for that slot.
             worried = hungry_lately if new else any(have[k] < nice[k] - 2 for k in must)
             if not hungry_lately and mood < 5:
                 mood += 1
@@ -205,26 +226,27 @@ def play(style, seed, n):
             bought = wanted = 0
             missed = sat_here = False
             while wanted < 15:
-                job = staff()
+                ship, size = planned_ship()
+                job = staff(ship, size)
                 leak = min(job["food"], 0) + min(job["energy"], 0)
                 life = "farm" if job["food"] <= job["energy"] else "reactor"
-                if broken:
+                if broken > sum(j[1] == "repair" for j in jobs):
                     want, price = "repair", repair
                 elif job["idle"] and leak < (0 if worried else -s["leak"]):
                     want, price = life, module
                 elif s["sats"] and not sat_here and log["stops"] % 2 == 0:
                     want, price = "satellite", sat_price
-                elif crews >= built["homes"] * n("Homes") and (job["idle"] < 2 or new or s["focus"] == "grow"):
+                elif crews >= ship["homes"] * n("Homes") and (job["idle"] < 2 or new or s["focus"] == "grow"):
                     want, price = "homes", module
-                elif job["idle"] and built["lab"] < s["labs"]:
+                elif job["idle"] and ship["lab"] < s["labs"]:
                     want, price = "lab", module
-                elif s["shield"] and not built["shield"]:
+                elif s["shield"] and not ship["shield"]:
                     want, price = "shield", module
                 elif job["idle"] and leak < 0:
                     want, price = life, module
-                elif style in ("Builder", "Miner") and hull < 24:
-                    want, price = "hull", hull
-                elif not new and not built["shield"]:
+                elif style in ("Builder", "Miner") and size < 24:
+                    want, price = "hull", size
+                elif not new and not ship["shield"]:
                     want, price = "shield", module
                 elif not new and not sat_here:
                     want, price = "satellite", sat_price
@@ -232,20 +254,23 @@ def play(style, seed, n):
                     break
                 wanted += 1
                 off = (n("Workshop") if job["shop"] and before["shop"] else 0) + (n("Build") if focus == "build" else 0)
-                grows = want in built and sum(built.values()) >= hull
-                cost = max(2, price - (0 if want == "satellite" else off)) + (max(2, hull - off) if grows else 0)
+                grows = want in ship and sum(ship.values()) >= size
+                cost = max(2, price - (0 if want == "satellite" else off)) + (max(2, size - off) if grows else 0)
                 if have["materials"] < cost:
                     missed = True
                     break
                 have["materials"] -= cost
                 log["spent"] += cost
                 bought += 1
-                hull += grows or want == "hull"
-                broken -= want == "repair"
                 if want == "satellite":
-                    sats, sat_here = sats + 1, True
-                elif want in built:
-                    built[want] += 1
+                    sat_here = True
+                    jobs.append((t + n("Build a satellite"), want, 0))
+                elif want == "repair":
+                    jobs.append((t + n("Repair broken hexes"), want, 0))
+                else:
+                    slot_free = max(t, slot_free) + (n("Build or change a module") if want in ship else 0)
+                    slot_free += n("Add a hull hex") if grows or want == "hull" else 0
+                    jobs.append((slot_free, want, int(grows or want == "hull")))
             log["stuck"] += missed and not bought
             log["idle"] += not wanted
             log["all"] += not missed
@@ -269,6 +294,8 @@ def play(style, seed, n):
             cradle = min(12, cradle + 1)
             for _ in range(r.choice([1, 2, 2, 3])):
                 log["boxes"] += store(min(have, key=have.get), box)
+        if t in order_turns and luck.random() < s["first"]:  # one container for being first, even if it loses
+            log["boxes"] += store(min(have, key=have.get), box)
 
         # One year passes.
         planned = staff()
@@ -327,8 +354,9 @@ def play(style, seed, n):
             stock, units = stock - n("Neutral colony"), units + 1
     if units < 3 and stock >= n("Change a module"):
         stock -= n("Change a module")
-        while units < 3 and free and stock >= n("Squadron from a drone bay"):
-            free, stock, units = free - 1, stock - n("Squadron from a drone bay"), units + 1
+        for _ in range(n("Squadrons from the drone bay")):
+            if units < 3 and free and stock >= n("Squadron from a drone bay"):
+                free, stock, units = free - 1, stock - n("Squadron from a drone bay"), units + 1
     log.update(crews=crews, hull=hull, strong=strong, answered=joined, tech=tech, sats=sats, materials=have["materials"],
                cradle=cradle, mood=mood, friends3=joined >= 3, any3=units >= 3,
                **{f"flow{z}": flow[z] / turns[z] if turns[z] else None for z in range(3)})
@@ -423,7 +451,6 @@ def main():
         "Play styles that are best at something": len(best),
         "Food and energy per turn in the Far zone": avg("Anyone", "flow2"),
         "With 2 friends, can field 3 squadrons": army(lambda f: f == 2),
-        "With no friends, can field 3 squadrons": army(lambda f: f == 0),
     }
     print("\nTargets from design/economy.md")
     missed = 0
@@ -436,7 +463,7 @@ def main():
             value >= limits[0] if cell.startswith("At least") else limits[0] <= value <= limits[1])
         missed += not ok
         print(f"  {'ok  ' if ok else 'MISS'} {name}: {value:.0f} ({cell})")
-    print(f"{missed} of {len(checks)} targets missed")
+    print(f"{missed} of {len(checks)} targets missed. The one about winning the war: campaign_tables.py target")
     sys.exit(1 if missed else 0)
 
 

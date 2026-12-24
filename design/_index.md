@@ -12,6 +12,7 @@
 - [Last order and endings](last-order-and-endings.md) - The turning point between the chapters, every ending, and the backup ending (proposal)
 - [Laws and secret orders](laws-and-secret-orders.md) - Once per zone, Cradle proposes a law and your own company sends a private order (proposal)
 - [Look and mood](look-and-mood.md) - The fake 3D ship, the flat maps around it, and the feeling of each chapter (proposal)
+- [Mechanics](mechanics.md) - The eight things a player does, the question each one asks, and what happens in one turn (proposal)
 - [Messages and satellites](messages-and-satellites.md) - The fixed message delay, and how a satellite chain shortens it (proposal)
 - [Orders from Cradle](orders.md) - How the race for an order works, the first ten orders, and what winning gives you (proposal)
 - [Overview](overview.md) - The two chapters side by side, the core loops, and the rhythm of a campaign (proposal)

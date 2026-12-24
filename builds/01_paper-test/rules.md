@@ -17,7 +17,7 @@ You lead a city-ship. Earth sends orders, a rival company wants the same ones, a
 2. **Rival.** From turn 2, roll once for each undecided order the rival has not claimed yet. **On a 6, you hear that the rival claimed it, but not how well.** Write LAST and RESULT on the track.
 3. **Result.** If RESULT is written in this box, decide that order.
 4. **Stop.** If STOP is written here, turn over 2 planets and choose 1. Take its supplies. You may leave crews or spend supplies there for an order. Discard both planets.
-5. **Claim.** If you meet an order, you may claim it now as weak, good or perfect. Write RESULT on the track, then **turn over the next order at once**. One claim per order, and the same crews never count for two orders.
+5. **Claim.** If you meet an order, you may claim it now as weak, good or perfect. **Raise it:** you may pay 4 supplies to make your claim one grade better. Write RESULT on the track, then **turn over the next order at once**. One claim per order, and the same crews never count for two orders.
 6. **Upkeep.** Pay 2 supplies, or 3 if you have 4 crews or fewer. If you cannot pay it all, go to 0 supplies and your crew's trust drops by 1.
 7. **Fly.** After a stop, roll. 1–3: the next stop is in 2 turns. 4–6: in 3 turns. Write STOP there.
 

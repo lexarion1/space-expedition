@@ -12,18 +12,22 @@ One meaning per word. Numbers live in the linked design file, not here.
 | Cradle-born, ship-born | People born before and after launch | [city-ship](../design/city-ship.md) |
 | Stop | A place where the ship harvests, probes and settles | [star map](../design/star-map.md) |
 | Jump | The flight from one stop to the next | [star map](../design/star-map.md) |
+| Fly on | One key that ends turns until something needs you | [mechanics](../design/mechanics.md) |
 | Load | A fixed amount of food, energy or materials, taken at a stop | [economy](../design/economy.md) |
 | Hold | The space on the ship that food, energy and materials share | [city-ship](../design/city-ship.md) |
+| Building slot, unit slot | The ship makes one building and one unit at a time. A unit here is something that leaves the ship: a satellite or a squadron | [economy](../design/economy.md) |
 | Call | A colony asking you for help. An answered call is a promise kept | [economy](../design/economy.md) |
 | Zone | Near, Middle or Far | [star map](../design/star-map.md) |
 | The void | The empty stretch between Middle and Far | [star map](../design/star-map.md) |
 | Order | A task Cradle gives to all three companies | [orders](../design/orders.md) |
 | Claim | A message that says you completed an order | [orders](../design/orders.md) |
+| Valid, good, perfect | The three grades of a claim | [orders](../design/orders.md) |
 | Countdown | The time others have to beat the first claim | [orders](../design/orders.md) |
 | Sealed container | A reward already on your ship, opened by an unlock code | [orders](../design/orders.md) |
 | The last order | The one your people cannot accept | [last order and endings](../design/last-order-and-endings.md) |
 | Satellite | Yours. Makes messages faster | [messages](../design/messages-and-satellites.md) |
 | Relay station | Cradle's. Carries its news near home. The paper test's "relay" is something else: its stand-in for a satellite | [taking Cradle](../design/war-taking-cradle.md) |
+| Standard, patience | The grade a rival waits for, and how many turns until it accepts one grade less | [companies](../design/companies-and-rivals.md) |
 | Broadcast | A report you send to rivals, true or false | [companies](../design/companies-and-rivals.md) |
 | Focus | The card you pick for one jump | [focus cards](../design/focus-cards.md) |
 | Flaw | A bad planet trait that your tech has not fixed | [planets](../design/planets-and-colonies.md) |

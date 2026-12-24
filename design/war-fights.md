@@ -21,12 +21,12 @@ Fights are resolved on the map as in Civilization. This is [settled](../decision
 
 ## Arming the ship
 
-Hull space is limited, so every weapon replaces something your people need. Changing a module takes 2 turns and materials. Prices are in [economy](economy.md).
+Hull space is limited, so every weapon replaces something your people need. Changing a module takes materials and time. Prices are in [economy](economy.md), and so is the limit of [one building and one unit at a time](economy.md#building-takes-time).
 
 | War module | Made from | Gives you | You lose |
 |---|---|---|---|
 | Cannon | Any module | +5 strength | Energy every turn, and what stood there |
-| Drone bay | Workshop | Raise a squadron without a colony | Cheap building and repairs |
+| Drone bay | Workshop | Raise [a few squadrons](economy.md#chapter-2-and-the-finale) without a colony | Cheap building and repairs |
 | Jammer | Antenna | Stops enemy messages within 2 hexes | You cannot send messages either |
 | Barracks | Homes | Crews that can land and claim | Your crew's trust |
 | Shield | Shield | Softer damage, already useful in Chapter 1 | Nothing new |
@@ -38,6 +38,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 - **To attack,** move next to an enemy. The game shows the expected damage for both sides, then resolves the attack at once. There is no separate battle screen.
 - **Units have 100 health,** so most fights take 2 to 4 turns. You can retreat, bring help or repair.
 - **The ship's health is its hull.** Every 10 health lost breaks a real module on the side facing the enemy.
+- **Repairs are fast:** pay for the broken modules, and they [work again next turn](economy.md#building-takes-time). Whether that is allowed during a fight is [open](../decisions/open.md).
 
 | Your strength compared to the enemy | You deal | You take | Attacks needed |
 |---|---|---|---|
@@ -51,7 +52,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 | Unit | Strength to start testing with |
 |---|---|
 | Your city-ship | 40, plus 5 for each cannon |
-| Your squadron | 45 |
+| Your squadron | 50 |
 | Cradle's units | 45 in the Far zone, 48 in the Middle, 51 in the Near |
 
 ## Position matters
@@ -64,6 +65,8 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 ## Known problems
 
 From the [war simulation](../research/balance-simulations.md): the jump from 2 to 3 squadrons decides the war. A player with too few colonies needs a way to recover, such as winning over a neutral one.
+
+From the [campaign simulation](../research/campaign-simulation.md): with a squadron at 45 and [Cradle](war-taking-cradle.md) at 70, nobody could take Cradle, and supplies could replace every friend. The numbers here and in [economy](economy.md) now answer both, but two things they depend on are still [open](../decisions/open.md): how many enemy units wait on the map, and how far a unit moves.
 
 ## Touches
 

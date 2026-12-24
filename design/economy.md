@@ -44,7 +44,7 @@ One price to remember: **12 materials is one module, and one container is worth 
 | What | Price or size | Note |
 |---|---|---|
 | Any module | 12 materials | One price for all, so the choice is which, not what is cheap |
-| Satellite | 6 materials | Half a module |
+| Satellite | 4 materials | A third of a module, like a repair |
 | Repair one broken hex | 4 materials | A third of a module |
 | Loads at a stop | 3 | On a perfect world |
 | Loads for each flaw | 1 more | Fixed or not |
@@ -62,24 +62,41 @@ One price to remember: **12 materials is one module, and one container is worth 
 | Energy at launch | 15 | |
 | Materials at launch | 12 | One module, so turn 1 starts with a choice |
 
+## Building takes time
+
+**The ship makes one building and one unit at a time.** A unit is something that leaves the ship: a satellite, later a squadron. **Repairs are fast:** they need no slot, and every broken hex you pay for works again next turn. This is [settled](../decisions/settled.md). The turns below are a proposal.
+
+| Job | Turns | Slot |
+|---|---|---|
+| Build or change a module | 2 | Building |
+| Add a hull hex | 1 | Building |
+| Build a satellite | 1 | Unit |
+| Raise a squadron | 2 | Unit. Only for a drone bay: a colony raises its own |
+| Repair broken hexes | 1 | None. All at once, if you can pay |
+
+- **Start a job on any turn, and pay when it starts.** A module started on turn 10 works from turn 12.
+- **A module on a full hull needs the hull hex first,** so it keeps the building slot for both jobs.
+- **Stage 2 has no units,** so there it is simply one building at a time.
+
 ## Chapter 2 and the finale
 
 The same resources, with new uses. **These prices are a first guess. Only the two targets about 3 squadrons, below, touch them.**
 
 | What | Price or size | Note |
 |---|---|---|
-| Change a module | 12 materials | The same as a new one, and 2 turns: see [war: fights](war-fights.md) |
+| Change a module | 12 materials | The same as a new one |
 | Cannon in use | 2 energy each turn | |
 | Squadron from a colony | Free | The colony gives its own crew |
 | Squadron from a drone bay | 12 materials | And 1 of your crews. It must stay the expensive way: colonies decide the war |
-| Neutral colony | 20 units | To win over one whose call you ignored. This is the way back for a player with few friends |
+| Squadrons from the drone bay | 2 at most | In the whole war, lost ones included. So supplies cannot replace every friend |
+| Neutral colony | 40 units | To win over one whose call you ignored. This is the way back for a player with few friends |
 | Colony that joined you | Gives 20 units | Once, when you return |
 
 **In the finale** the last stores have one more use: a better offer to a colony that wants to leave. See [first contact](first-contact.md).
 
 ## What healthy looks like
 
-`python3 -I _tools/economy.py` plays Chapter 1 with the numbers above and checks these targets.
+`python3 -I _tools/economy.py` plays Chapter 1 with the numbers above and checks these targets, except the last. That one needs the war: `python3 -I _tools/campaign_tables.py target`.
 
 | Check | Target | Why |
 |---|---|---|
@@ -93,7 +110,7 @@ The same resources, with new uses. **These prices are a first guess. Only the tw
 | Play styles that are best at something | At least 3 | No obvious best way to play |
 | Food and energy per turn in the Far zone | At most 0 | The ship must never feed itself for free |
 | With 2 friends, can field 3 squadrons | At least 80% | The war needs 3: see [the war simulation](../research/balance-simulations.md) |
-| With no friends, can field 3 squadrons | 15% to 50% | A way back, but a hard one |
+| With no friends, wins the war | 15% to 50% | A way back, but a hard one |
 
 **From the first build on, write a log line every turn:** turn, food, energy, materials, crews, hull, what was bought, what was wanted but too expensive. Then compare real players with the table.
 

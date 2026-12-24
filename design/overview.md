@@ -26,12 +26,14 @@ You command one company's city-ship. In Chapter 1 you fly away from Cradle, the 
 
 **Finale, about 10 to 15 turns:** after you take Cradle, the hidden first expedition makes contact. It is mostly choices and uses only rules the player already knows. See [first contact](first-contact.md).
 
+What the player does, verb by verb, and what happens in one turn: [mechanics](mechanics.md).
+
 ## Core loop, Chapter 1
 
 1. **Pick a focus** for the next jump. See [focus cards](focus-cards.md).
 2. **Run the city.** Assign crews, build on the hull, research, send messages.
 3. **End the turn: one year passes.** Old orders and old news arrive, people are born, something may go wrong.
-4. **Arrive.** Harvest, probe the planet, decide how many people to leave here, and place a satellite if you can afford it.
+4. **Arrive.** Harvest, probe the planet, decide how many people to leave here, and place a satellite if you have one ready.
 5. **Claim an order now, or wait for something better.** Then fly on.
 
 ## Core loop, Chapter 2
@@ -58,4 +60,4 @@ You command one company's city-ship. In Chapter 1 you fly away from Cradle, the 
 
 ## Not tested yet
 
-The length of 110 turns, and whether any of this is fun.
+Whether any of this is fun. The [campaign simulation](../research/campaign-simulation.md) took 99 to 111 turns, without the finale.

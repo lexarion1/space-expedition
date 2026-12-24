@@ -33,6 +33,8 @@ A much simpler simulation, 8,000 wars per setup, with 4 cannons on the ship. The
 
 **Left out:** a real map, terrain, the hunting rival and the final attack on Cradle.
 
-## Not tested anywhere
+## Not tested here
+
+The [campaign simulation](campaign-simulation.md) came later. It covers satellites in Chapter 1, trust, the unknown signal, the length and the attack on Cradle.
 
 Company abilities, focus cards, satellites in Chapter 1, laws, secret orders, trust, the unknown signal, the finale, the length of 110 turns, and whether any of this is fun.

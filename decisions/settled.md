@@ -4,6 +4,9 @@ Newest first. A settled choice changes only when a person says so. Then the old 
 
 | Date | Question | Choice | Why |
 |---|---|---|---|
+| 2026-12-24 | How do we check that a player with no friends still has a way back in the war? | They win 15% to 50% of their wars in the simulation | It replaces "can field 3 squadrons", which looked only at the first stop of the war and came from a simulation without a map. The drone bay limit and the price of a neutral colony had pushed it to 2%, while such players still won about [a quarter of their wars](../research/campaign-simulation.md#after-the-change) |
+| 2026-12-24 | How many jobs can the ship do at a time? | One building and one unit. Repairs are fast: they need no slot, and all of them are done by the next turn | A limit makes "what comes first?" a question between stops. A second slot for units keeps a war from stopping while the ship builds. Fast repairs, as in Total War, keep damage from blocking the building slot. See [part 4 of the check](../research/mechanics-check.md#part-4-how-many-jobs-at-a-time) |
+| 2026-12-24 | May you raise a claim in the paper test? | Yes: pay 4 supplies as you claim, for one grade more | It was the only change that clearly made "claim or wait" harder in [round 3](../builds/01_paper-test/simulated-playtest.md#round-3-the-current-rules-and-the-open-choices) of the simulated playtest. The full game decides later: see [open](open.md) |
 | 2026-12-24 | How much extra does Halden pay when a colony calls? | 3 materials | With 6, a Settler kept only 38% of its promises in the [simulation](../research/economy-simulation.md). With 3 it keeps 47% |
 | 2026-12-24 | Which company is playable first? | Halden Works | Its rule is the simplest to understand |
 | 2026-12-24 | When may crews change jobs? | On any turn, but a crew makes nothing on its first turn in a new job | Instant moves make the workshop discount free. Moves only at stops would empty the quiet turns |

@@ -16,6 +16,7 @@ stage: 2
 - Maps, news and orders are flat and easy to read.
 - Before an attack, the player sees the expected damage for both sides.
 - One key switches the ship to a flat view.
+- Every action shows an answer now and one later, and one key flies on through quiet turns. See [mechanics](mechanics.md).
 
 ## Questions to answer
 

@@ -6,7 +6,11 @@ One job: hold what was found out, apart from what was decided because of it.
 |---|---|
 | [closest games](closest-games.md) | What do similar games do, and what do we do differently? |
 | [economy simulation](economy-simulation.md) | Do the prices in the design hold together, and which numbers are fragile? |
+| [campaign simulation](campaign-simulation.md) | Does the whole game hold together, from launch to the fall of Cradle? |
+| [mechanics check](mechanics-check.md) | Does each turn, and each claim, ask the player a real question? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
+
+The scripts behind these files are in [tools](../_tools/CONTEXT.md).
 
 ## Inputs
 - Working (this question): one open question from `../decisions/open.md`, or one "Known problem" from a design file

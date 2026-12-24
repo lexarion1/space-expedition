@@ -11,30 +11,36 @@ stage: 2
 
 Cradle works like the Senate in Rome: Total War. It gives the same order to all three companies.
 
-1. **An order arrives,** already 1 or 2 turns old. Two orders are open at the same time, so you choose which one to chase.
-2. **The first valid claim** to reach Cradle starts a 10-turn countdown.
-3. **Others can still beat it.** The best claim wins. If two are equal, the earlier one wins.
-4. **Better claims earn more:** 1, 2 or 3 sealed containers.
-5. **Everyone flies on.** If nobody claims within 30 turns, the order expires and all three lose Cradle's trust.
+1. **An order arrives,** already 1 or 2 turns old. Two orders always wait for their first claim, so you choose which one to chase.
+2. **You get one claim per order.** What counts is what is true when you send it. Afterwards your people are free again, but one colony never counts for two orders.
+3. **The first valid claim** to reach Cradle starts a 10-turn countdown. Cradle also sends the next order at once.
+4. **Others can still beat it.** The best claim wins. If two are equal, the earlier one wins.
+5. **Better claims earn more:** 1 sealed container for a valid claim, 2 for a good one, 3 for a perfect one. **The first company to claim gets 1 container more,** even if it loses. The code comes with the result.
+6. **Everyone flies on.** If nobody claims within 30 turns, the order expires and all three lose Cradle's trust.
 
 You may refuse an order. Cradle will not like it, but your crew might.
 
 A campaign uses 6 orders, 2 per zone, so aim for about 15 in the end.
 
+**On trial:** the next order at the first claim, and the reward for being first. Both come from the [campaign simulation](../research/campaign-simulation.md#result-3-claiming-should-open-the-next-order-and-being-first-should-pay). The paper test has the last word: see [open](../decisions/open.md).
+
 ## First ten orders
 
-| Order | Valid claim | A better claim has | Suits |
-|---|---|---|---|
-| Found a colony | 3 crews on a world with 2 flaws or fewer | Fewer flaws | Halden |
-| Build big | A hull of the ordered size: 14 hexes in the Near zone | More hexes | Halden |
-| Satellite chain | 1 satellite in this zone | More satellites | Halden |
-| Settle a heavy world | 3 crews on a high-gravity world | More crews | Ostara |
-| Grow | 1,200 people aboard | More people | Ostara |
-| Study the microbes | 1 crew stays 3 turns on a living world | Fewer deaths | Ostara |
-| Read the ruins | 1 alien find decoded | More finds | Quorum |
-| Survey | 3 planets fully probed | More planets | Quorum |
-| Take the shortcut | Fly past a black hole | Less hull damage | Quorum |
-| Stay quiet | No broadcasts for 8 turns | More quiet turns | Anyone |
+| Order | Valid claim | Good | Perfect | Suits |
+|---|---|---|---|---|
+| Found a colony | 3 crews on a world with 2 flaws or fewer | 1 flaw | No flaws | Halden |
+| Build big | A hull of the ordered size: 14 hexes in the Near zone | 15 | 16 | Halden |
+| Satellite chain | 1 satellite in this zone | More satellites | Not set | Halden |
+| Settle a heavy world | 3 crews on a high-gravity world | 4 crews | 6 crews | Ostara |
+| Grow | 1,200 people aboard | 1,300 | 1,400 | Ostara |
+| Study the microbes | 1 crew stays 3 turns on a living world | Fewer deaths | Not set | Ostara |
+| Read the ruins | 1 alien find decoded | More finds | Not set | Quorum |
+| Survey | 3 planets fully probed | More planets | Not set | Quorum |
+| Take the shortcut | Fly past a black hole | Less hull damage | Not set | Quorum |
+| Stay quiet | No broadcasts for 8 turns | More quiet turns | Not set | Anyone |
+
+- **"Grow" above 1,200 needs a third homes module,** because the [homes at launch](city-ship.md) are full. So a better claim costs materials and turns.
+- **Where the grades come from:** "Build big" and "Grow" from [the mechanics check](../research/mechanics-check.md), the two colony orders from the paper test. Flaws count only if you have not fixed them.
 
 **Test for a new order:** it must create a choice, not a shopping list.
 
@@ -58,4 +64,8 @@ There is no money. There is nobody out there to buy from, and supplies do the sa
 
 ## Touches
 
-[Messages and satellites](messages-and-satellites.md), [trust](trust.md), [planets and colonies](planets-and-colonies.md), [companies and rivals](companies-and-rivals.md)
+[Mechanics](mechanics.md), [messages and satellites](messages-and-satellites.md), [trust](trust.md), [planets and colonies](planets-and-colonies.md), [companies and rivals](companies-and-rivals.md)
+
+## Still missing
+
+The grades marked "Not set", before stage 3.

@@ -18,8 +18,8 @@ Every message has a fixed delay: orders, claims, news and unlock codes. **It is 
 
 The last column follows from the 10-turn countdown in [orders](orders.md). If the countdown changes, it changes too.
 
-- **Place a satellite** at a stop, on an asteroid or a planet. It costs [materials](economy.md), but no people.
-- **The chain works** as long as at least every second stop behind you has a satellite.
+- **Place a satellite** at a stop, on an asteroid or a planet. It costs [materials](economy.md), but no people. Build it before you arrive, because it [takes time](economy.md#building-takes-time).
+- **The chain works** if there are never two stops in a row without a satellite. Only your last 4 stops count: each needs a satellite, or the stop before it does. So a gap heals after a few stops.
 - **You need one antenna** on the ship. It has no levels.
 - **Your satellites stay there.** In Chapter 2 you meet them again, and they decide who gets news fast. See [outrun the news](war-outrun-the-news.md).
 - **Every message shows how many turns old it is.** See [interface](interface.md).
@@ -28,6 +28,6 @@ The last column follows from the 10-turn countdown in [orders](orders.md). If th
 
 [Orders](orders.md), [economy](economy.md), [companies and rivals](companies-and-rivals.md), [outrun the news](war-outrun-the-news.md)
 
-## Not tested yet
+## Known problem
 
-Satellites in Chapter 1.
+In the [campaign simulation](../research/campaign-simulation.md#result-4-satellites-give-very-little-in-chapter-1), one gap switched the chain off for good, and satellites gave very little. Now only the last 4 stops count, and a satellite is cheaper. The gain is still small, so this stays [open](../decisions/open.md) until people have played it.
