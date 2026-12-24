@@ -18,10 +18,10 @@ Do NOT load: the whole folder, or files whose `stage` is later than the current 
 4. Change the rule or number in its one home. Follow the "Touches" links and fix what the change breaks there.
 5. If the file was `tested`, set it back to `proposal` for the part you changed.
 6. If you changed a price, an output or a length of flight, run `python3 -I _tools/economy.py` and `python3 -I _tools/campaign_tables.py target`. A missed target goes back to step 4, or to a person.
-7. Run `python3 -I _tools/index.py design builds`, then `python3 -I _tools/links.py`.
+7. Run `python3 -I _tools/index.py design builds`, then `python3 -I _tools/links.py`, then `python3 -I _tools/guide.py` and do what it asks.
 
 ## Outputs
-- The edited file, and a rebuilt `_index.md`
+- The edited file, a rebuilt `_index.md` and a rebuilt [guide](../guide/CONTEXT.md)
 
 ## Check
 A person reads the changed rule and can say what the player now does differently. If the answer is "nothing", the change goes back out.

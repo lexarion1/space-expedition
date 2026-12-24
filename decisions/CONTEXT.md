@@ -15,6 +15,7 @@ Do NOT load: `../design/` as a whole.
 1. Show the question, the suggestion and what it blocks. A person chooses.
 2. Move the row from `open.md` to `settled.md`, with the date and the reason.
 3. Change the design files it touches, and remove their "open" links.
+4. Run `python3 -I _tools/guide.py` and do what it asks, so that the page shows the decision.
 
 **When a new idea comes up**
 1. Check it against the pillars. If it breaks one, say which and stop.

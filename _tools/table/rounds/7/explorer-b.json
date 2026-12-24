@@ -1,0 +1,83 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=75",
+    "stop 1 relay",
+    "wait sure=65",
+    "wait sure=80",
+    "stop 2 relay",
+    "call",
+    "claim C raise sure=70",
+    "pay",
+    "stop 2 colony 3",
+    "call",
+    "claim D raise sure=75",
+    "fix temperature",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim E raise sure=90",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "yes, to plant better colonies, though the money side crowded out the people",
+    "best": "Leaving four of my last five on Kestrel, three of them living, so the ship flew on nearly empty",
+    "boring": "Grow the city sat in slot A all game with nothing I could do, and the quiet upkeep turns at the end",
+    "change": "Let settling a colony be told as a place with names or events, and replace Grow the city when it is hopeless",
+    "losing": "Bad luck: two perfect claims lost to a perfect rival only because it was first",
+    "news": "Flat. A line saying the rival claimed, then a result line. Results came long after I had stopped caring",
+    "first": "Yes, the extra container and winning ties mattered, but it usually depended on a die",
+    "confused": "Whether an unclaimed rival-claimed order costs trust when dropped or left; whether raising changes anything beyond the grade; a colony claim counted after I spent crews",
+    "new": "Calling Earth was useful and easy, almost automatic. Giving orders back was never worth it. No antennas this game"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=75",
+    "pay",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim C sure=85",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "wait 2 sure=75",
+    "claim D raise sure=95",
+    "stop 1 relay",
+    "call",
+    "wait sure=65",
+    "wait sure=80",
+    "wait sure=90",
+    "fix soil",
+    "fix air",
+    "stop 2 relay",
+    "claim E sure=95"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "yes, the late relay at Vireo made the slow messages feel like a voyage, though colonies still feel like numbers",
+    "best": "Founding Ilmar among the ruins, keeping three aboard, then Earth news and containers arriving together",
+    "boring": "Waiting through turns with no supplies, and Grow the city stuck in slot A for twenty turns",
+    "change": "Do not make me claim an order I know I cannot win only to avoid losing trust",
+    "losing": "Mostly bad luck: the relay was beaten by a perfect rival claim that was already first",
+    "news": "Old news arriving 2 turns late had a nice distant mood, but it changed little in what I did",
+    "first": "Yes, twice it gave me an extra container and safety on a tie",
+    "confused": "Whether a relay counts as an antenna and whether that changes dates already written; claiming weakly just to dodge the penalty felt like a loophole",
+    "new": "Calling Earth was slower here and needed planning, which I liked. I never gave an order back. Relays became antennas by accident and I never paid for one, as supplies were too tight"
+   }
+  }
+ ]
+}

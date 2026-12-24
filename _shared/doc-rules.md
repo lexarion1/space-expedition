@@ -30,6 +30,7 @@ A file is `tested` only for the part a passed build really contained. Say which 
 - **Never close an open question by writing around it.** Link to [open](../decisions/open.md).
 - **Plain, short English.** Short sentences, tables for rules, one worked example where timing matters.
 - **File names** are kebab-case. Build folders are `NN_kebab-name`, with the stage number.
-- **After a change,** run both from the workspace root:
+- **After a change,** run all three from the workspace root:
   - `python3 -I _tools/index.py design builds`
   - `python3 -I _tools/links.py`
+  - `python3 -I _tools/guide.py`, and then what it asks for: see [guide](../guide/CONTEXT.md)

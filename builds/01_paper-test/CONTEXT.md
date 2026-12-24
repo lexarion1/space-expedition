@@ -32,7 +32,7 @@ Do NOT load: `../../design/`. The paper rules are complete on their own, and sim
 6. Is the verdict "change"? Change the rule, then play a new round.
 
 ## Outputs
-- `simulated-playtest.md`: the report, with six rounds from 2026-12-24
+- `simulated-playtest.md`: the report, with seven rounds from 2026-12-24 and 25
 - `playtest.md`: the verdict, written by a person
 
 ## Check

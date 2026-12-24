@@ -11,8 +11,9 @@ The documentation for a turn-based strategy game (working title). You run one co
 | `decisions/` | questions still open, choices already settled, ideas parked for later |
 | `builds/` | the roadmap, the risks, and one folder per build stage |
 | `research/` | evidence: closest games, balance simulations |
+| `guide/` | the whole game on one page for a person: open `guide/index.html`. Generated from the folders above |
 | `_templates/` | blank starters: a new system or build is a copy, not a blank page |
-| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, and the simulations try the rules: its `CONTEXT.md` says which one answers what |
+| `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, `guide.py` builds the page in `guide/`, and the simulations try the rules: its `CONTEXT.md` says which one answers what |
 
 ## Route by task
 
@@ -26,8 +27,13 @@ The documentation for a turn-based strategy game (working title). You run one co
 | try a rule or a number in a simulation | [tools](_tools/CONTEXT.md) | a result, not a change |
 | settle a question, or handle a new idea | [decisions](decisions/CONTEXT.md) | a person decides |
 | see what is planned after this build | [roadmap](builds/roadmap.md) | report, do not start |
+| show the full picture, or change that page | [guide](guide/CONTEXT.md) | its check |
 | judge whether something fits the game | [pillars](_shared/pillars.md) | a yes or no with the pillar named |
 
 ## The one rule
 
 Do not start a build stage until a person has written that the one before it passed its gate.
+
+## Before you finish
+
+Did you change anything in `_shared/`, `design/`, `decisions/`, `builds/` or `research/`? Then run `python3 -I _tools/guide.py` and do what it asks, in the same session. A person reads the game there, so the page may never be behind: see [guide](guide/CONTEXT.md).

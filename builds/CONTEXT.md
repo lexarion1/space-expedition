@@ -19,7 +19,7 @@ Do NOT load: older builds, or design files that this stage does not name.
 5. Build only what is listed under "In". Anything else goes to `../decisions/parked.md`.
 6. Play it. Fill in `playtest.md` right after each session, not the next day.
 7. A person writes the verdict and sets the status.
-8. Fold back: change `../design/`, settle or park what came up, then run `python3 -I _tools/index.py design builds` and `python3 -I _tools/links.py`.
+8. Fold back: change `../design/`, settle or park what came up, then run `python3 -I _tools/index.py design builds`, `python3 -I _tools/links.py` and `python3 -I _tools/guide.py`, and do what the last one asks.
 
 ## Outputs
 - `NN_name/CONTEXT.md` with its scope, gate and status

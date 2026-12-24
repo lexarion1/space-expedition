@@ -1,0 +1,40 @@
+<!--
+title: Economy
+sources: economy.md city-ship.md
+-->
+<h2>Economy: no money, never enough people</h2>
+<p class="lead">There is no shop and no trading. You decide what to carry, what to build and whom to leave behind. Remember one price: a module costs {{module_price}}, and a sealed container holds {{container}} of anything.</p>
+
+<h3>Why every stop matters</h3>
+<p>The ship you start with loses food and energy every single turn, even when every module works. That is on purpose: only stops, orders and hard choices keep it alive.</p>
+<div class="balance">
+  <div><h4>Food each turn</h4>
+    <p class="bar in" style="--n:{{food_made}}"><i></i><span>{{food_made}} made by {{farms}} farms</span></p>
+    <p class="bar use" style="--n:{{crews_start}}"><i></i><span>{{crews_start}} eaten by {{crews_start}} crews</span></p>
+    <p>You start with {{food_start}}. Without a stop you go hungry on turn {{food_ends}}.</p></div>
+  <div><h4>Energy each turn</h4>
+    <p class="bar in" style="--n:{{energy_made}}"><i></i><span>{{energy_made}} made by {{reactors}} reactors</span></p>
+    <p class="bar use" style="--n:{{energy_used}}"><i></i><span>{{energy_used}} used by modules and engines</span></p>
+    <p>You start with {{energy_start}}. Without a stop you go dark on turn {{energy_ends}}.</p></div>
+</div>
+
+<h3>What flows in, what flows out</h3>
+{{table economy.md # One question per resource | cols=Comes in; Resource; Goes out; The question it asks | as=Comes in; Resource; Goes out; It asks you | class=flow}}
+
+<h3>The rules that make it tight</h3>
+{{section economy.md # Rules}}
+
+<h3>Prices</h3>
+{{table economy.md # Prices}}
+{{para economy.md # Prices ~ Discounts add up}}
+
+<h3>Building takes time</h3>
+{{para economy.md # Building takes time ~ The ship makes}}
+{{table economy.md # Building takes time}}
+
+<h3>Prices in the war</h3>
+{{table economy.md # Chapter 2 and the finale}}
+
+<details><summary>How we check that the economy is healthy</summary>
+<p>A simulation plays Chapter 1 with these prices and checks every target. No person has played it yet.</p>
+{{table economy.md # What healthy looks like}}</details>

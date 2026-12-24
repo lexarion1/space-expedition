@@ -1,4 +1,4 @@
-# Simulated playtest - five rounds of AI personas, one round of a program, 2026-12-24
+# Simulated playtest - six rounds of AI personas, one round of a program, 2026-12-24 and 25
 
 **No person plays this test. Alexander decides from this report,** and writes the verdict in [playtest.md](playtest.md). AI players cannot feel fun or tension, so trust this most about broken rules, dead turns and moves that always win, and least about fun.
 
@@ -10,7 +10,8 @@
 - **Round 3 tested the rules and the choices that were still open.** One new rule helped, and it is now in the rules: pay 4 supplies to raise a claim one grade. See [round 3](#round-3-the-current-rules-and-the-open-choices).
 - **Round 4 played the current rules with 8 new personas: better, but not a clear yes.** 5 of 8 hesitated twice in Game 1 by their own count, and 3 of 8 liked it more than Game 2. The empty middle is mostly gone. The last third is empty again. See [round 4](#round-4-eight-personas-with-the-current-rules).
 - **Round 5 tried three new rules: the first claim stays first, antennas beat the delay, and hunger is a choice.** Again 3 of 8 liked Game 1 more, but not the same three. Antennas won over three of the four casual players. The veterans and rule breakers found the delay too easy to solve, and their game was over by turn 11. See [round 5](#round-5-first-stays-first-antennas-and-hunger).
-- **Round 6 is the best so far: 6 of 8 liked Game 1 more, and 6 of 8 hesitated twice.** Orders keep coming, and two antennas tell how well the rival claimed. The main problem now is hunger: in every fourth turn of Game 1 players could only pay with trust. See [round 6](#round-6-orders-keep-coming-and-antennas-that-tell).
+- **Round 6 is the best so far by the pass criteria: 6 of 8 liked Game 1 more, and 6 of 8 hesitated twice.** Orders keep coming, and two antennas tell how well the rival claimed. The main problem now is hunger: in every fourth turn of Game 1 players could only pay with trust. See [round 6](#round-6-orders-keep-coming-and-antennas-that-tell).
+- **Round 7 solved the hunger, but the delay lost ground: 4 of 8 liked Game 1 more.** Hungry turns fell from 38 to 11, and no ship was lost. But now the experts have few hard choices left: they get two antennas early and pay for perfect claims that cannot lose. See [round 7](#round-7-calling-earth-and-giving-orders-back).
 
 ## Rounds 1 and 2
 
@@ -339,6 +340,92 @@ The same personalities, seats, AI models, cards and dice as rounds 4 and 5. All 
 - It showed a heavy world landing when neither planet or crew allowed one. It would have refused it.
 - Both are fixed for the next round.
 
+## Round 7: calling Earth, and giving orders back
+
+Three rules on trial, on top of the current rules. None of them is in the [rules](rules.md) yet.
+
+| Rule | How it worked |
+|---|---|
+| **Call Earth** | 1 of Earth's trust for 4 supplies, once between two stops. They arrive after a message there and back: 4 turns without antennas, 2 with one, at once with two and in Game 2 |
+| **Small ships eat less** | Every ship pays 2 supplies. Before, a ship with 4 crews or fewer paid 3 |
+| **Give an order back** | 1 of Earth's trust for an order you have not claimed, and a new one comes at once |
+
+The same personalities, seats, AI models, cards and dice as rounds 4 to 6. More orders give more points, so solid now began at 25 and excellent at 35. All 16 games were counted twice, and no player opened a file.
+
+### Results of round 7
+
+| Persona and seat | Score, Game 1 / Game 2 | Fun | Hesitated, own count | Liked more | In round 6 |
+|---|---|---|---|---|---|
+| Strategy veteran A | 32 / 45 | 3 / 4 | 1 / 1 | Game 2 | Game 1 |
+| Strategy veteran B | 37 / 45 | 4 / 3 | 2 / 2 | Game 1 | Game 1 |
+| Calm explorer A | 18 / 19 | 3 / 3 | 2 / 2 | Game 1 | Game 1 |
+| Calm explorer B | 25 / 19 | 3 / 3 | 1 / 1 | Game 1 | Game 1 |
+| Impatient newcomer A | 16 / 35 | 3 / 4 | 3 / 4 | Game 2 | Game 1 |
+| Impatient newcomer B | 22 / 20 | 4 / 3 | 3 / 2 | Game 2 | Game 2 |
+| Rule breaker A | 42 / 44 | 4 / 4 | 3 / 2 | Game 2 | Game 2 |
+| Rule breaker B | 36 / 47 | 4 / 3 | 4 / 3 | Game 1 | Game 1 |
+| **Average** | **28.5 / 34.2** | **3.5 / 3.4** | **2.4 / 2.1** | **4 of 8 liked Game 1 more** | 6 of 8 |
+
+| Pass criteria from [CONTEXT.md](CONTEXT.md) | Round 4 | Round 5 | Round 6 | Round 7 |
+|---|---|---|---|---|
+| Hesitated at least twice in Game 1, own count | 5 of 8 | 4 of 8 | 6 of 8 | 6 of 8 |
+| Game 1 was more fun than Game 2 | 3 of 8 | 3 of 8 | 6 of 8 | 4 of 8 |
+| Want to play Game 1 again | 6 yes, 1 maybe, 1 no | 5 yes, 2 maybe, 1 no | 7 yes, 1 maybe | 7 yes, 1 maybe |
+| All three | 1 of 8 | 1 of 8 | 4 of 8 | 3 of 8 |
+
+| Measured from the logs, Game 1 | Round 6 | Round 7 |
+|---|---|---|
+| Turns without enough supplies | 38 of 160 | 11 of 160 |
+| Turns with nothing left to claim | 1 of 160 | 1 of 160 |
+| "Claim or wait" answers less than 65% sure | 11 of 45 | 7 of 64 |
+| The same, only veterans and rule breakers | 7 of 30 | 4 of 45 |
+| Claims that were perfect | 8 of 35 | 21 of 40 |
+
+### Calling Earth and the smaller upkeep: keep
+
+- **Hunger is no longer the main problem.** Players called in 15 of 16 games, and Game 2 had 3 hungry turns instead of 23.
+- **A call feels like a price, not a gift.** Veteran A: "each call felt like a loan". Rule breaker A called it "good and tense while trust is at 1 or 2".
+- **Slow help fits the delay.** Explorer B: "slower here and needed planning, which I liked".
+- **It also pays for claims.** A call brings 4 supplies, and 4 supplies raise a claim by one grade.
+
+### Giving orders back: a good idea at the wrong price
+
+- **Only experts use it.** They did 18 of the 19 returns. Three of the four casual players never gave an order back. "Grow the city" lay unanswered in 6 of their 8 games, 4 times from the first turn to the last.
+- **The reason is the price.** An order you ignore costs 1 trust later. Giving it back costs 1 trust now. For a casual player that is no help.
+- **For experts it is a trick.** 14 of the 19 orders were already claimed by the rival, so that trust was lost anyway. They got a fresh order for free, right at a stop where they could do it.
+
+### What is still wrong after round 7
+
+1. **Two early antennas are automatic.** All four experts said so, and had both by turn 7. From then on Game 1 is Game 2 with better news. The explorers never bought one: theirs came from relays.
+2. **Perfect is for sale, and first plus perfect cannot lose.** More than half of all claims were perfect, 54 of 92. In round 6 it was 25 of 75. Veteran B: "It cannot lose, so there is nothing to decide". That the first claim stays first is settled, so the price of perfect is what can change.
+3. **The end is rich and empty.** Players finished Game 1 with 10 supplies on average, twice as many as in round 6, and nothing to spend them on.
+4. **Some orders cannot be answered.** One that appears on turn 19 and is claimed by the rival on turn 20 costs 1 trust, whatever you do.
+5. **The newcomers still find Game 1 slow.** Both chose Game 2, and both had to look up LAST and RESULT each time.
+6. **The explorers want names and places.** "Colonies feel like numbers." Paper cannot fix that.
+
+### Ideas tried with simple strategies after round 7
+
+2,000 games for each row, Game 1 with 2 antennas.
+
+| Rules | Score | Ships lost |
+|---|---|---|
+| Round 7 | 32.1 | 1% |
+| The second antenna costs 4 supplies, not 2 | 31.1 | 2% |
+| The second antenna also needs 1 crew, who stays there to run it | 31.5 | 1% |
+| Raising good to perfect costs 6 supplies, not 4 | 31.5 | 1% |
+| You cannot raise to perfect. Only the work itself can be perfect | 31.8 | 1% |
+| Giving an order back is free until the rival claims it, then impossible. Once between two stops | 33.4 | 0% |
+| The crew, no raise to perfect, and giving back early, together | 32.1 | 0% |
+
+- **None of them breaks the game.** They also do not show whether the choice gets harder. Only players can show that.
+- **For these strategies the second antenna is worth nothing:** 32.4 points with one, 32.1 with two. So the experts may buy it out of habit, or use the news better than a program does.
+
+### Faults of the table in round 7
+
+- After a call at the claim question it once did not ask again. Rule breaker A could claim that order until turn 10, so it cost two turns at most.
+- After a claim it went on through the upkeep and into the next turn, without a chance to call first. Both veterans say this cost them the free crew of the track once in Game 2.
+- Both must be fixed before the next round. The saved games of round 7 only replay with the table as it was.
+
 ## Rules that still need a sentence
 
 - Both RESULTs on the same turn: who was first?
@@ -348,6 +435,9 @@ The same personalities, seats, AI models, cards and dice as rounds 4 and 5. All 
 - After you claim Grow the city, may those crews leave the ship?
 - From turn 17 a claim in Game 1 does not count, unless the rival claimed first. Say so on the page.
 - What does the Star map do with fewer than 5 cards in the pile?
+- The track gives its crew before supplies or containers arrive on that turn.
+- You may claim two orders on the same turn.
+- If the call stays: "between two stops" starts when you arrive at a stop.
 
 ## Limits
 
@@ -362,5 +452,8 @@ The same personalities, seats, AI models, cards and dice as rounds 4 and 5. All 
 - Six of the eight players changed their favourite between rounds 4 and 5. Some of that is the rules, and some may be chance.
 - Round 6 changed four rules at once. And in Game 1 the antennas give news that Game 2 never gives, so "liked Game 1 more" is partly about the antennas, not about the delay.
 - The fun scores of round 6 are close: 3.2 against 3.1. Five of eight changed their favourite since round 5, and newcomer A lost the ship in Game 2.
-- Rounds 4, 5 and 6 can be counted again: the program and every game are in `_tools/table/`. See [tools](../../_tools/CONTEXT.md).
+- Round 7 changed three rules and the score scale. Only two players changed their favourite since round 6. Newcomer A had lost the ship in Game 2 then, and scored 35 there now. So 6 of 8 and 4 of 8 may be closer than they look.
+- By the fun scores of round 7, Game 1 won with three players, Game 2 with two, and three gave both the same. Newcomer B gave Game 1 more fun, but chose Game 2.
+- In round 7, both veterans and both rule breakers were interrupted, and went on later from their saved games.
+- Rounds 4 to 7 can be counted again: the program and every game are in `_tools/table/`. See [tools](../../_tools/CONTEXT.md).
 - **Corrected on 2026-12-24:** round 4 first said 8 of 38 unsure answers in Game 1. It was 7.

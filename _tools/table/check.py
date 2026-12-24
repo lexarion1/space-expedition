@@ -2,6 +2,7 @@
 """Checks the referee, and reads a finished round. It counts every game a second time, without the referee's own totals.
 
     python3 -B -I _tools/table/check.py random            3,000 random games for each round's rules
+    python3 -B -I _tools/table/check.py ideas             the same for ideas that only the simple plans tried
     python3 -B -I _tools/table/check.py ROUND games       one line per game. ROUND is 4, 5 ... or a table's folder and its round: DIR:5
     python3 -B -I _tools/table/check.py ROUND answers     what the players said
     python3 -B -I _tools/table/check.py ROUND claims      every claim, wait and result
@@ -11,6 +12,7 @@ import json
 import random
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from statistics import mean
 
@@ -42,10 +44,15 @@ def check(g):
     claims = {d["order"]: d["turn"] for d in g.said if d["what"] == "claim"}
     news = {d["order"]: d["turn"] for d in g.said if d["what"] == "news"}
     stops = {d["turn"]: d for d in g.said if d["what"] == "stop"}
+    if g.lost and g.turn in stops and g.turn not in g.antennas:  # the ship was lost at this stop, before the antenna stood
+        stops[g.turn] = {**stops[g.turn], "antenna": False}
     built = sorted(t for t, d in stops.items() if d.get("antenna"))
     built += [e[0] for e in g.ev if e[1] == "crews" and e[3] == "relay"] if g.trial["antenna"] and g.start_lag else []
     assert sorted(built)[:2] == g.antennas and g.lag == max(0, g.start_lag - len(built)), (built, g.antennas, g.lag)
-    assert sum(e[2] for e in g.ev if e[3] == "antenna") == -g.trial["antenna"] * sum(bool(d.get("antenna")) for d in stops.values())
+    assert sum(e[2] for e in g.ev if e[3] == "antenna") == -sum(g.trial["antenna"] + g.trial["second"] * (sorted(built).index(k) == 1) for k, d in stops.items() if d.get("antenna"))
+    assert sum(e[2] for e in g.ev if e[3] == "antenna crew") == -g.trial["crew"] * any(d.get("antenna") and sorted(built).index(k) == 1 for k, d in stops.items())
+    paid = [4 if d["grade"] == 2 else g.trial["top"] for d in g.said if d["what"] == "claim" and d["up"]]
+    assert sum(-e[2] for e in g.ev if e[3] == "raise") == sum(paid), paid
     for r in res:  # who was first, from the turns alone
         c, n = claims.get(r["order"]), news.get(r["order"])
         if c and g.trial["first"] == "claim":
@@ -66,12 +73,25 @@ def check(g):
     waiting = [o["kind"] for o in g.orders if not o["decided"] and not o["mine"]]
     assert len(waiting) == len(set(waiting)) and sum(o["kind"] == "grow" for o in g.orders) <= 1
     assert len(g.orders) <= 5 or g.trial["again"]
+    calls, drops = [[d for d in g.said if d["what"] == w] for w in ("call", "drop")]
+    assert sum(-e[2] for e in g.ev if e[3] == "call") == len(calls) and sum(-e[2] for e in g.ev if e[3] == "drop") == len(drops) * (not g.trial["early"])
+    if g.trial["early"]:
+        assert not any(d["order"] in news for d in drops)
+    for d in calls:  # help comes after a message there and back
+        assert d["due"] == d["turn"] + 2 * (g.start_lag - sum(b < d["turn"] for b in sorted(built)[:2])) or d["turn"] in built, d
+    came = [d for d in calls if d["due"] <= g.turn]
+    assert sum(e[3] == "help" for e in g.ev) == len(came) or g.lost, (calls, g.turn)
+    legs = [sum(s <= d["turn"] for s in stops) for d in calls]  # one call between two stops
+    assert all(legs.count(x) <= 2 for x in legs) and not any(d["order"] in claims for d in drops)
+    assert not {d["order"] for d in drops} & {r["order"] for r in res}
     hungry = [d for d in g.said if d["what"] == "hungry"]
     assert sum(e[3] == "hunger" for e in g.ev) == len(hungry)
     assert sum(-e[2] for e in g.ev if e[3] == "hunger" and e[1] == "crews") == sum(d["how"] == "leave" for d in hungry)
 
 
 def bot(prompt, r):
+    if "any time:" in prompt and r.random() < .15:
+        return r.choice((["call"] if "call (" in prompt else []) + (["drop " + r.choice(re.search(r"drop ([A-Z|]+)", prompt)[1].split("|"))] if "drop " in prompt else []))
     if "Choose a fix" in prompt:
         return "fix " + r.choice(re.search(r"> fix (.*)", prompt)[1].split("|"))
     if "> order" in prompt:
@@ -107,27 +127,57 @@ def one(seed, delay, trial, r):
         p, n = q, 0
 
 
+def some_random(job):
+    number, delay, a, b = job
+    trial, out = T.ROUNDS[number], []
+    for k in range(a, b):
+        g, cmds = one(f"test/{k}", delay, trial, random.Random(k))
+        check(g)
+        out.append((g.score, bool(g.lost), len(g.antennas)))
+        if k % 25 == 0:  # the same commands give the same game
+            h = T.Game(f"test/{k}", delay, trial)
+            run = h.play()
+            next(run)
+            try:
+                for c in cmds:
+                    run.send(c.split())
+            except StopIteration:
+                pass
+            assert (h.score, h.ev) == (g.score, g.ev)
+    return out
+
+
+IDEAS = [dict(second=2), dict(crew=1), dict(top=6), dict(top=99), dict(early=True), dict(second=1, crew=1, top=7, early=True, third=2, short=2)]
+
+
+def some_ideas(job):
+    x, d = job
+    bad = []
+    for k in range(200):
+        g = one(f"test/{k}", d, {**T.ROUNDS[7], **x}, random.Random(k))[0]
+        try:
+            check(g)
+        except AssertionError as e:
+            bad.append((k, g.lost, g.turn, str(e)[:120]))
+    return bad
+
+
+def try_ideas():
+    """The switches that no player has seen yet."""
+    jobs = [(x, d) for x in IDEAS for d in (True, False)]
+    with ProcessPoolExecutor(6) as ex:
+        for (x, d), bad in zip(jobs, ex.map(some_ideas, jobs)):
+            print(f"{x}, Game {1 if d else 2}: 200 random games counted twice, " + (f"DIFFERENT: {bad}" if bad else "no difference"))
+
+
 def try_random():
-    for number, trial in T.ROUNDS.items():
-        for delay in (True, False):
-            S, lost, ant = [], 0, []
-            for k in range(1500):
-                g, cmds = one(f"test/{k}", delay, trial, random.Random(k))
-                check(g)
-                S.append(g.score)
-                lost += bool(g.lost)
-                ant.append(len(g.antennas))
-                if k % 25 == 0:  # the same commands give the same game
-                    h = T.Game(f"test/{k}", delay, trial)
-                    run = h.play()
-                    next(run)
-                    try:
-                        for c in cmds:
-                            run.send(c.split())
-                    except StopIteration:
-                        pass
-                    assert (h.score, h.ev) == (g.score, g.ev)
-            print(f"round {number}, Game {1 if delay else 2}: 1,500 random games counted twice, no difference. Score {mean(S):.1f}, ships lost {100 * lost / 1500:.0f}%, antennas {mean(ant):.1f}")
+    kinds = [(n, d) for n in T.ROUNDS for d in (True, False)]
+    with ProcessPoolExecutor(6) as ex:
+        got = list(ex.map(some_random, [(n, d, a, a + 750) for n, d in kinds for a in (0, 750)]))
+    for i, (n, d) in enumerate(kinds):
+        x = got[2 * i] + got[2 * i + 1]
+        print(f"round {n}, Game {1 if d else 2}: {len(x):,} random games counted twice, no difference. Score {mean(e[0] for e in x):.1f}, "
+              f"ships lost {100 * mean(e[1] for e in x):.0f}%, antennas {mean(e[2] for e in x):.1f}")
 
 
 def load(where):
@@ -187,6 +237,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["random"]:
         try_random()
+    elif a == ["ideas"]:
+        try_ideas()
     elif len(a) >= 2 and a[1] == "cheat":
         cheat(a[2:])
     elif len(a) == 2 and a[1] in ("games", "answers", "claims"):

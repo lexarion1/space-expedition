@@ -1,0 +1,45 @@
+<!--
+title: Game brief
+sources: overview.md _shared/pillars.md star-map.md war-taking-cradle.md
+-->
+<h2>The people you leave behind decide your war</h2>
+<p class="lead">You run one city in space, and the crew are its citizens. For half the game you leave some of them on strange planets to please a government far away. For the other half you come back past every one of those planets, and they remember how you treated them.</p>
+
+<h3>The whole campaign on one map</h3>
+<div class="journey">
+  <div class="way out"><strong>Chapter 1: fly away</strong><span>{{ch1_length}}</span></div>
+  <div class="way back"><strong>Chapter 2: fight your way back</strong><span>{{ch2_length}}</span></div>
+  <div class="zone"><h4>Cradle</h4>
+    <p class="out">Launch with {{people_start}} people and {{hull_start}} hull hexes.</p>
+    <p class="back">Strength {{cradle_strength}}. Destroy {{relays}} relay stations, land {{landing_crews}} crews, hold for {{landing_turns}} turns. Then the first expedition makes contact.</p></div>
+  <div class="zone"><h4>Near</h4>
+    <p class="out">{{near_about}}. {{stops_per_zone}} stops, {{orders_per_zone}} orders.</p>
+    <p class="back">Enemy units: {{near_units}}, strength {{near_strength}}. Cradle reacts fast here.</p></div>
+  <div class="zone"><h4>Middle</h4>
+    <p class="out">{{middle_about}}. {{stops_per_zone}} stops, {{orders_per_zone}} orders.</p>
+    <p class="back">Enemy units: {{middle_units}}, strength {{middle_strength}}.</p></div>
+  <div class="zone void"><h4>The void</h4>
+    <p class="out">{{void_turns}} turns with nothing to harvest.</p>
+    <p class="back">Empty again. Stockpile first.</p></div>
+  <div class="zone"><h4>Far</h4>
+    <p class="out">{{far_about}}. {{stops_per_zone}} stops, {{orders_per_zone}} orders, then the last order.</p>
+    <p class="back">The war starts here. Enemy units: {{far_units}}, strength {{far_strength}}.</p></div>
+</div>
+<p>Then comes the finale, {{finale_length}} turns long and mostly choices. A whole campaign takes {{campaign_length}}, and you can save at any moment.</p>
+
+<h3>What kind of game</h3>
+<dl>
+  <div><dt>Genre</dt><dd>Turn-based strategy for one player, on hexes</dd></div>
+  <div><dt>Platform</dt><dd>Desktop: Steam on Windows, macOS and Linux</dd></div>
+  <div><dt>You control</dt><dd>One city-ship, and in the war a few squadrons</dd></div>
+  <div><dt>Mood</dt><dd>Quiet and lonely with hope, later tense and personal. Not horror</dd></div>
+</dl>
+
+<h3>Three pillars that never bend</h3>
+{{section _shared/pillars.md # The three pillars}}
+
+<h3>The two chapters mirror each other</h3>
+{{table overview.md # The two chapters | as=What; Chapter 1: fly away; Chapter 2: fight your way back}}
+
+<details><summary>What this game will never have</summary>{{section _shared/pillars.md # Not in this game}}</details>
+<details><summary>The closest games, and what is different here</summary>{{table research/closest-games.md # }}{{para research/closest-games.md # ~ Honest conclusion}}</details>

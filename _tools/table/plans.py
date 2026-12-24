@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fixed plans against the referee: does one of them always win, and is a trial rule worth using?
 
-    python3 -B -I _tools/table/plans.py antennas | price | hunger | first | recipes | ship | hold | orders | round6 | next     5 to 20 seconds each
+    python3 -B -I _tools/table/plans.py antennas | price | hunger | first | recipes | ship | hold | orders | round6 | next | round7 | greedy | after7     5 to 20 seconds each
 
 The plans see only what a player sees. They are simple: they never change their mind, so a small gain may be bigger for a person.
 """
@@ -21,12 +21,22 @@ BY = {p[0]: p for p in T.PLANETS}
 N = 2000
 # least: lowest grade it claims. up: raises when it can, and keeps `reserve` supplies. keep: crews kept aboard, `late` from turn 12
 # hold: from this turn it leaves colony orders unclaimed until the last moment, and settles for them again and again
+# call: "food" = asks Earth for supplies when it will go hungry, "fuel" = also to raise claims. drop: gives back orders it cannot meet
 # listen: with 2 antennas it uses what it hears about the rival
 # antennas: how many it wants, each when it keeps `spare` supplies. hungry: pay (trust), leave (a crew), mix (trust above 3, else a crew)
-BASE = dict(least=1, up=1, reserve=4, keep=4, late=None, hold=99, antennas=0, spare=0, hungry="pay", listen=1)
+BASE = dict(least=1, up=1, reserve=4, keep=4, late=None, hold=99, antennas=0, spare=0, hungry="pay", listen=1, call="", drop=0)
 
 
 def choose(g, prompt, s):
+    if s["drop"] and "drop " in prompt and (g.v["earth"] > 2 or g.trial["early"]) and g.turn < 17:
+        for o in g.orders:
+            if o["id"] in re.search(r"drop ([A-Z|]+)", prompt)[1] and not o["mine"] and not o["decided"] and (o["kind"] == "grow" and g.v["crews"] < 9 or o["kind"] in ("colony", "heavy") and not o["have"] and g.v["crews"] < 4 or not g.alive(o)):
+                return f"drop {o['id']}"
+    if s["call"] and "call (" in prompt and g.v["earth"] > 2:
+        broke = "Now you can pay" not in prompt if "UPKEEP" in prompt else "STOP." in prompt and g.v["supplies"] < (2 if not g.lag else 4)
+        fuel = s["call"] == "fuel" and "CLAIM OR" in prompt and not g.lag and g.v["supplies"] < 4 + s["reserve"] and any(0 < g.grade(o) < 3 for o in g.orders if g.alive(o))
+        if broke or fuel:
+            return "call"
     if "Choose a fix" in prompt:
         left = re.search(r"> fix (.*)", prompt)[1].split("|")
         return "fix " + next(f for f in ("water", "temperature", "soil", "air") if f in left)
@@ -61,15 +71,17 @@ def choose(g, prompt, s):
             for what, v, cost in tries:
                 if v + base > best[0]:
                     best = (v + base, f"stop {i} {what}", g.v["supplies"] + p[2] - cost)
-        price = g.trial["antenna"]
+        price = int((re.search(r"antenna, for (\d+)", prompt) or [0, 0])[1])
         ant = "antenna, for" in prompt and len(g.antennas) < s["antennas"] and best[2] >= price + s["spare"] and "relay" not in best[1]
+        if ant and len(g.antennas) == 1 and g.trial["crew"]:
+            ant = g.v["crews"] - g.trial["crew"] - (int(best[1].split()[3]) if best[1].split()[2] in ("colony", "heavy") else 0) >= max(2, keep)
         if ant and g.trial["slot"]:
             return best[1][:6] + " take antenna"
         return best[1] + " antenna" * ant
     for o in g.orders:
         if g.alive(o) and g.grade(o):
             gr, final = g.grade(o), g.turn >= (o["last"] if o["rival"] else 30 - g.my_time())
-            up = s["up"] and gr < 3 and g.v["supplies"] >= 4 + s["reserve"]
+            up = s["up"] and gr < 3 and g.v["supplies"] >= g.cost(gr) + s["reserve"]
             if s["listen"] and g.heard(o) and o["first"] == "rival":  # raise only if that beats the claim it heard
                 up = up and gr <= g.heard(o) < gr + 1
             wait = o["kind"] in ("colony", "heavy") and g.turn >= s["hold"] and g.v["crews"] - 3 >= (s["late"] or s["keep"])
@@ -155,6 +167,21 @@ if __name__ == "__main__":
         table("After round 6: a third order with 2 antennas, and small ships that eat less", [
             (f"{n}: {a} antennas", {**six, **r}, dict(reserve=6, keep=5, late=1, antennas=a))
             for n, r in (("round 6", {}), ("3 orders", dict(third=2)), ("small ship eats 2", dict(small=2)), ("both", dict(third=2, small=2)), ("eats 2, trust by shortage", dict(small=2, short=2)), ("trust by shortage", dict(short=2))) for a in (0, 1, 2)])
+    elif what == "round7":
+        seven, p = T.ROUNDS[7], dict(reserve=6, keep=5, late=1)
+        table("Round 7: calling for supplies and giving orders back", [(f"{a} antennas: {n}", seven, dict(p, antennas=a, **x)) for a in (0, 1, 2) for n, x in (
+            ("neither", {}), ("calls when hungry", dict(call="food")), ("calls to raise too", dict(call="fuel")), ("gives back", dict(drop=1)), ("calls to raise, gives back", dict(call="fuel", drop=1)))])
+    elif what == "after7":
+        seven, p = T.ROUNDS[7], dict(reserve=4, keep=5, late=1, call="fuel", drop=1)
+        table("After round 7: a dearer second antenna, a dearer perfect, giving back early for nothing", [
+            (f"{n}: {a} antennas", {**seven, **r}, dict(p, antennas=a))
+            for n, r in (("round 7", {}), ("second antenna 4 supplies", dict(second=2)), ("second antenna 2 supplies, 1 crew", dict(crew=1)), ("perfect costs 6", dict(top=6)), ("no raise to perfect", dict(top=99)),
+                         ("give back early, free", dict(early=True)), ("all three: crew, no raise to perfect, early", dict(crew=1, top=99, early=True))) for a in (0, 2)])
+    elif what == "greedy":
+        seven = T.ROUNDS[7]
+        table("Round 7: does burning everything pay now?", [(n, seven, dict(p, call="fuel", drop=1)) for n, p in (
+            ("go broke", dict(reserve=0, keep=2)), ("go broke, 2 antennas", dict(reserve=0, keep=2, antennas=2)), ("keep 3 crews, 2 antennas", dict(reserve=0, keep=3, late=1, antennas=2)),
+            ("keep 5, 2 antennas", dict(reserve=0, keep=5, late=1, antennas=2)))])
     elif what == "ship":
         table("Emptying the ship from turn 12", [(f"{n}: keep {k}, late {l or k}", t, dict(keep=k, late=l, reserve=6)) for n, t in (("round 4", four), ("round 5", five)) for k in (5, 7) for l in (None, 1)])
     else:

@@ -1,0 +1,42 @@
+<!--
+title: Progression
+sources: overview.md tech-and-scientists.md city-ship.md star-map.md planets-and-colonies.md war-fights.md companies-and-rivals.md trust.md messages-and-satellites.md
+-->
+<h2>Progression: a bare hull becomes your strange city</h2>
+<p class="lead">You grow in one campaign, not in a menu between them. The most important thing you build is not aboard at all: it is what you left behind.</p>
+
+<h3>What grows during a campaign</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">At launch</th><th scope="col">Later</th><th scope="col">What holds it back</th></tr></thead>
+<tbody>
+<tr><td data-l="What">Hull</td><td data-l="At launch">{{hull_start}} hexes</td><td data-l="Later">About {{hull_max}}</td><td data-l="Held back by">Each new hex costs as many materials as the hull has hexes, and a bigger ship burns more energy</td></tr>
+<tr><td data-l="What">Crews</td><td data-l="At launch">{{crews_start}}, or {{people_start}} people</td><td data-l="Later">One more every {{birth}}</td><td data-l="Held back by">They need food and a free bed</td></tr>
+<tr><td data-l="What">Tech</td><td data-l="At launch">Nothing</td><td data-l="Later">About {{tech_branches}} of three branches</td><td data-l="Held back by">Level by level the price rises. A whole branch costs {{branch_cost}} knowledge</td></tr>
+<tr><td data-l="What">News</td><td data-l="At launch">{{delay_none}} old</td><td data-l="Later">{{delay_chain}} old</td><td data-l="Held back by">You need a satellite at least at every second stop</td></tr>
+<tr><td data-l="What">Colonies</td><td data-l="At launch">None</td><td data-l="Later">As many as you dare</td><td data-l="Held back by">Every one costs crews now and a promise later</td></tr>
+</tbody></table>
+
+<h3>Three zones, richer and stranger</h3>
+{{table star-map.md # Star map - three zones and the void}}
+
+<h3>Tech: what you learn decides how you fight</h3>
+<p>Each branch has {{tech_levels}} levels, and the price is {{tech_price}}. It also decides which planets are good for you, because tech fixes some flaws. It never fixes gravity.</p>
+{{table tech-and-scientists.md # Tech and scientists - what you learn decides how you fight}}
+<details><summary>Your own scientists, or the company’s?</summary>{{table tech-and-scientists.md # Your scientists or company scientists? | as=Question; Your scientists; Company scientists}}</details>
+
+<h3>What Chapter 1 is worth in Chapter 2</h3>
+<table class="turns">
+<thead><tr><th scope="col">On the way out you</th><th scope="col">On the way back it</th></tr></thead>
+<tbody>
+<tr><td data-l="On the way out you">Left a strong colony and answered its call</td><td data-l="On the way back it">Joins you, repairs the ship and can raise a squadron</td></tr>
+<tr><td data-l="On the way out you">Left a strong colony and ignored its call</td><td data-l="On the way back it">Stays neutral until you pay {{neutral_price}}</td></tr>
+<tr><td data-l="On the way out you">Left too few people on a bad world</td><td data-l="On the way back it">Stays loyal to Cradle and repairs your enemies</td></tr>
+<tr><td data-l="On the way out you">Deceived or beat one rival most often</td><td data-l="On the way back it">Hunts you, with a ship as strong as yours</td></tr>
+<tr><td data-l="On the way out you">Never lied to the other rival</td><td data-l="On the way back it">May join you</td></tr>
+<tr><td data-l="On the way out you">Placed satellites</td><td data-l="On the way back it">Carry the news of your attacks, unless you switch them off</td></tr>
+<tr><td data-l="On the way out you">Kept some of Cradle’s trust</td><td data-l="On the way back it">Buys you time: for each point, no new fleet for {{grace}} turns</td></tr>
+<tr><td data-l="On the way out you">Researched Life, Ship or Signal</td><td data-l="On the way back it">Heals squadrons, arms the hull or fools the enemy</td></tr>
+</tbody></table>
+
+<h3>Between campaigns</h3>
+<p>You unlock the other companies, new ships and other starting crews. Unlocks add variety, never power, so your second campaign is different and not easier.</p>

@@ -1,0 +1,77 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 relay",
+    "claim A sure=60",
+    "stop 2 ruins 5",
+    "claim B sure=80",
+    "stop 1 take antenna",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "fix temperature",
+    "pay",
+    "stop 1 take",
+    "order 5 1 2 3 4",
+    "stop 1 take",
+    "stop 1 take",
+    "stop 2 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "yes maybe but only if the rounds are quicker and I see the rival doing something",
+    "best": "the star map and the container draws gave me a jump of supplies and crews, that felt like a slot machine win",
+    "boring": "paying upkeep every turn and writing down the same numbers again and again was a chore, and waiting turns 5 to 9 for nothing",
+    "change": "let the upkeep be paid once per stop instead of every turn, it is too much sums for a quick game",
+    "losing": "bad luck mostly, I could not see the rival claims well enough to know how good mine was, so it felt random",
+    "news": "the news was confusing, I heard the rival claimed but not how well, so I guessed and it felt like a coin toss",
+    "first": "yes, winning the relay order because I was first gave me an extra container, which felt good",
+    "confused": "the track says RESULT turn but the box numbers and LAST turn were hard to follow at a glance, and the two trusts were unclear",
+    "new": "the antennas were fun to buy, they made the news instant and I liked seeing that, I never used calling Earth and did not try giving orders back"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim B raise sure=60",
+    "stop 1 ruins 2",
+    "claim C sure=55",
+    "pay",
+    "fix soil",
+    "stop 1 relay",
+    "wait sure=50",
+    "call",
+    "pay",
+    "stop 1 relay",
+    "claim D sure=50 mark",
+    "fix air",
+    "stop 2 colony 3",
+    "claim E raise sure=70",
+    "order 4 2 1 3 5",
+    "stop 1 colony 3",
+    "claim F sure=90",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "4",
+    "fun": "4",
+    "again": "yes, this one was more fun because nothing waited for a delay and I could just claim and see the result in a few turns",
+    "best": "winning two colonies in a row on turns 16 to 18 with the same three crews, and the container draws that filled my supplies back up",
+    "boring": "the dead turns where I just paid upkeep and nothing happened, like turns 5 to 7 and 11 to 13",
+    "change": "make upkeep paid every stop instead of every turn, and show the rival claims as a plain word so I do not need to do sums",
+    "losing": "my mistake mostly, I left too few crews and ran out of supplies, so the orders got harder",
+    "news": "the news was easy to follow in this game, rival claim then the result, it made me feel I was racing them",
+    "first": "yes, being first gave me the extra container each time and that felt like a real reward",
+    "confused": "the difference between LAST turn and RESULT turn was not clear, and why the next order turns over at once after a claim",
+    "new": "calling Earth was useful to stop a zero-supplies spiral and it arrived at once, giving orders back I did not try, and no antennas in this game"
+   }
+  }
+ ]
+}

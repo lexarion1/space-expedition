@@ -1,0 +1,85 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=88",
+    "pay",
+    "call",
+    "stop 1 take",
+    "stop 2 take",
+    "stop 2 take",
+    "fix temperature",
+    "wait sure=60",
+    "stop 2 take",
+    "claim A raise sure=85",
+    "drop C",
+    "pay",
+    "stop 1 colony 3",
+    "claim D sure=85",
+    "stop 1 relay",
+    "claim E raise sure=50",
+    "pay",
+    "fix soil",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Yes, once more. The colony on Ilmar felt like a real decision about real people, but much of the game was waiting on an empty larder.",
+    "best": "Leaving three people on Ilmar and reading that two of them lived.",
+    "boring": "The last turns: nothing to do but pay upkeep, take supplies, and watch orders I could no longer reach arrive.",
+    "change": "Do not charge Earth trust for orders that can no longer be claimed in time, especially ones drawn late.",
+    "losing": "Losing the relay line was a long shot I chose. Losing F and G at the end felt like neither: I could not have done anything, so it felt like paperwork.",
+    "news": "The delayed news was atmospheric. Results landing all at once after turn 20 were exciting but detached from the ship.",
+    "first": "Yes. It won me ties and extra containers, so I claimed early nearly every time.",
+    "confused": "Grow the city claim against settling at the same stop: the order of stop and claim decides whether you can have both. And that a relay also counts as an antenna surprised me.",
+    "new": "Calling Earth helped once when the hold was empty. Giving back an order was a clean choice. I never built an antenna on purpose: two supplies always seemed dearer than hearing news a turn sooner."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 8",
+    "claim B sure=98",
+    "call",
+    "stop 1 relay",
+    "wait sure=55",
+    "stop 2 relay",
+    "wait sure=65",
+    "wait sure=60",
+    "stop 2 take",
+    "call",
+    "claim C raise sure=83",
+    "fix temperature",
+    "stop 1 take",
+    "order 2 1 5 3 4",
+    "stop 2 colony 3",
+    "claim D raise sure=83",
+    "stop 1 heavy 4",
+    "claim E raise sure=83",
+    "call",
+    "pay",
+    "stop 2 take",
+    "fix air",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Maybe. Three places now have our people and I liked that, but the orders kept pushing me to spend people and supplies on a race.",
+    "best": "Leaving colonists on Marrow with only three crew left aboard: the ship felt emptied into the places we founded.",
+    "boring": "The turns after the last stop, watching a queue of results for orders where the rival was first.",
+    "change": "When both claims are perfect, split the reward or favour the one who actually did the work on the ground, not only who claimed first.",
+    "losing": "Losing the colony order on a tie was bad luck. I had raised it to the best grade and nothing more was possible.",
+    "news": "Instant news was clear but turned the rival into a buzzer. It had less atmosphere than the delayed messages.",
+    "first": "Yes, decisive, sometimes too much: when the rival was first, I had to pay to raise or give up.",
+    "confused": "It was not obvious that leaving crew could make Grow the city nearly impossible for the rest of the game. Found a colony came back and could have asked me to empty the ship.",
+    "new": "Calling Earth was useful and cheap at the empty moments. I did not give orders back in this game because it cost the same as losing them. No antennas here."
+   }
+  }
+ ]
+}

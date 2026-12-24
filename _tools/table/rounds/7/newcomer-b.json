@@ -1,0 +1,75 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 take",
+    "claim A sure=85",
+    "stop 1 ruins 2",
+    "claim C sure=80",
+    "fix air",
+    "stop 1 relay",
+    "claim D sure=60",
+    "call",
+    "pay",
+    "stop 1 take",
+    "fix temperature",
+    "stop 2 take",
+    "stop 2 colony 3",
+    "claim E sure=90",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes but only if it is quicker, the waiting between stops felt slow",
+    "best": "the moment the colony perfect claim paid off at the end with a container pile",
+    "boring": "flying between stops with nothing to decide and sums for upkeep every turn",
+    "change": "make upkeep less of a sum, or let the stop pay out right away",
+    "losing": "bad luck mostly, the rival hid how well it claimed so I could not tell",
+    "news": "annoying, I heard the rival moved but not how good, so I could not react",
+    "first": "yes, the first claim got an extra container which felt like a real reward",
+    "confused": "the LAST and RESULT turns, I had to look them up each time",
+    "new": "calling Earth was a quick fix when supplies ran out, a good safety valve, I did not use drop"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 2 antenna",
+    "claim B sure=70",
+    "stop 1 take antenna",
+    "call",
+    "pay",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "fix air",
+    "stop 2 heavy 4",
+    "claim D sure=70",
+    "order 5 1 2 3 4",
+    "stop 1 take",
+    "stop 1 take",
+    "stop 2 take",
+    "fix soil",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "yes, the antenna made it snappy and the good win felt great",
+    "best": "winning the heavy world with a good claim after the rival only had weak",
+    "boring": "waiting for the relay line that never mattered, it just sat there",
+    "change": "let the rival claims show a grade earlier, so I know when to raise",
+    "losing": "my own relay claim at weak, I should have raised it but had no supplies",
+    "news": "fine, the rival claims were a bit of a mystery but it made me think",
+    "first": "yes, my colony beat the rival when I was first, that felt good",
+    "confused": "LAST turn and the box numbers, I could not tell which turn I had to answer by",
+    "new": "antennas were the highlight, once built messages were instant and I could claim at once. Calling Earth was fine as a rescue, drop I never used"
+   }
+  }
+ ]
+}

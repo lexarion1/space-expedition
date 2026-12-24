@@ -9,6 +9,7 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | Question | Tool | Takes | What it showed |
 |---|---|---|---|
 | Do all links and indexes work? | `links.py`, `index.py` | 1 second | |
+| Is the page that shows the whole game up to date? | `guide.py`, `guide.py --check` | 1 second | [guide](../guide/CONTEXT.md) |
 | I changed a price, an output, a building time or a flight length. Does Chapter 1 still hold together? | `economy.py` | 10 seconds | [economy simulation](../research/economy-simulation.md) |
 | Can a whole campaign be won? What does a rule do to orders, rivals or the war? | `campaign.py` | 10 seconds | [campaign simulation](../research/campaign-simulation.md) |
 | Does a player with no friends still have a way back in the war? | `campaign_tables.py target` | 10 seconds | The last target in [economy](../design/economy.md) |
@@ -17,7 +18,7 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
 | Is "claim now or wait" a real choice, for one order? | `claims.py` | 15 seconds | [mechanics check, part 2](../research/mechanics-check.md) |
 | What would a change of the paper rules do? | `paper_test.c` | 2 seconds for 200 games | [simulated playtest, round 3](../builds/01_paper-test/simulated-playtest.md) |
-| What do AI actors make of the paper test? Can a finished round be counted again? | `table/table.py`, `table/check.py` | A round of 8 actors takes minutes, a check seconds | [simulated playtest, rounds 4 to 6](../builds/01_paper-test/simulated-playtest.md) |
+| What do AI actors make of the paper test? Can a finished round be counted again? | `table/table.py`, `table/check.py` | A round of 8 actors takes minutes, a check seconds | [simulated playtest, rounds 4 to 7](../builds/01_paper-test/simulated-playtest.md) |
 | Does a blind recipe win the paper test, and is a trial rule worth using? | `table/plans.py` | 5 to 20 seconds for each table | The same |
 
 Every file starts with how to run it. `campaign.py --names` lists every number and rule you can change.
@@ -70,7 +71,7 @@ If a guess in `ASSUMED` gets a number in the design, move it to `TABLES` or `TEX
 ## Play a round with AI actors
 
 1. Add the rules on trial to `ROUNDS` in `table/table.py`, with a new number. Try them with `table/plans.py` first.
-2. Run `python3 -B -I _tools/table/check.py random`.
+2. Run `python3 -B -I _tools/table/check.py random`. For switches that only the simple plans use, run `check.py ideas` too.
 3. Make a table outside the project: `python3 -B -I _tools/table/table.py setup DIR ROUND`. The actors use only the copy in `DIR`, so they cannot see the design.
 4. Four personalities play, twice each: seat `a` starts with Game 1, seat `b` with Game 2.
 5. Copy `DIR/play/` to `table/rounds/ROUND/`. Then `check.py ROUND games`, `answers` and `claims` read the round.
@@ -94,7 +95,7 @@ If a guess in `ASSUMED` gets a number in the design, move it to `TABLES` or `TEX
 4. Do not change the design from a result alone. A person decides, in `../decisions/open.md`.
 
 ## Outputs
-- A table on the screen. No tool here changes a design file, and only `index.py` writes files: the indexes.
+- A table on the screen. No tool here changes a design file. Only two write files: `index.py` the indexes, and `guide.py` the page in `../guide/`.
 
 ## Check
 Another person can run the command in the report and get the same table.

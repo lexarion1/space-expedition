@@ -1,0 +1,46 @@
+<!--
+title: Ship and units
+sources: city-ship.md war-fights.md war-taking-cradle.md war-outrun-the-news.md economy.md threats.md enemy-ai.md
+-->
+<h2>Your ship and the units around it</h2>
+<p class="lead">There are no large armies, or losses would stop hurting. You have one ship and at most {{squadrons_max}} squadrons. Every module is a place where people live or work, and every squadron is {{crew_size}} of them.</p>
+
+<h3>Modules of the city-ship</h3>
+<p>One module fills one hex, and one crew runs it. The hull starts with {{hull_start}} hexes, {{hull_filled}} of them filled.</p>
+{{table city-ship.md # Modules}}
+<h4>What stands next to what</h4>
+{{table city-ship.md # Neighbours}}
+
+<h3>In the war, homes and workshops become weapons</h3>
+{{table war-fights.md # Arming the ship}}
+
+<h3>Units on the map</h3>
+<table>
+<thead><tr><th scope="col">Unit</th><th scope="col">Side</th><th scope="col">What it does</th><th scope="col">What it costs or how many</th></tr></thead>
+<tbody>
+<tr><td data-l="Unit"><strong>City-ship</strong></td><td data-l="Side">You</td><td data-l="Does">Everything. Its health is its hull: every {{hex_health}} health lost breaks a real module on the side facing the enemy</td><td data-l="Cost">One. Lose it and the war is over</td></tr>
+<tr><td data-l="Unit"><strong>Squadron</strong></td><td data-l="Side">You</td><td data-l="Does">Fights and flanks</td><td data-l="Cost">One crew each. Free from a colony that joined you, {{bay_price}} from your drone bay</td></tr>
+<tr><td data-l="Unit"><strong>Satellite</strong></td><td data-l="Side">You</td><td data-l="Does">Makes messages faster. In the war you can switch it off</td><td data-l="Cost">{{satellite_price}} and one turn. No crew</td></tr>
+<tr><td data-l="Unit"><strong>Patrols</strong></td><td data-l="Side">Cradle</td><td data-l="Does">Already wait in each zone when the war starts</td><td data-l="Cost">Far {{far_units}}, Middle {{middle_units}}, Near {{near_units}}</td></tr>
+<tr><td data-l="Unit"><strong>New fleets</strong></td><td data-l="Side">Cradle</td><td data-l="Does">Go to where Cradle thinks you are</td><td data-l="Cost">One every {{fleet_every}} turns, until its relay stations fall</td></tr>
+<tr><td data-l="Unit"><strong>The hunter</strong></td><td data-l="Side">A rival</td><td data-l="Does">Follows you, and repairs at colonies</td><td data-l="Cost">One, as strong as your ship</td></tr>
+<tr><td data-l="Unit"><strong>Cradle</strong></td><td data-l="Side">Cradle</td><td data-l="Does">Fights like a city and shoots {{cradle_range}} hexes far</td><td data-l="Cost">One, behind {{relays}} relay stations</td></tr>
+<tr><td data-l="Unit"><strong>Old drones</strong></td><td data-l="Side">Nobody’s</td><td data-l="Does">Guard the ruins in Chapter 1. Small, optional fights that teach the war</td><td data-l="Cost">Not decided if they stay</td></tr>
+</tbody></table>
+
+<h3>How strong is everyone?</h3>
+<p>All units are close to each other on purpose. A cannon, a friend beside you or a good position decides the fight.</p>
+<figure class="ladder">
+  <figcaption><span class="mine"><i></i>Yours</span><span class="theirs"><i></i>Cradle’s</span></figcaption>
+  <p class="mine" style="--n:{{ship_strength}}"><b>City-ship without cannons</b><i></i><span>{{ship_strength}}</span></p>
+  <p class="mine" style="--n:{{ship_armed}}"><b>City-ship with three cannons</b><i></i><span>{{ship_armed}}</span></p>
+  <p class="mine" style="--n:{{squadron_strength}}"><b>Squadron</b><i></i><span>{{squadron_strength}}</span></p>
+  <p class="theirs" style="--n:{{far_strength}}"><b>Unit in the Far zone</b><i></i><span>{{far_strength}}</span></p>
+  <p class="theirs" style="--n:{{middle_strength}}"><b>Unit in the Middle zone</b><i></i><span>{{middle_strength}}</span></p>
+  <p class="theirs" style="--n:{{near_strength}}"><b>Unit in the Near zone</b><i></i><span>{{near_strength}}</span></p>
+  <p class="theirs" style="--n:{{cradle_strength}}"><b>Cradle itself</b><i></i><span>{{cradle_strength}}</span></p>
+</figure>
+{{table war-fights.md # Fights}}
+<details><summary>All rules of a fight</summary>{{section war-fights.md # Fights}}</details>
+<details><summary>Position matters</summary>{{section war-fights.md # Position matters}}</details>
+<details><summary>An easier war</summary>{{section war-fights.md # An easier war}}</details>

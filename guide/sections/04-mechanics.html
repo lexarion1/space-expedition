@@ -1,0 +1,64 @@
+<!--
+title: Mechanics
+sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md focus-cards.md planets-and-colonies.md star-map.md laws-and-secret-orders.md
+-->
+<h2>Mechanics: eight things you do</h2>
+<p class="lead">Every mechanic is a verb with a question in it. If you have nothing to decide, it does not belong in the game. The three in bold are the heart: if time runs out, the others are cut first.</p>
+{{table mechanics.md # The eight verbs | cols=Verb; The question it asks; In Chapter 2 it becomes}}
+
+<h3 id="race">Claim: the race for an order</h3>
+<p>Cradle gives the same order to all three companies. The first valid claim starts a countdown of {{countdown}} turns, and until it ends, anyone can still send a better one. But you hear about it late, so you have less time than you think.</p>
+<div class="tool" id="race-tool">
+  <p class="q">A rival’s claim has just reached Cradle. How long can you still answer?</p>
+  <div class="seg" role="group" aria-label="Your messages">
+    <button type="button" id="race-none" aria-pressed="true">No satellites</button>
+    <button type="button" id="race-chain" aria-pressed="false">Satellite chain</button>
+  </div>
+  <ol class="track" id="race-track"></ol>
+  <p class="say" id="race-say" aria-live="polite"></p>
+</div>
+<p>A valid claim that wins earns {{box_valid}} sealed container, a good one {{box_good}} and a perfect one {{box_perfect}}. Whoever claims first gets {{box_first}} more, even after losing.</p>
+{{para orders.md # Orders from Cradle - the race ~ You may refuse}}
+<details><summary>All rules of an order</summary>{{section orders.md # Orders from Cradle - the race}}</details>
+<details><summary>The first ten orders</summary>{{table orders.md # First ten orders}}</details>
+<details><summary>What is in a sealed container</summary>{{section orders.md # Rewards: supplies, not money}}</details>
+
+<h3 id="leave">Leave: who stays behind</h3>
+<p>A colony loses one crew for each flaw that your tech has not fixed. What is left decides whether it lives, and whether it can help you later. Try it:</p>
+<div class="tool" id="leave-tool">
+  <label for="leave-crews">Crews you leave: <output id="leave-crews-out"></output></label>
+  <input type="range" id="leave-crews" min="1" max="8" value="4">
+  <label for="leave-flaws">Flaws you cannot fix: <output id="leave-flaws-out"></output></label>
+  <input type="range" id="leave-flaws" min="0" max="5" value="2">
+  <div class="crews" id="leave-row" aria-hidden="true"></div>
+  <p class="say" id="leave-say" aria-live="polite"></p>
+</div>
+<p>You never manage a colony. You hear how it went years later. Every strong colony then asks for help once, and each answer costs more than the one before.</p>
+
+<h3>Signal: who knows what, and when</h3>
+<p>Every message has a fixed delay: orders, claims, news and unlock codes. Satellites make it shorter. In the war they turn around, because then late news is your weapon.</p>
+{{table messages-and-satellites.md # Messages and satellites - the delay | as=Your messages; One way; Question and answer; Time left to answer a rival}}
+<details><summary>How a satellite chain works</summary>{{section messages-and-satellites.md # Messages and satellites - the delay}}</details>
+
+<h3 id="trust">Two kinds of trust</h3>
+<p>Cradle and your crew want different things. Both bars start at {{trust_start}} and stop at {{trust_max}}. You choose whom to disappoint this time.</p>
+{{table trust.md # Two kinds of trust - two masters | as=Trust; Cradle’s; Your crew’s}}
+<h4>What your crew does at each level</h4>
+{{table trust.md # What each level of your crew's trust does}}
+<details><summary>Every change of trust, in numbers</summary>
+<div class="duo"><div>{{table trust.md # Numbers | nth=2}}</div><div>{{table trust.md # Numbers | nth=3}}</div></div>
+{{para trust.md # Numbers ~ What is left at the last order}}</details>
+
+<h3>Staff and build: the corridor</h3>
+<p>A module that needs a crew is a post. A place in the homes is a bed. Keep at least as many crews as posts, and fewer crews than beds. Leave this corridor and something goes wrong on the next jump, but never without a warning.</p>
+{{table crises.md # The corridor}}
+<h4>The three crises</h4>
+{{table crises.md # The three crises | cols=Crisis; The question; First answer; Second answer}}
+<details><summary>When a crisis comes, and how hard it hits</summary>{{section crises.md # When a crisis comes}}{{table crises.md # The three crises | nth=2}}</details>
+
+<h3>Focus cards: one boost for each jump</h3>
+{{table focus-cards.md # Focus cards - one boost per jump}}
+
+<details><summary>Laws and secret orders, planned for stage {{stage laws-and-secret-orders.md}}</summary>
+<h4>Laws</h4>{{section laws-and-secret-orders.md # Laws (from the agenda phase)}}
+<h4>Secret orders</h4>{{section laws-and-secret-orders.md # Secret orders (from secret objectives)}}</details>
