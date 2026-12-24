@@ -1,6 +1,6 @@
 # Simulated playtest - three rounds of AI personas, one round of a program, 2026-12-24
 
-**This is not the playtest.** AI players cannot feel fun or tension. Use this to find broken rules and dead turns before a person plays. The verdict still comes from [playtest.md](playtest.md), which nobody has filled in yet.
+**No person plays this test. Alexander decides from this report,** and writes the verdict in [playtest.md](playtest.md). AI players cannot feel fun or tension, so trust this most about broken rules, dead turns and moves that always win, and least about fun.
 
 ## In short
 

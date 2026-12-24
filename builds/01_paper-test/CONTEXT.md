@@ -15,7 +15,7 @@ stage: 1
 - Reference (every session): `../roadmap.md`
 - Reference (every session): `../../_shared/pillars.md`
 
-Print from the [printable paper test](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH): Share, Export, PDF, all artboards. You also need scissors, a pencil, 1 die and 4 coins.
+AI actors play this test, and Alexander decides from the report: see [settled](../../decisions/settled.md). Nobody has to print anything. The [printable pages](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) stay in step with the rules, in case someone wants to play.
 
 Do NOT load: `../../design/`. The paper rules are complete on their own, and simpler on purpose.
 
@@ -25,23 +25,22 @@ Do NOT load: `../../design/`. The paper rules are complete on their own, and sim
 
 ## Process
 1. Check that no row in `../../decisions/open.md` blocks stage 1.
-2. Print the 8 pages and cut out the cards. The rules page, both tracks and both ship sheets changed on 2026-12-24, so print those five again if yours are older. The three card pages are the same. The rules page and both ship sheets changed once more the same day: step 5 must say "Raise it", and the Supplies line on the ship sheets "Raising a claim costs 4". The rules page has one more sentence since then: "Both claimed?" must end with "the rival was first".
-3. Play Game 1, 20 turns, where every message takes 2 turns.
-4. Answer the questions on the ship sheet right away, and copy them to `playtest.md`. Its last two questions are not on the printed sheet, so answer them there.
-5. Play Game 2 with the same rules and no delay. Answer the same questions.
-6. If you can, let a second player do the same in the other order: Game 2 first, then Game 1. Print both tracks and both ship sheets again for them. It shows whether the delay made the difference, or only practice.
-7. Write the verdict in `playtest.md` and set `status` above.
+2. AI actors play Game 1, where every message takes 2 turns, and Game 2 with the same rules and no delay. Half of them play Game 2 first. They know the rules, not this gate.
+3. Replay and recount every game, and check that nobody saw a hidden card.
+4. Add the round to `simulated-playtest.md`: results, what is wrong, and what was not tested.
+5. Alexander reads it, writes the verdict in `playtest.md` and sets `status` above.
+6. Is the verdict "change"? Change the rule, then play a new round.
 
 ## Outputs
-- `playtest.md`, filled in by a person
-- `simulated-playtest.md`: four simulated rounds from 2026-12-24. It finds problems, it never decides the gate
+- `simulated-playtest.md`: the report, with four rounds from 2026-12-24
+- `playtest.md`: the verdict, written by a person
 
 ## Check
-The player confirms all three. It passes only if every answer is yes.
-- [ ] You hesitated at least twice in Game 1
+Alexander compares the latest round with these three. An agent never writes `passed`.
+- [ ] The players hesitated at least twice in Game 1
 - [ ] Game 1 was more fun than Game 2
-- [ ] You want to play again
+- [ ] They want to play again
 
-The second player does not change this gate. Their answers help you to trust yours.
+AI players cannot feel fun, so the second answer is the weakest evidence. Dead turns, unclear rules and moves that always win are the strongest.
 
 Compare the feeling, not the score. Game 2 is easier: in simulated games with these rules it scores about 4 points more.

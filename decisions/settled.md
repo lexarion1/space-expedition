@@ -4,6 +4,7 @@ Newest first. A settled choice changes only when a person says so. Then the old 
 
 | Date | Question | Choice | Why |
 |---|---|---|---|
+| 2026-12-24 | Who plays the paper test? | AI actors, not a person. Alexander reads the [reports](../builds/01_paper-test/simulated-playtest.md) and decides the gate from them | Alexander will not test on paper. The price: AI players find broken rules and dead turns, but they cannot feel fun |
 | 2026-12-24 | You leave 4 crews on a hard world, 200 people die there, and the colony becomes strong. Does your crew mind? | Yes, it costs 1 of your crew's trust. Before, it cost nothing | Every loss is felt, says the first pillar. With 2, [too many Builders lose the ship](../research/psychology-check.md#result-2-the-crew-does-not-mind-when-settlers-die) |
 | 2026-12-24 | You lose the war. Is the game simply over? | No, the story still ends: your colonies outlive you, and they judge how you treated them | Otherwise [most first players never see](../research/psychology-check.md#result-1-a-lost-war-takes-the-whole-ending-away) half of the main hook |
 | 2026-12-24 | May a player choose an easier war? | Yes, at the start of a campaign, and never as a hidden adjustment. Fewer enemy units wait on the map and Cradle is weaker | A lost war comes hours into a campaign. The normal war keeps the enemy units settled below. The [numbers](../research/psychology-check.md#result-1-a-lost-war-takes-the-whole-ending-away) of the easier one are still a proposal |
