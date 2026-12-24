@@ -12,6 +12,7 @@ stage: 4
 ## Known so far
 
 - Cradle acts only on what has reached it. See [outrun the news](war-outrun-the-news.md).
+- Some units already wait in each zone when the war starts. See [war: fights](war-fights.md).
 - Fleets keep coming until the relay stations fall. See [taking Cradle](war-taking-cradle.md).
 - The hunter repairs at colonies and is as strong as the player.
 

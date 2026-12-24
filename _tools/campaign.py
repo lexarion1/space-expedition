@@ -47,6 +47,9 @@ TABLES = dict(  # name: (file, first cell of the row, which number in the second
 TEXT = dict(  # numbers that live in a sentence
     countdown=("orders", r"starts a (\d+)-turn countdown"), expires=("orders", r"within (\d+) turns, the order expires"),
     first=("orders", r"first company to claim gets (\d+) container"), chain_last=("messages-and-satellites", r"Only your last (\d+) stops count"),
+    speed=("war-fights", r"moves up to (\d+) hexes a turn"), patrols_far=("war-fights", r"when the war starts:\*\* (\d+)"),
+    patrols_mid=("war-fights", r"when the war starts:.*?(\d+) in the Middle"),
+    patrols_near=("war-fights", r"when the war starts:.*?(\d+) in the Near"),
     max_squads=("war-fights", r"at most (\d+) squadrons"), health=("war-fights", r"Units have (\d+) health"),
     per_module=("war-fights", r"Every (\d+) health lost"), colony_heal=("war-fights", r"(\d+) health repaired per turn"),
     colony_str=("war-fights", r"friendly colony:\*\* \+(\d+) strength"), flank=("war-fights", r"same enemy:\*\* \+(\d+)"),
@@ -68,8 +71,7 @@ ASSUMED = dict(
     rival_slow=0,              # turns added to every rival's work on orders about its ship
     rest_card=1,               # crew's trust from the Rest card
     # The war
-    gap=4, rows=9, speed=3, sight=3,   # hexes between stops, height of the map, hexes per turn, how far units see
-    patrols_far=1, patrols_mid=2, patrols_near=2,  # Cradle's units on the map when the war starts
+    gap=4, rows=9, sight=3,    # hexes between stops, height of the map, how far units see
     sent=2,                    # how many fleets Cradle sends to where it last saw you
     squad_trust=1,             # crew's trust lost with a squadron
     squad_rest=10,             # health a squadron gets back in a turn without a fight

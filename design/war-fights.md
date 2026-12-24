@@ -34,6 +34,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 ## Fights
 
 - **One unit per hex.** You have the city-ship and **at most 4 squadrons**.
+- **Every unit moves up to 3 hexes a turn:** the city-ship, your squadrons and Cradle's units.
 - **A squadron costs 1 crew.** If it is destroyed, 100 people die.
 - **To attack,** move next to an enemy. The game shows the expected damage for both sides, then resolves the attack at once. There is no separate battle screen.
 - **Units have 100 health,** so most fights take 2 to 4 turns. You can retreat, bring help or repair.
@@ -55,6 +56,8 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 | Your squadron | 50 |
 | Cradle's units | 45 in the Far zone, 48 in the Middle, 51 in the Near |
 
+**Already on the map when the war starts:** 1 of Cradle's units in the Far zone, 2 in the Middle and 2 in the Near. The [hunter](companies-and-rivals.md#rivals-in-chapter-2) and the [new fleets](war-outrun-the-news.md#the-signal-as-a-weapon) come on top of these.
+
 ## Position matters
 
 - **Asteroids:** +5 strength for the defender, slower movement.
@@ -66,7 +69,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 
 From the [war simulation](../research/balance-simulations.md): the jump from 2 to 3 squadrons decides the war. A player with too few colonies needs a way to recover, such as winning over a neutral one.
 
-From the [campaign simulation](../research/campaign-simulation.md): with a squadron at 45 and [Cradle](war-taking-cradle.md) at 70, nobody could take Cradle, and supplies could replace every friend. The numbers here and in [economy](economy.md) now answer both, but two things they depend on are still [open](../decisions/open.md): how many enemy units wait on the map, and how far a unit moves.
+From the [campaign simulation](../research/campaign-simulation.md): with a squadron at 45 and [Cradle](war-taking-cradle.md) at 70, nobody could take Cradle, and supplies could replace every friend. The numbers here and in [economy](economy.md) now answer both. Whether the two strengths are right is still [open](../decisions/open.md). If you change how many units wait on the map or how far they move, tune the strengths again: these two change the war most.
 
 ## Touches
 

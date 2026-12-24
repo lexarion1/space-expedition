@@ -169,7 +169,7 @@ The new design with all eight changes together. `campaign.py --games 400 --from 
 
 ## What was guessed
 
-The design does not give these numbers. All are in `ASSUMED` in the script. The wars won are averages of the six planners. The starting point is 50%, with neutral colonies at 20. `campaign_tables.py guesses`
+The design did not give these numbers. **The first two are in the design now:** Alexander [settled](../decisions/settled.md) them later on 2026-12-24, with the same values, so no result here changes. The rest are in `ASSUMED` in the script. The wars won are averages of the six planners. The starting point is 50%, with neutral colonies at 20. `campaign_tables.py guesses`
 
 | Guess | Wars won if it changes |
 |---|---|
@@ -181,7 +181,7 @@ The design does not give these numbers. All are in `ASSUMED` in the script. The 
 | A squadron gets back 10 health a turn at rest | 5: 40% |
 | Stops are 4 hexes apart | 3: 54% |
 
-**So 55 and 50 are a starting point, not an answer.** Decide the first two guesses before you tune Cradle.
+**So 55 and 50 are a starting point, not an answer.** The first two rows matter most, also with the new design: there the planners win 48%, and 79% with no units waiting, 16% with 3 in each zone, 34% with 2 hexes and 60% with 4.
 
 Also guessed: how fast rivals build and grow (taken from simulated player ships), what each tech level gives, and that rivals see the same worlds as you.
 
@@ -190,5 +190,6 @@ Also guessed: how fast rivals build and grow (taken from simulated player ships)
 - **Fun,** and whether a person finds better plans than these players. A good person probably wins more often.
 - The finale, and playing as Ostara or Quorum.
 - Laws, secret orders, neighbours in the hull, ruins, microbes, the black hole shortcut and the quiet order.
+- Asteroids that slow units down. In the simulation they only protect the defender.
 - The Scout card's telescope, nebulas, jammers, and Cradle switching off your technology after you refuse.
 - A rival's quality hidden from the player, and paying to raise a claim.
