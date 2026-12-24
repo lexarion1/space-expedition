@@ -9,15 +9,15 @@ You lead a city-ship. Earth sends orders, a rival company wants the same ones, a
 1. Shuffle planets, orders and containers into three face-down piles. If planets or containers run out, shuffle the used ones again.
 2. Take the Game 1 track and ship sheet. Put coins on **10 crews, 8 supplies, Earth's trust 5, crew's trust 5**. The sheet stops at 16 crews, 30 supplies and 12 for each trust.
 3. Tick one **fix**: air, water, soil or temperature. That flaw no longer counts on any planet. Gravity can never be fixed.
-4. Turn over 2 orders and call them A and B. Both are open. You start turn 1 at a stop.
+4. Turn over 2 orders: A and B. The next ones will be C, D and E. You start turn 1 at a stop.
 
 ## Every turn, in this order
 
 1. **Read the box.** Take a new crew or a new fix if it is printed there.
-2. **Rival.** Roll once for each open order the rival has not claimed yet, but not on the turn the order opens. **On a 6, you hear that the rival claimed it.** Roll again: 1–3 weak, 4–5 good, 6 perfect. Write LAST and RESULT on the track.
+2. **Rival.** From turn 2, roll once for each undecided order the rival has not claimed yet. **On a 6, you hear that the rival claimed it, but not how well.** Write LAST and RESULT on the track.
 3. **Result.** If RESULT is written in this box, decide that order.
 4. **Stop.** If STOP is written here, turn over 2 planets and choose 1. Take its supplies. You may leave crews or spend supplies there for an order. Discard both planets.
-5. **Claim.** If you meet an open order, you may claim it now as weak, good or perfect. Write RESULT on the track. One claim per order, and the same crews never count for two orders.
+5. **Claim.** If you meet an order, you may claim it now as weak, good or perfect. Write RESULT on the track, then **turn over the next order at once**. One claim per order, and the same crews never count for two orders.
 6. **Upkeep.** Pay 2 supplies, or 3 if you have 4 crews or fewer. If you cannot pay it all, go to 0 supplies and your crew's trust drops by 1.
 7. **Fly.** After a stop, roll. 1–3: the next stop is in 2 turns. 4–6: in 3 turns. Write STOP there.
 
@@ -28,9 +28,10 @@ Each time you really cannot decide between claiming and waiting, make a mark on 
 | Turn | What happens |
 |---|---|
 | 1 | You are at a stop |
-| 5, 15 and 25 | +1 crew if you have 4 or more supplies |
-| 10 and 20 | +1 crew if you have 4 or more supplies, and +1 fix |
-| 30 | Last turn |
+| 5 and 15 | +1 crew if you have 4 or more supplies |
+| 10 and 20 | +1 fix, and +1 crew if you have 4 or more supplies |
+| 20 | Last turn |
+| 21 to 30 | Results only. These turns are not played |
 
 ## When to write LAST and RESULT
 
@@ -42,17 +43,18 @@ Each time you really cannot decide between claiming and waiting, make a mark on 
 
 These numbers follow from the 10-turn countdown in [orders](../../design/orders.md), plus 2 turns for each message in Game 1.
 
-- **LAST** is the last turn you can still answer the rival's claim.
+- **LAST** is the last turn you can still answer the rival's claim. It is never later than turn 20.
 - **Both claimed?** Keep only the earlier RESULT. Whoever wrote it was first.
-- A RESULT after turn 30 is never decided.
 
 ## Deciding an order
 
+- **Rival claimed?** Roll: 1–3 weak, 4–5 good, 6 perfect.
 - **The better claim wins,** and any claim beats no claim. If they are equal, whoever was first wins.
 - **You win:** open 1 container for a weak claim, 2 for good, 3 for perfect. Earth's trust +1.
 - **You were first:** open 1 extra container, even if you lose.
-- **You never claimed:** Earth's trust −1.
-- Turn over a new order for that letter, until all 5 are used.
+- **You never claimed:** Earth's trust −1. Turn over the next order.
+
+So 2 orders are always waiting for your claim, until all 5 are used.
 
 ## Colonies and containers
 
@@ -63,7 +65,8 @@ These numbers follow from the 10-turn countdown in [orders](../../design/orders.
 ## The end
 
 - **You lose the ship** if either trust reaches 0 or you have no crews aboard. A lost ship scores 0.
-- **After turn 30, score:** 1 for each container you won, 2 for each strong colony, plus both trusts.
+- **Turn 20 is the last turn.** Then decide every RESULT in boxes 21 to 30, in order. Later ones do not count.
+- **Score:** 1 for each container you won, 2 for each strong colony, plus both trusts.
 - Under 15 is weak, 15–22 is solid, 23 or more is excellent.
 
 ## Orders (5)

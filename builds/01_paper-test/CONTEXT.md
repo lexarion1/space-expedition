@@ -24,15 +24,16 @@ Do NOT load: `../../design/`. The paper rules are complete on their own, and sim
 **Out:** focus cards, laws, secret orders, satellites, war, a second rival. Food and energy are one number called supplies.
 
 ## Process
-1. Check that no row in `../../decisions/open.md` blocks stage 1. On 2026-12-24 none did.
-2. Print the 8 pages and cut out the cards. Pages printed before the change on 2026-12-24 have the old 8-turn countdown on the rules page and both tracks: do not use those three.
-3. Play Game 1, 30 turns, where every message takes 2 turns.
+1. Check that no row in `../../decisions/open.md` blocks stage 1.
+2. Print the 8 pages and cut out the cards. The rules page, both tracks and both ship sheets changed on 2026-12-24, so print those five again if yours are older. The three card pages are the same.
+3. Play Game 1, 20 turns, where every message takes 2 turns.
 4. Answer the questions on the ship sheet right away, and copy them to `playtest.md`.
 5. Play Game 2 with the same rules and no delay. Answer the same questions.
 6. Write the verdict in `playtest.md` and set `status` above.
 
 ## Outputs
-- `playtest.md`, filled in
+- `playtest.md`, filled in by a person
+- `simulated-playtest.md`: two AI rounds from 2026-12-24. It finds problems, it never decides the gate
 
 ## Check
 The player confirms all three. It passes only if every answer is yes.
@@ -40,4 +41,4 @@ The player confirms all three. It passes only if every answer is yes.
 - [ ] Game 1 was more fun than Game 2
 - [ ] You want to play again
 
-Compare the feeling, not the score. Game 2 is easier. The brief expects about 6 points more; a rough rerun with the 10-turn countdown gave 4 to 5.
+Compare the feeling, not the score. Game 2 is easier: in simulated games with these rules it scores about 4 points more.

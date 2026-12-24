@@ -4,6 +4,7 @@ Newest first. A settled choice changes only when a person says so. Then the old 
 
 | Date | Question | Choice | Why |
 |---|---|---|---|
+| 2026-12-24 | Change three paper rules before the real test? | Yes, all three: the last turn is 20, the rival's quality stays hidden until the order is decided, and claiming an order turns over the next | Two rounds of the [simulated playtest](../builds/01_paper-test/simulated-playtest.md) showed dead turns, and waiting that was too safe |
 | 2026-12-24 | Which copy of the design is the home, this workspace or Notion? | This workspace | One place to change a rule. The countdown had to be changed in three |
 | 2026-12-24 | Countdown after the first claim, 10 turns or 8? | 10, on paper too | The paper test now matches the brief: 6 turns to answer a rival, not 4 |
 | by 2026-12-24 | Structure? | Two chapters and a short finale: fly away, fight your way back, first contact | |

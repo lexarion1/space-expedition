@@ -9,7 +9,7 @@ Imported on 2026-12-24.
 | [Signal Delay paper test](https://claude.ai/artifact/Uocb3W1gozpXz6c29mZCSH) (printable, 8 pages of A4) | version 1798114968-1058 | the limits on the ship sheet, and a check of the rules and cards |
 | [Game Development](https://app.notion.com/p/43c5d41f0a078017b086cbe3ba57964f) (Notion) | edited 2026-12-22 21:48 UTC | nothing. These are the first notes, and the brief replaces them |
 
-**Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page.
+**Changed since the import:** on 2026-12-24 the countdown in the paper test went from 8 turns to 10, here, on the printable pages and on the Notion paper test page. Later that day three more [paper rules](../builds/01_paper-test/rules.md) changed, here and on the printable pages. The Notion page still has the older rules.
 
 **Not part of this game:** Shadow Union, a separate project on the same Notion page.
 

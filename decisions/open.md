@@ -1,9 +1,10 @@
 # Open decisions - not chosen yet
 
-Sorted by the build stage they block. "Import" marks rows that were not in the brief's own list.
+Sorted by the build stage they block. Rows marked "import", or with a link to a playtest, were not in the brief's own list.
 
 | Question | Suggested | Blocks stage | Touches |
 |---|---|---|---|
+| Two paper rules differ from the main design: the rival's quality is hidden, and claiming an order opens the next. Does the full game do the same? | Decide after the paper test. The design still shows the rival's quality with the news | 2 | [orders](../design/orders.md) |
 | Does the first company to claim get a small reward? | Yes, if it feels good in the paper test | 2 | [orders](../design/orders.md) |
 | Which company is playable first? | Halden Works, the simplest rule to understand | 2 | [companies](../design/companies-and-rivals.md) |
 | Can broadcasts be lies? | Yes, it decides who hunts you | 3 | [companies](../design/companies-and-rivals.md) |
