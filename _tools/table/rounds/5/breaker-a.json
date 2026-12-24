@@ -1,0 +1,91 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 1 ruins 8",
+    "claim A sure=92",
+    "stop 1 heavy 4",
+    "claim C raise sure=66",
+    "pay",
+    "stop 1 colony 3",
+    "claim B sure=75",
+    "pay",
+    "pay",
+    "stop 1 relay",
+    "claim E raise sure=57",
+    "leave",
+    "pay",
+    "fix water",
+    "pay",
+    "stop 2 take",
+    "fix air",
+    "stop 2 take",
+    "order 1 3 2 4 5",
+    "stop 1 take",
+    "fix soil",
+    "stop 1 take",
+    "order 1 2 3 4 5"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "Yes, once more, because I scored excellent with a starving ghost ship and I want to see if that works without antennas. Not many times after that.",
+    "best": "Turn 8. I raised my relay claim with my last supplies, then let a crew I no longer needed walk off to cover the upkeep. All five orders were out or spent and the bill cost me nothing.",
+    "boring": "Turns 9 to 20. I had claimed everything I could by turn 8, so I only loaded supplies and watched. The two star maps and the fixes from turn 10 on did nothing for me.",
+    "change": "Give supplies and spare crews a use at the end, or give the player something to do when all claims are made. I finished with 12 supplies worth zero, and stops 11, 14, 17 and 19 were only pick the bigger number.",
+    "losing": "Bad luck. I lost E because the rival rolled a 6 on a claim it made 7 turns after mine. I lost D because Grow the city opened when I had 6 crews, which was a hopeless order, not a mistake.",
+    "news": "The results were good, turn 12 saved me from dying at crew trust 2. The rival news was mostly noise, because I had already claimed and could not react. News of a rival claim on B arrived in the same turn as its result, which felt silly.",
+    "first": "Yes, clearly. An extra container even when I lose means claim early is nearly always right, so waiting was rarely tempting.",
+    "confused": "Whether settling again for an open order without claiming it is meant to be allowed. Also a relay line order can be claimed good with just one relay plus 4 supplies, which seems cheap.",
+    "new": "Starving is a loan and it is too cheap: 1 trust instead of 2 or 3 supplies, and with 4 crews or fewer it is the better price. Leave was free once a crew had no job left. I never paid for an antenna, the relay gave me one for free, and it changed one result by 2 turns."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 5",
+    "claim A sure=80",
+    "stop 1 take",
+    "claim B raise sure=78",
+    "stop 2 colony 3",
+    "wait sure=70",
+    "pay",
+    "pay",
+    "stop 2 relay",
+    "wait sure=62",
+    "fix temperature",
+    "order 2 1 3 4 5",
+    "stop 1 colony 3",
+    "wait 2 sure=60",
+    "stop 1 relay",
+    "claim C sure=97",
+    "wait 2 sure=88",
+    "fix air",
+    "order 4 1 2 3 5",
+    "stop 1 heavy 4",
+    "claim D raise sure=95",
+    "wait 2 sure=72",
+    "fix soil",
+    "stop 1 take",
+    "claim E raise sure=97",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "Yes. I found a real exploit and I want to see how far it stretches with a better set of planets. If the designer leaves it in, though, I would do it every game and get bored.",
+    "best": "Turns 6 to 14. The rival claimed Found a colony on turn 5, so I held a perfect claim in my pocket for 8 turns, settled Vireo as a second strong colony on the still open order, and claimed on the last allowed turn.",
+    "boring": "Turns 16 to 20 again. Everything was settled, I had 13 or more supplies with no use, and all four fixes were ticked. The last two stops were only loading supplies I did not need.",
+    "change": "An open order should count only one settlement, or the rival being first should cost you something for sitting on a finished claim. Right now, once the rival is first, waiting until LAST is free and strictly better.",
+    "losing": "I lost none this time. The only thing that stung was heavy world on turn 15, where the rival got in first after one single roll. That was pure luck, and it cost me one container.",
+    "news": "More useful than in my other game. A rival claim told me I could stop hurrying and use the full window, which is backwards: his news should scare me and it relaxed me.",
+    "first": "A little. It is one container. I was second on three orders, won all three with perfect claims and still scored 37, so being second is no real punishment.",
+    "confused": "Can I settle more than one colony for the same order? The table let me. Also wait 2 does not say whether I get asked before the last turn of an answer passes, so I had to count it myself.",
+    "new": "No antennas here. When supplies ran out I paid crew trust twice, on turns 7 and 8, because each strong colony gives that trust back plus 2 points. So starving to keep crews for colonies is a good trade. From turn 15 supplies were never a problem."
+   }
+  }
+ ]
+}

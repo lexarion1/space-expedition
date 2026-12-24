@@ -1,0 +1,85 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 2 colony 3",
+    "claim A raise sure=85",
+    "stop 1 relay",
+    "wait sure=90",
+    "wait sure=100",
+    "stop 2 relay",
+    "claim B raise sure=60",
+    "pay",
+    "pay",
+    "fix air",
+    "stop 2 heavy 4",
+    "claim D raise sure=70",
+    "pay",
+    "pay",
+    "pay",
+    "order 1 3 2 4 5",
+    "stop 1 take",
+    "fix water",
+    "stop 1 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "yes, once or twice, to try a crew-heavy or slower plan. I scored 24 on the first try, which makes me suspect that claim early and raise is simply the answer",
+    "best": "Turn 10 at Skarn: my new air fix had just turned it into a one-flaw heavy world, and I sent 4 of my last 6 crews and then spent 4 of 5 supplies on the raise, knowing the crew would starve for three turns",
+    "boring": "Turns 11 to 20. I had claimed three orders, the ruins deadline had passed and Grow the city needed 11 crews when I had 2 to 4. Every stop was just take the bigger supply number",
+    "change": "Raise is too cheap. A flat 4 supplies turns good into perfect every time, so I raised every claim I made. Make it cost more for the last grade, or allow it once or twice per game. Also give the late game something to do when no order is reachable",
+    "losing": "The ruins order was partly my choice. I spent the ruins stops on a relay and on a colony, so mostly my trade-off, not a mistake. The rival rolling a perfect there was luck but it did not matter as I had no claim",
+    "news": "Hearing that the rival had claimed was useful because of the deadline, but not hearing how well did not change my plan much, since perfect is the answer to all three grades. The results felt safe, not tense, because a perfect claim loses only to a perfect from a rival who was first",
+    "first": "Yes. The extra container and winning ties are worth hurrying for, and it pushed me to claim at once every time, which also means there was little real waiting",
+    "confused": "Being short by 1 supply costs the same as being short by 3, so once broke it is right to stay broke and spend everything on raises. That felt like a loophole. Also the fixes on turn 15 and 20 did nothing for me, and the last-place order can be literally impossible"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix temperature",
+    "stop 2 ruins 8",
+    "claim A sure=98",
+    "pay",
+    "pay",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "pay",
+    "stop 2 heavy 6",
+    "claim D sure=95",
+    "pay",
+    "stop 2 take",
+    "fix water",
+    "pay",
+    "fix air",
+    "stop 1 relay",
+    "wait sure=90",
+    "order 3 1 4 2 5",
+    "stop 1 take",
+    "wait sure=95",
+    "fix soil",
+    "stop 1 relay",
+    "claim E raise sure=99",
+    "stop 1 take",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "maybe once more. I got 24 and 11 containers and 2 colonies in both games with the same plan: spend all, claim first, let the crew starve, live off the containers. A third game would only interest me if something punished that plan",
+    "best": "Turn 6 at Cinder. Three crews would die there, but leaving 6 of my 7 crews gave a free perfect claim and a strong colony, with one crew left to fly the city. A bold move that the numbers supported",
+    "boring": "Turns 7 to 11, one crew aboard and no supplies, typing pay again and again. Also turns 17 to 20, when all five orders were finished and I picked up supplies that score nothing",
+    "change": "Make starving hurt more than a flat 1 trust. Missing 3 supplies should cost more than missing 1, or being broke two turns in a row should cost a crew. As it stands a turn of hunger is just a cheap loan. Also let leftover supplies buy something late",
+    "losing": "The relay loss was plain bad luck. I waited for the second relay, raised to perfect, and the rival rolled the 1 in 6. Grow the city was my choice, I gave it up on turn 4 when I sent crews to a colony, and it cost only 1 trust",
+    "news": "Instant news made the rival clear but flat. I knew at once whether I was first, so there was nothing to guess. The one real thrill was the heavy world, perfect against perfect, won because I was first. Results came more often than in the first game, which helped the pace",
+    "first": "Yes, more than in the first game. Being first saved two of my wins, good against good and perfect against perfect, and gave three extra containers. It is so strong that waiting is rarely right unless the rival is already first, and then waiting is free",
+    "confused": "When the rival is already first, waiting until the LAST turn costs nothing, so that is not a decision. The table offered me a relay with only 1 crew aboard, with no warning that it would lose the ship. Fix cards are worthless once no colony order is open"
+   }
+  }
+ ]
+}

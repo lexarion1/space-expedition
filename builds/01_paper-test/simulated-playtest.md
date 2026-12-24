@@ -1,4 +1,4 @@
-# Simulated playtest - three rounds of AI personas, one round of a program, 2026-12-24
+# Simulated playtest - four rounds of AI personas, one round of a program, 2026-12-24
 
 **No person plays this test. Alexander decides from this report,** and writes the verdict in [playtest.md](playtest.md). AI players cannot feel fun or tension, so trust this most about broken rules, dead turns and moves that always win, and least about fun.
 
@@ -9,6 +9,7 @@
 - **What happened next:** Alexander adopted both changes the same day, plus a third: turn over a new order as soon as you claim one.
 - **Round 3 tested the rules and the choices that were still open.** One new rule helped, and it is now in the rules: pay 4 supplies to raise a claim one grade. See [round 3](#round-3-the-current-rules-and-the-open-choices).
 - **Round 4 played the current rules with 8 new personas: better, but not a clear yes.** 5 of 8 hesitated twice in Game 1 by their own count, and 3 of 8 liked it more than Game 2. The empty middle is mostly gone. The last third is empty again. See [round 4](#round-4-eight-personas-with-the-current-rules).
+- **Round 5 tried three new rules: the first claim stays first, antennas beat the delay, and hunger is a choice.** Again 3 of 8 liked Game 1 more, but not the same three. Antennas won over three of the four casual players. The veterans and rule breakers found the delay too easy to solve, and their game was over by turn 11. See [round 5](#round-5-first-stays-first-antennas-and-hunger).
 
 ## Rounds 1 and 2
 
@@ -139,12 +140,12 @@ A new referee program ran the games. All 16 games were replayed and counted a se
 | Measured from the logs | Round 2 (G1 / G2) | Round 4 (G1 / G2) |
 |---|---|---|
 | Turns with nothing left to claim | 57% / 24% | 14% / 6% |
-| "Claim or wait" answers less than 65% sure | 3 of 19 / 5 of 35 | 8 of 38 / 5 of 45 |
+| "Claim or wait" answers less than 65% sure | 3 of 19 / 5 of 35 | 7 of 38 / 5 of 45 |
 
 ### What got better
 
 - **The middle of Game 1 is no longer empty of orders.** Opening the next order at once did that.
-- **The delay can make "claim or wait" hard.** Rule breaker B held a ready relay claim for three stops and called it "a real gamble". But this one player gave 4 of the 8 unsure answers, two of them about that order. Veteran B "never had a good reason to hold a ready claim".
+- **The delay can make "claim or wait" hard.** Rule breaker B held a ready relay claim for three stops and called it "a real gamble". But this one player gave 4 of the 7 unsure answers, two of them about that order. Veteran B "never had a good reason to hold a ready claim".
 - **Taste mattered more than order.** Both veterans liked Game 1 more, and all explorers and newcomers liked Game 2 more, whichever came first. Only the breakers split, and each liked their second game. In all, 5 of 8 liked their second game more, so practice may play a part.
 - **No blind recipe wins.** Veteran A and rule breaker A suspected that you should claim at once, raise and go broke. Played without thinking in 2,000 games, it loses the ship in 58% of Game 1s. In Game 1, claiming at once and waiting for a good claim score about the same: 14.4 and 14.8, without raising.
 
@@ -152,7 +153,7 @@ A new referee program ran the games. All 16 games were replayed and counted a se
 
 1. **The last third is empty.** In Game 1, 6 of 8 players made no claim after turn 14. Supplies, crews and fixes are then worth nothing. In round 3, letting late claims count cut the turns with nothing to claim from 8% to 2%, but did not make choices harder.
 2. **Hunger is not a choice.** Ships went hungry on about 4 turns in a game. Missing 1 supply costs the same trust as missing 3, so a broke player stays broke. Five players asked for another price, or for something to do about it.
-3. **First place can flip after your claim.** In 5 of 8 Game 1s, news that came after the player's claim still made the rival first, 8 times in all. The rule is consistent, but it felt unfair or unclear to four players. The [rules](rules.md) now say it in one sentence, added after this round.
+3. **First place can flip after your claim.** In 5 of 8 Game 1s, news that came after the player's claim still made the rival first, 8 times in all. The rule is consistent, but it felt unfair or unclear to four players. After this round the rules said so in one sentence, and after round 5 the rule itself [changed](#first-stays-first-keep).
 4. **"Grow the city" hardly works.** It turned up in 15 games and was claimed once. The other orders take the crews it needs, and skipping it costs only 1 trust.
 5. **A perfect claim that is first cannot lose.** Three players said that going for perfect is always the best answer.
 6. **News is one dry sentence.** Both explorers wanted to hear from the people they left behind.
@@ -177,11 +178,88 @@ Rule breaker A left 6 of 7 crews on a heavy world on turn 14 of Game 2, for a pe
 - It offered a relay with 1 crew aboard, without a warning that this loses the ship. Nobody did it.
 - Its commands were hard to type. Newcomer B's low scores and low fun are partly about that.
 
+## Round 5: first stays first, antennas, and hunger
+
+Three rules on trial. Alexander added the first one to the [rules](rules.md) after this round. The other two are not in them.
+
+| Rule | How it worked | Where it came from |
+|---|---|---|
+| **First stays first** | The first claim you know of stays first. Later news never changes that. A better claim can still win the order | Alexander: "you claim, it's yours, and Cradle knows this" |
+| **Antennas,** only in Game 1 | 2 supplies at any stop. Each makes messages 1 turn faster, so 2 make them instant. A relay for the relay order counts as one too | Alexander: more antennas, faster messages, maybe even instant |
+| **Hunger is a choice** | You cannot pay the upkeep: lose 1 of your crew's trust, or 1 crew leaves | Round 4 |
+
+The same four personalities, seats, AI models, cards and dice as round 4. The referee was better: it shows the upkeep, and it explains its commands. All 16 games were counted twice, and no player opened a file.
+
+### Results of round 5
+
+| Persona and seat | Score, Game 1 / Game 2 | Fun | Hesitated, own count | Liked more | In round 4 |
+|---|---|---|---|---|---|
+| Strategy veteran A | 19 / 23 | 2 / 3 | 1 / 2 | Game 2 | Game 1 |
+| Strategy veteran B | 22 / 24 | 2 / 3 | 0 / 0 | Game 2 | Game 1 |
+| Calm explorer A | 24 / 15 | 3 / 2 | 2 / 2 | Game 1 | Game 2 |
+| Calm explorer B | 16 / 23 | 2 / 3 | 1 / 1 | Game 2 | Game 2 |
+| Impatient newcomer A | 22 / 18 | 3 / 2 | 0 / 1 | Game 1 | Game 2 |
+| Impatient newcomer B | 28 / 19 | 4 / 3 | 4 / 3 | Game 1 | Game 2 |
+| Rule breaker A | 24 / 37 | 3 / 4 | 3 / 3 | Game 2 | Game 2 |
+| Rule breaker B | 23 / 32 | 3 / 3 | 3 / 2 | Game 2 | Game 1 |
+| **Average** | **22.2 / 23.9** | **2.8 / 2.9** | **1.8 / 1.8** | **3 of 8 liked Game 1 more** | 3 of 8 |
+
+| Pass criteria from [CONTEXT.md](CONTEXT.md) | Round 4 | Round 5 |
+|---|---|---|
+| Hesitated at least twice in Game 1, own count | 5 of 8 | 4 of 8 |
+| Game 1 was more fun than Game 2 | 3 of 8 | 3 of 8 |
+| Want to play Game 1 again | 6 yes, 1 maybe, 1 no | 5 yes, 2 maybe, 1 no |
+| All three | 1 of 8 | 1 of 8, impatient newcomer B |
+
+| Measured from the logs | Round 4 (G1 / G2) | Round 5 (G1 / G2) |
+|---|---|---|
+| "Claim or wait" answers less than 65% sure | 7 of 38 / 5 of 45 | 9 of 31 / 9 of 55 |
+| Turns with nothing left to claim | 14% / 6% | 14% / 8% |
+| Players without a claim after turn 14 | 6 / 6 | 4 / 0 |
+
+### First stays first: keep
+
+- **Nobody felt cheated.** The old rule would have made the rival first 9 times in these eight Game 1s. Four players complained about it in round 4, and none in round 5.
+- **It does no harm.** With simple strategies Game 1 gets about 1 point better.
+- **It also takes some doubt away.** Veteran B: "If you can be first, claim at once. If you are second, waiting until LAST is free."
+- **The first claim should not win the whole order.** With that rule, 9 of 20 turns would have no order left to claim.
+
+### Antennas: loved by casual players, too easy for experts
+
+- **Both newcomers loved them.** Newcomer B: "the antennas made the wait feel like a thing I could fix instead of a thing that happened to me".
+- **They can save a late claim.** Explorer A built a relay on turn 20, and it brought the last claim home in time.
+- **The experts shrugged.** Veteran A never wanted one. Veteran B called the first "an easy buy" and the second "never worth it". Rule breaker B lost the delay by turn 8, because the relay order gives an antenna for free.
+- **Why:** faster news never changed what they did. They had claimed all they could reach by turn 11, on turns 7, 7, 8 and 11.
+
+### Hunger as a choice: not worth a rule
+
+- **It was rarely a choice.** Ships went hungry 59 times. 16 times there was only 1 crew aboard, so nothing to choose. In the other 43 cases players lost trust 35 times.
+- **It felt like a toll.** Three players used that word or said there was no real choice. Veteran A did like it, as long as there were crews to lose.
+- **It makes going broke safer.** For simple strategies, "claim at once, raise, go broke, and let crews leave" scores 19 in Game 1, as much as careful play. With trust as the only price it scores 10, and loses the ship in 56% of the games.
+
+### Two tricks that work
+
+Both rule breakers used them in Game 2, and scored 37 and 32. From 23 on a score is excellent.
+
+1. **Two colonies for one order.** Leave the order unclaimed, settle twice, then claim. The second strong colony gives 2 points and 1 trust. Simple strategies gain nothing from doing it always, so it needs a good moment.
+2. **Once the rival is first, waiting is free.** You keep a finished claim until LAST and lose nothing. Rule breaker A: "his news should scare me and it relaxed me."
+
+### What is still wrong after round 5
+
+1. **The end is empty for good players.** All four veterans and rule breakers asked for more orders, or for a use for leftovers. Rule breaker B finished with 12 useless supplies.
+2. **The delay changes no choice for experts.** It costs a few turns, and then it is gone.
+3. **"Grow the city" is still a tax.** It was claimed in 5 of 16 games, more than in round 4, but five players called it hopeless or out of reach.
+
+### Faults of the referee in round 5
+
+- **It hid a legal move.** On turn 17 of Game 1, explorer B wanted to settle and leave an antenna at the same stop. The antenna would have brought the claim home in time, but the table did not offer the colony. With that move they score 24 instead of 16. The program is fixed, and nobody else lost a move.
+- It did not say that "wait" always asks again on the last turn that counts. Two players were not sure.
+
 ## Rules that still need a sentence
 
 - Both RESULTs on the same turn: who was first?
 - May you claim between two stops? The rules say so only for Grow the city.
-- May you settle without an open order, or after claiming it? More than one colony per stop, or per order?
+- May you settle without an open order, or after claiming it? More than one colony per stop, or per order? Two colonies for one order is now a [real trick](#two-tricks-that-work).
 - "3 crews" on a heavy world: left there, or surviving?
 - After you claim Grow the city, may those crews leave the ship?
 - From turn 17 a claim in Game 1 does not count, unless the rival claimed first. Say so on the page.
@@ -196,4 +274,7 @@ Rule breaker A left 6 of 7 crews on a heavy world on turn 14 of Game 2, for a pe
 - The strategies in round 4 are simple and do not adapt to a new rule.
 - The referees skipped quiet turns and did the counting. Bookkeeping on paper may feel worse.
 - In round 1 the referee once allowed a claim before the work at a stop (breaker, Game 2, turn 5). Round 2 did not.
-- The referee and the logs of round 4 are not kept in this workspace.
+- Round 5 changed three rules at once, so it cannot say for certain which one did what. The clearer referee may explain part of the higher scores too: Game 2 went up almost as much as Game 1.
+- Six of the eight players changed their favourite between rounds 4 and 5. Some of that is the rules, and some may be chance.
+- Rounds 4 and 5 can be counted again: the program and every game are in `_tools/table/`. See [tools](../../_tools/CONTEXT.md).
+- **Corrected on 2026-12-24:** round 4 first said 8 of 38 unsure answers in Game 1. It was 7.

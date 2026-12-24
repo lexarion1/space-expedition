@@ -1,0 +1,89 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=82",
+    "pay",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim C sure=85",
+    "stop 2 take",
+    "fix soil",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "claim D sure=92",
+    "stop 1 relay",
+    "wait sure=78",
+    "wait sure=85",
+    "pay",
+    "fix air",
+    "fix temperature",
+    "stop 2 relay",
+    "claim E raise sure=97"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Maybe. The colonies and planet names gave me something, but too much of the game was waiting and counting supplies.",
+    "best": "Leaving three people on Ilmar and hearing two lived, and then building the last relay on Vireo at the very end so my message could get home.",
+    "boring": "The quiet turns where upkeep drains supplies and I only fly on. Turns 2 to 3 and 11 to 13 were just subtraction.",
+    "change": "Let a colony or relay give something to the story or the ship later, such as a message home from the people left there, instead of only a score.",
+    "losing": "Bad luck. My perfect relay claim lost to a perfect roll by a rival who was first. I could not have done anything.",
+    "news": "The rival news was flat: a line saying they claimed, with no face or place. My own results arriving in the boxes after the end felt nicely like letters coming home.",
+    "first": "Yes. The extra container and winning ties carried me on ruins and the heavy world.",
+    "confused": "That a relay also counts as an antenna took a second read, and why Grow the city was open the whole game though I could never reach it. Claims on turn 20 landing at turn 30 or 25 needs a table to follow.",
+    "new": "Running out of supplies was mostly an easy choice: I always lost crew trust and kept the people, so it felt like a toll. The antennas mattered once, at the end, where the relays let a late claim count, and that was a good puzzle. I never wanted to pay 2 supplies for one."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix soil",
+    "stop 1 ruins 8",
+    "claim B sure=99",
+    "stop 1 relay",
+    "wait sure=75",
+    "wait sure=65",
+    "pay",
+    "stop 1 relay",
+    "wait sure=70",
+    "pay",
+    "stop 2 relay",
+    "wait sure=90",
+    "wait sure=90",
+    "fix water",
+    "stop 1 relay",
+    "claim C sure=99",
+    "order 1 4 5 3 2",
+    "stop 1 colony 3",
+    "claim D raise sure=96",
+    "stop 1 heavy 3",
+    "wait sure=92",
+    "wait sure=95",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "claim E sure=97",
+    "fix air",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "Not soon. Three claims in a row lost to equal claims, and I ended with one person aboard and nothing happening to them.",
+    "best": "Building the relay line one person at a time across four worlds, a little string of lights behind the ship. The Star map was also lovely, like planning a route.",
+    "boring": "Turns 17 to 20, one person aboard, no supplies, pressing pay again and again.",
+    "change": "When claims are equal, do not give it all to whoever was first. Split it or roll, so a perfect effort is never worth nothing.",
+    "losing": "Bad luck. Three times the rival matched my grade exactly and had been first: relay perfect, colony perfect, heavy world weak.",
+    "news": "Instant news felt like a ticker. The rival is just a bare line with no people behind it.",
+    "first": "Yes on the ruins, where being first at once gave me four containers. Elsewhere being second felt like a wall.",
+    "confused": "Why a ship with one person still eats 3 supplies and keeps losing trust. Whether holding a claim back costs anything when the rival is already first was not obvious, though it seems to be free.",
+    "new": "Running out of supplies stopped being a choice with one person aboard: only pay or force. No antennas in this game, and I did not miss them as machines, but the delay had made the news feel farther away and more like a voyage."
+   }
+  }
+ ]
+}

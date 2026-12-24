@@ -1,0 +1,88 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 2 colony 3",
+    "claim A sure=62",
+    "stop 1 ruins 5",
+    "claim C sure=80",
+    "pay",
+    "stop 1 heavy 4",
+    "claim D raise sure=66",
+    "leave",
+    "leave",
+    "pay",
+    "fix water",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "pay",
+    "order 5 1 3 2 4",
+    "stop 1 take",
+    "stop 1 take",
+    "fix air",
+    "leave"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "'Yes, once more, because turns 1 to 7 had real trade-offs and I want to try a line that saves crews. Not a tenth time if the second half stays this empty.'",
+    "best": "'Turn 7: zero supplies, Brask on the table, and working out that emptying the hold to raise the heavy world claim to perfect cost me only one more crew.'",
+    "boring": "'Turns 8 to 19. All five orders were out and I had claimed all I could reach, so I pressed pay and took the planet with more supplies. No decision there mattered.'",
+    "change": "'Put new orders on the table in the second half. When all five are turned over by turn 7 the game is decided and the last twelve turns are bookkeeping.'",
+    "losing": "'Both. The ruins went to a perfect claim after I chose good to save 3 supplies, a known risk, so mine. Grow the city came last when I had 3 crews and nobody could have met it, so that was pure card order luck.'",
+    "news": "'Mostly flavour. Hearing that the rival claimed told me the deadline, but it seldom changed my plan because my own claims were already in. The result of the ruins stung a little.'",
+    "first": "'Yes, too clearly. The extra container is safe even if you lose, and ties go to you, so claiming at once was nearly always right and waiting was hardly a choice.'",
+    "confused": "'Whether several colonies may be settled for one order before you claim it, and whether crews aboard have any value at the end. They score nothing, so I burned them as fuel.'",
+    "new": "'Running out was a good choice while I had crews: trust is points, crews are not, so crews go first late in the game. With 1 crew it is no choice at all. I never built an antenna: 2 supplies is a whole turn of upkeep and faster news gave me nothing I needed.'"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix temperature",
+    "stop 2 ruins 2",
+    "claim A sure=68",
+    "stop 2 take",
+    "claim B sure=60",
+    "stop 2 heavy 6",
+    "claim D sure=90",
+    "stop 1 colony 3",
+    "claim C sure=95",
+    "fix water",
+    "pay",
+    "stop 1 relay",
+    "wait sure=80",
+    "wait sure=90",
+    "pay",
+    "stop 2 take",
+    "wait 2 sure=85",
+    "wait sure=88",
+    "pay",
+    "fix air",
+    "order 1 5 2 4 3",
+    "stop 1 relay",
+    "claim E raise sure=97",
+    "stop 1 take",
+    "fix soil",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "'Yes, a few more times. Holding crews for Grow the city against spending them on colonies was a proper plan. But the end is still flat and I would want more going on after turn 12.'",
+    "best": "'Turn 16. I had held the relay claim back for four turns so that containers would arrive first, and they did: 15 supplies, a second relay and a raise to perfect on the last legal turn.'",
+    "boring": "'Turns 17 to 20. No orders left, 11 supplies and spare crew worth nothing, just loading and paying to the end.'",
+    "change": "'Make leftovers count or give me something to buy with them late. Finishing with 11 supplies that score zero is dead weight, as are fixes that arrive on turn 20.'",
+    "losing": "'Mostly luck. The rival claimed three orders in a row on turns 5, 6 and 7 by die roll, one of them on the very turn I reached 11 crews, and I can do nothing about that roll. Losing the ruins was my mistake, I chose the cheap weak claim on purpose.'",
+    "news": "'Clear and useful. Knowing the last turn to answer let me plan the relay claim backwards from turn 16. The perfect against perfect loss was a groan, but a fair one because I knew who was first.'",
+    "first": "'Yes. It gave a container on the lost ruins and won the heavy world on a perfect tie. Being second cost me the relay order the same way, so it cuts both ways.'",
+    "confused": "'Nothing serious. I had to work out from the order of steps that results on turn 16 come before my claim on turn 16. Also unclear what a fix is for once the colony orders are gone.'",
+    "new": "'No antennas here. Running short on supplies was a small sum: crew trust is a point, a crew is only worth keeping if an order still needs it. I paid with trust to keep a crew for a relay, and that was right. With 1 crew there is no choice left.'"
+   }
+  }
+ ]
+}

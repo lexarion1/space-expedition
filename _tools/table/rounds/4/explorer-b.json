@@ -1,0 +1,86 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 8",
+    "claim B sure=95",
+    "stop 1 relay",
+    "wait sure=65",
+    "wait sure=70",
+    "pay",
+    "stop 1 relay",
+    "wait sure=80",
+    "pay",
+    "stop 2 relay",
+    "wait sure=75",
+    "wait sure=85",
+    "fix temperature",
+    "stop 1 relay",
+    "claim C sure=97",
+    "order 1 3 2 5 4",
+    "stop 1 colony 3",
+    "claim D raise sure=92",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "fix air",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "'yes, once more, the planets and the relay line made a voyage, but the end went flat and hungry'",
+    "best": "'leaving one crew at Cinder to finish the relay line, and three settlers on Corvane where two lived'",
+    "boring": "'turns 16 to 20, broke and unable to do anything except press pay while trust fell'",
+    "change": "'a late claim on an order the rival holds should not still cost trust when I could never have met it'",
+    "losing": "'bad luck, both perfect claims were beaten only because the rival also rolled perfect and was first'",
+    "news": "'thin, a bare sentence with no name or face, and the results land as numbers long after'",
+    "first": "'yes, the extra container on the ruins paid for my colony, but the rival being first hurt twice'",
+    "confused": "'whether a stop can fall on turn 20, and what became of the people at relays and colonies'"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=75",
+    "pay",
+    "stop 2 take",
+    "stop 2 heavy 4",
+    "claim C sure=80",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "claim D sure=90",
+    "pay",
+    "pay",
+    "stop 1 relay",
+    "wait sure=85",
+    "wait sure=90",
+    "pay",
+    "pay",
+    "fix air",
+    "stop 2 relay",
+    "claim E sure=99"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "'maybe, the settling is lovely but running out of food every other turn wears me down'",
+    "best": "'the very last container, on box 21, woke a frozen volunteer and the Ilmar colony had truly won'",
+    "boring": "'turns 15 to 19 pressing pay again and again with nothing to choose'",
+    "change": "'let an empty larder be softer, or let a quiet turn gather a little food, so I am not punished between stops'",
+    "losing": "'two ties lost to the rival being first felt like bad luck, since the delay hid when they had claimed'",
+    "news": "'the old news had a nice distant feel, but it was still only a sentence about a claim, not a story'",
+    "first": "'it decided everything, yet I rarely had a way to know or choose whether I would be first'",
+    "confused": "'what happens to a claim whose result falls after turn 20, and why first place can flip after I was told I was first'"
+   }
+  }
+ ]
+}

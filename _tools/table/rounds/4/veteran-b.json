@@ -1,0 +1,82 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 8",
+    "claim A sure=96",
+    "pay",
+    "pay",
+    "stop 1 colony 3",
+    "claim C sure=88",
+    "pay",
+    "stop 2 heavy 6",
+    "claim D sure=93",
+    "pay",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "fix air",
+    "stop 1 relay",
+    "wait sure=68",
+    "order 3 1 4 2 5",
+    "stop 1 take",
+    "claim E raise sure=62",
+    "fix soil",
+    "stop 1 take",
+    "stop 1 take",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, once more, to see whether another order mix changes the plan. I doubt it stays interesting past three or four plays, because the plan of being first and perfect looks dominant.",
+    "best": "Turn 6 on Cinder: leaving 6 of my 7 crews to lock a perfect claim, with one crew left aboard and nothing in the hold. A real all-in with a calculable price. The star map on turn 14 was also nice, the only time I could shape what came next.",
+    "boring": "Turns 15 to 20. Every order was already claimed, so I picked the planet with the bigger supply number and watched. Supplies, crews and fixes were all worthless by then. Turns 7 to 10 were similar: 0 supplies, 1 crew, just losing trust.",
+    "change": "Give leftover supplies, crews and fixes something to do after the last order is claimed, for example a sixth order or a late sink that scores. Seven turns of 20 had no decision in them.",
+    "losing": "Bad luck mostly. The rival is a hidden die roll of 1 to 6, so the relay loss to a perfect claim had nothing to do with how I played. Losing Grow the city was my own choice: I spent the crews elsewhere on purpose.",
+    "news": "The news that the rival claimed an order I had not answered was useful, it set a deadline. News on orders where I had already claimed perfect meant nothing, because I could not lose. Four containers opening at once on turn 11 was a good payoff.",
+    "first": "Yes, too much so. The extra container is guaranteed and ties go to the first, and a perfect claim made first cannot lose at all. I almost never saw a reason to wait.",
+    "confused": "Whether you may claim an order you qualify for on a turn without a stop: the rules say so only for Grow the city. Whether the free colony crews or strong colony points are possible without an open order. And a missed upkeep at 1 supply costs the same as at 0, which I only worked out from the text."
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 2 colony 3",
+    "claim A sure=74",
+    "stop 1 relay",
+    "wait sure=85",
+    "stop 2 relay",
+    "claim B raise sure=80",
+    "fix air",
+    "stop 2 heavy 4",
+    "claim D raise sure=77",
+    "pay",
+    "pay",
+    "pay",
+    "order 1 3 2 4 5",
+    "stop 1 take",
+    "fix water",
+    "stop 1 take",
+    "stop 1 take",
+    "fix soil",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "0",
+    "fun": "3",
+    "again": "yes, for the first ten turns, which were better than in my other game. Not for the last ten, unless they get decisions.",
+    "best": "Turn 4 at Umber: relay or ruins, with a deadline of turn 9 on one and 10 supplies that could not pay for both. I had to weigh supplies, stops left and the odds of seeing ruins again. The heavy world at turn 10, paid for with my last supplies, was close behind.",
+    "boring": "Turns 11 to 20. All I did was pay upkeep I could not afford, choose the bigger supply number and pick fixes that did nothing. The last order, Grow the city, came up when I had 2 crews, so it was dead on arrival.",
+    "change": "Make the second half playable: let supplies, crews and fixes keep some use after your claims, or bring in new orders after turn 10. Also do not let Grow the city appear after crew orders have already emptied the ship, because the order of the deck then decides whether you can do it.",
+    "losing": "Reading the ruins was lost because I chose the relay and then the heavy world over it, so that was my decision and I accept it. The point lost for an order that I knowingly skipped felt fair. No order was lost to a bad roll this time.",
+    "news": "Old news with a deadline gave real pressure on turns 3 to 7. Hearing on turn 20 that the rival claimed the heavy world changed nothing for me. The delay itself I felt mainly as a longer wait for containers, not as doubt about what the rival is doing.",
+    "first": "Less certain than without the delay, since the rival can turn out to be earlier than me, so paying to raise a claim made more sense. I still never had a reason to hold back a claim that was ready. My real hesitation was always whether to pay for the raise and which order to serve, not claim or wait.",
+    "confused": "Why I can be second when the rival is only heard after my claim: it took arithmetic with +14 and +10 to see that news within 3 turns beats me. The rules should say it. Also that with 4 crews or fewer the upkeep goes up, which punishes doing the crew orders and looks backwards at first."
+   }
+  }
+ ]
+}

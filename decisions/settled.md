@@ -4,6 +4,7 @@ Newest first. A settled choice changes only when a person says so. Then the old 
 
 | Date | Question | Choice | Why |
 |---|---|---|---|
+| 2026-12-24 | In the paper test, does the first claim stay first, even if later news says the rival was earlier? | Yes, for good. A better claim can still win the order | "You claim, it's yours, and Cradle knows this." In [round 5](../builds/01_paper-test/simulated-playtest.md#first-stays-first-keep) nobody felt cheated any more, and the simple strategies found no harm |
 | 2026-12-24 | Who plays the paper test? | AI actors, not a person. Alexander reads the [reports](../builds/01_paper-test/simulated-playtest.md) and decides the gate from them | Alexander will not test on paper. The price: AI players find broken rules and dead turns, but they cannot feel fun |
 | 2026-12-24 | You leave 4 crews on a hard world, 200 people die there, and the colony becomes strong. Does your crew mind? | Yes, it costs 1 of your crew's trust. Before, it cost nothing | Every loss is felt, says the first pillar. With 2, [too many Builders lose the ship](../research/psychology-check.md#result-2-the-crew-does-not-mind-when-settlers-die) |
 | 2026-12-24 | You lose the war. Is the game simply over? | No, the story still ends: your colonies outlive you, and they judge how you treated them | Otherwise [most first players never see](../research/psychology-check.md#result-1-a-lost-war-takes-the-whole-ending-away) half of the main hook |

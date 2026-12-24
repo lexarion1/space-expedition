@@ -1,0 +1,73 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=85",
+    "stop 1 relay",
+    "claim C sure=60",
+    "stop 2 colony 3",
+    "claim D sure=83",
+    "pay",
+    "stop 2 take",
+    "fix temperature",
+    "stop 1 take",
+    "order 1 3 5 2 4",
+    "stop 1 take",
+    "stop 1 heavy 6",
+    "claim E sure=83",
+    "fix soil",
+    "stop 2 take",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "3",
+    "again": "Yes, the planets and leaving people behind had weight, but the claim part felt thin",
+    "best": "Leaving six of seven aboard at Marrow and flying on with one keeper, then watching the ship slowly fill again",
+    "boring": "Quiet turns of paying supplies, and choosing Take only when neither planet mattered to any order",
+    "change": "Let a colony or a relay give something back later, such as news or a sight, so the places are not just points",
+    "losing": "Mostly luck. A perfect colony on Tessaly still lost a tie because the rival was first, and it claimed before I could have reached any planet",
+    "news": "Flat but clear. The rival claimed it, a die roll later I learned how well. I never felt who they were",
+    "first": "Yes, the extra container on the relay was a nice consolation. Being second hurt at Tessaly",
+    "confused": "Nothing major. Grow the city was out of reach after settling, yet still cost trust, which felt like a tax for colonising",
+    "new": "Out of supplies once: losing trust instead of a person was easy, I would not send anyone away. No antennas in this game"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=85",
+    "pay",
+    "stop 1 take",
+    "stop 2 take",
+    "stop 2 take",
+    "fix temperature",
+    "leave",
+    "stop 2 take",
+    "stop 2 take",
+    "claim A raise sure=88",
+    "stop 1 take antenna",
+    "fix soil",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "Not this way. Half of it was flying empty handed, waiting on supplies and slow news",
+    "best": "Box 29: the city claim I raised late finally paid off, long after the last turn",
+    "boring": "Turns 6 to 14, taking supplies only, with zero supplies and nothing I could do for any order",
+    "change": "Let me found a colony or leave a relay even when the claim would come too late, the place should matter by itself",
+    "losing": "The heavy world felt half mine: I passed on Brask and Cinder because two people would die, then the deadline closed. That was a fair choice. Bad luck that no gentle heavy world showed up in time",
+    "news": "The delay made it feel distant, but it mostly shortened my chances rather than telling a story",
+    "first": "Yes, it brought an extra container on the ruins and on the city",
+    "confused": "An antenna bought at turn 17 to make a late claim count did not let me settle at that same stop, since the colony option only shows if a claim is already possible. Orders D and E arrived already too late to claim",
+    "new": "Running out: sending one person off felt better than losing trust, a real small choice the first time, then a chore. Antenna: I built only one, too late to matter, because 2 supplies was always more than I could spare"
+   }
+  }
+ ]
+}

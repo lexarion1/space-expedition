@@ -1,0 +1,79 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=60",
+    "stop 2 take",
+    "stop 1 ruins 5",
+    "claim C sure=70",
+    "fix soil",
+    "stop 1 relay",
+    "claim D sure=50",
+    "fix air",
+    "pay",
+    "leave",
+    "stop 2 take",
+    "pay",
+    "leave",
+    "stop 2 take",
+    "stop 2 colony 3",
+    "claim E sure=60",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "yes, but only if it is shorter and the supply crunch is softer, the wins were fun",
+    "best": "the ruins claim paying off on turn 17 with four containers in one go, feels like a jackpot",
+    "boring": "turns 2 to 5 with nothing to do but pay upkeep and fly, and every turn of upkeep is a sum I do not want to do",
+    "change": "make upkeep not hit when supplies are at zero, or let the stop reward do a bit more",
+    "losing": "mostly my mistake, I left supplies at zero and let upkeep eat my crews and trust, no warning came before that",
+    "news": "the rival news was just a line of text, I did not know what to do with it, it felt like being told about a hole I cannot reach",
+    "first": "yes, the container from being first felt real, but I did not understand why the rival wins ties sometimes",
+    "confused": "what happens to spent supplies at a ruins stop, the supplies did not seem to go down, and whether a relay counts as a colony",
+    "new": "no antennas this game, so the instant messages were nice, and I had no way to feel the delay at all"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 5 antenna",
+    "claim B sure=60",
+    "stop 2 take antenna",
+    "pay",
+    "leave",
+    "stop 1 relay",
+    "claim A sure=65",
+    "stop 2 colony 3",
+    "claim C raise sure=55",
+    "fix soil",
+    "pay",
+    "stop 1 take",
+    "order 2 5 1 4 3",
+    "fix air",
+    "stop 2 take",
+    "stop 1 take",
+    "stop 2 heavy 6",
+    "claim D sure=55",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "4",
+    "fun": "4",
+    "again": "yes, this one was better, the antennas made the wait feel like a thing I could fix instead of a thing that happened to me",
+    "best": "building the second antenna at Skarn and seeing the news turn to instant, that felt like buying a upgrade in a phone game",
+    "boring": "the upkeep turns with zero supplies, I had to press pay or leave every turn and it was all sums with no choice that mattered",
+    "change": "make the zero supplies upkeep less punishing, maybe no trust hit on the first miss",
+    "losing": "mostly my fault, I let supplies run to zero on turn 5 and did not see it coming, but the order was not lost by bad luck",
+    "news": "the rival news felt fine in the 2 turn game because I could plan around it, and in the instant game it was just a stat line",
+    "first": "yes, the container from being first was the thing I checked every time, it made the claim feel mine",
+    "confused": "how the star map order works in practice, and whether the planet cards shown are the next ones or the ones I already passed",
+    "new": "the antennas were the best part, I built them early at 2 supplies each and the messages went from 2 turns to instant, I would like more choice on when to build them"
+   }
+  }
+ ]
+}

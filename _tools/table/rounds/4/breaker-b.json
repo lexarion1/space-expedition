@@ -1,0 +1,91 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 8",
+    "claim A sure=97",
+    "stop 2 colony 4",
+    "wait sure=66",
+    "wait sure=88",
+    "stop 2 colony 3",
+    "wait sure=80",
+    "pay",
+    "pay",
+    "pay",
+    "stop 2 take",
+    "claim C sure=82",
+    "fix temperature",
+    "order 4 1 3 2 5",
+    "stop 1 relay",
+    "wait sure=60",
+    "stop 2 relay",
+    "claim D raise sure=68",
+    "pay",
+    "fix air",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "yes, once more, because I found two holes and want to push them further with more crews left",
+    "best": "Settling twice for one unclaimed order: two strong colonies, 6 points, then one perfect claim that beat the rival who was first",
+    "boring": "Turns 15 to 20. I had 2 crews, both open orders were out of reach, and I only picked the planet with more supplies. The last containers, after turn 20, gave me crews, supplies and a map I could not use",
+    "change": "Give me something to do with 1 or 2 crews late in the game, or a way to buy crews. Also decide if settling twice for one order is really meant",
+    "losing": "Mistake, or rather my choice. I gave up Grow the city on turn 4 when I left crews behind, and I knew it. It cost only 1 trust, so it did not hurt",
+    "news": "The claim on turn 5, one turn after I waited, stung in a good way. Later news was only bookkeeping, because I already held perfect claims",
+    "first": "Yes for ruins and relays, a whole extra container each. But being second with a perfect claim was also fine, so I was not afraid of the rival",
+    "confused": "I wanted to claim on turn 7, between stops, but the table only offered pay or force, though turn 5 had offered a claim. Also not clear: may I settle many times for the same order, can I raise twice, and why crews never arrive if I have 3 supplies"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 1 ruins 8",
+    "claim A sure=94",
+    "stop 1 heavy 4",
+    "claim C raise sure=57",
+    "pay",
+    "stop 1 colony 3",
+    "claim B sure=63",
+    "pay",
+    "pay",
+    "stop 1 relay",
+    "wait sure=84",
+    "wait sure=86",
+    "pay",
+    "fix water",
+    "pay",
+    "stop 2 relay",
+    "wait sure=74",
+    "fix air",
+    "order 3 1 2 5 4",
+    "wait sure=52 mark",
+    "stop 1 relay",
+    "wait sure=56",
+    "wait sure=95",
+    "stop 1 relay",
+    "claim E sure=98",
+    "fix soil",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "yes, because holding a ready claim became a real gamble here. I want to try keeping 11 crews for Grow the city, which I never got near in either game",
+    "best": "Turn 15 and turn 17: I had held back the relay claim for 3 stops, then the rival news gave me until turn 20, and I built a free fourth relay instead of paying 4 supplies",
+    "boring": "Turns 6 to 10. I had no supplies and nothing to choose. I typed pay again and again and watched the trust of my crew drop by 1 each time",
+    "change": "Make starving a choice: let me lose a crew or sell something in place of trust. Fixes also need a late use, because after turn 10 all my colony claims were made and 4 fixes did nothing",
+    "losing": "Relays: bad luck, I had a perfect claim and the rival rolled a 6. Claiming earlier would not have saved it. Grow the city: my own choice, given up on turn 3",
+    "news": "On turn 2 the rival had already claimed two orders, one of which I only saw on turn 1, so it felt unfair and odd. The turn 15 news felt great, because it gave me more time instead of less",
+    "first": "Less than in the other game. The delay can take first place away after I claimed, so I trusted a high grade more than speed",
+    "confused": "News that is 2 turns old arrived on turn 2 for an order that opened on turn 1. Also that my claim after turn 16 is useless unless the rival has claimed too, which I had to work out alone. And news of a rival claim can arrive on the same turn as the result"
+   }
+  }
+ ]
+}

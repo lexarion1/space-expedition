@@ -1,0 +1,61 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 take",
+    "claim A sure=60",
+    "stop 1 take",
+    "fix temperature",
+    "stop 2 take",
+    "stop 1 take",
+    "fix air",
+    "stop 2 take",
+    "stop 2 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "no, the score felt like a chore and I could not tell what I was doing well",
+    "best": "winning the Grow the city claim and the container that gave a fix",
+    "boring": "the long gaps between stops where I just pressed stop and waited",
+    "change": "show the score so far at each stop",
+    "losing": "bad luck mostly, I could not see what the rival had claimed",
+    "news": "the rival news felt vague, I did not know how strong they were so I could not respond",
+    "first": "not really, the bonus was a small container and I could not tell it mattered",
+    "confused": "the stop and take syntax and whether taking supplies really added them"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 take",
+    "stop 1 take",
+    "stop 2 take",
+    "fix temperature",
+    "stop 1 take",
+    "stop 2 take",
+    "stop 1 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "0",
+    "fun": "1",
+    "again": "no, I had nothing to do for most turns and the one order I wanted was gone before I could act",
+    "best": "the moment I got the supplies and a fix from the stops, it felt like something was happening",
+    "boring": "waiting for the rival news and having no claim to make",
+    "change": "let me claim an order while flying, not only at a stop",
+    "losing": "my mistake, I never claimed the relay order in time and the stop choice meant I was never at a stop when it mattered",
+    "news": "it felt like the rival always had the order first and I could not see how to catch up",
+    "first": "no, I never got to be first on anything in this game",
+    "confused": "the stop command syntax, I had to guess the take and relay format and a failed line cost me a turn"
+   }
+  }
+ ]
+}

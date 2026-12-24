@@ -17,6 +17,8 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
 | Is "claim now or wait" a real choice, for one order? | `claims.py` | 15 seconds | [mechanics check, part 2](../research/mechanics-check.md) |
 | What would a change of the paper rules do? | `paper_test.c` | 2 seconds for 200 games | [simulated playtest, round 3](../builds/01_paper-test/simulated-playtest.md) |
+| What do AI actors make of the paper test? Can a finished round be counted again? | `table/table.py`, `table/check.py` | A round of 8 actors takes minutes, a check seconds | [simulated playtest, rounds 4 and 5](../builds/01_paper-test/simulated-playtest.md) |
+| Does a blind recipe win the paper test, and is a trial rule worth using? | `table/plans.py` | 5 to 20 seconds for each table | The same |
 
 Every file starts with how to run it. `campaign.py --names` lists every number and rule you can change.
 
@@ -48,7 +50,7 @@ cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no ra
 | `campaign.py` | Yes: `TABLES` finds table rows, `TEXT` finds sentences | `ASSUMED`: what the design does not say. `PACE`: how fast rivals are. `STYLES`: habits of the players |
 | `building_limits.py` | Prices and outputs | Slots and building times, in `RULES` |
 | `claims.py` | No | Delay, countdown, worlds and rivals, at the top |
-| `paper_test.c` | No | Every rule and card of the [paper test](../builds/01_paper-test/rules.md) |
+| `paper_test.c`, `table/table.py` | No, but the actors get their rules from `rules.md` | Every rule and card of the [paper test](../builds/01_paper-test/rules.md), and in `ROUNDS` the rules that a round tried. `paper_test.c` still has the old rule, where later news can make the rival first |
 
 **If you rename a row or a sentence in the design,** `economy.py` or `campaign.py` stops and names what it cannot find. Fix the label in the script. Never copy the number into it.
 
@@ -64,6 +66,15 @@ cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no ra
 6. To keep the comparison, add an `@experiment` to `campaign_tables.py`. The comment at its top says how.
 
 If a guess in `ASSUMED` gets a number in the design, move it to `TABLES` or `TEXT`.
+
+## Play a round with AI actors
+
+1. Add the rules on trial to `ROUNDS` in `table/table.py`, with a new number. Try them with `table/plans.py` first.
+2. Run `python3 -B -I _tools/table/check.py random`.
+3. Make a table outside the project: `python3 -B -I _tools/table/table.py setup DIR ROUND`. The actors use only the copy in `DIR`, so they cannot see the design.
+4. Four personalities play, twice each: seat `a` starts with Game 1, seat `b` with Game 2.
+5. Copy `DIR/play/` to `table/rounds/ROUND/`. Then `check.py ROUND games`, `answers` and `claims` read the round.
+6. Write the report in `../builds/01_paper-test/simulated-playtest.md`.
 
 ## How to read a result
 

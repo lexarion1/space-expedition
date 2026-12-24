@@ -1,0 +1,87 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix temperature",
+    "stop 1 ruins 8",
+    "claim A sure=97",
+    "stop 1 heavy 4",
+    "claim C raise sure=70",
+    "pay",
+    "stop 2 colony 3",
+    "claim B sure=78",
+    "pay",
+    "pay",
+    "stop 1 relay",
+    "wait sure=75",
+    "wait sure=85",
+    "pay",
+    "fix water",
+    "pay",
+    "stop 2 relay",
+    "wait sure=80",
+    "fix soil",
+    "order 3 1 2 5 4",
+    "claim E raise sure=93",
+    "stop 1 take",
+    "force",
+    "pay",
+    "stop 1 take",
+    "fix air",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, because I never got to farm colonies on an order I refuse to claim, and I want to see if the table stops me",
+    "best": "Turn 12: two results at once, both perfect claims won, six containers opened. Also counting the container pile and knowing that the last card had to be +4 supplies before I forced it on turn 16",
+    "boring": "Turns 6 to 10 and 13 to 20. I had 2 or 3 crews and no supplies, so I just typed pay and watched trust fall. After my last claim on turn 12 there was nothing left to decide for eight turns except which planet has more supplies",
+    "change": "Starving costs a flat 1 trust however little you have, so it is cheaper to spend everything on claims and starve than to save. Make the penalty grow for each missed turn in a row. Also give me something to do after my last claim",
+    "losing": "Grow the city was my own choice, I spent the crews on colonies on purpose. Build a relay line was pure bad luck: I claimed perfect on turn 12, the rival was heard on turn 15 and still counted as first, and rolled a 6",
+    "news": "The double result on turn 12 was exciting. The rival news was mostly a shrug, because the answer was always the same: raise it to perfect. I never wondered what to do about it",
+    "first": "No. My first claims were overtaken twice by a rival that I heard about later, so first is not something I control. Going for perfect was worth far more",
+    "confused": "I claimed on turn 12 and the rival was heard on turn 15, two turns old, so on turn 13, and yet the rival was first. The +14 against +10 table explains it but it feels wrong. Also fixes on turn 10 and later did nothing for me because no colony order was open"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix temperature",
+    "stop 2 ruins 8",
+    "claim A sure=99",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=72",
+    "pay",
+    "pay",
+    "stop 2 relay",
+    "wait sure=85",
+    "fix air",
+    "order 1 2 3 4 5",
+    "stop 2 relay",
+    "claim D raise sure=62 mark",
+    "stop 1 heavy 6",
+    "claim E sure=96",
+    "fix water",
+    "stop 2 take",
+    "order 1 3 5 4 2",
+    "stop 1 take",
+    "fix soil",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes once more, to farm strong colonies on an unclaimed order. After that probably no, because always going for perfect looks like the answer to everything",
+    "best": "Turn 14: leaving 6 of my 7 crews on Marrow and flying on with one person. It gave a perfect claim that could not lose, a strong colony and more trust, and it cost almost nothing",
+    "boring": "Turns 15 to 20 with one crew aboard. Nothing left to claim, supplies piling up, and I still had to pick planets and fixes that did nothing. Turns 7 and 8, paying nothing and losing trust, were also dead",
+    "change": "Make an empty ship hurt. One crew flies the city as well as ten and pays only 1 supply more, so dumping everybody is free. Also a first and perfect claim can never lose, so give the rival some way to beat it",
+    "losing": "I lost only Grow the city and never tried for it. That was my choice, it needs crews that are worth more on planets. It cost 1 trust, which is too cheap to care about",
+    "news": "Faster and clearer than the first game. I knew at once who was first, so I could plan. The news still never changed what I did, because perfect was always the right answer",
+    "first": "Yes, more than in the first game. Here first really means first, and with a perfect claim it is a sure win and one more container",
+    "confused": "Whether I can leave fewer than 3 crews on a planet with no flaws and still get a strong colony. Also why Grow the city exists, I start with 10 crews and every other order takes crews away. Fixes at turn 15 and 20 were useless"
+   }
+  }
+ ]
+}

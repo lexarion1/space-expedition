@@ -1,0 +1,85 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=80",
+    "pay",
+    "stop 1 take",
+    "stop 2 heavy 4",
+    "claim C sure=85",
+    "stop 2 take",
+    "fix temperature",
+    "pay",
+    "stop 2 take",
+    "stop 1 colony 3",
+    "claim D sure=90",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "pay",
+    "pay",
+    "fix air",
+    "stop 2 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, because choosing where people settle felt like something, but the hungry stretches need more to do",
+    "best": "Leaving three people on Ilmar, a planet with ruins, and both living on as a strong colony",
+    "boring": "Turns 15 to 19, pressing pay again and again with no supplies and watching trust drain, nothing to decide",
+    "change": "Let an empty hold give me a real choice, such as a slow stop to forage, instead of automatic trust loss",
+    "losing": "Mostly bad luck and delay. I claimed the ruins on turn 1 and still counted as second, which felt unfair",
+    "news": "Interesting at first that news was old, but it arrived as dry bookkeeping with no voices or places",
+    "first": "No. I hardly ever was first, so it never paid off or shaped a choice",
+    "confused": "That claiming on turn 1 could still lose first place to a claim heard on turn 4. Also why LAST is shown for orders that are too late to matter"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 8",
+    "claim B sure=97",
+    "stop 1 relay",
+    "wait sure=75",
+    "wait sure=75",
+    "pay",
+    "stop 1 relay",
+    "wait sure=90",
+    "pay",
+    "stop 2 relay",
+    "wait sure=88",
+    "wait sure=90",
+    "fix temperature",
+    "stop 1 relay",
+    "claim C sure=95",
+    "order 1 3 2 5 4",
+    "stop 1 colony 3",
+    "claim D raise sure=85",
+    "stop 2 heavy 3",
+    "claim E raise sure=65",
+    "pay",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "fix air",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, the star map and the last settlers gave it more of a story, though the empty hold still drags",
+    "best": "Using the star map, then settling Corvane and Marrow until one person was left aboard the quiet city",
+    "boring": "Turns 16 to 19 with no supplies, pressing pay again and again",
+    "change": "When supplies are zero, offer a choice with a cost and a story instead of automatic loss of crew trust",
+    "losing": "Mostly luck. The ties on relay line and colony went to the rival though my claim was perfect and nothing more was possible",
+    "news": "Faster and clearer than the delayed game, but still just lines of bookkeeping. The results at the end had no sense of the colonies",
+    "first": "Yes on the ruins, the extra container made a rich haul. Elsewhere the rival was nearly always first and I had no way to race",
+    "confused": "Why the rival counts as first on an order that had just opened when I could not yet have claimed it. Also whether a colony left unclaimed does anything more"
+   }
+  }
+ ]
+}

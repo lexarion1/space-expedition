@@ -1,0 +1,78 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 ruins 5",
+    "claim B sure=55",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=85",
+    "fix temperature",
+    "stop 2 heavy 4",
+    "claim D sure=55",
+    "pay",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "fix air",
+    "order 5 4 3 2 1"
+   ],
+   "answers": {
+    "hesitated": "4",
+    "fun": "3",
+    "again": "yes, but only if the upkeep stops crushing me",
+    "best": "the star map and winning the colony with a perfect claim felt great",
+    "boring": "waiting for NEWS lines and paying upkeep with nothing to do",
+    "change": "make upkeep 2 flat or tell me my supplies before I have to pay",
+    "losing": "bad luck mostly, I had no supplies to raise a claim",
+    "news": "confusing, I heard a claim but not the grade, so I could not tell if I was winning",
+    "first": "yes, the colony win felt like it counted",
+    "confused": "how take and ruins N combine in one command, and why supplies from a stop seemed missing"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 heavy 4",
+    "claim B sure=80",
+    "stop 1 ruins 5",
+    "claim C sure=70",
+    "fix temperature",
+    "stop 1 relay",
+    "claim D sure=50",
+    "pay",
+    "pay",
+    "stop 2 colony 3",
+    "claim E sure=75",
+    "fix air",
+    "pay",
+    "pay",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "yes, the second game was quicker and I understood the claims",
+    "best": "the colony win at the end, I claimed good and nobody answered",
+    "boring": "the upkeep turns where I had nothing to decide but still had to pay",
+    "change": "let the rival grade show up, I could not tell if I was winning",
+    "losing": "mostly my mistake, I spent supplies on ruins and then had none for upkeep",
+    "news": "fine when it was just a line, but the rival result turn felt like a surprise",
+    "first": "yes, the first claim on the colony and the ruins both paid",
+    "confused": "what happens to supplies at a stop, they seemed to go missing between turns"
+   }
+  }
+ ]
+}

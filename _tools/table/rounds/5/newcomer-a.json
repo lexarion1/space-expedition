@@ -1,0 +1,75 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 ruins 5",
+    "claim B sure=70",
+    "stop 2 take",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim C sure=60",
+    "fix temperature",
+    "stop 1 take",
+    "order 5 1 2 3 4",
+    "stop 1 take antenna",
+    "fix air",
+    "stop 1 take antenna",
+    "stop 2 take",
+    "fix soil",
+    "claim E sure=55"
+   ],
+   "answers": {
+    "hesitated": "0",
+    "fun": "3",
+    "again": "Yes, maybe one more round to see if the antenna plan works better",
+    "best": "Winning the colony first with a perfect claim on turn 13 when the container gave me three crews and a star map",
+    "boring": "Turns 16 to 19 were just upkeep and taking planets, nothing to decide and I was losing supplies every turn",
+    "change": "Upkeep of 2 every turn is too punishing when supplies are low, make it 1 for the first few turns",
+    "losing": "Mostly my mistake, I lost the heavy world because I did not settle it in time and the rival was faster",
+    "news": "The news that the rival claimed something was useful, it told me what was coming, but not knowing how well felt like a guess",
+    "first": "Yes, being first gave an extra container which felt good and fast",
+    "confused": "The orders say settle a heavy world with crews but I did not know if crews stay alive when settling, it needed a reread",
+    "new": "Antennas were great, two of them made messages instant and that felt like the game made sense finally, supplies ran out early though"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 2 take",
+    "claim A sure=50",
+    "stop 1 ruins 5",
+    "claim C sure=65",
+    "fix soil",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "force",
+    "fix air",
+    "pay",
+    "stop 2 take",
+    "order 1 2 3 4 5",
+    "stop 2 colony 3",
+    "claim E sure=70",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "Maybe, Game 1 felt better because antennas gave me something to do, but Game 2 ran me out of supplies and trust",
+    "best": "Forcing a container open on turn 14 to cover upkeep, it saved me and the Grow the city win came right after",
+    "boring": "Turns 10 to 14 with zero supplies: upkeep took trust every turn and I could only pay, nothing to decide except pay or pay",
+    "change": "Upkeep when you have no supplies should not cost crew trust every turn, or let a stop refill supplies first",
+    "losing": "Bad luck mostly, I did not know the rival would take heavy world so fast, and I had no supplies to act",
+    "news": "Hearing the rival claimed something without knowing how well felt like a coin toss, and I could not tell if I was late",
+    "first": "Yes, the extra container for being first was the best feeling in both games",
+    "confused": "Whether the stop supplies come before or after upkeep, the order of the turn was not clear to me",
+    "new": "No antennas in this game, so messages were instant anyway and I felt the difference from Game 1 was just wait time"
+   }
+  }
+ ]
+}
