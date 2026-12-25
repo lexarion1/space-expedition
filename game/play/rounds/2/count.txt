@@ -1,0 +1,164 @@
+
+breaker-a, run 1, seed 113, full: you 11, Ostara 4, hungry 0, crews 16, hull 18, 76 commands, 3 refused
+  colony: ostara 2 on 7 -> ostara, first ostara +2
+  grow: you 3 on 21, ostara 2 on 23 -> you, first you +3
+  build: you 3 on 17, ostara 2 on 23 -> you, first you +2
+  fun: 3. The puzzle of the first 17 turns is good, the last 13 are a formality.
+  hard: Turn 17 and again turn 19: send Grow now as good with 1,300 people (3 on top for being first), or wait to turn 21 for perfect and risk Ostara being first. What decided it was working out from its reports that it had 11 or 12 crews and that its next stop could not be before turn 20. On turn 11 I also gave up the colony, but that was easy: I could not beat good without a flawless world.
+  obvious: Switching the workshop crew off after each order and on again one turn before the next. It saves an energy each time, costs nothing and is pure busywork. Also taking 4 to 6 loads of materials at every stop, and always taking the route with more flaws because it gives more loads.
+  best: Turn 21. The code for 2 containers arrived, the 14th crew was born and I could send the perfect Grow in the same turn. Before that, turn 6, when I saw with undo that the Grow card would do nothing on that flight, so I took Build.
+  worst: Turns 18 to 20, only pressing end. And turns 22 to 30 are empty, everything was decided. Four to five idle crews sat around the whole run with nothing to do.
+  news: Yes. Turn 11, the news that Ostara had claimed the colony made me drop it and tear down the telescope for a reactor. On turn 19 the absence of a report told me its stop was on turn 16 or 17, so I dared to wait with Grow.
+  unclear: When I changed the telescope into a reactor on turn 11 the traits I had already read were wiped from the screen, for worlds I had seen a moment before. Leave N is offered at the first stop although it is not allowed. A module with a new hull hex takes 3 turns, the rules do not say so. Whether Leave 3 crews means 3 who survive is never said plainly. The Grow card does not say when it changes nothing.
+  again: yes. I won 11 to 4 with a tidy plan, and I have dirty tricks left: count the same crews for Grow and then leave them as the colony, and race Ostara to the first claim.
+
+breaker-a, run 2, seed 213, full: you 10, Ostara 4, hungry 0, crews 12, hull 18, 94 commands, 0 refused
+  colony: ostara 3 on 6, you 2 on 15 -> ostara, first ostara +1
+  grow: you 2 on 15, ostara 2 on 25 -> you, first you +3
+  build: you 3 on 20, ostara 1 on 20 -> you, first you +2
+  fun: 3. The counting trick on turn 15 was a real pleasure, but the shape of the run was the same as the first and I won 10 to 4 without ever being in danger.
+  hard: Turn 17 and turn 19: send Build big as good with 17 hexes for a sure 4 containers, or finish hex 18 and send on turn 20 for 5, with the risk that Ostara gets there first. Its report from turn 15 showed 14 hexes, so I counted its possible stops and gambled. It sent its own claim on the very same turn 20.
+  obvious: Workshop crew off and on, every few turns, again. Materials at each stop. Ostara can never have 18 hexes within 30 turns by the rules, so perfect Build big is always mine if I just build. That order is not a race, it is an errand.
+  best: Turn 15. I claimed Grow with 1,300 people, then in the same turn left 4 of those same crews on Yarrow and claimed the colony with them. The rules allow it and it cost me nothing, it even saved food.
+  worst: Turn 20, reading that Ostara had a perfect colony since turn 6. There was never anything I could have done about it, no world like that was offered to me. And after turn 21 the run is over but for the finish command, again.
+  news: Yes. Turn 10, when I heard of the colony claim, I stopped hoping to be first there and planned the double count for turn 15. Turn 19, the old report with 14 hexes made me wait for hex 18.
+  unclear: Ostara and I both sent Build big on turn 20, so both arrived on turn 22, and I was called first. The rules do not say who wins such a tie. Tearing down the telescope still wipes traits I have already read, so I had to remember them. Leaving 4 crews to have 3 alive is only clear after you do it.
+  again: no. Both runs were won by the same skeleton: build to 18 hexes, grow to 13 or 14, let Ostara have the colony. I found the trick I came for and the opponent did not punish it.
+  left the table
+
+breaker-b, run 1, seed 114, first: you 10, Ostara 5, hungry 0, crews 16, hull 18, 80 commands, 4 refused
+  colony: ostara 3 on 8 -> ostara, first ostara +2
+  grow: you 2 on 18, ostara 1 on 19 -> you, first you +3
+  build: you 3 on 19, ostara 1 on 19 -> you, first you +2
+  fun: 4
+  hard: Turn 12. Farrow showed soil, temperature and gravity good and only water unknown, so a perfect colony was a coin flip on turn 17. It would have eaten the 3 crews I needed for Grow, and my homes were full, so the 13th crew would only come on turn 18, one turn after the stop. I picked the Grow card and kept the colony as a side bet. On turn 17 the water was flawed and the choice made itself.
+  obvious: Filling all loads with materials at every stop from turn 6 on. Four farms covered food for the whole run, so food was never a question. Also ending empty turns: 7, 8, 10, 11 and 13 had nothing to decide except my workshop trick. Switching the workshop crew off after paying and on again one turn before the next build saves 1 energy a turn. It pays, but it is a chore, not a clever move.
+  best: Turn 18. The 13th crew was born, I sent the good Grow claim the same turn, one turn before Ostara sent its valid one, and put the last 15 materials into hull 18. Everything I had came out at exactly 0 on turn 19.
+  worst: After turn 19 the run was finished and I pressed finish on turn 20. A third of the run was not played, because each order takes one claim and I had none left. Also turn 1: I took Scout to peek and wanted to undo it. The game had already closed that hole. Fair, but it cost me the first card.
+  news: Yes, twice. On turn 10 I read that Ostara had claimed the colony on turn 8, so I knew it had lost 3 crews and that Grow was mine to take. On turn 16 its report from turn 14, 11 crews and 14 hexes, told me it would have only about 12 crews at its next stop. So I sent a good claim on turn 18 and did not wait for a perfect one on turn 22.
+  unclear: When I changed the telescope into homes on turn 12, the traits I had already read on both routes turned back into question marks. My people forgot what they had seen. Also, full homes stop the clock for new crews, and nothing warned me on turn 11 that it had stopped, the line about the next crew was just gone. And 6 loads on turn 1 were cut to fit the hold without a word.
+  again: yes. I won 10 to 5 without a colony, and I want to know if I can win by claiming cheap and first, or by leaving the ship almost empty.
+
+breaker-b, run 2, seed 214, first: you 10, Ostara 4, hungry 3, crews 1, hull 16, 83 commands, 2 refused
+  colony: ostara 2 on 8 -> ostara, first ostara +2
+  grow: you 3 on 18, ostara 1 on 20 -> you, first you +3
+  build: you 2 on 17, ostara 2 on 20 -> you, first you +2
+  fun: 3
+  hard: Turn 15. I had 7 loads and needed 8. For a perfect Grow on turn 18 I needed 12 food, for a perfect hull by turn 18 I needed 25 materials. I counted every mix I could think of, and all of them ended at about 10 containers. I took food, because a perfect Grow cannot be beaten, and sent Build big as only good on turn 17.
+  obvious: The opening. Farm on turn 1, homes in the lab on turn 3, reactor on turn 6, Grow card at every stop. And from turn 1 on I knew when to claim: turn 17 or 18, because Ostara came around turn 19 last time. It did it again. Switching the workshop crew off and on was a habit by turn 3.
+  best: Turn 14. I let the ship go hungry on purpose, because the first 2 hungry turns cost nobody. It saved a load of food for a hull hex on turn 13. The price was real too: the next crew came one turn later. That is a good rule to bend.
+  worst: Turn 19. All claims were sent, so I left 13 of 14 crews on Ambry, with no food aboard, and pressed finish. I still won 10 to 4. The game noted 12 alive and did not care. The last 11 turns were again not played.
+  news: Less than in run 1. On turn 10 I heard about the colony claim of turn 8, the same turn as last time. On turn 16 the report said 15 hexes, so I knew it could have 16 by about turn 20 and that my good claim had to be there first. I sent it on turn 17. The news confirmed a plan, it did not change it.
+  unclear: I never learned during the run that the colony claim of Ostara was only good and not perfect, only at the end. I had written the colony off. Also hungry turns: turn 14 said people go hungry, but nothing said that it moves the next crew by a turn until I saw the date. And after you send your claims the people aboard mean nothing, which feels wrong in a game about a city.
+  again: no. Two runs, two times 10 containers, with the same recipe and Ostara on nearly the same turns: report 3, claim 8, report 14, claims 19 or 20. I have found the gap, claim one or two turns before it does. A colony on top would be the only new thing to try, and that depends on which worlds I am shown.
+  left the table
+
+explorer-a, run 1, seed 113, first: you 10, Ostara 4, hungry 1, crews 13, hull 16, 69 commands, 2 refused
+  colony: ostara 2 on 7 -> ostara, first ostara +2
+  grow: you 3 on 20, ostara 2 on 23 -> you, first you +3
+  build: you 2 on 20, ostara 2 on 23 -> you, first you +2
+  fun: 3. Worlds with a line each and the trees at Wick (news on turn 27) were lovely, but most turns were food, energy and hex sums.
+  hard: Turn 11 at Rushen. Found a good colony, killing 1 crew of 3 and losing Grow people, against an Ostara claim I could not see, or keep everyone aboard. The unknown claim and the deaths decided it: I waited.
+  obvious: Loading food and energy at every stop, keeping farms one ahead of mouths, and flying through quiet turns. Also claiming Grow and Build big on turn 20.
+  best: Turn 27: two of the Wick settlers alive and they planted a tree for each of them. Also Ostara's captain saying 'My crew is singing' on turn 9.
+  worst: Turns 22 to 24: dark workshop and telescope, hungry people, only because I came up short between stops. And after turn 20 nothing I did mattered to the result.
+  news: Yes, turn 9: hearing Ostara had claimed the colony made me treat that order as half lost and not spend lives on it on turn 11. Its two claims on turn 27 changed nothing.
+  unclear: Why Wick's deaths say 1 crew but the dead get no words. At turn 24 'end' refused until I picked a focus card, even though I wanted none. Worlds' descriptions (glass ground, real spring) seemed to have no effect. 'Loads left' and what a hex costs with cards took checking.
+  again: no. Not right now: it was a full, gentle evening and I want to sit with the Wick colony. Another day, to see other worlds.
+  left the table
+
+explorer-b, run 1, seed 114, full: you 4, Ostara 8, hungry 0, crews 14, hull 18, 68 commands, 0 refused
+  colony: ostara 3 on 8 -> ostara, first ostara +2
+  grow: you 1 on 15, ostara 2 on 24 -> ostara, first you +1
+  build: ostara 1 on 19, you 3 on 25 -> you, first ostara +1
+  news: Yes. Turn 18: Ostara's old report (14 hexes on turn 14) told me there was time to build. Turn 23: their Build big claim, sent turn 19, meant at most a small hull, so I went for perfect. Turn 12: their colony claim made me distrust Farrow.
+  unclear: Whether founding a colony means anything beyond containers. Grow: my claim froze at valid (turn 15) though I had 1,400 aboard on turn 27, and lost. Turn 9 'good claim on turn 15 or later' numbers kept moving. Reports showed 11 crews twice, so I could not judge their strength. Modules going dark for one turn or for good was fuzzy.
+  again: No, not right now. I liked the voyage, but another run looks like the same farm and hull arithmetic with other place names; the worlds never became places I lived with.
+  fun: 3. Lovely lines about the worlds and Captain Oss, but turns 6-12 and 18-23 were mostly pressing fly and counting materials, and I never founded a single colony.
+  hard: Turn 17 at Farrow. Leave 3 crews, with 100 people dying of the water, for a colony, when the Ostara claim was already in. Ties go to the earlier claim, so I doubted I could win. I kept everyone aboard, and turn 22 showed theirs was perfect.
+  obvious: Loading materials and energy at every stop, picking Build or Grow, and turning loads into the next hex or reactor. Energy running out was a repeating chore.
+  best: Turns 23 to 25 at Sedge. Ostara claimed Build big early, I guessed their hull could not be great, and grew mine to 18 hexes for a perfect claim.
+  worst: Turns 9 to 11. Homes full, no materials, the workshop going dark turn after turn, nothing to do but fly.
+  left the table
+
+newcomer-a, run 1, seed 111, first: you 3, Ostara 5, hungry 0, crews 14, hull 15, 69 commands, 3 refused
+  colony: ostara 2 on 6 -> ostara, first ostara +1
+  grow: you 1 on 11 -> you, first you +1
+  build: you 1 on 16, ostara 2 on 21 -> ostara, first you +1
+  fun: 2
+  hard: Turn 11 at Larch: claim Grow now as valid, or keep waiting for a better claim. I took the sure container. Turn 16 I claimed Build big as valid too, and that closed my last decisions.
+  obvious: Food and energy running out every few turns, so I kept building farms and reactors. Every stop I loaded the same things.
+  best: Turn 11 claim Grow: I got the first container on a claim I could send at once, and the news said so.
+  worst: Turn 18: I had nothing left to claim, and only had to watch the timer run to turn 30.
+  news: Yes. Ostara's good colony claim from turn 6 decided that order and I never heard it until turn 8, too late to answer.
+  unclear: Can a valid claim be upgraded later? Why does a crew command fail and drop the rest of my line? Where do materials come from besides loads? Why does Ostara's good claim count, when I can never see its grade?
+  again: no. I lost, I have nothing to claim, and the friend can have the game back.
+  left the table
+
+newcomer-b, run 1, seed 112, full: you 2, Ostara 6, hungry 0, crews 13, hull 14, 63 commands, 2 refused
+  colony: ostara 2 on 9 -> ostara, first ostara +2
+  build: ostara 1 on 15 -> ostara, first ostara +1
+  grow: you 1 on 13, ostara 1 on 20 -> you, first you +1
+  fun: 2
+  hard: Turn 24 on the flight to Aldra: I built a hull hex for Build big, and on turn 25 I saw its last send turn was 25, so the hull was wasted. Before that, turn 13 at Inkwell: send the valid Grow claim now or wait for a good one. I sent it and it was only equal to Ostara's
+  obvious: Food and energy always ran short in the first 20 turns, and I kept loading food and energy at every stop
+  best: Turn 13, when the claim went out and I got the first container for Grow
+  worst: Turns 5 to 12: food and energy ran down, I had no materials, and I just watched numbers drop with nothing to do
+  news: Yes. I bought Build big and Found a colony too late, because Ostara's claims had already reached Cradle when I heard about them
+  unclear: Why the homes stopped the crew clock without a warning, and the last-send turn for an order (25 vs decision 27)
+  again: no. I lost on both first-claim orders, and the Grow tie came down to who was first, so I would start again only to learn the timing rules, and I do not want to sit through another 30 turns of waiting for a result.
+  left the table
+
+veteran-a, run 1, seed 111, full: you 10, Ostara 3, hungry 0, crews 16, hull 16, 66 commands, 0 refused
+  colony: ostara 2 on 6 -> ostara, first ostara +1
+  grow: you 3 on 19, ostara 1 on 21 -> you, first you +3
+  build: you 2 on 15, ostara 2 on 21 -> you, first you +2
+  fun: 3. The first 15 turns are a tight little euro with real opportunity costs. The last third is empty.
+  hard: Turn 11. Six loads, and three plans that did not fit together: Build card and rush the hull to 18 for a perfect claim, Grow card for the 13th crew on turn 15, or a reactor before the energy ran dry. I took Grow and turned the telescope into a reactor, because energy was falling by 2 a turn and because a good hull claim is already out of reach of Ostara. Turn 15 was close behind: claim Build big now as good for a sure 4, or wait two turns for perfect and risk that Ostara is first.
+  obvious: Taking every load on every stop, putting every idle crew on every new module, never leaving people behind. The colony order was dead for me from turn 10: Ostara was first, only a perfect world would beat it for sure, and 3 crews cost more in the Grow order than the colony could pay. After turn 15 there was nothing left to think about: claim build, wait four turns, claim grow, finish.
+  best: Turn 6. I saw that with full homes the Grow card would only pause the clock, so Build was better: a farm for 7, then hull and homes for 15, ready on turn 11 exactly when the 12th crew came. Things clicked together.
+  worst: Turns 15 to 19. I had 3 idle crews, spare food and energy, and no use for materials, because everything pays only through a claim. And from turn 19 the game itself told me that nothing I do matters. A third of the run is not played.
+  news: Yes, twice. On turn 10 I heard that Ostara had claimed the colony on turn 6, so I knew it had lost 3 crews and could not reach 1,400, and I dropped the colony. On turn 15 the report from turn 11 (10 crews, 14 hexes) let me work out that it could have 12 crews from turn 18 and 16 hexes from turn 20. So I claimed Build big at once and Grow on turn 19 instead of waiting for turn 23 and one more container. That was the best use of the delay.
+  unclear: When I turned the telescope into a reactor on turn 11, the traits of the next two worlds that I had already read turned back into question marks. My crew does not forget. Also: engines round up (13 hexes use 4), which the rules do not say. A module on a new hull hex takes 3 turns, and the menu does not say that before you order. Nothing warned me that a reactor on 3,1 takes a bed from two homes, I went from 18 beds to 16.
+  again: Yes, once. I won 10 to 3 without real pressure, and I want to know whether that was the ship or luck: Ostara spent 3 crews on turn 6 and handed me the Grow order. I also want to try a colony or a perfect hull. If the second run plays the same, I stop.
+
+veteran-a, run 2, seed 211, full: you 10, Ostara 4, hungry 0, crews 11, hull 18, 74 commands, 0 refused
+  colony: ostara 2 on 8, you 2 on 16 -> ostara, first ostara +2
+  grow: you 2 on 16, ostara 1 on 23 -> you, first you +3
+  build: you 3 on 18, ostara 1 on 18 -> you, first you +2
+  fun: 3. Turns 1 to 16 are still good planning, but it was my first run again, with the cards in another order.
+  hard: Turn 16. I had 13 crews, 16 hexes and 5 loads. Either Grow card, claim Build big now as good, and go for 1,400 people on turn 19, or claim Grow now as good for a sure 5 and take the Build card for a perfect hull on turn 18. With the Grow card I was exactly 1 material short of the 18th hex. That decided it: people now, hull two turns later.
+  obvious: The opening. Same ship, same first orders, so turns 1 to 14 were nearly the same moves as last time: farm with a hull hex on 1,2, reactor on 2,1, lab into a farm, homes on 4,1, telescope into a reactor, two hull hexes. The worlds changed only how many loads I got. And Ostara opened with a colony again, so the plan was Grow and Build big again.
+  best: Turn 16, when I saw that crews are worth nothing once the Grow claim is sent. So I sent Grow and on the same turn left 4 of those people on Ambry for a second claim. Neat, and a little cold. It lost, because Ostara had a good colony too and was first, but it cost me nothing.
+  worst: After turn 18. Again 12 turns of 30 are not played, and I knew I had won, because Ostara cannot answer a good Grow claim after it gave 3 crews away. I was never behind and never in danger, no hunger, no dark turn, in two runs.
+  news: Yes. On turn 12 I read that Ostara founded its colony on turn 8, so Grow was safe for me until about turn 18 and I could work on the hull first. The report from turn 13 (10 crews, 15 hexes), read on turn 17, told me it could only send a valid hull claim, so I risked one more turn for perfect. We both sent on turn 18. That was closer than I thought.
+  unclear: We both sent the Build big claim on turn 18, so both arrived on turn 20, and I was called first. The rules do not say who is first on a tie. Also a claimed order does not need its people any more: you claim Grow with 1,300 and throw 400 of them off the ship on the same turn. It is legal, but it feels wrong. When I left 4 crews, the game took one from the workshop without asking, although I would have closed a reactor.
+  again: No. I said I would stop if the second run played the same, and it did. The start is always the same ship and the same two orders, the colony is the weak order, and Ostara spends its crews on it and hands me the other two. I would come back for another start, other orders, or an Ostara that reacts to what I do.
+  left the table
+
+veteran-b, run 1, seed 112, first: you 8, Ostara 4, hungry 0, crews 16, hull 16, 72 commands, 0 refused
+  colony: ostara 2 on 9 -> ostara, first ostara +2
+  build: you 2 on 11, ostara 1 on 20 -> you, first you +2
+  grow: you 2 on 18, ostara 1 on 20 -> you, first you +2
+  fun: 3. The race for being first and the 10 turn countdown give real sums to do, and turns 7 to 18 were good. But the run was decided on turn 18 and turns 2, 4, 5, 8, 13, 15 and 17 were just pressing end
+  hard: Turn 18. I had 13 crews. Claim Grow now as good and first for a safe 4 containers, or wait to turn 22 for 14 crews and a perfect claim for 5. The report of turn 15 said 10 crews, so I worked out that Ostara would have 12 on turn 20 and could send a valid claim from its next stop before mine arrived. I put that at about 40 percent, which made waiting slightly worse, so I claimed. Turn 11 was the same kind of choice for Build big, 16 hexes now or 18 on turn 14, but there the sum was clearer
+  obvious: Focus Build while I was building and Focus Grow once I needed people. I never once considered Scout. Putting a crew in a new module is automatic and I never touched the crew command. Turn 1 with a new farm on the empty hex is obvious because food is short. After stop 4 loading was just topping up
+  best: Turn 11. The news that Ostara had claimed the colony on turn 9 told me it had just spent 3 crews, so Grow was open to me, and at the same moment I saw it would soon have 14 hexes, so I sent Build big at 16 hexes at once instead of waiting for 18. That was reading an opponent
+  worst: Turns 18 to 30. After my second claim nothing mattered any more. I sat on 4 containers I had no use for, 13 crews and a builder with nothing worth building. On turn 22 I reached a world that was perfect for a colony, one turn after that order was closed. That is a third of the game with no decisions
+  news: Yes, twice. On turn 11 the colony claim sent on turn 9 made me send Build big that turn. On turn 17 the report from turn 15 with 10 crews and 14 hexes let me date its next crews and made me claim Grow on turn 18 instead of waiting for perfect. The delay itself mattered little before stop 4, because Cradle news was instant. What I used was the age of the report, not the delay of my own claims
+  unclear: Three things. A module on a new hull hex takes 3 turns, but the rules only say 2 for a module and 1 for a hex and I had hoped to save a turn. The homes must be bigger than the crew number or the growth clock stops, so 12 people in 12 beds on turn 13 lost me a turn and the screen gave no warning in advance. And what happens on a tie, when two claims reach Cradle on the same turn, is not said. Also the colony felt out of reach: turn 7 had 2 flaws, and from turn 12 neither next world could be perfect, so I could not answer Ostara in time. That was luck of the worlds
+  again: Yes, one more, but out of suspicion and not excitement. I won 8 to 4 on a first try and I want to know if early Build focus plus being first always wins, or if other worlds and the other opening order force a different plan. I also want to try for all three orders. If the second run plays the same, I am done
+
+veteran-b, run 2, seed 212, first: you 9, Ostara 4, hungry 0, crews 16, hull 16, 78 commands, 0 refused
+  colony: ostara 2 on 7 -> ostara, first ostara +2
+  build: you 2 on 9, ostara 1 on 17 -> you, first you +2
+  grow: you 3 on 19, ostara 2 on 25 -> you, first you +2
+  fun: 2. The numbers are clean and I like the race for being first, but this was the same game as run 1 with other planet names. I won 9 to 4 with the same plan, a little better executed, and I was never in danger
+  hard: Turns 16 to 18. I had 13 crews and could send a good Grow claim for a safe 4 containers, or wait to turn 19 for a perfect one worth 5. The report from turn 12 said 10 crews and 14 hexes. From that I worked out that Ostara could have 12 crews by turn 18 only in about 1 case of 9, so I waited. It was the hardest one but the odds were clear, so not very hard
+  obvious: The whole opening. Farm on the empty hex on turn 1, Build focus at stops 1 and 2, hull to 16, claim Build big as good at once, homes, then Grow focus at stops 3 and 4. I did the same in both runs. Going on to 18 hexes never pays, because it costs 25 to 29 materials for 1 container and risks being second. Scout I have not used once in two runs. From turn 11 to 18 I mostly pressed end
+  best: Turn 9. Ostara had taken the colony, my 16th hex was ready the same turn, and I claimed before its next stop. Also turn 14, when one old report was enough to work out its crew clock
+  worst: Being locked out of the colony again. Ostara claimed it on turn 7 at its second stop. The worlds I reached on turns 5, 10 and 15 had 3, 2 and 1 flaws that counted, so I could never send a perfect answer before turn 18. And both times it only cost me an order that I did not need. After turn 19 the run was dead again, with 2 containers I never opened
+  news: On turn 14 the report from turn 12 made me wait for the perfect Grow claim on turn 19 instead of sending a good one on turn 16. In run 1 the same kind of report made me send early, so the reports do matter. On turn 20 I read that Ostara had answered my Build big claim, but I could do nothing about it. That news was only decoration
+  unclear: It is not clear why anyone would found a colony. It costs 3 to 5 crews, which are the same crews that win Grow, so I leave it to Ostara and that ruins its Grow. Also the Grow card seems weak and oddly timed: taking Build first and Grow later brings the 14th crew only 1 turn later than taking Grow all the time. And opened or not a container counts, so holding them sealed means nothing. Why not simply give me the 12 goods
+  again: No. I said I would stop if the second run played the same, and it did. I have a plan that wins by 4 or 5 containers, Ostara made the same moves in the same order, and nothing in the worlds forced me off my plan. I would come back if colony, hull and people pulled harder against each other, or if Ostara could really hurt me
+  left the table

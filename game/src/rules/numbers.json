@@ -1,0 +1,521 @@
+{
+ "last": 30,
+ "atLaunch": 2,
+ "starts": [
+  {
+   "ship": "known",
+   "orders": [
+    "colony",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "known",
+   "orders": [
+    "colony",
+    "build",
+    "heavy"
+   ]
+  },
+  {
+   "ship": "known",
+   "orders": [
+    "colony",
+    "grow",
+    "build"
+   ]
+  },
+  {
+   "ship": "known",
+   "orders": [
+    "colony",
+    "grow",
+    "heavy"
+   ]
+  },
+  {
+   "ship": "known",
+   "orders": [
+    "heavy",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "known",
+   "orders": [
+    "heavy",
+    "grow",
+    "build"
+   ]
+  },
+  {
+   "ship": "long",
+   "orders": [
+    "colony",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "long",
+   "orders": [
+    "colony",
+    "build",
+    "heavy"
+   ]
+  },
+  {
+   "ship": "long",
+   "orders": [
+    "colony",
+    "grow",
+    "build"
+   ]
+  },
+  {
+   "ship": "long",
+   "orders": [
+    "heavy",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "long",
+   "orders": [
+    "heavy",
+    "grow",
+    "build"
+   ]
+  },
+  {
+   "ship": "full",
+   "orders": [
+    "colony",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "full",
+   "orders": [
+    "colony",
+    "grow",
+    "build"
+   ]
+  },
+  {
+   "ship": "full",
+   "orders": [
+    "colony",
+    "grow",
+    "heavy"
+   ]
+  },
+  {
+   "ship": "full",
+   "orders": [
+    "heavy",
+    "build",
+    "grow"
+   ]
+  },
+  {
+   "ship": "full",
+   "orders": [
+    "heavy",
+    "grow",
+    "build"
+   ]
+  }
+ ],
+ "flawChance": 0.5,
+ "freeHungry": 2,
+ "colonyNews": 3,
+ "mustStay": 1,
+ "shiftMax": 3,
+ "layout": [
+  {
+   "q": 0,
+   "r": 0,
+   "module": "reactor"
+  },
+  {
+   "q": 1,
+   "r": 0,
+   "module": "reactor"
+  },
+  {
+   "q": 2,
+   "r": 0,
+   "module": "farm"
+  },
+  {
+   "q": 3,
+   "r": 0,
+   "module": "lab"
+  },
+  {
+   "q": 4,
+   "r": 0,
+   "module": "homes"
+  },
+  {
+   "q": 5,
+   "r": 0,
+   "module": "homes"
+  },
+  {
+   "q": 2,
+   "r": -1,
+   "module": "workshop"
+  },
+  {
+   "q": 3,
+   "r": -1,
+   "module": "farm"
+  },
+  {
+   "q": 4,
+   "r": -1,
+   "module": "antenna"
+  },
+  {
+   "q": 1,
+   "r": 1,
+   "module": "reactor"
+  },
+  {
+   "q": 2,
+   "r": 1,
+   "module": null
+  },
+  {
+   "q": 3,
+   "r": 1,
+   "module": "telescope"
+  }
+ ],
+ "ships": {
+  "known": {
+   "layout": [
+    {
+     "q": 0,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 1,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 0,
+     "module": "farm"
+    },
+    {
+     "q": 3,
+     "r": 0,
+     "module": "lab"
+    },
+    {
+     "q": 4,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 5,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 2,
+     "r": -1,
+     "module": "workshop"
+    },
+    {
+     "q": 3,
+     "r": -1,
+     "module": "farm"
+    },
+    {
+     "q": 4,
+     "r": -1,
+     "module": "antenna"
+    },
+    {
+     "q": 1,
+     "r": 1,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": 1,
+     "module": "telescope"
+    }
+   ],
+   "crews": 10,
+   "food": 15
+  },
+  "long": {
+   "layout": [
+    {
+     "q": 0,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 1,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 0,
+     "module": "farm"
+    },
+    {
+     "q": 3,
+     "r": 0,
+     "module": "lab"
+    },
+    {
+     "q": 4,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 5,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 2,
+     "r": -1,
+     "module": "workshop"
+    },
+    {
+     "q": 3,
+     "r": -1,
+     "module": "farm"
+    },
+    {
+     "q": 4,
+     "r": -1,
+     "module": "antenna"
+    },
+    {
+     "q": 1,
+     "r": 1,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": 1,
+     "module": "telescope"
+    },
+    {
+     "q": 2,
+     "r": 2,
+     "module": null
+    }
+   ],
+   "crews": 8,
+   "food": 15
+  },
+  "full": {
+   "layout": [
+    {
+     "q": 0,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 1,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 0,
+     "module": "farm"
+    },
+    {
+     "q": 3,
+     "r": 0,
+     "module": "lab"
+    },
+    {
+     "q": 4,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 5,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 2,
+     "r": -1,
+     "module": "workshop"
+    },
+    {
+     "q": 3,
+     "r": -1,
+     "module": "farm"
+    },
+    {
+     "q": 4,
+     "r": -1,
+     "module": "antenna"
+    },
+    {
+     "q": 1,
+     "r": 1,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": 1,
+     "module": null
+    }
+   ],
+   "crews": 11,
+   "food": 5
+  }
+ },
+ "crewSize": 100,
+ "crews": 10,
+ "birth": 6,
+ "perEngine": 4,
+ "engine": 1,
+ "hold": 5,
+ "maxHull": 24,
+ "room": 6,
+ "loud": 1,
+ "farm": 3,
+ "reactor": 3,
+ "workshop": 2,
+ "uses": {
+  "homes": 1,
+  "farm": 1,
+  "reactor": 0,
+  "workshop": 1,
+  "lab": 0,
+  "antenna": 1,
+  "telescope": 1
+ },
+ "food": 15,
+ "energy": 15,
+ "materials": 12,
+ "module": 12,
+ "loads": 3,
+ "flawLoads": 1,
+ "load": 5,
+ "container": 12,
+ "cheapest": 2,
+ "moduleTurns": 2,
+ "hexTurns": 1,
+ "cardBuild": 3,
+ "cardGrow": 2,
+ "cardScout": 1,
+ "jumpMin": 4,
+ "jumpMax": 6,
+ "seen": 3,
+ "delay": 2,
+ "firstSlowStop": 4,
+ "firstSlow": 1,
+ "firstFullStop": 5,
+ "countdown": 10,
+ "first": 1,
+ "rise": 8,
+ "riseMax": 3,
+ "prize": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "colonyCrews": 3,
+ "colonyFlaws": 2,
+ "hullFor": [
+  14,
+  16,
+  18
+ ],
+ "crewsFor": [
+  12,
+  13,
+  14
+ ],
+ "heavyFor": [
+  3,
+  5,
+  8
+ ],
+ "offers": {
+  "freighter": {
+   "crews": 1,
+   "containers": 1
+  },
+  "sleepers": {
+   "crews": 2,
+   "ostara": 2,
+   "until": 22
+  },
+  "bet": {
+   "stake": 2
+  },
+  "mine": {
+   "containers": 1,
+   "crews": 1
+  },
+  "valley": {
+   "crews": 1,
+   "loads": 5,
+   "later": 2,
+   "until": 22
+  },
+  "village": {
+   "containers": 1,
+   "loads": 4,
+   "birth": 6
+  },
+  "settlers": {
+   "containers": 2,
+   "ostara": 3,
+   "until": 22
+  }
+ },
+ "betSteps": [
+  1,
+  2,
+  3
+ ],
+ "patience": 4,
+ "whim": 2,
+ "rivalCrewEvery": 5,
+ "rivalRoom": 14,
+ "rivalHexEvery": 3,
+ "rivalHexSoon": 2,
+ "rivalKeeps": 5
+}

@@ -2,7 +2,7 @@
 type: system
 title: Mechanics
 description: The eight things a player does, the question each one asks, and what happens in one turn
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---
@@ -56,7 +56,7 @@ Late news is the point of this game, but a player who sees nothing happen thinks
 - **News comes first,** so nobody decides and then reads in the same turn that it was wrong.
 - **A claim that lands on the last turn of a countdown still counts.**
 
-**Fly on:** one key ends turns until something needs the player: news, a birth, finished research, a finished job, a call, damage, a store that runs dry next turn, or the last turn to answer a rival. Quiet stays quiet, but it costs one key and not five.
+**Fly on:** one key ends turns until the player has something new to do: a call, damage, a store that runs dry next turn, finished research, a claim that has become possible or better, a rival's claim that can still be answered, or the last turn to answer it. A finished job or a birth stops the flight only if the player can use it at once, for example because the ship is free and there are enough materials for something useful. A message alone does not stop it: it is told at the next stop. Two are worth a stop of their own: a letter from people the player left behind, and the first container of the run. Quiet stays quiet, but it costs one key and not five.
 
 ## Example: one decision, four verbs
 

@@ -3,7 +3,7 @@
 | Stage | Build | Continue only if |
 |---|---|---|
 | 1 | Paper test of Chapter 1 | It passes its own test: see [01_paper-test](01_paper-test/CONTEXT.md) |
-| 2 | The Near zone on screen with plain shapes: hull, crews, 2 orders, one rival, focus cards | You start a second run without being asked |
+| 2 | The Near zone on screen with plain shapes: hull, crews, 3 orders in 30 turns, one rival, focus cards | You start a second run without being asked |
 | 3 | All of Chapter 1 with one playable company, two rivals, colonies, satellites, both kinds of trust and the backup ending | Players argue about whether to obey the last order |
 | 4 | One war zone alone, with plain shapes: ship, squadrons, travelling news | You would play it even without Chapter 1 |
 | 5 | All of Chapter 2, connected to the colonies and satellites from Chapter 1 | Players regret or enjoy how they treated their colonies |
@@ -13,7 +13,7 @@
 
 If stage 4 fails, release Chapter 1 with the [backup ending](../design/last-order-and-endings.md).
 
-Stage 2 has only a [plan](02_near-zone/plan.md) so far, which waits for Alexander. Folders for stages 3 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
+Stage 2 is being built in [02_near-zone](02_near-zone/CONTEXT.md). Folders for stages 3 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
 
 ## Documents still to write
 
@@ -29,4 +29,4 @@ Proposed during the import. A stub already holds the questions to answer.
 | 7 | | [laws and secret orders](../design/laws-and-secret-orders.md): full lists. [Companies](../design/companies-and-rivals.md): Ostara and Quorum as playable |
 | 8 | [art and sound](../design/art-and-sound.md), [Steam page and demo](../design/steam-page.md) | [look and mood](../design/look-and-mood.md) |
 
-**Watch out in stage 2:** colonies arrive in stage 3, so its 2 orders should need none. "Grow" and "Build big" fit. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds and probes. And a [first campaign](../design/messages-and-satellites.md#your-first-campaign) shows the delay only on the last flight of the Near zone. So let testers also play with the full delay, or the stage says nothing about it.
+**Watch out in stage 2:** colonies come alive in stage 3. In stage 2 you only leave people and hear how many lived. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds. And a [first campaign](../design/messages-and-satellites.md#your-first-campaign) shows the delay only on the last flight of the Near zone. So let testers also play with the full delay, or the stage says nothing about it.

@@ -2,7 +2,7 @@
 
 One job: small programs that check the workspace and try the rules before anyone builds them. None of this is the game's code.
 
-Run everything from the workspace root. The Python scripts need only Python 3.9 or newer. `paper_test.c` needs a C compiler.
+Run everything from the workspace root. The Python scripts need only Python 3.9 or newer. `offers.ts` and `starts.ts` need Node, like the game. `paper_test.c` needs a C compiler.
 
 ## Which one do I need?
 
@@ -16,7 +16,10 @@ Run everything from the workspace root. The Python scripts need only Python 3.9 
 | What do trust, neighbours, crises and the growth of rivals change? Is each answer to a crisis right for somebody? What did 2 routes, refusing and trust that buys time change? | `campaign_tables.py systems answers choices forcing` | 2 minutes | [systems check](../research/systems-check.md) |
 | Do the rules that worked on paper fit the full game? | `campaign_tables.py paper prizes` | 2 minutes | [paper rules in the campaign](../research/paper-rules-in-the-campaign.md) |
 | When should messages slow down in a first campaign? | `campaign_tables.py newcomers` | 20 seconds | [first campaign check](../research/first-campaign-check.md) |
-| Is stage 2 a game on its own, and with which orders? | `near_zone.py --turns 30 --delay 2` | 1 minute | [near zone check](../research/near-zone-check.md) |
+| Is stage 2 a game on its own, and with which orders? `--built` uses the rules of the build. `--record` writes runs down, to check the game against them | `near_zone.py --turns 30 --delay 2` | 1 minute | [near zone check](../research/near-zone-check.md) |
+| Is an offer on a world, with a price, a real question for the player? For a new offer, add a line to `OFFERS`. With `--now`: how strong is Ostara, in the game with its own offers? It needs Node, like the game | `node _tools/offers.ts` | Half a minute for each table | [world offers check](../research/world-offers-check.md) |
+| Is every start of stage 2 fair: each ship with each set of orders? For another start, change the table in the rules of the build | `node _tools/starts.ts` | Less than a minute for each table | [starts check](../research/starts-check.md) |
+| Does the game itself still offer a choice, after a change of its rules? | `npm run bots`, in `game/` | Less than a minute | [game](../game/CONTEXT.md) |
 | Does a war feed itself, and does good news come often enough? | `campaign_tables.py rhythm` | 1 minute | [war rhythm check](../research/war-rhythm-check.md) |
 | The same as a comparison: many rows, one table | `campaign_tables.py` | 5 to 60 seconds for each table | [campaign simulation](../research/campaign-simulation.md) |
 | How many jobs may the ship do at a time? | `building_limits.py` | 10 seconds | [mechanics check, part 4](../research/mechanics-check.md) |
@@ -54,6 +57,8 @@ cc -O2 -o /tmp/paper_test _tools/paper_test.c -lm && /tmp/paper_test name="no ra
 |---|---|---|
 | `economy.py` | Yes, every price and time | Habits of the players, a few guesses named in its report |
 | `campaign.py` | Yes: `TABLES` finds table rows, `TEXT` finds sentences | `ASSUMED`: what the design does not say. `PACE`: how fast rivals are. `STYLES`: habits of the players |
+| `offers.ts` | It plays the [game](../game/CONTEXT.md) itself, and changes nothing there. Its trial leaves out the offers that the game has now, and gives it the ship, the orders and the slower Ostara of that day | The offers and their prices, in `OFFERS` |
+| `starts.ts` | It plays the [game](../game/CONTEXT.md) itself, and changes nothing there. The starts come from the rules of the build | The plans of its two players |
 | `building_limits.py` | Prices and outputs | Slots and building times, in `RULES` |
 | `claims.py` | No | Delay, countdown, worlds and rivals, at the top |
 | `paper_test.c`, `table/table.py` | No. The other way round: the text of the paper rules is made from `table/players-rules.md` and `ROUNDS` | Every rule and card of the [paper test](../builds/01_paper-test/rules.md), and in `ROUNDS` the rules that a round tried. `paper_test.c` still has the old rule, where later news can make the rival first |

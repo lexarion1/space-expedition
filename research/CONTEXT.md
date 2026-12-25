@@ -13,6 +13,8 @@ One job: hold what was found out, apart from what was decided because of it.
 | [paper rules in the campaign](paper-rules-in-the-campaign.md) | Do the rules that worked on paper fit the full game too? |
 | [first campaign check](first-campaign-check.md) | When should messages slow down in a first campaign, and does that break anything? |
 | [near zone check](near-zone-check.md) | Is stage 2, the Near zone alone, a game on its own? |
+| [world offers check](world-offers-check.md) | Does one offer with a price on every world make a stop, and the choice of the next world, a real question? |
+| [starts check](starts-check.md) | Can stage 2 start with another ship and other orders each time, and still be fair? |
 | [psychology check](psychology-check.md) | Does the design respect players, and where may it lose them? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 

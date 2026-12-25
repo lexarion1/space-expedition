@@ -2,7 +2,7 @@
 type: system
 title: Focus cards
 description: The five boosts you choose from at every jump
-status: proposal
+status: in-build
 chapter: 1
 stage: 2
 ---

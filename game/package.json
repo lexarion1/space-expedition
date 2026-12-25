@@ -1,0 +1,26 @@
+{
+  "name": "signal-delay",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Stage 2: the Near zone on a screen, with plain shapes",
+  "type": "module",
+  "scripts": {
+    "numbers": "node tools/numbers.ts",
+    "dev": "node tools/numbers.ts && vite",
+    "build": "node tools/numbers.ts && tsc --noEmit && vite build",
+    "test": "node tools/numbers.ts --check && tsc --noEmit && node --test \"test/*.test.ts\"",
+    "bots": "node play/bots.ts",
+    "table": "node play/table.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

@@ -83,7 +83,7 @@ About two thirds of all strong colonies lose people, for every style except the 
 
 ## What came of it
 
-Three choices are [settled](../decisions/settled.md): dead settlers cost 1 trust, a lost war gets [its own ending](../design/last-order-and-endings.md#when-the-war-is-lost), and the player may choose [an easier war](../design/war-fights.md#an-easier-war). The [paper test](../builds/01_paper-test/CONTEXT.md) got the two questions and a second player who starts with Game 2. Its rules and its gate did not change. The rest is only written down here.
+Three choices are [settled](../decisions/settled.md): dead settlers cost 1 trust, a lost war gets [its own ending](../design/last-order-and-endings.md#when-the-war-is-lost), and the player may choose [an easier war](../design/war-fights.md#an-easier-war). The [paper test](../builds/01_paper-test/CONTEXT.md) got the two questions and a second player who starts with Game 2. Its rules and its gate did not change. The gap about text size, keys and signals is closed by the [interface rules](../design/interface-rules.md). The rest is only written down here.
 
 ## After the change
 

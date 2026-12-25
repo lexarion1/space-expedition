@@ -445,11 +445,15 @@ def build(parts, facts, fact_files, stamps):
     for name in sorted(set(facts) - used_facts - needed):
         problems.append(f"facts.json: nothing uses {name}")
     numbers = {k: number(v) for k, v in facts.items() if number(v) is not None}
+    ship = [[int(q), int(r), kind] for q, r, kind in
+            re.findall(r"^\| (-?\d+), (-?\d+) \| (\w+) \|$", doc("design/city-ship.md")[1], re.M)]
+    if len(ship) != numbers.get("hull_start"):
+        problems.append(f"design/city-ship.md: the table of the ship at launch has {len(ship)} hexes, but the hull starts with {numbers.get('hull_start')}")
     for mark, value in {
         "<!--style-->": "<style>\n" + (GUIDE / "style.css").read_text(encoding="utf-8") + "</style>",
         "<!--nav-->": "".join(f'<a href="#{p["id"]}">{html.escape(p["title"])}</a>' for p in parts),
         "<!--parts-->": "\n".join(body),
-        "<!--script-->": f"<script>\nconst F = {json.dumps(numbers)};\n{code}</script>",
+        "<!--script-->": f"<script>\nconst F = {json.dumps(numbers)}, SHIP = {json.dumps(ship)};\n{code}</script>",
     }.items():
         shell = shell.replace(mark, value)
     return shell, stale

@@ -2,7 +2,7 @@
 type: system
 title: Orders from Cradle
 description: How the race for an order works, the first ten orders, and what winning gives you
-status: proposal
+status: in-build
 chapter: 1
 stage: 2
 ---
@@ -24,7 +24,7 @@ Cradle works like the Senate in Rome: Total War. It gives the same order to all 
 
 A campaign uses 6 orders, 2 per zone, so aim for about 15 in the end.
 
-**On trial:** the next order at the first claim, and the reward for being first. Both come from the [campaign simulation](../research/campaign-simulation.md#result-3-claiming-should-open-the-next-order-and-being-first-should-pay). Since 2026-12-25 also the bonus that grows, and defending a claim. They worked on [paper](../builds/01_paper-test/simulated-playtest.md) and [fit the full game](../research/paper-rules-in-the-campaign.md). See [open](../decisions/open.md).
+**[Settled](../decisions/settled.md) on 2026-12-25:** the next order comes at the first claim, being first pays, the bonus grows, and the first claim stays first for good. They come from the [campaign simulation](../research/campaign-simulation.md#result-3-claiming-should-open-the-next-order-and-being-first-should-pay) and the [paper test](../builds/01_paper-test/simulated-playtest.md), and they [fit the full game](../research/paper-rules-in-the-campaign.md). **On trial:** defending a claim. See [open](../decisions/open.md).
 
 **Why the bonus grows:** without it, claiming at once was nearly always right, and waiting was never a real question.
 

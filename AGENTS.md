@@ -10,6 +10,7 @@ The documentation for a turn-based strategy game (working title). You run one co
 | `design/` | one file per game system, and stubs for documents still to write |
 | `decisions/` | questions still open, choices already settled, ideas parked for later |
 | `builds/` | the roadmap, the risks, and one folder per build stage |
+| `game/` | the program that can be played, for the current build |
 | `research/` | evidence: closest games, balance simulations |
 | `guide/` | the whole game on one page for a person: open `guide/index.html`. Generated from the folders above |
 | `_templates/` | blank starters: a new system or build is a copy, not a blank page |
@@ -25,6 +26,8 @@ The documentation for a turn-based strategy game (working title). You run one co
 | explain how a system works | [design index](design/_index.md) | the one file you need |
 | change a rule or a number | [design](design/CONTEXT.md) | its check |
 | try a rule or a number in a simulation | [tools](_tools/CONTEXT.md) | a result, not a change |
+| start the game, or run any other command | [README](README.md), or `make` for the full list | it runs |
+| change the program of the game | [game](game/CONTEXT.md) | its check |
 | settle a question, or handle a new idea | [decisions](decisions/CONTEXT.md) | a person decides |
 | see what is planned after this build | [roadmap](builds/roadmap.md) | report, do not start |
 | show the full picture, or change that page | [guide](guide/CONTEXT.md) | its check |

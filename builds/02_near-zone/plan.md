@@ -1,6 +1,6 @@
 # Plan for stage 2 - the first version you can play on a screen
 
-**Waiting for Alexander.** Nothing in this plan is built, installed or decided yet. Numbers without a link come from the [design](../../design/_index.md), and the design counts if they differ.
+**Agreed on 2026-12-25,** with all four suggestions below: see [settled](../../decisions/settled.md). What the code follows is in [rules](rules.md). If this plan says something else, the rules count.
 
 ## What it is
 
@@ -44,12 +44,12 @@ A small game of 30 turns that you play in a browser window, with plain shapes in
 
 The [roadmap](../roadmap.md) has two orders, "Grow" and "Build big", in the four stops of the Near zone. I tried exactly that in a [simulation](../../research/near-zone-check.md), and it is not a good game yet:
 
-- **"Grow" has one obvious answer.** Claim as soon as you can. Players who wait for more people earn about a third.
+- **"Grow" has one obvious answer.** Claim as soon as you can. Players who wait for more people earn next to nothing.
 - **Four stops are too short.** You know both results around turn 32, but the Near zone ends at about turn 21.
 
-So I suggest three orders with a simple "Found a colony" among them, and 30 turns. Then no order has an obvious answer: for each of them, the second-best choice earns 80% to 100% of the best one. It also brings in leaving people behind, which is the heart of the game.
+So I suggest three orders with a simple "Found a colony" among them, and 30 turns. Then no order has an obvious answer: for each of them, the second-best choice earns 85% to 100% of the best one. It also brings in leaving people behind, which is the heart of the game.
 
-**What this does not fix:** the delay is still quiet. In fewer than half of the runs you read of the rival's claim before you have sent your own. Stage 2 shows whether the ship and the race are fun. The delay gets its real test in stage 3, with two rivals and satellites.
+**What this does not fix:** the delay is still quiet. For most orders you send your own claim before you read of the rival's. Stage 2 shows whether the ship and the race are fun. The delay gets its real test in stage 3, with two rivals and satellites.
 
 ## What the screen shows
 
@@ -111,13 +111,13 @@ Each step ends with something you can look at. I go on to the next one only when
 | Food and energy are the same question twice | The log shows that players never choose between them | Merge them. This is already [on trial](../../design/economy.md#on-trial-in-stage-2) |
 | It grows too big | Something is needed that is not in the first table | It goes to [parked ideas](../../decisions/parked.md), not into the build |
 
-## What I need from you
+## What was asked
 
-My suggestion stands first. The full rows are in [open decisions](../../decisions/open.md).
+The first answer was the suggestion, and Alexander took all four.
 
 1. **Three orders and 30 turns?** Or keep the roadmap's two orders and four stops, knowing that "Grow" is an easy answer.
 2. **The race as in the paper test?** The first claim stays first for good, it opens the next order, and being first pays more if you dared to wait. Example: you claim "Build big" on turn 15 with a good claim. You keep the bonus for being first, even if Ostara later wins the order with a perfect one.
 3. **TypeScript with Phaser?** It means installing Phaser and a few building tools from npm, the public package store, into `game/`.
 4. **Who decides whether it is fun?** The roadmap says: you start a second run without being asked. AI actors play first and find the faults. Then you play on the screen when you feel like it. If you want to decide from reports only, the check must become something actors can answer, and it will say less about fun.
 
-Three questions about antennas and satellites also have "stage 2" next to them. There are no satellites in this build, so I would move them to stage 3.
+Three questions about antennas and satellites also have "stage 2" next to them. There are no satellites in this build, so they moved to stage 3.

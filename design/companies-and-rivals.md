@@ -2,7 +2,7 @@
 type: system
 title: Companies and rivals
 description: The three companies, how rivals act on old news, and which one hunts you later
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---

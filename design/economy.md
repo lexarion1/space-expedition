@@ -2,7 +2,7 @@
 type: system
 title: Economy
 description: What each resource is for, what everything costs, and what a healthy economy looks like
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---

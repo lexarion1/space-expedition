@@ -2,7 +2,7 @@
 type: system
 title: Star map
 description: The three zones, the void, and the hex map that later becomes the battlefield
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---
@@ -30,6 +30,8 @@ stage: 2
 | What you know | Number |
 |---|---|
 | Traits you see before you choose a route | 3 of the 5. The [Scout card](focus-cards.md) shows one more |
+
+**In stage 2 each world also makes one offer with a price,** and you see from afar which one: see the [rules of stage 2](../builds/02_near-zone/rules.md#offers). Whether the full game does the same is decided after that build.
 
 **Example:** the left world shows good air, good water and bad soil, and its route is quiet. The right world shows three good traits, but meteors lie on the way. Do you take the hits for the better world? And what are the two traits you cannot see?
 

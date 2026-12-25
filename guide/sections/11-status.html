@@ -1,16 +1,36 @@
 <!--
 title: Where it stands
-sources: _shared/doc-rules.md technical.md interface.md steam-page.md builds/roadmap.md builds/01_paper-test/playtest.md builds/02_near-zone/plan.md
+sources: _shared/doc-rules.md technical.md interface.md interface-rules.md steam-page.md builds/roadmap.md builds/01_paper-test/playtest.md builds/02_near-zone/plan.md builds/02_near-zone/actors.md builds/02_near-zone/browser.md builds/02_near-zone/browser-offers.md builds/02_near-zone/browser-screen.md
 -->
 <h2>Where the project stands</h2>
 <p class="lead">Now at {{now}}. A stage starts only after a person has written that the one before it passed.</p>
 
 <h3>The newest result</h3>
-{{last builds/01_paper-test/simulated-playtest.md # In short}}
-<p>AI actors played these games. They find broken rules and dead turns, but they cannot feel fun. No person has played any part of this game yet.</p>
+<p>The first version on a screen can be played. Alexander tried it and got lost: no tutorial, a messy screen, empty turns. Since then the screen was repaired, worlds got offers with a price, Ostara got faster, and the whole screen was built again after <a href="../design/interface-rules.md">rules for good game screens</a>. After every one of these steps AI actors played it in a real browser.</p>
+<p>The same six characters played the new screen and the one before it. The new one works better: nobody has to scroll for a choice any more. But its marks did not rise:</p>
+{{table builds/02_near-zone/browser-screen.md # Before and after}}
+<p>Ostara is a danger now. But the players learned it too late, because the score at the top hid the race. It left out containers that Ostara already had, and it looked final long before Cradle had decided. Now it says what Ostara has at least, and how many results are still to come:</p>
+{{table builds/02_near-zone/browser-screen.md # The score hides the race}}
+<p>Every other problem of the screen in the <a href="../builds/02_near-zone/browser-screen.md">report</a> is repaired as well. A program has checked that, but no actor has played the repaired screen yet.</p>
+<p>Two of these actors closed their second run at once, because it had the same ship and the same orders. So Alexander chose a new rule: after a first campaign you get one of three ships, and three of four orders. The new order is “Settle a heavy world”. In a <a href="../research/starts-check.md">simulation</a> every start is fair, but one good plan for all of them still wins more than half of the runs. Nobody has played it yet, so nobody knows if a second run feels new.</p>
+<p>The second half of a run is still empty: after the last claim there is little left to decide. No screen can repair that. It is a question of the rules, and it waits for Alexander:</p>
+{{table builds/02_near-zone/browser-screen.md # For Alexander to decide}}
+<p>Actors find dead turns and unclear words, but they cannot feel fun.</p>
+<details><summary>The rounds in the browser before that</summary>
+<p>Ten AI actors came first: four played the old version, six the repaired one.</p>
+{{table builds/02_near-zone/browser.md # Before and after}}
+<p>The repaired screen was clearer, and a flight now stops only when there is something new to do. But the actors also named what no screen can repair:</p>
+{{table builds/02_near-zone/browser.md # What a better screen cannot repair}}
+<p>So Alexander decided on two new rules: most worlds make you an offer with a price, and Ostara builds faster. <a href="../research/world-offers-check.md">Simulations</a> say that no answer is always right. Then six new actors played it. The next world became a real choice, but Ostara was still no danger, the last third was empty, and nobody played a second run: see the <a href="../builds/02_near-zone/browser-offers.md">report</a>.</p>
+<p>So Alexander changed the end as well: as soon as your last order is closed, you may jump to the end, and no new offers come. The guide now flies through worlds where Ostara is as strong as elsewhere.</p></details>
+<details><summary>The first two rounds of this stage: the rules, played as text</summary>
+<p>Eight AI actors played the rules twice, and both times too few of them wanted a second run. So this stage has missed its own check, and a person has to judge it.</p>
+{{table builds/02_near-zone/actors.md # The result: the check is missed, twice}}</details>
+<details><summary>What is still wrong, and what was repaired</summary>{{table builds/02_near-zone/actors.md # What is wrong}}</details>
+<details><summary>The stage before: the paper test</summary>{{last builds/01_paper-test/simulated-playtest.md # In short}}</details>
 
 <h3>Waiting for your decision</h3>
-<p>The paper test has <a href="../builds/01_paper-test/playtest.md">passed</a>. The next stage has a <a href="../builds/02_near-zone/plan.md">plan</a>, and nothing is built before Alexander agrees to it. These questions block it. Only a person may settle them.</p>
+<p>The paper test has <a href="../builds/01_paper-test/playtest.md">passed</a>. Alexander agreed to the <a href="../builds/02_near-zone/plan.md">plan</a> of the next stage, and it is built. These questions stand before its verdict. Only a person may settle them.</p>
 {{blockers}}
 
 <h3>Eight stages, each with a gate</h3>

@@ -2,7 +2,7 @@
 type: system
 title: City-ship
 description: The hull, the modules and what each one makes and uses, and the people aboard
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---
@@ -29,7 +29,7 @@ One module fills one hex. **One crew runs one working module.** A working module
 | Workshop | Building and repairs cost 2 less | 1 | 1 |
 | Lab | 2 knowledge | 1 | 1 |
 | Antenna | Messages | 1 | none |
-| Telescope | A look at the next planets | 1 | none |
+| Telescope | A look at the next planets. Without it you see no [traits](star-map.md) before you choose a route | 1 | none |
 | Shield | Half the hull damage, rounded up | 1 | none |
 
 In Chapter 2 some modules become weapons: see [war: fights](war-fights.md).
@@ -63,10 +63,36 @@ A random layout of the launch ship loses 2 of its 12 beds, and only 1 in 40 has 
 | Engines | 1 energy per 4 hexes | Each turn, rounded up. A bigger ship burns more |
 | Hold | 5 units per hex | Shared by food, energy and materials: see [economy](economy.md) |
 
+## The ship at launch
+
+Six hexes in a row from back to front, and three on each side. Everything loud is at the back, so nobody loses a bed.
+
+```
+              Workshop   Farm     Antenna
+back   Reactor   Reactor   Farm    Lab    Homes   Homes   front
+              (empty)   (empty)   Telescope
+```
+
+The program reads this table. The first number counts along the ship, the second across it. A hex touches the ones where both numbers differ by at most 1 and their sum does too.
+
+| Hex | Module |
+|---|---|
+| 0, 0 | Reactor |
+| 1, 0 | Reactor |
+| 2, 0 | Farm |
+| 3, 0 | Lab |
+| 4, 0 | Homes |
+| 5, 0 | Homes |
+| 2, -1 | Workshop |
+| 3, -1 | Farm |
+| 4, -1 | Antenna |
+| 1, 1 | Empty |
+| 2, 1 | Empty |
+| 3, 1 | Telescope |
+
+- **The two empty hexes are not equal.** The one at 1, 1 touches a reactor, so homes there lose a bed. At 2, 1 they do not, until something loud stands next to them.
+- **New hexes at the front** are quiet, but a reactor there costs beds at once.
+
 ## Touches
 
 [Economy](economy.md), [focus cards](focus-cards.md), [trust](trust.md), [tech and scientists](tech-and-scientists.md), [threats](threats.md), [crises](crises.md), [war: fights](war-fights.md)
-
-## Still missing
-
-The shape of the hull at launch, and where each module stands on it.

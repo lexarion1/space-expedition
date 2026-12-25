@@ -268,8 +268,11 @@ class Game:
     def posts(self):
         return sum(self.built[k] for k in CREW_JOBS)
 
+    homes_first, dark_homes = False, 0  # stage 2 darkens homes before farms: see near_zone.py
+    answers_well = False  # in stage 2 a rival that lost patience still does not answer your claim with a valid one
+
     def beds(self):
-        return self.works("homes") * self.n.room - (self.n.lost_beds if self.s.focus == "any" else 0)
+        return (self.works("homes") - self.dark_homes) * self.n.room - (self.n.lost_beds if self.s.focus == "any" else 0)
 
     def staff(self, ship=None, size=None):
         n, crews = self.n, self.crews
@@ -505,7 +508,9 @@ class Game:
             learned = 0 if cut else learned
             off = min(self.guns, -(-(missing - cut) // 2)) if self.war_on else 0
             self.guns -= off
-            food -= min(work["farm"], max(0, missing - cut - 2 * off)) * use["per_farm"]
+            gone = max(0, missing - cut - 2 * off)
+            self.dark_homes = min(self.works("homes"), gone) if self.homes_first else 0
+            food -= min(work["farm"], gone - self.dark_homes) * use["per_farm"]
             energy = -self.have["energy"]
         self.have["energy"] += energy if energy < 0 else 0
         if energy > 0:
@@ -630,12 +635,20 @@ class Game:
         k = self.n.whim
         return max(1, r.patience + (random.Random(f"{self.whims}/{r.name}/{o.i}").randint(-k, k) if k else 0))
 
+    def rival_builds(self, r):
+        """Is a hex of this rival ready this turn?"""
+        return self.t % getattr(self.n, "hex_" + r.name.lower()) == 0
+
+    def rival_leaves(self, o, grade):
+        """The crews that a claim costs it."""
+        return {2: 4, 3: 6}.get(grade, 3) if o.kind == "heavy" else 3
+
     def rivals_act(self):
         n, t = self.n, self.t
         for r in self.rivals:
             who = r.name.lower()
             r.crews = min(getattr(n, "cap_" + who), r.crews + 1) if t % getattr(n, "crew_" + who) == 0 else r.crews
-            r.hull = min(24, r.hull + (t % getattr(n, "hex_" + who) == 0))
+            r.hull = min(24, r.hull + self.rival_builds(r))
             if t not in r.stops:
                 continue
             zone, worlds = r.stops[t]
@@ -654,14 +667,14 @@ class Game:
                 if news and news[0] <= t:
                     if t + n.delay_off > news[1]:
                         continue
-                    want = min(want, 2)
+                    want = 2 if self.answers_well else min(want, 2)
                     if not later or min(later) + n.delay_off > news[1]:
                         want = 1
                 if grade >= want:
                     r.claimed.add(o.i)
                     o.claims.append((t + n.delay_off, r.name, grade))
                     if o.kind in ("colony", "heavy"):
-                        r.crews -= {2: 4, 3: 6}.get(grade, 3) if o.kind == "heavy" else 3
+                        r.crews -= self.rival_leaves(o, grade)
             r.hurry = 0
 
     def my_grade(self, o, world=None, people=0):

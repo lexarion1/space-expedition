@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Signal Delay</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23e8b25c'/></svg>" />
+    <link rel="stylesheet" href="/src/screen/style.css" />
+  </head>
+  <body>
+    <div id="game">
+      <header id="top" aria-label="Your ship and the race"></header>
+      <aside id="far" aria-label="Far away">
+        <section id="orders" aria-label="Orders"></section>
+        <section id="news" aria-label="News" tabindex="0"></section>
+      </aside>
+      <main id="ship" aria-label="Your ship">
+        <div id="canvas" aria-hidden="true"></div>
+        <p id="strip" role="status"></p>
+        <div id="hexes" role="group" aria-label="Rooms. The arrow keys move between them"></div>
+      </main>
+      <section id="side" aria-label="What you can do now">
+        <div id="now"></div>
+        <div id="menu" hidden></div>
+        <footer id="bottom"></footer>
+      </section>
+    </div>
+    <div id="spot" hidden></div>
+    <aside id="coach" role="status" aria-live="polite" hidden></aside>
+    <dialog id="dialog"></dialog>
+    <aside id="more" role="note" hidden></aside>
+    <div id="tip" role="tooltip" hidden></div>
+    <script type="module" src="/src/screen/main.ts"></script>
+  </body>
+</html>

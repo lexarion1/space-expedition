@@ -2,7 +2,7 @@
 type: system
 title: Messages and satellites
 description: The fixed message delay, how a satellite chain shortens it, and why a first campaign starts with fast messages
-status: proposal
+status: in-build
 chapter: all
 stage: 2
 ---

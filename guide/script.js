@@ -2,11 +2,13 @@
 const $ = id => document.getElementById(id);
 const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + "s"}`;
 
-/* The ship: a sketch of the launch hull. Homes stay away from loud modules, as the neighbour rule asks. */
+/* The ship at launch. SHIP is the table in design/city-ship.md: along the ship, across it, module. The front is on the right. */
 const small = matchMedia("(max-width:760px)");
 const drawShip = () => {
-  const R = 62, K = .74, W = R * Math.sqrt(3), DEEP = 22;
-  const rows = [["Homes", "Farm", "Empty", "Reactor"], ["Homes", "Farm", "Antenna", "Workshop"], ["Telescope", "Lab", "Empty", "Reactor"]];
+  const R = 52, K = .74, W = R * Math.sqrt(3), DEEP = 22;
+  const place = (q, r) => [258 + (q + r / 2) * W, 170 + (r + 1) * R * 1.5 * K];
+  const [ax, ay] = place(...SHIP.find(h => h[2] === "Antenna")), way = [[128, 262], [150, 150], [ax - 270, ay - 130], [ax - 15, ay - 30]];
+  const along = t => [0, 1].map(i => ((1 - t) ** 3 * way[0][i] + 3 * t * (1 - t) ** 2 * way[1][i] + 3 * t * t * (1 - t) * way[2][i] + t ** 3 * way[3][i]).toFixed(1));
   const box = (x, y, w, h, d, face, top) => `<path d="M${x - w / 2} ${y - h}l${d * .6} ${-d}h${w - d * 1.2}l${d * .6} ${d}z" fill="${top}"/><rect x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" fill="${face}"/>`;
   const lit = (x, y, nx, ny, s = 4) => Array.from({length: nx * ny}, (_, i) =>
     `<rect x="${x + (i % nx) * (s + 3)}" y="${y + Math.floor(i / nx) * (s + 4)}" width="${s}" height="${s + 1}" fill="${(i * 7) % 5 ? "#ffd2a0" : "#7a5a48"}"/>`).join("");
@@ -29,18 +31,18 @@ const drawShip = () => {
     <linearGradient id="world" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4cc"/><stop offset=".55" stop-color="#2d5a69"/><stop offset="1" stop-color="#0b1f27"/></linearGradient></defs>`;
   for (let i = 0; i < 90; i++) out += `<circle cx="${(rnd() * 760).toFixed()}" cy="${(rnd() * 460).toFixed()}" r="${(rnd() * 1.3 + .4).toFixed(1)}" fill="#cfe0e4" opacity="${(rnd() * .6 + .2).toFixed(2)}"/>`;
   out += `<circle cx="104" cy="356" r="92" fill="url(#world)"/><path d="M20 322q84 -30 162 -6M13 366q92 -34 183 -6M28 408q72 -26 146 -4" stroke="#d6e8ec" stroke-width="5" opacity=".22" fill="none"/>
-    <path d="M128 262C140 150 240 66 452 128" fill="none" stroke="#ff9b62" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-    <circle cx="139" cy="214" r="6" fill="#ff9b62"/><circle cx="174" cy="160" r="6" fill="#ff9b62"/>
+    <path d="M${way[0]}C${way.slice(1).join(" ")}" fill="none" stroke="#ff9b62" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    ${[.15, .35].map(along).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#ff9b62"/>`).join("")}
     <text class="far" x="66" y="250">Cradle</text><text class="far" x="126" y="100">Your orders, ${many(F.delay_none_n, "turn")} old</text>`;
   const names = [];
-  rows.forEach((row, r) => row.forEach((kind, c) => {
-    const x = 262 + c * W + (r % 2 ? W / 2 : 0), y = 170 + r * R * 1.5 * K, at = p => `${(x + p[0]).toFixed(1)} ${(y + p[1]).toFixed(1)}`;
+  [...SHIP].sort((a, b) => a[1] - b[1]).forEach(([q, r, kind]) => {
+    const [x, y] = place(q, r), at = p => `${(x + p[0]).toFixed(1)} ${(y + p[1]).toFixed(1)}`;
     out += `<path d="M${at(left)}L${at(base)}L${at(low)}v${DEEP}L${(x + base[0]).toFixed(1)} ${(y + base[1] + DEEP).toFixed(1)}L${(x + left[0]).toFixed(1)} ${(y + left[1] + DEEP).toFixed(1)}z" fill="#152a32"/>
-      <path d="M${[0, 1, 2, 3, 4, 5].map(i => at(corner(i))).join("L")}z" fill="${kind === "Empty" ? "#20363f" : "#2c4650"}" stroke="#5d7882" stroke-width="1.5"/>${kinds[kind](x, y + 12)}`;
-    names.push(`<text x="${x.toFixed()}" y="${(y + 31).toFixed()}"${kind === "Empty" ? ' opacity=".6"' : ""}>${kind}</text>`);
-  }));
+      <path d="M${[0, 1, 2, 3, 4, 5].map(i => at(corner(i))).join("L")}z" fill="${kind === "Empty" ? "#20363f" : "#2c4650"}" stroke="#5d7882" stroke-width="1.5"/><g transform="translate(${x.toFixed(1)} ${(y + 8).toFixed(1)}) scale(.8)">${kinds[kind](0, 0)}</g>`;
+    names.push(`<text x="${x.toFixed()}" y="${(y + 25).toFixed()}"${kind === "Empty" ? ' opacity=".6"' : ""}>${kind}</text>`);
+  });
   const svg = $("ship");
-  svg.setAttribute("viewBox", small.matches ? "202 78 508 330" : "0 0 760 460");
+  svg.setAttribute("viewBox", small.matches ? "204 78 556 330" : "0 0 760 460");
   svg.innerHTML = out + names.join("");
 };
 drawShip();
