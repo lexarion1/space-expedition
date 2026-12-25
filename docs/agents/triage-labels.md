@@ -12,6 +12,6 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
-The two category labels are `bug` and `enhancement`.
+The label goes on the `Status:` line of the ticket file. The `Category:` line below it says `bug` or `enhancement`.
 
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.

@@ -48,11 +48,11 @@ Settings for [Matt Pocock's engineering skills](https://github.com/mattpocock/sk
 
 ### Issue tracker
 
-GitHub issues of this repository. See [issue tracker](docs/agents/issue-tracker.md).
+Local markdown: one folder for each feature in `.scratch/`, committed. No GitHub issues. See [issue tracker](docs/agents/issue-tracker.md).
 
 ### Triage labels
 
-The five default labels. See [triage labels](docs/agents/triage-labels.md).
+The five default labels, on the `Status:` line of a ticket. See [triage labels](docs/agents/triage-labels.md).
 
 ### Domain docs
 
