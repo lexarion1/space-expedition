@@ -1,0 +1,90 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=70",
+    "go",
+    "stop 2 take",
+    "send Kestrel",
+    "go",
+    "stop 2 take",
+    "go",
+    "pay",
+    "fix air",
+    "stop 1 take",
+    "pay",
+    "call",
+    "pay",
+    "stop 1 take",
+    "stop 2 take",
+    "stop 1 relay",
+    "claim D raise sure=55",
+    "order 1 2 3 4 5",
+    "go",
+    "go",
+    "fix soil",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "no for now because the money ran out and I kept paying the upkeep with nothing",
+    "best": "the moment the relay line won the race and two containers came in",
+    "boring": "waiting for the rival news and nothing happening on the turns between stops",
+    "change": "let supplies come in every stop so I do not drop to zero and lose crew trust",
+    "losing": "it felt like bad luck mostly because the masterly roll came from nowhere but I also claimed good too early",
+    "news": "the rival news was fun to read and the captain talk made it feel like a real opponent",
+    "first": "yes being first paid off with the extra container when I won relay",
+    "confused": "I did not know whether the second number in stop commands was crews or supplies and relay 1 gave an error",
+    "new": "the prizes did make me wait, but I did not really feel the choice, I just claimed",
+    "waiting": "I cared a bit about the relay result on turn 28 but mostly I was counting supplies",
+    "people": "I liked Ife and the Kestrel letters, the captain was a bit smug but fun"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 relay",
+    "claim A raise sure=55",
+    "go",
+    "stop 1 colony 3",
+    "claim C sure=50",
+    "go",
+    "stop 2 take",
+    "tell earth",
+    "stop 2 heavy 4",
+    "claim D sure=50",
+    "go",
+    "fix temperature",
+    "stop 2 take",
+    "fix air",
+    "stop 1 take",
+    "stop 2 take",
+    "order 1 2 3 4 5",
+    "stop 1 heavy 4",
+    "claim F sure=50",
+    "go",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "yes because it was quicker to feel the swings and the letters were nice",
+    "best": "winning the heavy world race on turn 17 after the rival had claimed it and the three containers and the star map came in",
+    "boring": "the turns where I just pressed go and the upkeep ate supplies with nothing to do",
+    "change": "make the upkeep a bit kinder early so a stop with no supplies does not cost crew trust straight away",
+    "losing": "bad luck mostly because I could not see how well the rival claimed so the claim was a guess",
+    "news": "the captain lines were funny and kept me interested but I could not tell what they meant for my chances",
+    "first": "being first felt good on the relay when it gave a container at once but on the colony it still lost",
+    "confused": "I was never sure if stop N meant crews or supplies and the relay N command gave an error",
+    "new": "yes the prizes made me wait a bit and I claimed early each time because I did not want to lose the race",
+    "waiting": "I cared a little about the heavy world result but mostly it was just the next stop",
+    "people": "I cared about Ife and the Dunmere letters a little more than I expected and the rival captain was a good foil"
+   }
+  }
+ ]
+}

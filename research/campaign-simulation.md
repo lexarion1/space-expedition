@@ -8,6 +8,8 @@ Run on 2026-12-24 with two scripts that read their numbers from the design files
 
 **Rules came later too.** Trust, neighbours, crises and the growth of rivals got rules in the [systems check](systems-check.md). `--before` leaves them out. To make the tables in [After the change](#after-the-change) again, add this to the command: `--try lossy=1 strike_at=0 devoted_at=99 near_antenna=1 lost_beds=0 crises=dice rivals=pace routes=arrival refusing=no grace=0 cradle_str=55`
 
+**And the war changed on 2026-12-25:** salvage, convoys, letters and a third squadron, in the [war rhythm check](war-rhythm-check.md). `--before` leaves them out too. For the later tables, add `--old-war --old-orders`.
+
 ## Question
 
 From launch to the fall of Cradle, can each way of playing win, and do the design's main ideas change who wins?

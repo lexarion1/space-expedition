@@ -1,0 +1,93 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 1 ruins 8",
+    "claim B sure=95",
+    "pay",
+    "call",
+    "stop 1 take",
+    "pay",
+    "stop 2 heavy 4",
+    "claim C sure=50",
+    "fix temperature",
+    "stop 2 colony 3",
+    "claim D sure=82",
+    "drop A",
+    "pay",
+    "call",
+    "pay",
+    "fix air",
+    "order 5 4 1 2 3",
+    "later",
+    "stop 1 take",
+    "send Brask",
+    "stop 1 heavy 3",
+    "claim F sure=85",
+    "fix soil",
+    "stop 1 take",
+    "send Linna",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "4",
+    "again": "Yes. Leaving people on worlds and hearing from them later gave the trip a shape, though I would want the worlds to have more of their own voice.",
+    "best": "A letter from Brask, two turns old, pumps frozen, 200 people asking for one winter of food.",
+    "boring": "Turns passing on their own while supplies drained to zero and crew trust dropped, with nothing for me to do.",
+    "change": "Let me see a warning before I fly on that a letter or upkeep will not be met, and let supplies sent to a colony be set aside when I load.",
+    "losing": "Mostly luck. Ties going to the rival who spoke first felt fair but cold. The relay order I let go by choice.",
+    "news": "Good. Old news arriving late made the distance feel real, and waiting on the founding claim was tense.",
+    "first": "Only mildly. The rival was first nearly every time, so I rarely got to feel it.",
+    "confused": "Both planet letters had the same frozen pumps text with different numbers. I was unsure if I could answer a letter after the claim had already flown me onward. Claiming F as weak could never win but was still worth doing for trust.",
+    "new": "Letters were the heart of the game. I wanted more kinds of them and a last word from Kestrel, whose letter would have come too late. I built no antenna, the delay suited me.",
+    "waiting": "I cared about Brask and Linna far more than about the results. The results were bookkeeping by the end, except Found a colony."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 1 take",
+    "wait sure=70",
+    "stop 2 take",
+    "wait sure=65",
+    "stop 1 ruins 8",
+    "call",
+    "claim B sure=90",
+    "wait sure=80",
+    "fix temperature",
+    "stop 1 relay",
+    "wait sure=80",
+    "wait sure=85",
+    "order 1 2 4 3 5",
+    "wait sure=90",
+    "stop 1 relay",
+    "wait sure=90",
+    "stop 1 relay",
+    "wait sure=85",
+    "stop 1 relay",
+    "claim C sure=95",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "Not this way. The game never offered me a settling order in time, so I founded no colony and nobody wrote home. It was errands.",
+    "best": "Reaching the ruins at Skarn and spending everything to read them properly, then winning.",
+    "boring": "Waiting through turns after stringing relays, and pressing wait while the claim could not change.",
+    "change": "Always let a colony order be open, so there is a reason to visit a world and someone to hear from.",
+    "losing": "Bad luck on the relay: the rival rolled perfect too and simply was first. Grow the city was my own choice.",
+    "news": "Instant news felt flat, more like a ticker than a message from home.",
+    "first": "It mattered, painfully. Four relays and a perfect claim still lost for being second.",
+    "confused": "Nothing major. Found a colony appeared on turn 19 when it could no longer be used.",
+    "new": "No letters and no antennas, so the soul of the first game was missing.",
+    "waiting": "A little curiosity about the relay line, but nothing at stake that had a face."
+   }
+  }
+ ]
+}

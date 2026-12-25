@@ -1,0 +1,91 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=70",
+    "go",
+    "stop 2 take",
+    "send Kestrel",
+    "go",
+    "stop 2 take",
+    "fix temperature",
+    "stop 1 take",
+    "ask Kestrel",
+    "defend B",
+    "go",
+    "stop 1 take",
+    "stop 2 take",
+    "go",
+    "stop 2 colony 3",
+    "claim E sure=75",
+    "order 1 2 3 4 5",
+    "go",
+    "done"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "2",
+    "again": "Maybe, if the waiting part was shorter and the turns felt quicker",
+    "best": "Being first on the heavy world and then the colony claim, when the container came out right away",
+    "boring": "Long stretches where I had nothing to do but pay upkeep and watch supplies count down",
+    "change": "Make supplies less punishing, because running out by turn 10 killed my fun more than any rival did",
+    "losing": "Bad luck mostly, I could not see his claim coming and the defence cost more than I had",
+    "news": "Annoying, I wanted to know if I won and waiting for the RESULT line was dead time",
+    "first": "Yes, the container came straight away, that part felt good",
+    "confused": "The defence cost and the upkeep sums, and the last decision which I only half understood",
+    "new": "The gamble of waiting was real for me, but the die and the range of antennas were too much to follow when I was just trying to play",
+    "waiting": "I felt nothing much while waiting, I just wanted the result to come up on the next turn",
+    "people": "Not really, the planets were just names with flaws to me, though the letters from the colonies were a nice touch"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 relay",
+    "claim A sure=60",
+    "go",
+    "go",
+    "stop 1 colony 3",
+    "claim C sure=70",
+    "go",
+    "defend A",
+    "go",
+    "fix temperature",
+    "go",
+    "stop 2 take",
+    "tell earth",
+    "stop 2 heavy 4",
+    "claim D sure=60",
+    "go",
+    "fix soil",
+    "defend D",
+    "go",
+    "stop 2 take",
+    "go",
+    "stop 2 take",
+    "go",
+    "stop 2 settle 3",
+    "stop 1 take"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "4",
+    "again": "Yes, this one was more fun than the first and I wanted to win the heavy world again",
+    "best": "Defending the heavy world claim on turn 10 and then winning it with 6 containers on turn 21",
+    "boring": "The long gap on turns 14 to 16 when nothing needed me, I just watched supplies go down",
+    "change": "Make the rival captain show his claim quality earlier so I could decide without guessing",
+    "losing": "Mostly bad luck, the colony claim lost to a perfect one I could not see coming",
+    "news": "Fine, I liked hearing the rival got beaten by my first claim, it felt like a race",
+    "first": "Yes, being first gave me the container straight away which kept me going",
+    "confused": "The defence cost against the supply count, and the star map wording, I still do not know why it helps",
+    "new": "The growing prize was a clear reason to claim fast, and the die made me bet, so it was a real gamble for me",
+    "waiting": "I did not wait much this time, I mostly claimed fast, and I cared about the result only for the big heavy world",
+    "people": "Yes a bit, the door and the letters at the end made me want to know more about the worlds"
+   }
+  }
+ ]
+}

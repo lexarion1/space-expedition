@@ -17,7 +17,9 @@ sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md fo
   <ol class="track" id="race-track"></ol>
   <p class="say" id="race-say" aria-live="polite"></p>
 </div>
-<p>A valid claim that wins earns {{box_valid}} sealed container, a good one {{box_good}} and a perfect one {{box_perfect}}. Whoever claims first gets {{box_first}} more, even after losing.</p>
+<p>A valid claim that wins earns {{box_valid}} sealed container, a good one {{box_good}} and a perfect one {{box_perfect}}. Whoever claims first gets {{box_first}} at once, even if they lose later.</p>
+<p><strong>So why wait?</strong> The bonus for the first claim grows by another container for every {{box_rise}} turns that nobody has claimed, at most {{box_rise_max}} more, but only for a good or perfect claim. Every turn you wait for it, a rival may be there before you.</p>
+<p><strong>And if a rival answers your claim?</strong> You may defend it: for {{defend_price}} your claim becomes one grade better, and each later defence costs more.</p>
 {{para orders.md # Orders from Cradle - the race ~ You may refuse}}
 <details><summary>All rules of an order</summary>{{section orders.md # Orders from Cradle - the race}}</details>
 <details><summary>The first ten orders</summary>{{table orders.md # First ten orders}}</details>
@@ -34,10 +36,13 @@ sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md fo
   <p class="say" id="leave-say" aria-live="polite"></p>
 </div>
 <p>You never manage a colony. You hear how it went years later. Every strong colony then asks for help once, and each answer costs more than the one before.</p>
+<details><summary>Letters from home</summary>{{section planets-and-colonies.md # Letters}}</details>
 
 <h3>Signal: who knows what, and when</h3>
-<p>Every message has a fixed delay: orders, claims, news and unlock codes. Satellites make it shorter. In the war they turn around, because then late news is your weapon.</p>
+<p>Every message has a fixed delay: orders, claims, news and unlock codes. Satellites make it shorter, and a working chain also tells you how good a rival’s claim is. In the war they turn around, because then late news is your weapon.</p>
 {{table messages-and-satellites.md # Messages and satellites - the delay | as=Your messages; One way; Question and answer; Time left to answer a rival}}
+<p><strong>In your first campaign</strong> messages start fast, and slow down as you fly away. So you learn the race first, and the delay second.</p>
+<details><summary>When messages slow down in a first campaign</summary>{{section messages-and-satellites.md # Your first campaign}}</details>
 <details><summary>How a satellite chain works</summary>{{section messages-and-satellites.md # Messages and satellites - the delay}}</details>
 
 <h3 id="trust">Two kinds of trust</h3>

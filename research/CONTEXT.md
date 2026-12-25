@@ -9,6 +9,10 @@ One job: hold what was found out, apart from what was decided because of it.
 | [campaign simulation](campaign-simulation.md) | Does the whole game hold together, from launch to the fall of Cradle? |
 | [mechanics check](mechanics-check.md) | Does each turn, and each claim, ask the player a real question? |
 | [systems check](systems-check.md) | Do trust, neighbours, crises and rivals work as systems, and is each choice a real one? |
+| [war rhythm check](war-rhythm-check.md) | Why did most careful players lose the war, and what makes good news regular? |
+| [paper rules in the campaign](paper-rules-in-the-campaign.md) | Do the rules that worked on paper fit the full game too? |
+| [first campaign check](first-campaign-check.md) | When should messages slow down in a first campaign, and does that break anything? |
+| [near zone check](near-zone-check.md) | Is stage 2, the Near zone alone, a game on its own? |
 | [psychology check](psychology-check.md) | Does the design respect players, and where may it lose them? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 

@@ -15,7 +15,7 @@ Fights are resolved on the map as in Civilization. This is [settled](../decision
 
 | How you left it | What it does now |
 |---|---|
-| Strong, and you answered its calls | **Joins you.** It repairs the ship and can raise a squadron |
+| Strong, and you answered its calls | **Joins you.** It repairs the ship, can raise a squadron, and sends [convoys](economy.md#chapter-2-and-the-finale) after you |
 | Strong, but you ignored it | **Stays neutral.** It asks for supplies before it helps |
 | Struggling or abandoned | **Stays loyal to Cradle.** Enemy units repair there. Taking it by force costs your crew's trust |
 
@@ -26,7 +26,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 | War module | Made from | Gives you | You lose |
 |---|---|---|---|
 | Cannon | Any module | +5 strength | Energy every turn, and what stood there |
-| Drone bay | Workshop | Raise [a few squadrons](economy.md#chapter-2-and-the-finale) without a colony | Cheap building and repairs |
+| Drone bay | Workshop | Raise [a few squadrons](economy.md#chapter-2-and-the-finale) without a colony. Each later one costs more people | Cheap building and repairs |
 | Jammer | Antenna | Stops enemy messages within 2 hexes | You cannot send messages either |
 | Barracks | Homes | Crews that can land and claim | Your crew's trust |
 | Shield | Shield | Softer damage, already useful in Chapter 1 | Nothing new |
@@ -38,6 +38,7 @@ Hull space is limited, so every weapon replaces something your people need. Chan
 - **A squadron costs 1 crew.** If it is destroyed, 100 people die.
 - **To attack,** move next to an enemy. The game shows the expected damage for both sides, then resolves the attack at once. There is no separate battle screen.
 - **Units have 100 health,** so most fights take 2 to 4 turns. You can retreat, bring help or repair.
+- **A destroyed enemy unit leaves [salvage](economy.md#chapter-2-and-the-finale)** for whoever is next to it. **On trial,** like the convoys: see [open](../decisions/open.md).
 - **The ship's health is its hull.** Every 10 health lost breaks a real module on the side facing the enemy.
 - **Repairs are fast:** pay for the broken modules, and they [work again next turn](economy.md#building-takes-time). Whether that is allowed during a fight is [open](../decisions/open.md).
 

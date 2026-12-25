@@ -13,7 +13,7 @@
 
 If stage 4 fails, release Chapter 1 with the [backup ending](../design/last-order-and-endings.md).
 
-Folders for stages 2 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
+Stage 2 has only a [plan](02_near-zone/plan.md) so far, which waits for Alexander. Folders for stages 3 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
 
 ## Documents still to write
 
@@ -29,4 +29,4 @@ Proposed during the import. A stub already holds the questions to answer.
 | 7 | | [laws and secret orders](../design/laws-and-secret-orders.md): full lists. [Companies](../design/companies-and-rivals.md): Ostara and Quorum as playable |
 | 8 | [art and sound](../design/art-and-sound.md), [Steam page and demo](../design/steam-page.md) | [look and mood](../design/look-and-mood.md) |
 
-**Watch out in stage 2:** colonies arrive in stage 3, so its 2 orders should need none. "Grow" and "Build big" fit. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds and probes.
+**Watch out in stage 2:** colonies arrive in stage 3, so its 2 orders should need none. "Grow" and "Build big" fit. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds and probes. And a [first campaign](../design/messages-and-satellites.md#your-first-campaign) shows the delay only on the last flight of the Near zone. So let testers also play with the full delay, or the stage says nothing about it.

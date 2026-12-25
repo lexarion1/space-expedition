@@ -32,7 +32,10 @@ TABLES = dict(  # name: (file, first cell of the row, which number in the second
     t_module=("economy", "Build or change a module"), t_hex=("economy", "Add a hull hex"), t_sat=("economy", "Build a satellite"),
     t_squad=("economy", "Raise a squadron"), t_repair=("economy", "Repair broken hexes"), change=("economy", "Change a module"),
     cannon_energy=("economy", "Cannon in use"), bay_price=("economy", "Squadron from a drone bay"),
-    bay_max=("economy", "Squadrons from the drone bay"),
+    bay_max=("economy", "Squadrons from the drone bay"), bay_step=("economy", "Each later one from the drone bay"),
+    salvage=("economy", "Salvage"), convoy_load=("economy", "Convoy"), convoy=("economy", "Convoy", 1), letters=("economy", "Good letters"),
+    defend=("economy", "Defend a claim"), defend_step=("economy", "Each later defence"),
+    first_win=("trust", "The first enemy unit you destroy in each zone"),
     neutral=("economy", "Neutral colony"), gift=("economy", "Colony that joined you"),
     room=("city-ship", "Homes"), farm=("city-ship", "Farm"), reactor=("city-ship", "Reactor"), shop=("city-ship", "Workshop"),
     lab=("city-ship", "Lab"), hull0=("city-ship", "Hull at launch"), crews0=("city-ship", "Crews at launch"),
@@ -58,7 +61,9 @@ TABLES = dict(  # name: (file, first cell of the row, which number in the second
 SIGNED = ("lossy",)  # these keep their minus sign. Every other number is read without it, because the code knows its direction
 TEXT = dict(  # numbers that live in a sentence
     countdown=("orders", r"starts a (\d+)-turn countdown"), expires=("orders", r"within (\d+) turns, the order expires"),
-    first=("orders", r"first company to claim gets (\d+) container"), chain_last=("messages-and-satellites", r"Only your last (\d+) stops count"),
+    first=("orders", r"first company to claim gets (\d+) container"), rise=("orders", r"1 more for every (\d+) turns"), rise_max=("orders", r"at most (\d+) more"),
+    whim=("companies-and-rivals", r"shorter or longer by up to (\d+) turns"), chain_last=("messages-and-satellites", r"Only your last (\d+) stops count"),
+    first_far=("messages-and-satellites", r"Until you reach stop (\d+),\*\* messages arrive at once"),
     speed=("war-fights", r"moves up to (\d+) hexes a turn"), patrols_far=("war-fights", r"when the war starts:\*\* (\d+)"),
     patrols_mid=("war-fights", r"when the war starts:.*?(\d+) in the Middle"),
     patrols_near=("war-fights", r"when the war starts:.*?(\d+) in the Near"),
@@ -102,7 +107,13 @@ RULES = dict(
     rivals="count",   # count: crews and hull grow by a clock, as in the design. pace: as fast as player ships were
     routes="two",     # two: 2 routes lead on, each to one world, chosen when you leave. arrival: 1 of 2 worlds, chosen on arrival
     refusing="yes",   # may an order be refused? no: as before 2026-12-24
+    soon="yes",       # when the bonus of the first claim comes: with the answer of Cradle to the claim (yes), or with the result (no)
+    pot="yes",        # who gets what an unclaimed order has gained: the first to claim (yes), or the winner (no)
+    rich="yes",       # does a merely valid first claim get only 1 container? no: it gets what the order has gained too
+    file="chain",     # how good a claim of a rival is: Cradle tells you while your satellite chain works (chain), or it is in the news (news)
+    unwarned=0,       # a test: strength against a unit that has not heard you rebelled. It does not attack or report you either
     delay=None,       # a test: a fixed message delay in Chapter 1 and for your own news in the war
+    novice="no",      # yes: a first campaign, where messages start fast and slow down on the way. far: the same, but with the full delay from the second step on
 )
 
 
@@ -151,9 +162,10 @@ ALWAYS = ("homes", "antenna", "telescope", "shield", "barracks", "bay")  # 1 ene
 # refuse: 0 never, 1 in unrest, if Cradle's trust can pay, 2 also every order it cannot win any more, 3 every order at once.
 # force: opens a container when hungry.
 # answer: judge weighs both answers to a crisis, first and second always give the same one, to compare them.
+# greed: it leaves an order unclaimed until its prize has grown by this much.
 # buy: drone bay if short of squadrons, pay: win over neutral colonies, dark: satellites off, help: takes the unknown signal.
 BASE = dict(labs=1, flaws=2, keep=8, sats=1, shield=1, leak=3, spare=2, focus="mix", std=2, pat=8, chase=1, bluff=0,
-            research=(0, 1, 2), help_colonies=1, prep=3, cannons=2, farms=1, mass=4, care=.6, buy=1, pay=1, dark=0, help=1, dodge=1, shy=0, skip=0, answer="judge", refuse=1, force=1)
+            research=(0, 1, 2), help_colonies=1, prep=3, cannons=2, farms=1, mass=4, care=.6, buy=1, pay=1, dark=0, help=1, dodge=1, shy=0, skip=0, answer="judge", refuse=1, force=1, greed=0)
 STYLES = {
     "Steady": {},
     "Settler": dict(flaws=3, keep=6, sats=0, shield=0, leak=5, spare=1, focus="grow", std=1),
@@ -171,6 +183,7 @@ class Game:
         self.n, self.log = n, log
         self.s = SimpleNamespace(**{**BASE, **style})
         self.rules = {**RULES, "player": "Halden", **(rules or {})}
+        self.whims = seed
         self.dice = {k: random.Random(f"{seed}-{k}") for k in ("world", "rivals", "orders", "break", "habit", "war", "crisis", "routes")}
         self.t = 0
         self.hull, self.crews = n.hull0, n.crews0
@@ -187,9 +200,9 @@ class Game:
         self.sick_until = self.fault_until = -1
         self.coming = self.last_crisis = None
         self.route = 0  # the world you start at, then the route you take to each next one
-        self.st = dict.fromkeys("hungry dark forced silent boxes harvest answered_late repairs births jobs "
+        self.st = dict.fromkeys("defended hungry dark forced silent boxes harvest answered_late repairs births jobs "
                                 "calls answered heard now_or_wait meteors sickness breakdown rest_sick die_sick shut_down let_break "
-                                "low high refused".split(), 0)
+                                "low high refused letters".split(), 0)
         self.map_ch1()
 
     def say(self, text):
@@ -317,13 +330,24 @@ class Game:
         self.have[kind] += fits
         return fits
 
+    def chained(self):
+        """Does the satellite chain work? Each of the last stops needs a satellite, or the stop before it does."""
+        if self.rules["delay"]:
+            return self.rules["delay"] == self.n.delay_on
+        seen = [i for t, i in self.stop_at.items() if t <= self.t][-self.n.chain_last:]
+        return bool(self.sats and all(i in self.sats or i - 1 in self.sats or i == 0 for i in seen) and self.works("antenna"))
+
     def delay(self):
-        """One way to Cradle. Each of the last stops needs a satellite, or the stop before it does."""
+        """One way to Cradle. Messages that take 0 turns still reach Cradle on its next turn, because it acts first."""
         if self.rules["delay"]:
             return self.rules["delay"]
-        seen = [i for t, i in self.stop_at.items() if t <= self.t][-self.n.chain_last:]
-        chain = self.sats and all(i in self.sats or i - 1 in self.sats or i == 0 for i in seen)
-        return self.n.delay_on if chain and self.works("antenna") else self.n.delay_off
+        full = self.n.delay_on if self.chained() else self.n.delay_off
+        if self.rules["novice"] == "no":
+            return full
+        i = max([i for t, i in self.stop_at.items() if t <= self.t] or [0])
+        if i < self.n.first_far - 1:
+            return 0
+        return min(full, self.n.delay_on) if self.stops[i][1] == 0 and self.rules["novice"] == "yes" else full
 
     def trust(self, mood=0, cradle=0):
         self.mood = min(self.n.trust_max, self.mood + mood)
@@ -532,7 +556,7 @@ class Game:
         if i >= 6:
             return
         o = SimpleNamespace(i=i, kind=self.kinds[i], zone=i // 2, sent=t, claims=[], first=None, deadline=None, decided=None, winner=None, refused=False,
-                            heard=None, known=0, known_end=None, mine=None, result_known=False, probes=0, sats=0)
+                            heard=None, known=0, blind=0, sent_as=None, known_end=None, mine=None, result_known=False, probes=0, sats=0)
         self.orders.append(o)
         self.events.append((max(1, t + self.delay()), "order", o))
         for r in self.rivals:
@@ -549,6 +573,8 @@ class Game:
                     if o.first is None:
                         o.first, o.deadline = t, t + n.countdown
                         o.first_by = who
+                        if who == "you" and self.rules["soon"] == "yes":
+                            self.events.append((t + self.delay(), "first", o))
                         if self.rules["next"] == "claimed":
                             self.send_order(t)
                     if who != "you":
@@ -599,6 +625,11 @@ class Game:
                 grade += 1
         return grade
 
+    def patience(self, r, o):
+        """How long it waits for a better claim on this order."""
+        k = self.n.whim
+        return max(1, r.patience + (random.Random(f"{self.whims}/{r.name}/{o.i}").randint(-k, k) if k else 0))
+
     def rivals_act(self):
         n, t = self.n, self.t
         for r in self.rivals:
@@ -616,7 +647,7 @@ class Game:
                 grade = self.rival_grade(r, o, zone, worlds, h["at"])
                 if not grade:
                     continue
-                want = max(1, 3 - (t - h["at"]) // r.patience)
+                want = max(1, 3 - (t - h["at"]) // self.patience(r, o))
                 if r.hurry:
                     want = max(1, want - 1)
                 news = h.get("news")
@@ -668,13 +699,31 @@ class Game:
             return False
         if o.known:
             return grade > o.known
+        if o.blind:
+            return grade > 1 or self.t + self.delay() >= o.known_end
+        if self.grown(o, self.t) < self.s.greed:
+            return False
         return grade >= max(1, self.s.std - (self.t - o.heard) // self.s.pat)
 
     def claim(self, o, grade):
-        o.mine = grade
-        o.claims.append((self.t + self.delay(), "you", grade))
+        o.mine = o.sent_as = grade
+        o.claims.append((self.t + max(1, self.delay()), "you", grade))
         self.st["answered_late"] += bool(o.known)
         self.say(f"claims {o.kind}: {('', 'valid', 'good', 'perfect')[grade]}" + (" after a rival" if o.known else ""))
+
+    def defend(self):
+        """More work on a claim that a rival answered with a better one, or with an equal one that was first."""
+        for o in self.orders:
+            if self.chained() and o.blind > o.known:
+                o.known = o.blind  # the chain brings Cradle's file
+            price = self.n.defend + self.n.defend_step * self.st["defended"]
+            if (self.n.defend and o.mine and o.mine < 3 and o.known and not o.result_known and self.t + self.delay() <= o.known_end
+                    and (o.known, getattr(o, "first_by", "") != "you") > (o.mine, False) and self.have["materials"] >= price + 2 * self.n.repair):
+                self.have["materials"] -= price
+                self.st["defended"] += 1
+                o.mine += 1
+                o.claims = [(a, w, o.mine if w == "you" else g) for a, w, g in o.claims]
+                self.say(f"defends {o.kind} for {price} materials")
 
     # ---------------------------------------------------------------- stops
     def unfixed(self, w):
@@ -763,7 +812,7 @@ class Game:
         if people:
             self.crews -= people
             left = max(0, people - self.unfixed(world))
-            self.colonies.append(dict(stop=i, zone=zone, left=left, asked=False, helped=False, order=bool(met)))
+            self.colonies.append(dict(since=self.t, wrote=0, stop=i, zone=zone, left=left, asked=False, helped=False, order=bool(met)))
             self.trust(mood=-n.weak if left < 2 else n.clean if left == people else n.lossy)
             if left >= 2:
                 self.events.append((self.t + self.call_after[i], "call", self.colonies[-1]))
@@ -873,6 +922,20 @@ class Game:
         return started, chose
 
     # ---------------------------------------------------------------- Chapter 1
+    def letter(self):
+        """On a turn without other news, a strong colony writes and offers a load. An unhappy crew lets it keep the load."""
+        for c in self.colonies:
+            if c["left"] >= 2 and c["wrote"] < self.n.letters and self.t >= c["since"] + 3 * (1 + c["wrote"]):
+                c["wrote"] += 1
+                self.st["letters"] += 1
+                if self.mood < self.n.calm_to:
+                    self.trust(mood=self.n.calm)
+                else:
+                    self.store(min(self.have, key=self.have.get), self.n.load)
+                self.say("a colony sends good news")
+                return True
+        return False
+
     def chapter1(self):
         n = self.n
         self.danger, self.guns, self.wound = False, 0, 0
@@ -891,6 +954,7 @@ class Game:
                 asks = True
                 self.stop(self.stop_at[t])
             self.refusals()
+            self.defend()
             could = False
             for o in self.open_orders():
                 if o.kind in ("colony", "heavy") and t in self.stop_at:
@@ -921,6 +985,8 @@ class Game:
                 self.damage((hit + 1) // 2 if self.works("shield") else hit)
                 self.say(f"a crisis breaks {hit} hexes, less with a shield")
                 asks = True
+            if not asks and not self.lost:
+                asks = self.letter()
             turns += 1
             silent += not asks
             self.st["low"] += self.mood <= 3
@@ -932,10 +998,10 @@ class Game:
         st.update(turns1=self.t, silent=silent / max(1, turns), decided=sum(o.decided is not None for o in self.orders),
                   sent=len(self.orders), expired=sum(o.decided is not None and o.winner is None for o in self.orders),
                   wins=sum(o.winner == "you" for o in self.orders), perfect=sum(o.winner == "you" and o.grade == 3 for o in self.orders),
-                  claims=sum(o.mine is not None for o in self.orders), rival_first=sum(bool(o.known) for o in self.orders),
+                  claims=sum(o.mine is not None for o in self.orders), rival_first=sum(bool(o.known or o.blind) for o in self.orders),
                   strong=sum(c["left"] >= 2 for c in self.colonies), weak=sum(c["left"] < 2 for c in self.colonies),
                   friends=sum(c["helped"] for c in self.colonies), hull1=self.hull, crews1=self.crews, tech1=sum(self.tech), mats1=self.have["materials"],
-                  cradle1=self.cradle, mood1=self.mood, sats1=len(self.sats), lost1=self.lost, chain=self.delay() == n.delay_on)
+                  cradle1=self.cradle, mood1=self.mood, sats1=len(self.sats), lost1=self.lost, chain=self.chained())
         done = [o for o in self.orders if o.decided is not None]
         st.update(per_order=sum(o.decided - o.sent for o in done) / max(1, len(done)),
                   first_claims=sum(getattr(o, "first_by", "") == "you" for o in self.orders),
@@ -945,6 +1011,11 @@ class Game:
         st["friend_zones"] = [sum(c["helped"] and c["zone"] == z for c in self.colonies) for z in range(3)]
         return self.lost
 
+    def grown(self, o, t=None):
+        """Containers on top, because nobody claimed the order for a while."""
+        rise = self.n.rise * (self.rules["rich"] == "no" or getattr(o, "first_by", "you") != "you" or (o.sent_as or 2) > 1)
+        return min(self.n.rise_max, ((o.first if t is None else t) - max(1, o.sent)) // rise) if rise else 0
+
     def news(self, kind, x):
         n = self.n
         if kind == "order":
@@ -953,7 +1024,11 @@ class Game:
         elif kind == "claim":
             o, who, grade, end = x
             if not o.result_known:
-                o.known, o.known_end = max(o.known, grade), end
+                o.known_end = end
+                if self.rules["file"] == "news" or self.chained():
+                    o.known = max(o.known, grade)
+                else:
+                    o.blind = max(o.blind, grade)
                 self.st["heard"] += 1
                 self.say(f"{who} claimed {o.kind}: {('', 'valid', 'good', 'perfect')[grade]}, decided on turn {end}")
         elif kind == "result":
@@ -961,15 +1036,19 @@ class Game:
             if x.winner == "you":
                 self.trust(cradle=n.order_won)
                 if self.cradle > 0:
-                    for _ in range(x.grade):
+                    for _ in range(x.grade + self.grown(x) * (self.rules["pot"] == "no")):
                         self.st["boxes"] += self.store(min(self.have, key=self.have.get), n.box)
-            for _ in range(n.first if x.winner and x.first_by == "you" else 0):
+            for _ in range(n.first + self.grown(x) * (self.rules["pot"] == "yes") if x.winner and x.first_by == "you" and self.rules["soon"] == "no" else 0):
                 self.st["boxes"] += self.store(min(self.have, key=self.have.get), n.box)
             if x.winner is None and not x.refused:
                 self.trust(cradle=-n.order_expired)
             for r in self.rivals:
                 r.beaten += x.winner == "you" and x.i in r.claimed
             self.say(f"{x.kind} won by {x.winner}")
+        elif kind == "first":
+            for _ in range(n.first + self.grown(x) * (self.rules["pot"] == "yes")):
+                self.st["boxes"] += self.store(min(self.have, key=self.have.get), n.box)
+            self.say(f"first with {x.kind}")
         elif kind == "call":
             price = n.call + n.call_step * self.calls
             self.calls += 1
@@ -1045,17 +1124,17 @@ class Campaign(Game):
             self.fixed.append(SimpleNamespace(kind="relay", pos=self.hexat(2 + spot[0], row), hp=n.relay_health))
         self.capital = SimpleNamespace(kind="cradle", pos=self.home, hp=n.cradle_health)
         self.fixed.append(self.capital)
-        self.visited, self.reports, self.blind, self.landed = set(), [], -1, None
+        self.visited, self.reports, self.blind, self.landed, self.first_wins = set(), [], -1, None, set()
         self.known_pos, self.old, self.faked, self.resting, self.w = self.ship.pos, [], set(), 0, 0
         self.fought = self.shot = False
         self.w1 = dict(attacks=0, dealt=0, taken=0, squads_lost=0, joined=0, paid=0, bought=0, war_repairs=self.st["repairs"], max_squads=0,
-                       rest=0, foes_met=0, seen_by=0, assault=None, killed=0)
+                       rest=0, surprised=0, foes_met=0, seen_by=0, assault=None, killed=0)
 
     def lied_to(self):
         return {r.name for r in self.rivals} if self.s.bluff else set()
 
     def add_foe(self, kind, pos):
-        self.foes.append(SimpleNamespace(kind=kind, pos=pos, hp=self.n.health, target=None, fooled=-1))
+        self.foes.append(SimpleNamespace(kind=kind, pos=pos, hp=self.n.health, target=None, fooled=-1, warned=not self.rules["unwarned"]))
 
     def taken(self):
         return {u.pos for u in [self.ship, *self.squads, *self.foes, *[f for f in self.fixed if f.hp > 0]]}
@@ -1108,6 +1187,8 @@ class Campaign(Game):
         s = self.base(u)
         if mine and self.friendly(pos) or not mine and u.kind in ("fleet", "hunter") and self.loyal(pos):
             s += n.colony_str
+        if attacks and mine and against.kind in ("fleet", "hunter") and not against.warned:
+            s += self.rules["unwarned"]
         if attacks:
             others = [self.ship, *self.squads] if mine else self.foes
             if any(o is not u and dist(o.pos, against.pos) == 1 for o in others):
@@ -1127,6 +1208,7 @@ class Campaign(Game):
             elif u.hp <= 0 and u in self.foes:
                 self.foes.remove(u)
                 self.w1["killed"] += 1
+                self.salvage(u)
             return
         amount = -(-amount // 2) if self.works("shield") > 0 else amount
         amount = round(amount * (.75 if self.tech[1] >= 4 else 1))
@@ -1135,6 +1217,15 @@ class Campaign(Game):
         self.damage(self.wound // self.n.per_module - self.all_broken())
         if self.ship_hp() < self.n.per_module:
             self.lost = "ship destroyed"
+
+    def salvage(self, u):
+        """A destroyed unit leaves supplies. The first one in each zone lifts the crew."""
+        for _ in range(self.n.salvage):
+            self.store(min(self.have, key=self.have.get), self.n.load)
+        zone = 2 if u.pos[0] >= self.far_from else 1 if u.pos[0] >= self.mid_from else 0
+        if zone not in self.first_wins:
+            self.first_wins.add(zone)
+            self.trust(mood=self.n.first_win)
 
     def fight(self, a, d, pos):
         """a attacks d from pos. Both take damage, unless a shoots."""
@@ -1152,6 +1243,10 @@ class Campaign(Game):
                 self.fought = True
             if u.kind == "squad":
                 u.hurt = True
+        for u in (a, d):
+            if u.kind in ("fleet", "hunter"):
+                self.w1["surprised"] += mine and not u.warned
+                u.warned = True
         self.hurt(d, deal)
         self.hurt(a, take)
         self.report(self.ship.pos if d.kind == "ship" or a.kind == "ship" else (a if mine else d).pos)
@@ -1299,8 +1394,9 @@ class Campaign(Game):
                         self.trust(mood=-n.bar_trust)
         can = self.works("bay") > 0 and not self.busy("unit") and self.w1["bought"] < self.n.bay_max
         if can and len(self.squads) < min(n.max_squads, s.mass + 1) and self.crews >= 7:
-            if self.have["materials"] >= n.bay_price + spare:
-                self.crews -= 1
+            pay = 1 + n.bay_step * self.w1["bought"]
+            if self.have["materials"] >= n.bay_price + spare and self.crews >= 6 + pay:
+                self.crews -= pay
                 self.start("squadron", n.bay_price, 0)
                 self.w1["bought"] += 1
 
@@ -1408,7 +1504,7 @@ class Campaign(Game):
             self.known_pos = due[-1]
             fleets = sorted((f for f in self.foes if f.kind == "fleet"), key=lambda f: dist(f.pos, due[-1]))
             for f in fleets[:n.sent] + [f for f in self.foes if f.kind == "hunter"]:
-                f.target = due[-1]
+                f.target, f.warned = due[-1], True
         mine = [self.ship, *self.squads]
         for c in self.colonies:  # loyal colonies and Cradle's stations see us too
             if c["left"] == 1 and dist(self.where[c["stop"]], self.ship.pos) <= n.sight:
@@ -1420,6 +1516,8 @@ class Campaign(Game):
                 homes = [self.where[c["stop"]] for c in self.colonies if c["left"] == 1] or [self.home]
                 self.move_foe(f, min(homes, key=lambda h: dist(h, f.pos)), 1)
                 f.hp = min(n.health, f.hp + n.colony_heal * 2)
+                continue
+            if not f.warned:
                 continue
             sight = 1 if f.fooled > self.w else n.sight
             mine = [self.ship, *self.squads]
@@ -1466,7 +1564,7 @@ class Campaign(Game):
     def war(self):
         n = self.n
         self.war_setup()
-        self.assault, self.held, self.chain = False, 0, self.delay() == n.delay_on
+        self.assault, self.held, self.chain = False, 0, self.chained()
         self.guns, won = 0, False
         k = self.rules["friends"]
         if k is not None:
@@ -1501,7 +1599,10 @@ class Campaign(Game):
                     self.broken[max(self.broken, key=self.broken.get)] -= 1
             if self.w % n.fleet_every == 0 and self.relays_up() and self.w >= self.blind and self.w > n.grace * self.cradle:
                 self.add_foe("fleet", self.free(self.home))
-                self.foes[-1].target = self.known_pos
+                self.foes[-1].target, self.foes[-1].warned = self.known_pos, True
+            if n.convoy_load and self.w % n.convoy == 0:
+                for _ in range(n.convoy_load * sum(bool(c.get("joined")) for c in self.colonies)):
+                    self.store(min(self.have, key=self.have.get), n.load)
             self.check()
             assert all(q.hp > 0 for q in self.squads) and all(f.hp > 0 for f in self.foes)
             assert self.all_broken() == self.wound // n.per_module, (self.all_broken(), self.wound)

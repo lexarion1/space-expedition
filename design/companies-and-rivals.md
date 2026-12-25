@@ -35,6 +35,7 @@ One rule and one number, so that a player can learn each rival's habit.
 3. **When it hears of someone else's claim,** it takes good or better. At its last stop in time, it takes anything valid.
 4. **It hears everything as late as you do.** So for a few turns it acts on a race that has already changed.
 5. **A broadcast moves its standard one grade,** down if it now hurries, up if it now waits.
+6. **Its patience is a habit, not a clock.** For each order it is shorter or longer by up to 2 turns, and nobody tells you which. So you know that Ostara hurries, but never that you are safe until turn 34.
 
 | Company as a rival | Patience | Habit to learn |
 |---|---|---|
@@ -58,6 +59,8 @@ It starts like you, with the same [crews and hull](city-ship.md). After that it 
 **Example:** turn 32. You read that Ostara claimed "Found a colony". It sent that on turn 28, with 8 crews left aboard. Its new crews come on turns 30, 35, 40 and 45, and "Grow" needs 12. So Ostara cannot claim "Grow" before turn 45, and you have time to wait for a better claim.
 
 In [a rough check](../research/mechanics-check.md) with the poor worlds of the Near zone, a patience of 4 gave a first claim after about 8 turns, and 8 after about 11.
+
+**Rule 6 is on trial since 2026-12-25.** In the [paper test](../builds/01_paper-test/simulated-playtest.md) every rule that let players work out when the rival would come made waiting free, and they found it each time.
 
 **Watch for:** rivals that feel like a hidden timer. Broadcasts must visibly change what they do.
 

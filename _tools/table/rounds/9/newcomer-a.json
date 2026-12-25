@@ -1,0 +1,88 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=75",
+    "go",
+    "stop 1 take",
+    "stop 2 take",
+    "stop 1 take",
+    "fix temperature",
+    "stop 1 relay",
+    "claim A raise sure=80",
+    "go",
+    "stop 1 heavy 4",
+    "claim D sure=60",
+    "go",
+    "fix air",
+    "stop 2 take",
+    "tell earth",
+    "stop 1 heavy 4",
+    "claim F sure=50",
+    "go",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "3",
+    "again": "yes one more go to see if the ships can be won faster but with fewer gaps",
+    "best": "Winning the ruins claim on turn 15 and the door message at Brask",
+    "boring": "Turns 5 to 13 where I only moved between stops and paid upkeep and nothing happened",
+    "change": "Show which orders I can claim right on the first screen",
+    "losing": "Mostly my mistake since I claimed the heavy world blind and late but the rival rolled well too",
+    "news": "Good the rival taunts made it feel like a real race and I cared when I was first",
+    "first": "Yes being first gave me a container right away so it felt worth it",
+    "confused": "Supplies counted for stops upkeep and claims at once so I had to re-add it every time",
+    "new": "They never made me wait much because I claimed early out of impatience so no hard choice",
+    "waiting": "Nothing special while waiting but I cared about the outcome when the result came in",
+    "people": "Yes Henrik and his door and Petra were the best part and the rival taunts were funny"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 take",
+    "stop 1 heavy 4",
+    "claim B sure=60",
+    "go",
+    "stop 2 take",
+    "send Brask",
+    "go",
+    "call",
+    "go",
+    "fix temperature",
+    "stop 1 ruins 5",
+    "claim C sure=55",
+    "go",
+    "pay",
+    "pay",
+    "pay",
+    "stop 1 take",
+    "go",
+    "stop 2 take",
+    "stop 1 take",
+    "go",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "no not soon because the supplies kept running out and I lost trust without choosing it",
+    "best": "Winning the first heavy world and the relay on turn 1 to 11 was fun",
+    "boring": "Turns 9 to 13 where I had zero supplies and just pressed pay and lost crew trust",
+    "change": "Give the supplies a clearer number on the screen so I can see the upkeep coming",
+    "losing": "Bad luck mixed with my choice to take ruins for 5 with no buffer",
+    "news": "The rival taunts made me care but the rival won almost every race in this one",
+    "first": "Being first only helped when the rival was weak and I did not get masterly",
+    "confused": "Why I could not claim the relay at Grist without a stop",
+    "new": "I never saw the prize grow much and did not care about waiting",
+    "waiting": "I got bored, I did not care how the result would end",
+    "people": "The letters from Henrik were funny and I cared a bit about Brask"
+   }
+  }
+ ]
+}

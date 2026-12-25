@@ -58,4 +58,4 @@ It is built in stage 3, so it exists before the war is tried.
 
 ## Still missing
 
-What each kind of colony says when the war is lost, before stage 5.
+What each kind of colony says when the war is lost, before stage 5. The speaker is the person who [wrote the letters](voices.md).

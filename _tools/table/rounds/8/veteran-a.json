@@ -1,0 +1,92 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 colony 3 antenna",
+    "claim A sure=99",
+    "stop 2 relay",
+    "claim B sure=88",
+    "later",
+    "stop 2 heavy 6",
+    "claim D sure=85",
+    "call",
+    "fix soil",
+    "send Tessaly",
+    "stop 2 ruins 2",
+    "claim C sure=92",
+    "fix temperature",
+    "stop 2 take",
+    "stop 1 take",
+    "order 3 4 1 2 5",
+    "stop 2 colony 3",
+    "claim G sure=99",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "0",
+    "fun": "3",
+    "again": "Yes, once or twice more, to see if a crew-heavy plan beats my relay-and-antenna start. Not dozens of times: the claim decision itself was never a decision.",
+    "best": "Turn 17, the star map. I stacked Marrow and Umber on top for the turn 19 stop so that almost any new order would fit, and it paid off with a perfect colony on the last stop.",
+    "boring": "Turns 13 to 16. Both open orders were Grow the city and a heavy world, both already claimed by the rival and out of my reach, so two whole stops were just picking the bigger supply number.",
+    "change": "Let me give back an order that the rival has claimed, for 1 of Earth trust, so that a dead order does not block one of my two slots for 9 turns. Also let me drop or call right after a new order opens, before the ship flies on.",
+    "losing": "Mostly bad luck. The rival got good on relays and perfect on ruins from a die roll before I had even reached a second stop, so I could only file a weak claim to save the trust point. Grow the city I would have given back at once, but the table flew on before I could.",
+    "news": "Useful but rarely a dilemma. With two antennas I hear the exact quality, so the answer is arithmetic. Hearing that the rival is first with perfect just means file a weak claim or forget it. My perfect results held no suspense: perfect and first cannot lose.",
+    "first": "Yes, too much so. Perfect and first is unbeatable and pays 4 containers, so claiming at once is always right. There is never a reason to wait.",
+    "confused": "The rules say I can drop an order at any time once between two stops, but after my claim on turn 7 the new order opened and the table went straight to upkeep and flying with no prompt. The rival then claimed it and I was stuck with it. Also it was not clear at first that a perfect heavy world costs 6 crews but the colony can still count as strong.",
+    "new": "Antennas: clearly worth it early, almost automatic. The second one free from a relay was a nice combo. The cost of the rival hearing me did not matter, since my important claims were perfect. Letters: the call for help is a no-brainer, 3 supplies for a 2 point swing. The harvest was pleasant. Flavour text is good, decisions are thin.",
+    "waiting": "Nothing for the perfect claims, since they were certain; I only wanted the containers sooner because I had 1 crew left. For the weak claims I knew they were lost. So no tension about the outcome, only about the timing."
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "drop B",
+    "stop 2 ruins 8",
+    "call",
+    "claim A sure=95",
+    "stop 2 colony 3",
+    "call",
+    "claim C sure=99",
+    "stop 1 relay",
+    "claim E raise sure=66",
+    "call",
+    "stop 2 heavy 5",
+    "claim D sure=90",
+    "drop G",
+    "fix air",
+    "fix temperature",
+    "stop 2 relay",
+    "claim H raise sure=85",
+    "send Skarn",
+    "order 1 2 3 5 4",
+    "stop 1 take",
+    "stop 1 colony 3",
+    "claim F sure=99",
+    "order 5 2 4 3 1",
+    "stop 1 ruins 8",
+    "claim J sure=99",
+    "fix soil",
+    "send Vireo",
+    "stop 1 relay",
+    "claim I raise sure=90"
+   ],
+   "answers": {
+    "hesitated": "1",
+    "fun": "4",
+    "again": "Yes. This one was a real scheduling puzzle: crews, stops and two order slots all ran short at different times. I would like to try holding all crews for Grow the city, which I threw away on turn 1.",
+    "best": "Turn 14 to 16. I had 3 crews and kept them instead of building a relay, betting that the next stop would fall on turn 16 with a fourth crew aboard, the last turn to answer the colony order. It did, and my perfect colony beat a rival who had been first since turn 7.",
+    "boring": "Turn 14 itself at the table: a stop on two flawless planets and nothing to do there but load supplies. Also the obvious claims: every perfect claim is just typing the only sensible answer.",
+    "change": "Make waiting worth something. Today a claim at once is almost always right, because it opens a new order and holds first place. For example, let the first bonus shrink if I claim a weak or raised result, or let me improve a claim later. And let me choose or influence the 2 or 3 turn flight, for instance pay 2 supplies to arrive one turn earlier.",
+    "losing": "Bad luck twice. My good heavy world and my good relay both lost to a perfect roll by the rival, a 1 in 6 each time. With the heavy world I chose to send 5 crews and not 6, so that one was at least my gamble. The relay was pure dice.",
+    "news": "Better than with antennas. Not knowing how well the rival did made me count odds: 3 in 6 weak, 2 in 6 good, 1 in 6 perfect. Hearing that it took an order one turn after it opened, before I could reach any stop, was just annoying.",
+    "first": "Yes. One extra container even if you lose, and ties go to you. With perfect it is a guaranteed win, so it removes all suspense. For good claims it felt right.",
+    "confused": "You may not drop an order the rival claimed, so luck on the turn it opens decides whether it blocks a slot. It is also hidden knowledge that after 5 orders the pile is so small that you can deduce the next order. And it is not said clearly whether the crew gift on turn 20 comes in time for a stop on turn 20. It does.",
+    "new": "Letters: three this game, two were calls for help. Paying 3 or 5 supplies for a 2 point swing is automatic, I never considered refusing. The names and numbers are a nice touch when the end screen lists them. No antennas here, and I did not miss them, because calls to Earth are instant and the whole table is quicker.",
+    "waiting": "For claims made as good I did care, especially the last two, because it was roughly even and 3 or 4 points hung on it. For perfect claims made first I felt nothing, only impatience for the containers. The extra crew from a container on turn 14 mattered more than who won."
+   }
+  }
+ ]
+}

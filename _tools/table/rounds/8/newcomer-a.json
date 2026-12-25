@@ -1,0 +1,85 @@
+{
+ "games": [
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=85",
+    "pay",
+    "stop 1 colony 3",
+    "claim C sure=60",
+    "pay",
+    "stop 2 take",
+    "stop 2 heavy 4",
+    "claim D sure=55",
+    "fix temperature",
+    "tell crew",
+    "stop 2 take",
+    "stop 2 take",
+    "fix air",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Maybe, yes, if the supplies were less punishing in the first five turns, I went to zero by turn 4 and lost crew trust before I had done anything",
+    "best": "Winning the ruins claim on turn 15 and getting a container of supplies and a fix in one go",
+    "boring": "Turns 2 to 3 and 5 to 9 where I just paid upkeep and waited, nothing to decide and nothing happened",
+    "change": "Start with more supplies, or make upkeep 1 for the first few turns, because the first upkeep drained me before I could act",
+    "losing": "Mostly bad luck and the timing of the rival, I could not see how the rival claim went so I could not tell",
+    "news": "The news felt flat, I heard the rival claimed something but never how good it was, so I just guessed and got annoyed",
+    "first": "Not really, being first only gave an extra container, and I did not feel it mattered much against the rival",
+    "confused": "The LAST and RESULT turn wording took me a while, and the line about the 4 supplies raise was easy to miss",
+    "new": "The letters were the best part, the door letter was a surprise and the first harvest gave me supplies when I needed them, antennas I did not try",
+    "waiting": "I cared about the ruins result on turn 15, I wanted to know if I would win, and I felt relieved when I did"
+   }
+  },
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=80",
+    "stop 2 take",
+    "send Kestrel",
+    "stop 2 take",
+    "pay",
+    "call",
+    "pay",
+    "fix temperature",
+    "stop 1 ruins 2",
+    "claim C sure=60",
+    "pay",
+    "call",
+    "pay",
+    "stop 1 relay",
+    "claim D sure=55",
+    "stop 1 colony 3",
+    "claim E sure=70",
+    "stop 2 colony 3",
+    "claim F sure=70",
+    "go",
+    "fix air",
+    "tell earth",
+    "pay"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "Yes, a bit more, because the second game was calmer, I had the supplies to keep going and the colonies kept winning, but the start was still tight",
+    "best": "Turn 26 and 28, the colony results came in and I won two in a row with a container flood, that felt like a real payoff",
+    "boring": "Waiting from turn 8 to turn 11 and the long gaps where I only paid upkeep and nothing was offered to me to decide",
+    "change": "Make upkeep not drain you to zero so fast in the first five turns, the crew trust loss kept happening and I could not catch up",
+    "losing": "Mostly bad luck, the rival claims came without quality so I could not tell what I should have done, but the ruins loss felt like my own weak claim",
+    "news": "The rival news felt vague and a bit annoying, I wanted to know how good the rival was, so I had to guess and the guess was often wrong",
+    "first": "Yes in game one, being first on the colony and ruins gave me containers, but in game two first only mattered a little",
+    "confused": "The LAST and RESULT wording and what being first means for the extra container were not clear at first",
+    "new": "The letters were lovely, the door letter felt like a story beat, the Kestrel call for help gave a real choice, antennas did not come up",
+    "waiting": "I cared when the result came, especially turns 18 and 26, and I felt tense waiting for the number, then relieved"
+   }
+  }
+ ]
+}

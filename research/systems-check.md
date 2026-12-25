@@ -15,6 +15,7 @@ Four systems had names but no rules, or rules but no numbers. Trust was the wors
 - `campaign.py` got the new rules, each with a switch. With all of them off it gives the same tables as before, number for number.
 - Each rule alone, then all together: 150 campaigns for each of 7 play styles, twice with different dice.
 - Neighbours: 4,000 random layouts of the launch ship and of three bigger ones, compared with the best layout a search could find. That script was not kept.
+- **Written before the [war rhythm check](war-rhythm-check.md).** To make these tables again, add `--old-war --old-orders` to `campaign_tables.py`. It takes out salvage, convoys, letters and the rest.
 - A difference under 6 points in wars won may be noise. A row here has fewer games than in the [campaign simulation](campaign-simulation.md), so be more careful, not less.
 
 ## Result 1: the whole game still holds

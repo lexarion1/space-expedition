@@ -22,7 +22,7 @@ If a resource stops asking its question, cut it or merge it.
 | Crews | Work here, or stay behind? | Births | Colonies, mines, squadrons, deaths |
 | Food | How many people can I keep aboard? | Farms, stops | 1 per crew each turn, colony calls |
 | Energy | How big can my ship be? | Reactors, stops | Modules, engines, colony calls. In the war: cannons |
-| Materials | Build now, or save? | Stops, mines | Modules, hull, repairs, satellites, colony calls. In the war: weapons |
+| Materials | Build now, or save? | Stops, mines, letters. In the war: salvage, convoys | Modules, hull, repairs, satellites, colony calls, defending a claim. In the war: weapons |
 | Knowledge | Which branch first? | Labs, probes, ruins | [Tech](tech-and-scientists.md). It goes straight into the next level and is never stored |
 | [Trust](trust.md), two kinds | Whom do I disappoint? | Orders won, promises kept | Forced containers, hunger, broken promises |
 
@@ -52,8 +52,11 @@ One price to remember: **12 materials is one module, and one container is worth 
 | Mine | 12 materials | For 1 crew left behind. The crew does not come back |
 | One sealed container | 12 units | Takes no room until you open it |
 | Force one open | 2 of Cradle's trust | The same as in the paper test |
+| Defend a claim | 8 materials | Your claim becomes one grade better: see [orders](orders.md) |
+| Each later defence | 4 more than the last | Whichever order it is for |
 | First colony call | 10 units | |
 | Each later call | 3 more than the last | |
+| Good letters | 2 from each strong colony | Each offers 1 load. See [planets and colonies](planets-and-colonies.md#letters) |
 | Better farms | 1 more food per farm | From Life tech |
 | Probe a planet | 3 knowledge | |
 | Tech level | 15 knowledge × the level | 150 for a whole branch |
@@ -90,7 +93,10 @@ The same resources, with new uses. **These prices are a first guess. Only the tw
 | Cannon in use | 2 energy each turn | |
 | Squadron from a colony | Free | The colony gives its own crew |
 | Squadron from a drone bay | 12 materials | And 1 of your crews. It must stay the expensive way: colonies decide the war |
-| Squadrons from the drone bay | 2 at most | In the whole war, lost ones included. So supplies cannot replace every friend |
+| Each later one from the drone bay | 1 more crew than the last | So the third costs 3 crews. A ship full of people can fight without friends, but it pays in people |
+| Squadrons from the drone bay | 3 at most | In the whole war, lost ones included. So supplies cannot replace every friend |
+| Salvage | 2 loads | From every enemy unit you destroy. A fight feeds the ship, so near Cradle, where no stop is left, you do not starve |
+| Convoy | 1 load every 8 turns | From each colony that joined you, for the rest of the war |
 | Neutral colony | 40 units | To win over one whose call you ignored. This is the way back for a player with few friends |
 | Colony that joined you | Gives 20 units | Once, when you return |
 

@@ -1,0 +1,87 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=60",
+    "go",
+    "stop 2 take",
+    "send Kestrel",
+    "go",
+    "leave",
+    "stop 2 take",
+    "ask Kestrel",
+    "go",
+    "fix temperature",
+    "stop 1 take",
+    "stop 2 ruins 5",
+    "claim C sure=50",
+    "go",
+    "go",
+    "pay",
+    "pay",
+    "stop 2 take",
+    "stop 1 take",
+    "fix air"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "no, not soon, because the supplies ran out and I just watched numbers drop",
+    "best": "the first claim on the heavy world, a container came at once and I was first",
+    "boring": "turns 13 to 16 with zero supplies: I paid upkeep, lost crew trust, and waited for a stop",
+    "change": "pay the upkeep with nothing and drop the crew trust, or give supplies on every stop",
+    "losing": "bad luck mostly, I could not see his claim coming and I had no supplies to defend",
+    "news": "it felt fine, I did not care much, every result was another rival win",
+    "first": "yes, the first container felt good, but the winning is what I wanted",
+    "confused": "the word sure and the gap between stop and take, and why the defend cost so much",
+    "new": "I did not feel I had a real choice, I only saw his claim after it was made",
+    "waiting": "I wanted to know fast, and I forgot what I claimed by turn 13",
+    "people": "the letter from Kestrel was nice, Ife felt real, the rival captain was funny but I did not care about the worlds"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=60",
+    "go",
+    "stop 1 take",
+    "go",
+    "stop 2 take",
+    "stop 1 take",
+    "fix temperature",
+    "defend B",
+    "stop 2 take",
+    "go",
+    "stop 2 take",
+    "fix air",
+    "go",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil",
+    "claim E sure=60",
+    "go",
+    "defend E"
+   ],
+   "answers": {
+    "hesitated": "3",
+    "fun": "4",
+    "again": "yes, the second game was quicker to read and I felt faster results",
+    "best": "winning the ruins claim on turn 15 with a defence, three containers at once",
+    "boring": "waiting for results that came after the game ended, like turn 29 for the heavy world",
+    "change": "make the result turns shorter, or show a clearer score as you go",
+    "losing": "mostly bad luck, but the first game I ran out of supplies and that was my doing",
+    "news": "fine, a bit of a thrill when he claimed the same order, but I did not follow the outcomes closely",
+    "first": "yes, being first gives a container at once, that felt good",
+    "confused": "how the defend cost works and what counts after turn 20",
+    "new": "he played like a fair rival, one order at a time, and defending was a real choice with 4 supplies left",
+    "waiting": "I wanted to know if I would win, and the end was close to the last turn",
+    "people": "the rival captain was fun to read, the letters less so, I did not care about the worlds"
+   }
+  }
+ ]
+}

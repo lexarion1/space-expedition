@@ -51,6 +51,8 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 | A squadron is lost | -1 |
 | You turn homes into barracks | -1 |
 | A colony joins you in the war | +1 |
+| The first enemy unit you destroy in each zone | +1 |
+| You let a colony keep what its [good letter](planets-and-colonies.md#letters) offers | +1, but never above 5 |
 
 | What happens | Cradle's trust |
 |---|---|

@@ -33,6 +33,11 @@ OLD_HULL = dict(near_antenna=1, lost_beds=0)
 OLD_RULES = dict(crises="dice", rivals="pace", routes="arrival")
 # Settled after that report's first six results: 2 routes, a price for refusing, and trust that holds back fleets.
 OLD_CHOICES, OLD_CHOICE_RULES = dict(grace=0, cradle_str=55), dict(routes="arrival", refusing="no")
+# On trial since 2026-12-25: research/war-rhythm-check.md. --old-war leaves these out, and so does --before.
+OLD_WAR = dict(salvage=0, convoy_load=0, letters=0, first_win=0, bay_step=0, bay_max=2, cradle_str=57)
+# On trial since 2026-12-25: research/paper-rules-in-the-campaign.md. --old-orders leaves these out, and so does --before.
+OLD_ORDERS, OLD_ORDER_RULES = dict(rise=0, whim=0, defend=0), dict(soon="no", pot="no", rich="no", file="news")
+EASIER = dict(patrols_far=1, patrols_mid=1, patrols_near=1)
 OPTIONS = dict(size=1.0, first=30000, changes={}, rules={})
 EXPERIMENTS = {}
 
@@ -56,13 +61,13 @@ def play_one(job):
         on, year = [], g.year
 
         def count(g=g, on=on, year=year):
-            on.append(g.delay() == g.n.delay_on)
+            on.append(g.chained())
             return year()
 
         g.year = count
         g.chapter1()
         done = [o for o in g.orders if o.decided is not None]
-        g.st.update(chain_on=100 * mean(on or [0]), containers=sum(o.grade for o in done if o.winner == "you"),
+        g.st.update(chain_on=100 * mean(on or [0]), containers=sum(o.grade for o in done if o.winner == "you"), prizes=sum(g.grown(o) for o in done if o.winner == "you"),
                     first_of=sum(getattr(o, "first_by", "") == "you" for o in done if o.winner))
         out.append(g.st)
     return name, out
@@ -207,6 +212,78 @@ def orders():
               f"{avg(v, 'containers') + fi * avg(v, 'first_of'):>12.1f}")
 
 
+@experiment("Is it worth letting the prize of an open order grow? (orders.md, Growing prizes)")
+def prizes():
+    pot = dict(OLD_ORDER_RULES, soon="yes", pot="yes")
+    rows = [((r, greed, std), dict(std=std, pat=99, greed=greed), dict(OLD_ORDERS, rise=r), pot) for r in (0, 10, 8, 6, 4) for std in (1, 2) for greed in ((0, 1, 2) if r else (0,))]
+    res = play_all(rows, 600, "chapter 1")
+    print("The same player in Chapter 1, who claims anything valid or waits for good, and lets the bonus grow by 0, 1 or 2 first.")
+    print(f"{'+1 every':<10}{'Waits for':<11}{'and until':<11}{'decided':>9}{'won':>7}{'first':>7}{'containers':>12}")
+    for (r, greed, std), _, _, _ in rows:
+        v = res[r, greed, std]
+        print(f"{f'{r} turns' if r else 'never':<10}{('valid', 'good')[std - 1]:<11}{f'+{greed}':<11}{avg(v, 'decided'):>9.1f}{avg(v, 'wins'):>7.2f}{avg(v, 'first_of'):>7.2f}"
+              f"{avg(v, 'boxes') / 12:>12.1f}")
+    war_table([("no growing bonus", OLD_ORDERS, OLD_ORDER_RULES), ("first container with the answer", OLD_ORDERS, dict(OLD_ORDER_RULES, soon="yes"))]
+              + [(f"+1 every {r} turns, for the {'first' if p == 'yes' else 'winner'}", dict(OLD_ORDERS, rise=r), dict(pot, pot=p)) for r in (10, 8, 6) for p in ("no", "yes")])
+
+
+@experiment("Rules that worked on paper: do they fit the full game too? (paper-rules-in-the-campaign.md)")
+def paper():
+    grow = dict(OLD_ORDER_RULES, soon="yes", pot="yes")
+    late, off, now = dict(grow, rich="yes"), dict(whim=0, defend=0), dict(rich="yes", soon="yes", pot="yes")
+    steps = [("before", OLD_ORDERS, OLD_ORDER_RULES), ("+ the bonus of the first claim grows", off, grow), ("+ a valid claim gets only 1", off, late),
+             ("+ the patience of a rival varies", dict(defend=0), late), ("+ grades only through satellites", dict(defend=0), dict(now, file="chain")), ("+ defend a claim: the design now", {}, {})]
+    res = play_all([((name, s, k), dict(STYLES[s], sats=k), ch, ru) for name, ch, ru in steps for s in PLANNERS for k in (0, 1)], 200, "chapter 1")
+    print("Chapter 1, all planners. Units: what they got out of containers.")
+    head = f"{'orders won':>12}{'first':>8}{'units':>8}{'defended':>10}"
+    print(f"{'':<38}{head}   the same with satellites\n" + "\n".join(f"{name:<38}" + "".join(
+        f"{avg(v, 'wins'):>12.2f}{avg(v, 'first_of'):>8.2f}{avg(v, 'boxes'):>8.0f}{avg(v, 'defended'):>10.2f}" for v in ([x for s in PLANNERS for x in res[name, s, k]] for k in (0, 1))) for name, _, _ in steps))
+    war_table(steps)
+
+
+def first_steps(job):
+    """One style, one rule: on which turn does a player hear the first order, a rival's claim and a result, and when do messages slow down?"""
+    style, sats, novice, far, first, games = job
+    n, out = numbers(first_far=far), []
+    for seed in range(first, first + games):
+        g = Game(seed, dict(STYLES[style], sats=sats), n, dict(novice=novice))
+        seen, tell = {}, g.news
+
+        def news(kind, x, g=g, seen=seen, tell=tell):
+            seen.setdefault(kind, g.t)
+            tell(kind, x)
+
+        g.news = news
+        g.chapter1()
+        stops = [t for t, _ in g.stops]
+        out.append(dict(order=seen.get("order", 99), claim=seen.get("claim", 99), result=seen.get("result", 99), step2=stops[far - 1], step3=stops[4],
+                        wins=g.st["wins"], first=g.st["first_claims"], boxes=g.st["boxes"], lost=100 * bool(g.lost), late=g.st["answered_late"]))
+    return (style, sats, novice, far), out
+
+
+@experiment("A first campaign whose messages slow down on the way: does it teach, and does it break anything? (first-campaign-check.md)")
+def newcomers():
+    rules = [("no", 3), ("yes", 2), ("yes", 3), ("yes", 4), ("far", 3), ("far", 5)]
+    names = {("no", 3): "full delay from the start"}
+    jobs = [(s, k, nov, far, OPTIONS["first"], max(20, round(400 * OPTIONS["size"]))) for nov, far in rules for s in ("Newcomer", "Steady", "Rusher") for k in (0, 1)]
+    with ProcessPoolExecutor(max(1, min(8, (os.cpu_count() or 2) * 2 // 3))) as pool:
+        res = dict(pool.map(first_steps, jobs))
+    print("Chapter 1. How many of 100 campaigns had already heard ... when messages first slowed down, and when they reached the full delay.")
+    print(f"{'':<46}{'slower on turn':>15}{'a rival claim':>15}{'a result':>10}{'full on turn':>14}{'a rival claim':>15}{'a result':>10}")
+    for nov, far in rules[1:]:
+        v = [x for (s, k, a, b), y in res.items() if (a, b) == (nov, far) for x in y]
+        full = "step3" if nov == "yes" else "step2"
+        print(f"{'0, 1, then the full delay' if nov == 'yes' else '0, then the full delay'}{f', slower from stop {far}':<21}".ljust(46) + f"{avg(v, 'step2'):>15.0f}{share(v, lambda x: x['claim'] < x['step2']):>15.0f}"
+              + f"{share(v, lambda x: x['result'] < x['step2']):>10.0f}{avg(v, full):>14.0f}{share(v, lambda x: x['claim'] < x[full]):>15.0f}{share(v, lambda x: x['result'] < x[full]):>10.0f}")
+    for s in ("Newcomer", "Steady", "Rusher"):
+        print(f"\n{s:<46}{'orders won':>12}{'first claims':>14}{'units':>8}{'ship lost %':>13}   the same with satellites")
+        for nov, far in rules:
+            name = names.get((nov, far)) or f"{'0, 1, then full' if nov == 'yes' else '0, then full'}, slower from stop {far}"
+            print(f"{name:<46}" + "   ".join(f"{avg(v, 'wins'):>12.2f}{avg(v, 'first'):>14.2f}{avg(v, 'boxes'):>8.0f}{avg(v, 'lost'):>13.0f}" for v in (res[s, k, nov, far] for k in (0, 1))))
+    print()
+    war_table([("full delay from the start", {}, {}), ("0, 1, then full, slower from stop 4", {}, dict(novice="yes"))], 130, ("Newcomer", "Steady", "Rusher", "Settler"))
+
+
 @experiment("Do satellites pay in Chapter 1? (Result 4)")
 def satellites():
     kinds = [("none", 0, 99, 6), ("price 6, every stop counts", 1, 99, 6), ("price 6, last 4 stops count", 1, 4, 6),
@@ -257,7 +334,7 @@ def systems():
     rows = [("without the new rules", old, rules), ("+ trust", OLD_HULL, rules), ("+ neighbours", OLD_TRUST, rules),
             ("+ crises from the ship", old, dict(rules, crises="ship")), ("+ rivals with clocks", old, dict(rules, rivals="count")),
             ("all of them, the design now", {}, {})]
-    res = play_all([((name, s), STYLES[s], ch, ru) for name, ch, ru in rows for s in STYLES], 150)
+    res = play_all([((name, s), STYLES[s], {**START, **ch}, {**START_RULES, **ru}) for name, ch, ru in rows for s in STYLES], 150)
     for title, get in (("Ships lost in Chapter 1, %", lambda v: share(v, lambda x: x["lost1"])), ("Orders won", lambda v: avg(v, "wins")),
                        ("Tech levels, of 12", lambda v: avg(v, "tech1")), ("Crew's trust at the last order", lambda v: avg(v, "mood1")),
                        ("Turns in unrest, %", lambda v: 100 * mean(x["low"] / x["turns1"] for x in v)),
@@ -304,6 +381,21 @@ def forcing():
 @experiment("What could Cradle's trust buy in the war? (systems-check.md, Result 6)")
 def grace():
     war_table([(f"{g} turns without a new fleet per point", dict(grace=g), {}) for g in (0, 1, 2)], 200)
+
+
+@experiment("What do salvage, convoys, letters, first victories and a third squadron change? (war-rhythm-check.md)")
+def rhythm():
+    rows = [("before", OLD_WAR, {}), ("before, easier war", dict(OLD_WAR, cradle_str=51, **EASIER), {}), ("the design now", {}, {}),
+            ("the design now, easier war", dict(cradle_str=56, **EASIER), {}), ("without salvage", dict(salvage=0), {}),
+            ("without convoys", dict(convoy_load=0), {}), ("without letters", dict(letters=0), {}),
+            ("without first victories", dict(first_win=0), {}), ("without the third squadron", dict(bay_max=2, bay_step=0), {})]
+    res = play_all([((name, s), STYLES[s], {**START, **ch}, {**START_RULES, **ru}) for name, ch, ru in rows for s in STYLES], 150)
+    print(f"{'Wars won, %':<30}" + "".join(f"{s:>9}" for s in STYLES) + f"{'planners':>10}{'gap':>5}{'mutiny':>8}{'quiet turns':>13}")
+    for name, _, _ in rows:
+        v = [won(res[name, s]) for s in PLANNERS]
+        games = [x for s in PLANNERS for x in res[name, s]]
+        print(f"{name:<30}" + "".join(f"{won(res[name, s]):>9.0f}" for s in STYLES) + f"{mean(v):>10.0f}{max(v) - min(v):>5.0f}"
+              f"{share(fought(games), lambda x: x['lost2'] == 'mutiny'):>8.0f}{100 * avg(games, 'silent'):>13.0f}")
 
 
 def random_habits(r):
@@ -379,8 +471,13 @@ def main():
         elif a == "--from":
             OPTIONS["first"] = int(args.pop(0))
         elif a == "--before":
-            START.update({**BEFORE, **OLD_TRUST, **OLD_HULL, **OLD_CHOICES})
-            START_RULES.update({**OLD_RULES, **OLD_CHOICE_RULES})
+            START.update({**OLD_WAR, **OLD_ORDERS, **BEFORE, **OLD_TRUST, **OLD_HULL, **OLD_CHOICES})
+            START_RULES.update({**OLD_RULES, **OLD_CHOICE_RULES, **OLD_ORDER_RULES})
+        elif a == "--old-orders":
+            START.update(OLD_ORDERS)
+            START_RULES.update(OLD_ORDER_RULES)
+        elif a == "--old-war":
+            START.update(OLD_WAR)
         elif a == "--try":
             read_tries(args, OPTIONS["changes"], OPTIONS["rules"])
         elif a in EXPERIMENTS:

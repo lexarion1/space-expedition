@@ -12,6 +12,7 @@ stage: 2
 ## Known so far
 
 - **Every message shows how many turns old it is.** The war depends on this.
+- **In a first campaign the player sees when messages get slower:** see [messages and satellites](messages-and-satellites.md#your-first-campaign).
 - A rival is shown at its last known position, with the age of that news.
 - Maps, news and orders are flat and easy to read.
 - Before an attack, the player sees the expected damage for both sides.

@@ -18,9 +18,23 @@ Each planet has five traits: air, water, soil, temperature and gravity. Each one
 - You find out years later, through old news. Every strong colony asks for help once, and you can answer or ignore it. The [price](economy.md) rises with each call.
 - **You will come back.** In Chapter 2 you fly past every colony again. See [which colonies join you](war-fights.md).
 
-**Example:** on a planet with 2 flaws, 3 crews become a struggling colony, and 4 crews become a strong one. Is the fourth crew worth it?
+## Letters
 
-**Mines:** leave 1 crew on any world and take one large load of materials before you go. How large is in [economy](economy.md).
+**In the design as a trial since 2026-12-25.** A strong colony writes three times: one call for help, and good news as often as [economy](economy.md#prices) says. The good news waits for a turn on which nothing else arrives, and comes 3 turns after you left at the earliest. So a quiet turn is a good moment to hear from home.
+
+- **A good letter offers a load:** the first harvest, metal from a wreck, a full tank. You choose: take it, or let them keep it. If they keep it, [your crew is happier](trust.md).
+- **Every letter names the colony and one person in it.** The same person writes again, and stands at the landing place when you come back in Chapter 2.
+- **No two letters of one campaign use the same text.** In [round 8](../builds/01_paper-test/simulated-playtest.md) of the paper test one repeated letter was enough to break the spell.
+
+**Why:** calls alone made most news from a colony a bill. See the [war rhythm check](../research/war-rhythm-check.md).
+
+## Example
+
+On a planet with 2 flaws, 3 crews become a struggling colony, and 4 crews become a strong one. Is the fourth crew worth it?
+
+## Mines
+
+Leave 1 crew on any world and take one large load of materials before you go. How large is in [economy](economy.md).
 
 ## Touches
 

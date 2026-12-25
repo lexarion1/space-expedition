@@ -1,0 +1,81 @@
+{
+ "games": [
+  {
+   "number": 2,
+   "cmds": [
+    "fix water",
+    "stop 2 heavy 4",
+    "claim B sure=70",
+    "stop 2 take",
+    "send Kestrel",
+    "stop 2 take",
+    "pay",
+    "pay",
+    "fix air",
+    "stop 1 take",
+    "pay",
+    "call",
+    "pay",
+    "stop 2 ruins 5",
+    "claim C sure=55",
+    "pay",
+    "call",
+    "pay",
+    "stop 2 take",
+    "stop 1 take",
+    "fix soil"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "2",
+    "again": "no, not as it is, the waiting and the upkeep bled me dry",
+    "best": "the moment my first claim on the heavy world was answered quickly and the colony was founded with a real choice",
+    "boring": "turn after turn of upkeep and pay with nothing to decide, and the supplies running out to zero",
+    "change": "make upkeep only apply when you have stopped or remove the constant pay prompt",
+    "losing": "bad luck mostly, I never knew the rival would win the perfect claim and nothing told me why",
+    "news": "the rival news felt like a timer I could not act on, so it only made me anxious",
+    "first": "not really, being first gave one extra container and the rival still beat me on quality",
+    "confused": "antennas, LAST versus RESULT turns and what raise means were not clear to a quick reader",
+    "new": "I never saw a letter land except the Kestrel one, which was fine and simple",
+    "waiting": "I did not care much, I just wanted the turns to go faster and something to happen"
+   }
+  },
+  {
+   "number": 1,
+   "cmds": [
+    "fix water",
+    "stop 1 ruins 5",
+    "claim B sure=60",
+    "pay",
+    "stop 1 colony 3",
+    "claim C sure=50",
+    "pay",
+    "stop 2 take",
+    "stop 2 heavy 4",
+    "claim D sure=50",
+    "fix soil",
+    "tell earth",
+    "stop 2 take",
+    "stop 2 take",
+    "fix air",
+    "stop 2 take",
+    "stop 1 take",
+    "fix temperature"
+   ],
+   "answers": {
+    "hesitated": "2",
+    "fun": "3",
+    "again": "yes, the second game was calmer and the winning moments felt good",
+    "best": "winning the ruins claim as first and then the heavy world claim, both on the same stop plan",
+    "boring": "the upkeep payments every turn and having to call Earth for supplies with nothing to decide",
+    "change": "let the upkeep wait or be paid by a single tap at the stop, so I do not get punished for no supplies",
+    "losing": "mostly my mistake because I ran out of supplies and crews, but the rival hid its quality so I could not plan",
+    "news": "the rival news was a timer I could not act on, it felt like noise and made me anxious",
+    "first": "yes, being first won me the ruins container, that was satisfying",
+    "confused": "LAST versus RESULT and how many turns a message takes were confusing until the second game",
+    "new": "the letters were the best surprise, the door letter and the first harvest made the colonies feel alive, antennas I never built",
+    "waiting": "I cared about the result but the waiting was long, I did not know what to do in the meantime"
+   }
+  }
+ ]
+}

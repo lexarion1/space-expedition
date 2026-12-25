@@ -19,11 +19,14 @@ Players should be surprised, and then feel that they could have known.
 
 - The "alien" ruins have doors sized for humans.
 - The drones that guard them carry old Cradle serial numbers.
-- Your ship is called Expedition 1. In the ruins you find a hull plate that also says Expedition 1.
+- Your ship is called Expedition 1, and the rivals fly 2 and 3. In the ruins you find a hull plate that also says Expedition 1.
+- All ruins are by one hand, and each is a world made ready for people: see [the ruins](voices.md#the-ruins-one-hand-three-pages).
+- At the end of Chapter 1 an unsigned message shows that somebody has watched: see [voices](voices.md#the-message-at-the-end-of-chapter-1).
+- The best worlds are too good. Nobody finds a world without flaws by luck: see [voices](voices.md#three-questions-the-story-has-to-answer).
 
 ## 2. The unknown signal, during the war
 
-Once during the war, a message arrives that is not from Cradle, a rival or a colony: *"I can blind Cradle for 5 turns. You will owe me one answer."*
+Once during the war, a second message arrives that is not from Cradle, a rival or a colony: *"I can blind Cradle for 5 turns. You will owe me one answer."*
 
 | Choice | What happens now | What happens in the finale |
 |---|---|---|
@@ -59,4 +62,4 @@ Loopholes in the rules (*I, Robot*), microbes that beat the invader (*The War of
 
 ## Touches
 
-[Trust](trust.md), [planets and colonies](planets-and-colonies.md), [last order and endings](last-order-and-endings.md), [threats](threats.md)
+[Voices](voices.md), [trust](trust.md), [planets and colonies](planets-and-colonies.md), [last order and endings](last-order-and-endings.md), [threats](threats.md)
