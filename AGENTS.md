@@ -13,6 +13,7 @@ The documentation for a turn-based strategy game (working title). You run one co
 | `game/` | the program that can be played, for the current build |
 | `research/` | evidence: closest games, balance simulations |
 | `guide/` | the whole game on one page for a person: open `guide/index.html`. Generated from the folders above |
+| `docs/agents/` | settings for the engineering skills: issue tracker, triage labels, where glossary and decisions are |
 | `_templates/` | blank starters: a new system or build is a copy, not a blank page |
 | `_tools/` | `index.py` rebuilds the indexes, `links.py` checks every link and input, `guide.py` builds the page in `guide/`, and the simulations try the rules: its `CONTEXT.md` says which one answers what |
 
@@ -40,3 +41,19 @@ Do not start a build stage until a person has written that the one before it pas
 ## Before you finish
 
 Did you change anything in `_shared/`, `design/`, `decisions/`, `builds/` or `research/`? Then run `python3 -I _tools/guide.py` and do what it asks, in the same session. A person reads the game there, so the page may never be behind: see [guide](guide/CONTEXT.md).
+
+## Agent skills
+
+Settings for [Matt Pocock's engineering skills](https://github.com/mattpocock/skills).
+
+### Issue tracker
+
+Local markdown: one folder for each feature in `.scratch/`, committed. No GitHub issues. See [issue tracker](docs/agents/issue-tracker.md).
+
+### Triage labels
+
+The five default labels, on the `Status:` line of a ticket. See [triage labels](docs/agents/triage-labels.md).
+
+### Domain docs
+
+Single-context. Where a skill says `GLOSSARY.md`, use `_shared/glossary.md`. Where it says ADR or `docs/adr/`, use `decisions/settled.md`. The `CONTEXT.md` files here are folder instructions, not glossaries. See [domain docs](docs/agents/domain.md).
