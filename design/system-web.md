@@ -22,7 +22,9 @@ No system changes another one directly. **They meet in eight shared things.** Or
 | [Age of news](messages-and-satellites.md) | Distance, a jammer | Satellites | Orders, rivals, Cradle's fleets |
 | [Colonies](planets-and-colonies.md) | People you leave, calls you answer | Flaws, calls you ignore | Squadrons, bases, endings, the finale |
 | [Your crew's trust](trust.md) | Clean colonies, promises kept, rest | Deaths, hunger, promises broken | Free hands or unrest, mutiny, endings |
-| [Cradle's trust](trust.md) | Orders won | Forced containers, expired orders | Codes, company scientists, votes, Cradle's first fleets in the war |
+| [The need at home](the-need.md) | Each flight | Deliveries from colonies, containers you send home | Your crew's trust, the class, and Earth at the worst step |
+
+**The need took the place of Cradle's trust** on 2026-12-26, as a proposal. Your debts are not a ninth one: only [missions](missions.md) read them, and there are never more than 2.
 
 **Crews are the backbone.** They are in the most rows, so a change that touches them needs the simulations. [Economy](economy.md) links to more files than any other, but it is the price list, not a system of its own.
 
@@ -34,8 +36,9 @@ No system changes another one directly. **They meet in eight shared things.** Or
 | **Friends help you fight:** colonies raise squadrons, squadrons keep the ship alive | [War: fights](war-fights.md) | Each call costs more than the last, so you cannot keep every promise |
 | **Growth needs room:** more modules need more crews, more crews need more beds | [Crises](crises.md) | It stops itself: too many people bring sickness, too few a breakdown |
 | **Unhappy ships get worse:** unrest stops a farm, hunger lowers trust, trust brings unrest | [Trust](trust.md) | A stop without hunger, the Rest card, one good colony |
+| **Anger feeds itself:** lost children bring unrest, unrest stops a module, a poorer ship helps Earth less, and more children are lost | [The need at home](the-need.md) | A container sent home, a ready colony, and at the end the [talk](mutiny.md#the-talk) |
 
-The last one is the dangerous one. Run the simulations again if you make it stronger, or its brakes weaker.
+The last two are the dangerous ones. Run the simulations again if you make one stronger, or its brakes weaker.
 
 ## Test for a new system
 
@@ -54,4 +57,4 @@ One "no" sends it back, like the test for a [mechanic](mechanics.md#test-for-a-n
 
 ## Touches
 
-[Mechanics](mechanics.md), [economy](economy.md), [city-ship](city-ship.md), [trust](trust.md), [crises](crises.md)
+[Mechanics](mechanics.md), [missions](missions.md), [the need at home](the-need.md), [economy](economy.md), [city-ship](city-ship.md), [trust](trust.md), [crises](crises.md)

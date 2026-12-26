@@ -175,8 +175,10 @@ dialog.title { margin-left: 7vw; background: rgb(16 23 36 / .93); } dialog.title
 .calm #spot { transition: none; } .calm button:active { transform: none !important; }
 
 /* ---- a low window, or large words: everything a little tighter, so that the choice below the steps stays in view */
-@container far (max-height: 50rem) { #orders { gap: .35rem; padding-top: .6rem; } article { gap: .2rem; padding: .35rem .7rem .4rem; } }
+@container far (max-height: 50rem) { #orders { gap: .35rem; padding-top: .6rem; } article { gap: .2rem; padding: .35rem .7rem .4rem; } #orders:has(.claimable ~ .claimable) { gap: .25rem; padding-block: .45rem .25rem; } #orders:has(.claimable ~ .claimable) article { gap: .1rem; padding-block: .25rem .3rem; }
+  #orders:has(.claimable ~ .claimable) :is(p, .track) { line-height: 1.2; } #orders:has(.claimable ~ .claimable) .claim { gap: .1rem; } #orders:has(.claimable ~ .claimable) .claim button { padding-block: .26rem; } } /* several claims are ready: closer still, so that all orders stay in view */
 @container side (max-height: 50rem) { #now { gap: .4rem; padding-block: .5rem .3rem; } .can { gap: .3rem; } .can li { padding-block: .3rem; } .coming { line-height: 1.35; } #menu { gap: .35rem; padding-block: .45rem .25rem; } #menu summary { padding-bottom: .2rem; } .steps button { height: 2rem; } #body { gap: .4rem; } #body .list { gap: .3rem; } #body .world { padding-block: .3rem; row-gap: 0; } }
 @container side (max-height: 40rem) { .steps button { height: 1.8rem; } #bottom { padding-block: .3rem .6rem; } #fly { min-height: 2.6rem; } .options button { padding-block: .2rem; } }
 @media (max-height: 790px) { .how article { gap: .2rem; padding: .35rem .7rem .4rem; } .how svg { height: 4.8rem; } }
+@media (max-height: 820px) { dialog.end { padding: 1.1rem 1.9rem; } dialog.end p { margin: .3rem 0; } dialog.end .buttons { margin-top: .8rem; } }
 @media (max-height: 700px) { #now, #menu { gap: .45rem; padding-top: .6rem; } .hint { display: none; } }

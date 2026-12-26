@@ -6,9 +6,21 @@ One meaning per word. Numbers live in the linked design file, not here.
 |---|---|---|
 | Earth | Home, far in the future. It gives the tasks, pays first and expects results | [settled](../decisions/settled.md) |
 | Cradle | The old placeholder name for Earth. Files that still say it are not rewritten yet | [settled](../decisions/settled.md) |
-| The need | What Earth is short of in this campaign: food, medicine or room to live. It grows while you wait | [settled](../decisions/settled.md) |
+| The need | What Earth is short of in this campaign: food, medicine or room to live. It gets one step worse each time you fly on | [the need](../design/the-need.md) |
+| Step | How bad the need is right now | [the need](../design/the-need.md) |
+| Delivery | What one colony sends Earth after your claim: food, medicine or homes. Not a load, which goes to your own ship | [the need](../design/the-need.md) |
+| Mission | A task from Earth's office. It is paid before you start | [missions](../design/missions.md) |
+| Enough, good, great | The three grades of a finished mission. They take the place of valid, good, perfect | [missions](../design/missions.md) |
+| Debt | One container that Earth paid for and got nothing back. At most 2 | [missions](../design/missions.md) |
+| Empty container | One that was opened. You can fill it again and send it home, for the class or for a debt | [missions](../design/missions.md) |
+| Ready, hurried | A colony that had time to settle before its delivery, and one that did not | [the need](../design/the-need.md) |
+| The class | The children one teacher on Earth knows by name. Their empty chairs show what waiting cost | [the need](../design/the-need.md) |
 | Officer | One of about five people aboard with a name and an opinion. Each leads one kind of team | [settled](../decisions/settled.md) |
-| Team | One crew that leaves the ship under an officer, to help or to explore. It replaces the squadron | [settled](../decisions/settled.md) |
+| Team | One crew that leaves the ship under an officer: medics, builders, scouts or envoys. It replaces the squadron | [teams](../design/teams.md) |
+| Trip | One journey of a team, from the stop where it leaves to the stop where it is back. Not a mission, which comes from Earth | [teams](../design/teams.md) |
+| Trouble | Something goes wrong on a trip. The danger is shown before you send anybody | [teams](../design/teams.md) |
+| Parting word | What you tell a team before it leaves: come home, finish it, or stay with them | [teams](../design/teams.md) |
+| Mark | What an officer keeps from being hurt. Hurt again, the officer dies | [teams](../design/teams.md) |
 | The ones we left | The people you gave up on, whom the old AI found and raised. You meet them in Chapter 3 | [settled](../decisions/settled.md) |
 | Company | A faction: Halden Works, Ostara Life or Quorum | [companies](../design/companies-and-rivals.md) |
 | Rival | A company you do not play | [companies](../design/companies-and-rivals.md) |
@@ -37,6 +49,8 @@ One meaning per word. Numbers live in the linked design file, not here.
 | Post, bed | A module that needs a crew, and a place in the homes. Together they say how many crews a ship should have | [crises](../design/crises.md) |
 | Crisis | Something that goes wrong in flight: meteors, sickness or a breakdown | [crises](../design/crises.md) |
 | Loud | A module nobody wants to sleep next to: reactor, workshop, cannon, drone bay | [city-ship](../design/city-ship.md) |
+| Mutiny | Your crew's trust is gone, and half of your people want to leave the ship. It is not the end of the game | [mutiny](../design/mutiny.md) |
+| The talk | What you get before a mutiny: give your word, let them go, or bar the doors | [mutiny](../design/mutiny.md) |
 | Unrest, devoted | Your crew's trust is so low that a module stands still, or so high that one works without a crew | [trust](../design/trust.md) |
 | Focus | The card you pick for one jump | [focus cards](../design/focus-cards.md) |
 | Flaw | A bad planet trait that your tech has not fixed | [planets](../design/planets-and-colonies.md) |

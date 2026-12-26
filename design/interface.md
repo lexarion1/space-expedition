@@ -47,7 +47,7 @@ It reads from left to right: what others want from you, your ship, what you do n
 
 **An offer** is a few sentences, one line with the numbers that matter for it now, and two buttons. Each button says what it brings and what it costs. The cards of the next worlds name their offers in one line.
 
-**Leaving people** shows what they would count for. On a heavy world, while that order is open, there are three buttons, one for each number of stars. If the world fits two orders, a sentence says that one colony counts for one of them.
+**Leaving people** shows what they would count for. On a heavy world, while that order is open, there are three buttons, one for each number of stars. If the world fits two orders, a sentence says that one colony counts for one of them. Stars stand there only if you could still claim them: if a claim would come too late or cannot win, the step says so before you leave anybody. As soon as more people would bring nothing, the buttons rest.
 
 **"Pack for me"** fills the storage with enough food and energy to arrive, and materials with the rest. It says before what it will take.
 

@@ -25,7 +25,7 @@ How often a crisis may hit, and what each one asks: see [crises](crises.md).
 
 ## Drones at the ruins
 
-2 or 3 small, optional fights in Chapter 1. They use the same rules as the war, so players learn them early and the war is no genre shock. Whether they stay is [open](../decisions/open.md).
+There are no fights with them. They only make a ruin dangerous for the [team](teams.md#what-can-go-wrong) that searches it. This is [settled](../decisions/settled.md).
 
 ## Touches
 

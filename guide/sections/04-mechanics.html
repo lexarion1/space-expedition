@@ -1,12 +1,43 @@
 <!--
 title: Mechanics
-sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md focus-cards.md planets-and-colonies.md star-map.md laws-and-secret-orders.md
+sources: mechanics.md the-need.md missions.md teams.md mutiny.md orders.md messages-and-satellites.md trust.md crises.md focus-cards.md planets-and-colonies.md star-map.md laws-and-secret-orders.md
 -->
 <h2>Mechanics: eight things you do</h2>
 <p class="lead">Every mechanic is a verb with a question in it. If you have nothing to decide, it does not belong in the game. The three in bold are the heart: if time runs out, the others are cut first.</p>
 {{table mechanics.md # The eight verbs | cols=Verb; The question it asks; In Chapter 2 it becomes}}
 
+<h3 id="need">The need at home: claim now, or wait?</h3>
+<p><strong>This part is new.</strong> It takes the place of the race against rivals, which comes next on this page and will go. Earth is short of one thing: food, medicine or room to live. Each time you fly on, it gets one step worse, and you see that before you leave.</p>
+<p>You see home as one classroom with {{class_size}} children. When it gets bad, some chairs are empty, and they stay empty. The teacher writes to you.</p>
+{{table the-need.md # The steps}}
+<p>A colony can help Earth once, but it needs time to settle first. Claim at once, and Earth gets help soon, but you hurry your own people. Wait, and the colony stays strong while the children pay. A hurried colony sends the missing part later, once it is strong again.</p>
+{{table the-need.md # What a colony sends}}
+<h4>What each answer costs at home</h4>
+{{table the-need.md # Claim now, or wait?}}
+<p>This table looks three flights ahead, and nothing else is on its way. Over the whole chapter both answers are right at times, and waiting more often.</p>
+<h4>What your crew feels about it</h4>
+{{table the-need.md # What your crew feels}}
+<details><summary>Why another world is the prize in each campaign</summary>{{section the-need.md # What Earth looks for}}</details>
+<details><summary>What happens at the worst step</summary>{{section the-need.md # At the worst step}}</details>
+<details><summary>One example, turn by turn</summary>{{section the-need.md # Example}}</details>
+
+<h3 id="missions">Missions: Earth pays first</h3>
+<p><strong>This part is new too.</strong> Earth has two voices. The office gives you missions and pays for them before you start. The class needs help and pays nothing. You decide whom to work for.</p>
+{{table missions.md # A mission}}
+<details open><summary>The eight missions, and what each one costs you</summary>{{table missions.md # The eight missions}}</details>
+<h4>What you owe</h4>
+<p>If you keep the pay and don’t do the work, you have a debt. What you never pay back, one of your colonies will pay later, and the screen names it at once.</p>
+{{table missions.md # What you owe}}
+<h4>An empty container goes home</h4>
+<p>An opened container can be filled again and sent home. So your ship, your colonies and the children at home all reach for the same supplies.</p>
+{{table missions.md # An empty container goes home}}
+<h4>Which answer is right, and when</h4>
+{{table missions.md # Which answer is right, and when}}
+<details><summary>How a mission works, step by step</summary>{{section missions.md # A mission}}</details>
+<details><summary>One example, turn by turn</summary>{{section missions.md # Example}}</details>
+
 <h3 id="race">Claim: the race for an order</h3>
+<p><strong>This part is old.</strong> The playable game still works like this. The new design has no rivals and no race.</p>
 <p>Cradle gives the same order to all three companies. The first valid claim starts a countdown of {{countdown}} turns, and until it ends, anyone can still send a better one. But you hear about it late, so you have less time than you think.</p>
 <div class="tool" id="race-tool">
   <p class="q">A rival’s claim has just reached Cradle. How long can you still answer?</p>
@@ -38,6 +69,19 @@ sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md fo
 <p>You never manage a colony. You hear how it went years later. Every strong colony then asks for help once, and each answer costs more than the one before.</p>
 <details><summary>Letters from home</summary>{{section planets-and-colonies.md # Letters}}</details>
 
+<h3 id="teams">Send: teams that leave and come back</h3>
+<p><strong>This part is new.</strong> Teams take the place of the war’s squadrons. A team is one crew under an officer you know. Supplies keep a promise, but a team changes a colony. While it is away, the ship has to do without it.</p>
+{{table teams.md # The four kinds}}
+<p>You see the danger and its reasons before you send anybody. If there is no reason, nothing goes wrong.</p>
+{{table teams.md # What can go wrong}}
+<h4>What you tell them before they leave</h4>
+<p>News is late, so a team in trouble can’t ask you. You decide before it goes.</p>
+{{table teams.md # The parting word}}
+<details><summary>How a trip works, and when they are back</summary>{{section teams.md # A trip}}</details>
+<details><summary>What happens to an officer</summary>{{section teams.md # The parting word}}</details>
+<details><summary>When to send them, and when to keep them</summary>{{table teams.md # Which answer is right, and when}}</details>
+<details><summary>One example, turn by turn</summary>{{section teams.md # Example}}</details>
+
 <h3>Signal: who knows what, and when</h3>
 <p>Every message has a fixed delay: orders, claims, news and unlock codes. Satellites make it shorter, and a working chain also tells you how good a rival’s claim is. In the war they turn around, because then late news is your weapon.</p>
 {{table messages-and-satellites.md # Messages and satellites - the delay | as=Your messages; One way; Question and answer; Time left to answer a rival}}
@@ -46,13 +90,25 @@ sources: mechanics.md orders.md messages-and-satellites.md trust.md crises.md fo
 <details><summary>How a satellite chain works</summary>{{section messages-and-satellites.md # Messages and satellites - the delay}}</details>
 
 <h3 id="trust">Two kinds of trust</h3>
-<p>Cradle and your crew want different things. Both bars start at {{trust_start}} and stop at {{trust_max}}. You choose whom to disappoint this time.</p>
+<p>Cradle and your crew want different things. Both bars start at {{trust_start}} and stop at {{trust_max}}. You choose whom to disappoint this time. In the new design only your crew’s trust is left: the need at home and your debts take the place of the other one.</p>
 {{table trust.md # Two kinds of trust - two masters | as=Trust; Cradle’s; Your crew’s}}
 <h4>What your crew does at each level</h4>
 {{table trust.md # What each level of your crew's trust does}}
 <details><summary>Every change of trust, in numbers</summary>
 <div class="duo"><div>{{table trust.md # Numbers | nth=2}}</div><div>{{table trust.md # Numbers | nth=3}}</div></div>
 {{para trust.md # Numbers ~ What is left at the last order}}</details>
+
+<h3 id="mutiny">Mutiny: half of them want to get off</h3>
+<p><strong>This part is new.</strong> A mutiny costs you people, not the game. When trust is gone there is a talk first, and nobody leaves before you have chosen one more route.</p>
+{{table mutiny.md # The talk}}
+<h4>When each answer is right</h4>
+{{table mutiny.md # The talk | nth=2}}
+<h4>Why they leave decides what they do</h4>
+{{table mutiny.md # Who leaves, and why}}
+<details><summary>What they take, and where they go</summary>{{section mutiny.md # Who leaves, and why}}</details>
+<details><summary>How the ship goes on</summary>{{section mutiny.md # How the ship goes on}}</details>
+<details><summary>When nobody is left</summary>{{section mutiny.md # When nobody is left}}</details>
+<details><summary>One example, turn by turn</summary>{{section mutiny.md # Example}}</details>
 
 <h3>Staff and build: the corridor</h3>
 <p>A module that needs a crew is a post. A place in the homes is a bed. Keep at least as many crews as posts, and fewer crews than beds. Leave this corridor and something goes wrong on the next jump, but never without a warning.</p>

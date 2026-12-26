@@ -51,12 +51,13 @@ One price to remember: **12 materials is one module, and one container is worth 
 | One load | 5 units | Food, energy or materials |
 | Mine | 12 materials | For 1 crew left behind. The crew does not come back |
 | One sealed container | 12 units | Takes no room until you open it |
-| Force one open | 2 of Cradle's trust | The same as in the paper test |
+| Force one open | 2 of Cradle's trust | The same as in the paper test. In the new design it is a debt: see [missions](missions.md#what-you-owe) |
 | Defend a claim | 8 materials | Your claim becomes one grade better: see [orders](orders.md) |
 | Each later defence | 4 more than the last | Whichever order it is for |
 | First colony call | 10 units | |
 | Each later call | 3 more than the last | |
 | Good letters | 2 from each strong colony | Each offers 1 load. See [planets and colonies](planets-and-colonies.md#letters) |
+| Food for a team | 5 units for each flight it is away | Paid when it leaves, and the void counts as two flights. See [teams](teams.md) |
 | Better farms | 1 more food per farm | From Life tech |
 | Probe a planet | 3 knowledge | |
 | Tech level | 15 knowledge × the level | 150 for a whole branch |
@@ -131,7 +132,7 @@ Both are [settled](../decisions/settled.md) for the first build only. The turn l
 
 ## Touches
 
-[City-ship](city-ship.md), [orders](orders.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [focus cards](focus-cards.md), [star map](star-map.md), [messages and satellites](messages-and-satellites.md), [companies and rivals](companies-and-rivals.md), [trust](trust.md), [crises](crises.md), [war: fights](war-fights.md)
+[City-ship](city-ship.md), [missions](missions.md), [teams](teams.md), [orders](orders.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [focus cards](focus-cards.md), [star map](star-map.md), [messages and satellites](messages-and-satellites.md), [companies and rivals](companies-and-rivals.md), [trust](trust.md), [crises](crises.md), [war: fights](war-fights.md)
 
 ## Not tested yet
 

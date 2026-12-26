@@ -9,6 +9,8 @@ stage: 2
 
 # Orders from Cradle - the race
 
+**This file describes the game that can be played today.** In the new design there is no race: Earth pays first, see [missions](missions.md). Both stay until the old files are rewritten.
+
 Cradle works like the Senate in Rome: Total War. It gives the same order to all three companies.
 
 1. **An order arrives,** already 1 or 2 turns old. Two orders always wait for their first claim, so you choose which one to chase.

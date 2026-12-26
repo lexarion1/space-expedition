@@ -15,6 +15,11 @@ At the start you choose what your company believes in: engineers who build domes
 - How each belief looks from the other side: what do your crew, Earth and the ones we left think of it?
 - What else changes in a second campaign, next to the belief and the need at home.
 
+**From [the old files](07-sort-the-old-files.md):**
+
+- Is the AI that runs the ship related to the first expedition? And what does it give you? "One extra action" turned out to be worth nothing.
+- Does your company send a wish of its own that Earth must not see, such as "hide a perfect planet from Earth"?
+
 **Test:** the first ten turns of a second campaign already ask something new.
 
 **Read:** the first table in [companies and rivals](../../../design/companies-and-rivals.md), and the [starts check](../../../research/starts-check.md).

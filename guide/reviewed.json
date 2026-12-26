@@ -1,74 +1,79 @@
 {
  "brief": {
-  "_shared/pillars.md": "fe5c08f61491",
+  "_shared/pillars.md": "69f8d969bb18",
   "design/overview.md": "7240c38813fb",
   "design/star-map.md": "86404612ca87",
   "design/war-taking-cradle.md": "0f8bb0f6bbe7"
  },
  "economy": {
   "design/city-ship.md": "3ffc0f08aed0",
-  "design/economy.md": "678846eec6df"
+  "design/economy.md": "8b8c630e02e9"
  },
  "factions": {
   "design/city-ship.md": "3ffc0f08aed0",
   "design/companies-and-rivals.md": "a143de0f5fd7",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "94415e00a30a",
-  "design/trust.md": "f8671513f95b"
+  "design/last-order-and-endings.md": "3bcdb82e164a",
+  "design/trust.md": "b784e9b01b51"
  },
  "loops": {
   "design/overview.md": "7240c38813fb",
-  "design/system-web.md": "d3e78f8f6b6d"
+  "design/system-web.md": "e431ac632e96"
  },
  "lore": {
   "design/art-and-sound.md": "068d8d30f7f4",
   "design/city-ship.md": "3ffc0f08aed0",
   "design/companies-and-rivals.md": "a143de0f5fd7",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "94415e00a30a",
+  "design/last-order-and-endings.md": "3bcdb82e164a",
   "design/look-and-mood.md": "1b942efdd772",
   "design/overview.md": "7240c38813fb",
-  "design/voices.md": "3a51f769ba30"
+  "design/the-need.md": "72b35ff71907",
+  "design/voices.md": "b91801296b1f"
  },
  "mechanics": {
-  "design/crises.md": "ad6b10378566",
+  "design/crises.md": "2b9a6aed9b83",
   "design/focus-cards.md": "b83fe8924e79",
   "design/laws-and-secret-orders.md": "e8e4acd689e1",
   "design/mechanics.md": "7d45bc5a351d",
-  "design/messages-and-satellites.md": "b5d25ad5498e",
-  "design/orders.md": "affa3457a152",
-  "design/planets-and-colonies.md": "a1027961a578",
+  "design/messages-and-satellites.md": "623cef082d87",
+  "design/missions.md": "19b6ad16c7c3",
+  "design/mutiny.md": "39040f045c58",
+  "design/orders.md": "c405831834da",
+  "design/planets-and-colonies.md": "4b82a43e84f7",
   "design/star-map.md": "86404612ca87",
-  "design/trust.md": "f8671513f95b"
+  "design/teams.md": "9267a5b86ad7",
+  "design/the-need.md": "72b35ff71907",
+  "design/trust.md": "b784e9b01b51"
  },
  "play": {
   "builds/01_paper-test/playtest.md": "e32c3377f0ae",
   "builds/02_near-zone/rules.md": "474c4460fca8",
   "design/focus-cards.md": "b83fe8924e79",
   "design/interface-rules.md": "947c98099066",
-  "design/last-order-and-endings.md": "94415e00a30a",
+  "design/last-order-and-endings.md": "3bcdb82e164a",
   "design/mechanics.md": "7d45bc5a351d",
-  "design/planets-and-colonies.md": "a1027961a578",
+  "design/planets-and-colonies.md": "4b82a43e84f7",
   "design/star-map.md": "86404612ca87",
-  "design/voices.md": "3a51f769ba30"
+  "design/voices.md": "b91801296b1f"
  },
  "progression": {
   "design/city-ship.md": "3ffc0f08aed0",
   "design/companies-and-rivals.md": "a143de0f5fd7",
-  "design/messages-and-satellites.md": "b5d25ad5498e",
+  "design/messages-and-satellites.md": "623cef082d87",
   "design/overview.md": "7240c38813fb",
-  "design/planets-and-colonies.md": "a1027961a578",
+  "design/planets-and-colonies.md": "4b82a43e84f7",
   "design/star-map.md": "86404612ca87",
   "design/tech-and-scientists.md": "3798a839859a",
-  "design/trust.md": "f8671513f95b",
+  "design/trust.md": "b784e9b01b51",
   "design/war-fights.md": "776571c62be1"
  },
  "scenarios": {
-  "design/crises.md": "ad6b10378566",
+  "design/crises.md": "2b9a6aed9b83",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "94415e00a30a",
+  "design/last-order-and-endings.md": "3bcdb82e164a",
   "design/mechanics.md": "7d45bc5a351d",
-  "design/orders.md": "affa3457a152",
+  "design/orders.md": "c405831834da",
   "design/overview.md": "7240c38813fb",
   "design/star-map.md": "86404612ca87",
   "design/war-outrun-the-news.md": "6efceecdf228"
@@ -83,15 +88,15 @@
   "builds/02_near-zone/plan.md": "98f91b077690",
   "builds/roadmap.md": "58725af6e805",
   "design/interface-rules.md": "947c98099066",
-  "design/interface.md": "75c53168be3e",
+  "design/interface.md": "d09a59137050",
   "design/steam-page.md": "de8751a20338",
   "design/technical.md": "44b570aba4e9"
  },
  "units": {
   "design/city-ship.md": "3ffc0f08aed0",
-  "design/economy.md": "678846eec6df",
+  "design/economy.md": "8b8c630e02e9",
   "design/enemy-ai.md": "29b4031d79fc",
-  "design/threats.md": "3a590c370d03",
+  "design/threats.md": "6748f21c5294",
   "design/war-fights.md": "776571c62be1",
   "design/war-outrun-the-news.md": "6efceecdf228",
   "design/war-taking-cradle.md": "0f8bb0f6bbe7"

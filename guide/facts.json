@@ -74,6 +74,7 @@
 
  "flaw_loss": "planets-and-colonies.md ~ loses (\\d+) crew for each unfixed flaw",
  "strong_at": "planets-and-colonies.md ~ (\\d+) or more, it is strong",
+ "class_size": "the-need.md ~ The teacher knows (\\d+) children by name",
  "trust_start": "trust.md | Both bars at launch | Number",
  "trust_max": "trust.md | Both bars, at most | Number",
  "mutiny_at": "trust.md | Mutiny | Crew's trust",

@@ -49,6 +49,7 @@ At launch there are 6 posts, 10 crews and 12 beds, so all is well. Then everythi
 
 - **Crews without a post are your reserve.** If 6 crews are sick and 3 had nothing to do, only 3 posts go dark.
 - **An empty hex next to a reactor is a firebreak.** It breaks instead of a module.
+- **A [team](teams.md#the-four-kinds) that is away is missing here.** Without medics, sickness always kills one crew. Without builders, broken hexes stay broken.
 - **Meteors teach the war.** In Chapter 2, [enemies break the side that faces them](war-fights.md) in the same way.
 
 ## Example

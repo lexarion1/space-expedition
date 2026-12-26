@@ -33,7 +33,7 @@ export interface View {
   crews: number; idle: number; beds: number; year: Year
   short: Record<'food' | 'energy', number | null> // the turn on which it is not enough any more, if nothing changes
   hexes: HexView[]; extra: { q: number; r: number; done: number; what: Module | 'hull' } | null
-  stop: { number: number; world: Glimpse; flaws: number; loads: number; offer: OfferView | null; left: number; focus: Card | null; route: 0 | 1 | null; next: { turn: number; worlds: [Glimpse, Glimpse] } | null } | null
+  stop: { number: number; world: Glimpse; flaws: number; loads: number; offer: OfferView | null; left: number; used: Kind | null; focus: Card | null; route: 0 | 1 | null; next: { turn: number; worlds: [Glimpse, Glimpse] } | null } | null
   flight: { turn: number; world: Glimpse; focus: Card | null } | null
   orders: OrderView[]; ostara: { crews: number; hull: number; at: number } | null
   news: Message[]; coming: Coming[]
@@ -92,7 +92,7 @@ function shortOn(run: Run, what: 'food' | 'energy', y: Year): number | null {
 }
 
 export function view(run: Run): View {
-  const y = forecast(run), job = run.jobs[0], t = run.turn
+  const y = forecast(run), job = run.jobs[0], t = run.turn, here = run.colonies.find((c) => c.turn === t)
   const orders = run.news.filter((m) => m.type === 'order').map((m) => orderView(run, m as Message & { type: 'order' }))
   const next = nextStop(run), said = run.news
   const coming: Coming[] = [{ turn: N.last, what: 'last' }]
@@ -123,7 +123,7 @@ export function view(run: Run): View {
     stop: run.atStop && !run.over ? {
       number: run.stop + 1, world: { name: run.world.name, traits: [...run.world.flaws], offer: run.offer }, flaws: countFlaws(run.world), loads: run.loads,
       offer: run.offer && { what: run.offer, answer: run.answer, problem: run.answer ? null : offerProblem(run), asks: !offerProblem(run), order: run.names },
-      left: run.colonies.find((c) => c.turn === t)?.left ?? 0, focus: run.focus, route: run.route,
+      left: here?.left ?? 0, used: here?.used ?? null, focus: run.focus, route: run.route,
       next: next ? { turn: next, worlds: [glimpse(run, run.stop + 1, 0), glimpse(run, run.stop + 1, 1)] } : null,
     } : null,
     flight: !run.atStop && next && run.route !== null ? { turn: next, world: glimpse(run, run.stop + 1, run.route), focus: run.focus } : null,

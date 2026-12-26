@@ -20,6 +20,7 @@ The player reads this game more than they watch it. So every piece of news has a
 | **Cradle** | An office. No name, no question, always "as agreed" | Orders, results, laws | The switch-off after you refuse |
 | **The unknown sender** | Short, polite, exact. It answers what you meant, not what you said | Once at the end of Chapter 1, once in the war, then in the finale | [Expedition 1](first-contact.md) |
 
+- **A fifth voice came on 2026-12-26: the teacher at home.** The office gives the tasks, the teacher tells how the children are. See [the need at home](the-need.md#what-you-see-of-home).
 - **A captain says one line, never two.** The line fits what happened: they were first, or they answer your claim.
 - **Each captain wants one thing,** and says it only once in Chapter 1. Oss promised his daughter a world with a beach. The Chair wants to know who wrote its first line of code. So the player races a person, not a clock. It changes lines, no number.
 - **The voices only say what the rules did.** A letter never promises something that the game does not give.
@@ -93,7 +94,7 @@ Something uncertain should always be on its way, and something good should never
 
 ## Touches
 
-[Planets and colonies](planets-and-colonies.md), [companies and rivals](companies-and-rivals.md), [first contact](first-contact.md), [last order and endings](last-order-and-endings.md), [messages and satellites](messages-and-satellites.md), [interface](interface.md)
+[Planets and colonies](planets-and-colonies.md), [the need at home](the-need.md), [companies and rivals](companies-and-rivals.md), [first contact](first-contact.md), [last order and endings](last-order-and-endings.md), [messages and satellites](messages-and-satellites.md), [interface](interface.md)
 
 ## Still missing
 

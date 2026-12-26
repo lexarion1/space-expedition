@@ -29,7 +29,7 @@ After the war, the end combines two choices: how you hold Cradle, and what you d
 | Took Cradle, and you free the colonies. Needs 3 or more that joined you | **The union.** Nobody sends orders any more |
 | Obeyed the last order, and your crew still trusts you | **Governor.** Cradle rewards you, and your people remember |
 | Obeyed, and your crew does not trust you | **Mutiny.** They leave without you |
-| Lost the ship in Chapter 1 | **Lost ship** |
+| Nobody is left aboard | **The empty ship,** or you got off with the last of them: see [mutiny](mutiny.md#when-nobody-is-left) |
 | Lost the ship in the war | **What you left behind.** Your colonies outlive you, and they judge you: see [below](#when-the-war-is-lost) |
 
 After any ending where the ship survives, you can keep flying in **endless mode**.
@@ -54,7 +54,7 @@ It is built in stage 3, so it exists before the war is tried.
 
 ## Touches
 
-[Trust](trust.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [war: fights](war-fights.md), [first contact](first-contact.md)
+[Trust](trust.md), [mutiny](mutiny.md), [planets and colonies](planets-and-colonies.md), [tech and scientists](tech-and-scientists.md), [war: fights](war-fights.md), [first contact](first-contact.md)
 
 ## Still missing
 

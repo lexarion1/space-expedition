@@ -128,6 +128,38 @@ test('every button that can be pressed is a command that the rules accept', () =
   assert.ok(n > 500, `${n} buttons`)
 })
 
+interface Promised { command: string; kind: 'colony' | 'heavy'; stars: number }
+/** The commands of step 5 that can be pressed and show stars, with these stars. */
+function promises(s: Session): Promised[] {
+  const html = now(s, 'settle'), step = html.slice(html.indexOf('id="step-settle"')), count = (x: string) => (x.match(/★/g) ?? []).length
+  const says = step.match(/3 crews (?:here|would also) count for “Found a colony” as (<span class="stars".*?<\/span>)/)
+  return [...step.matchAll(/<button[^>]*data-do="(leave \d+)"[^>]*>(.*?)<\/button>/gs)].flatMap(([tag, command, words]): Promised[] => / disabled/.test(tag.slice(0, tag.indexOf('>'))) ? []
+    : count(words) ? [{ command, kind: 'heavy', stars: count(words) }] : says && command === 'leave 3' ? [{ command, kind: 'colony', stars: count(says[1]) }] : [])
+}
+test('step 5 never shows stars that people left here would not bring, and a claim that cannot be sent or cannot win is said before', () => {
+  const seen = { colony: 0, heavy: 0, claimed: 0 }
+  for (const plan of [{}, SILENT]) for (const s of states([1, 7, 12, 18, 31, 100, 111, 151], 'full', 1, plan)) {
+    const v = s.view
+    if (!v.stop || v.stop.number < 2) continue
+    const press = (...commands: string[]) => { const t = new Session({ ...s.saved, commands: [...s.saved.commands] }); for (const c of commands) assert.ok(t.do(c), `${s.saved.seed} turn ${v.turn}: ${c}`); return t }
+    for (const { command, kind, stars } of promises(s)) {
+      const t = press(command), o = t.view.orders.find((x) => x.kind === kind)!, at = `${s.saved.seed} turn ${v.turn} ${command} for ${kind}`
+      assert.ok(o.now >= stars, `${at}: ${stars} stars were shown, ${o.now} came`)
+      assert.equal(o.problem, null, at)
+      if (o.hopeless) assert.match(now(s, 'settle'), /cannot win/, at)
+      seen[kind] += 1
+      // the claim takes the colony: from then on nothing here may be offered for the other order
+      assert.ok(t.do(`claim ${kind}`), at)
+      for (const more of promises(t)) {
+        const twice = new Session({ ...t.saved, commands: [...t.saved.commands] }); assert.ok(twice.do(more.command), at)
+        assert.ok(twice.view.orders.find((x) => x.kind === more.kind)!.now >= more.stars, `${at}, then ${more.command} for ${more.kind}: stars were shown that did not come`)
+      }
+      if (t.view.stop!.used) { seen.claimed += 1; assert.doesNotMatch(now(t, 'settle').split('id="step-settle"')[1], /<button[^>]*data-do="leave \d+"(?![^>]* disabled)/, `${at}: more people here would bring nothing`) }
+    }
+  }
+  assert.ok(seen.colony > 40 && seen.heavy > 40 && seen.claimed > 80, JSON.stringify(seen))
+})
+
 test('an order asks "Claim now or wait?" as long as you can still send, and says "too late" after that', () => {
   const seen = { asks: 0, late: 0, alone: 0 }
   for (const plan of [{}, SILENT]) for (const s of states([1, 2, 3, 145], 'first', 1, plan)) { // on world 145 nobody claims "Grow"

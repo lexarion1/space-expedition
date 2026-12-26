@@ -11,6 +11,8 @@ stage: 3
 
 Cradle and your crew want different things. The player chooses whom to disappoint this time.
 
+**In the new design only your crew's trust is left.** The [need at home](the-need.md) and your [debts](missions.md#what-you-owe) take the place of Cradle's trust. Its numbers stay here until the old files are rewritten, because the playable game and the simulations still use them. Whether it really goes is [open](../decisions/open.md).
+
 | | Cradle's trust | Your crew's trust |
 |---|---|---|
 | Goes up | Winning orders, obeying laws, true reports | Colonies where nobody died, helping colonies, rest, refusing cruel orders |
@@ -27,9 +29,9 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 | Devoted | 9 or more | One module works without a crew. You choose which |
 | Calm | 4 to 8 | Nothing |
 | Unrest | 3 or less | One module with a crew stands still. You choose which |
-| Mutiny | 0 | You lose the ship |
+| Mutiny | 0 | Half of them want to leave the ship: see [mutiny](mutiny.md) |
 
-**Unrest is the warning.** Without it, the bar does nothing at all until the turn it ends the game. Both levels pay in crews, the scarcest thing you have.
+**Unrest is the warning.** Without it, the bar does nothing at all until people leave. Both levels pay in crews, the scarcest thing you have.
 
 ## Numbers
 
@@ -49,10 +51,15 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 | A stop with nobody hungry since the last one | +1, but never above 5 |
 | A crew dies of [sickness](crises.md) | -1 |
 | A squadron is lost | -1 |
+| An officer dies on a [trip](teams.md#the-parting-word) | -1 |
 | You turn homes into barracks | -1 |
 | A colony joins you in the war | +1 |
 | The first enemy unit you destroy in each zone | +1 |
 | You let a colony keep what its [good letter](planets-and-colonies.md#letters) offers | +1, but never above 5 |
+| You give up a [mission](missions.md#what-you-owe) | +1, but never above 5 |
+| You give Earth [names](missions.md#the-eight-missions) | -1 for each grade |
+| Children are lost at [home](the-need.md#what-your-crew-feels), in the Near or Middle zone | -1, once for each arrival |
+| You [hurry](the-need.md#what-a-colony-sends) a colony, in the Middle or Far zone | -1 |
 
 | What happens | Cradle's trust |
 |---|---|
@@ -72,13 +79,13 @@ In the finale, the bar for Cradle's trust shows the AI's trust instead. See [fir
 
 ## Touches
 
-[Orders](orders.md), [laws and secret orders](laws-and-secret-orders.md), [last order and endings](last-order-and-endings.md), [city-ship](city-ship.md), [economy](economy.md), [crises](crises.md), [focus cards](focus-cards.md), [planets and colonies](planets-and-colonies.md), [war: fights](war-fights.md), [outrun the news](war-outrun-the-news.md)
+[Missions](missions.md), [orders](orders.md), [laws and secret orders](laws-and-secret-orders.md), [last order and endings](last-order-and-endings.md), [city-ship](city-ship.md), [economy](economy.md), [crises](crises.md), [focus cards](focus-cards.md), [planets and colonies](planets-and-colonies.md), [the need at home](the-need.md), [mutiny](mutiny.md), [war: fights](war-fights.md), [outrun the news](war-outrun-the-news.md)
 
 ## Known problems
 
 From the [systems check](../research/systems-check.md):
 
-- **In Chapter 1 the crew is almost never unhappy.** Simulated players spend 0% to 3% of their turns in unrest. They never lie or vote, so real players may see more. If not, the bar asks nothing until the war.
+- **In Chapter 1 the crew is almost never unhappy.** Simulated players spend 0% to 3% of their turns in unrest. They never lie or vote, so real players may see more. The [need at home](the-need.md) changes this: in a [rough check](mutiny.md#not-tested-yet) a careless newcomer spends about a quarter of the turns in unrest, and planners 3% to 4%.
 - **A careless player is still the most loved.** Dead settlers cost trust now, but answering many calls brings back more: see the [psychology check](../research/psychology-check.md#result-2-the-crew-does-not-mind-when-settlers-die).
 
 ## Still missing

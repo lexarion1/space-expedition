@@ -77,9 +77,10 @@ export function orders(s: Session, more: string | null = null): string {
   const v = s.view, first = ready(v)[0], fresh = v.orders.every((o) => !o.mine && !o.theirs && !o.result), cards = v.orders.map((o) => {
     if (o.result) return `<article class="${o.result.winner === 'you' ? 'won' : 'lost'}" id="order-${o.kind}" data-tip="${choice(v, o)[0]}"><header><h3>${name(o)}</h3><span>${o.result.winner === 'you' ? `✓ yours, +${o.result.prize}` : o.result.winner ? `▲ Ostara${long(o) ? '' : ' won'}, +${o.result.prize}` : 'nobody won it'}</span></header></article>`
     const can = !o.mine && !o.problem && !v.over, gone = late(o, v), text = status(o, v)
-    const claim = !can ? '' : o.hopeless ? button(`claim ${o.kind}`, `Send ${stars(1)}, it cannot win`, 'data-tip="Ostara was first, and of two equal claims the first one wins."') : `${button(`claim ${o.kind}`, `Send <span class="one">your one </span>claim ${stars(o.now)}${o === first ? ` ${kbd('claim')}` : ''}`, 'class="main"')}${o.first ? '' : `<p>${seldom(o) ? `Being first: +${o.bonus}. ${stars(1)} seldom wins.` : `Being first brings ${containers(o.bonus)}.`}</p>`}`
-    return `<article class="${o.mine ? 'sent' : can && !o.hopeless ? 'ready' : 'open'}" id="order-${o.kind}"><header><h3>${name(o)}</h3>${o.mine || gone ? `<span>${gone ? 'too late' : 'claim sent'}</span>` : `<button type="button" class="link" data-more="${o.kind}" data-tip="why ${o.kind}" aria-expanded="${more === o.kind}" aria-controls="more" aria-label="Claim now or wait?">${long(o) ? 'Now or wait?' : '<u>Claim now or wait?</u><s>Now or wait?</s>'}</button>`}</header>
-      ${o.mine || gone ? '' : asks(o, v)}${text ? `<p>${text} ${takeBack(s, `claim ${o.kind}`)}</p>` : ''}${v.bet?.kind === o.kind && v.bet.won === null ? `<p class="bet">Bet on being first: ${containers(v.bet.stake)}</p>` : ''}${claim ? `<div class="claim">${claim}</div>` : ''}</article>`
+    const bet = v.bet?.kind === o.kind && v.bet.won === null ? v.bet.stake : 0, tells = can && !o.hopeless && !o.first // the line below the button says what being first brings, with the bet
+    const claim = !can ? '' : o.hopeless ? button(`claim ${o.kind}`, `Send ${stars(1)}, it cannot win`, 'data-tip="Ostara was first, and of two equal claims the first one wins."') : `${button(`claim ${o.kind}`, `Send <span class="one">your one </span>claim ${stars(o.now)}${o === first ? ` ${kbd('claim')}` : ''}`, 'class="main"')}${!tells ? '' : `<p>${bet || seldom(o) ? `${bet ? 'First' : 'Being first'}: +${o.bonus}${bet ? `, <span class="bet">bet +${bet}</span>` : ''}.${seldom(o) ? ` ${stars(1)} seldom wins.` : ''}` : `Being first brings ${containers(o.bonus)}.`}</p>`}`
+    return `<article class="${o.mine ? 'sent' : can && !o.hopeless ? 'ready' : 'open'}${can ? ' claimable' : ''}" id="order-${o.kind}"><header><h3>${name(o)}</h3>${o.mine || gone ? `<span>${gone ? 'too late' : 'claim sent'}</span>` : `<button type="button" class="link" data-more="${o.kind}" data-tip="why ${o.kind}" aria-expanded="${more === o.kind}" aria-controls="more" aria-label="Claim now or wait?">${long(o) ? 'Now or wait?' : '<u>Claim now or wait?</u><s>Now or wait?</s>'}</button>`}</header>
+      ${o.mine || gone ? '' : asks(o, v)}${text ? `<p>${text} ${takeBack(s, `claim ${o.kind}`)}</p>` : ''}${bet && !tells ? `<p class="bet">Bet on being first: ${containers(bet)}</p>` : ''}${claim ? `<div class="claim">${claim}</div>` : ''}</article>`
   }).join('')
   return `<h2>Orders from Cradle <small><u>how you win</u></small></h2>${fresh ? '<p class="why">Do what an order asks, then send a claim: it tells Cradle that you did it.</p>' : ''}${cards}`
 }
@@ -167,9 +168,22 @@ export function stepsOf(s: Session): StepView[] {
     step('world', st.route !== null, st.route === null, st.next ? '' : 'none left'),
   ]
 }
-/** The orders for which people on a world count, and those of them that this world is right for and that you can still claim. */
+/** The orders for which people on a world count. */
 const aboutWorlds = (v: View) => v.orders.filter((o) => o.kind === 'colony' || o.kind === 'heavy')
-const served = (v: View) => aboutWorlds(v).filter((o) => !o.mine && !o.result && (o.kind === 'heavy' ? v.stop!.world.traits[TRAITS.indexOf('gravity')] : v.stop!.flaws <= N.colonyFlaws))
+/** The stars that people on this world could bring for "Found a colony". */
+const starsHere = (v: View) => Math.max(0, N.colonyFlaws + 1 - v.stop!.flaws)
+/** Why people on this world bring nothing for an order: a word for the list of steps, and a sentence. Null if they do. */
+function useless(v: View, o: OrderView): [string, string] | null {
+  const name = `“${ORDER[o.kind]}”`
+  if (o.mine) return ['claim is sent', `You have sent your claim for ${name}. People here would not change it.`]
+  if (o.result) return ['decided', `${name} is decided already.`]
+  if (late(o, v)) return ['too late', `A claim for ${name} would come too late now.`]
+  if (o.kind === 'heavy') return v.stop!.world.traits[TRAITS.indexOf('gravity')] ? null : ['no heavy world', `Gravity is ✓ here, so nobody counts for ${name}.`]
+  if (!starsHere(v)) return ['too dangerous', `It has too many dangers to count for ${name}.`]
+  return o.first?.who === 'ostara' && starsHere(v) === 1 ? ['cannot win', `Here ${name} gets only ${stars(1)}. Ostara was first, so that cannot win.`] : null
+}
+/** The orders for which people on this world would bring stars. One colony counts for one order: when it is claimed, more people here bring nothing. */
+const served = (v: View) => (v.stop!.used ? [] : aboutWorlds(v).filter((o) => !useless(v, o)))
 /** What your people are building. */
 const working = (v: View) => v.hexes.find((h) => h.job)?.job ?? v.extra
 /** The step to show: the one the player opened, or the first one after `last` that is not done. People are left behind only by a player who opens that step. */
@@ -208,19 +222,23 @@ function stepBody(s: Session, { id, no }: StepView): { title: string; side: stri
       body: busy ? `<p><b>${cap(MODULE[busy.what])}: ready on turn ${busy.done}.</b> ${takeBack(s, 'build')}</p><p class="why">Your people build one thing at a time.</p>` : s.can.build ? '<p>Click a <b>+</b> on the ship: in an empty room, or around the ship. You see every price before you build.</p>' : `<p>You have ${v.stores.materials} materials. A room costs about ${N.module}.${take ? ' Take some first.' : ''}</p>`,
     }
     case 'settle': {
-      const fits = served(v), colony = fits.some((o) => o.kind === 'colony'), heavy = fits.some((o) => o.kind === 'heavy'), wanted = aboutWorlds(v).filter((o) => !o.mine && !o.result), worth = colony ? stars(N.colonyFlaws + 1 - st.flaws) : ''
-      const goals = heavy ? N.heavyFor.map((n, i) => ({ n: n - st.left, name: crews(n), note: stars(i + 1) })) : [N.colonyCrews, 1].map((n) => ({ n, name: `Leave ${crews(n)}`, note: `${people(n)} people, for good` }))
-      const says = aboutWorlds(v).map((o) => {
-        const name = `“${ORDER[o.kind]}”`
-        if (o.mine) return `You have sent your claim for ${name}. People here would not change it.`
-        if (o.result) return `${name} is decided already.`
-        if (o.kind === 'heavy') return heavy ? `The stars are for ${name}: it counts how many you leave, not how many live.` : `Gravity is ✓ here, so nobody counts for ${name}.`
-        return !colony ? `It has too many dangers to count for ${name}.` : heavy ? `${cap(crews(N.colonyCrews))} would also count for ${name} as ${worth}, but one colony counts for one order.` : `${cap(crews(N.colonyCrews))} here count for ${name} as ${worth}`
-      })
+      const fits = served(v), colony = fits.find((o) => o.kind === 'colony'), heavy = fits.find((o) => o.kind === 'heavy'), about = aboutWorlds(v), rest = about.filter((o) => !o.mine && !o.result && !late(o, v))
+      const three = heavy || st.used === 'heavy', enough = !!st.used || (!heavy && st.left >= N.colonyCrews) // more people would bring nothing
+      const goals = three ? N.heavyFor.map((n, i) => ({ n: n - st.left, name: crews(n), note: stars(i + 1) })) : [N.colonyCrews, 1].map((n) => ({ n, name: `Leave ${crews(n)}`, note: `${people(n)} people, for good` }))
+      const has = (o: OrderView) => (o.now ? ` You have ${stars(o.now)} already.` : '')
+      const says = st.used ? [`Your claim for “${ORDER[st.used]}” counts them. More people here would bring nothing.`]
+        : about.length > 1 && !rest.length ? ['You can send no more claims for colonies, so nobody here would count.']
+        : about.map((o) => {
+          const name = `“${ORDER[o.kind]}”`, no = useless(v, o)
+          if (no) return no[1]
+          if (o.kind === 'heavy') return `The stars are for ${name}: it counts how many you leave, not how many live.${o.first?.who === 'ostara' ? ` Ostara was first, so ${stars(1)} cannot win.` : st.left ? '' : has(o)}`
+          if (enough) return `They count for ${name} as ${stars(starsHere(v))}. More people here would bring nothing.`
+          return heavy ? `${cap(crews(N.colonyCrews))} would also count for ${name} as ${stars(starsHere(v))}, but one colony counts for one order.` : `${cap(crews(N.colonyCrews))} here count for ${name} as ${stars(starsHere(v))}.${has(o)}`
+        })
       return {
-        title: 'Leave people<u> here</u>?', side: no || (st.left ? `${crews(st.left)} stay` : fits.length ? colony && heavy ? 'for 2 orders' : worth || 'heavy world' : !wanted.length ? 'claim is sent' : wanted.some((o) => o.kind === 'colony') ? 'too dangerous' : 'no heavy world'),
+        title: 'Leave people<u> here</u>?', side: no || (st.left ? `${crews(st.left)} stay` : colony && heavy ? 'for 2 orders' : colony ? stars(starsHere(v)) : heavy ? 'heavy world' : useless(v, rest[0] ?? about[0])?.[0] ?? ''),
         body: `<p>${st.flaws ? `<b class="bad">${st.flaws > N.colonyCrews ? `Up to ${st.flaws}` : st.flaws} of the crews you leave here will die,</b> one for each danger.` : 'Everybody you leave here will live.'} They stay for good.</p>
-          <div class="${heavy ? 'three' : 'pair'}">${goals.map((g) => button(`leave ${Math.max(1, g.n)}`, `<b>${g.name}</b><small>${g.note}</small>`, `class="${heavy ? (g.n < 1 ? 'on' : '') : 'tall'}" ${g.n < 1 || v.crews - g.n < N.mustStay ? 'disabled' : ''}`)).join('')}</div>
+          <div class="${three ? 'three' : 'pair'}">${goals.map((g) => button(`leave ${Math.max(1, g.n)}`, `<b>${g.name}</b><small>${g.note}</small>`, `class="${three ? (g.n < 1 ? 'on' : '') : 'tall'}" ${enough || g.n < 1 || v.crews - g.n < N.mustStay ? 'disabled' : ''}`)).join('')}</div>
           ${st.left ? `<p><b>${cap(crews(st.left))} ${st.left === 1 ? 'stays' : 'stay'} here.</b> ${takeBack(s, 'leave')}</p>` : ''}${says.map((x) => `<p class="why">${x}</p>`).join('')}`,
       }
     }
