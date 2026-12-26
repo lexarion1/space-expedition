@@ -692,7 +692,7 @@
    "level": "b",
    "price": 14,
    "value": 1,
-   "says": "Each time children are lost, it is 1 child less"
+   "says": "Each time children are lost, 1 child less is lost"
   },
   {
    "key": "second-bench",

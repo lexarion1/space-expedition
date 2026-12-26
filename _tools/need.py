@@ -44,7 +44,7 @@ EFFECTS = dict(  # what a sun or an improvement changes, and how the design says
     warm=r"the temperature is right", cold=r"it is too cold", dust=r"dust hides its worlds", rays=r"its rays kill (\d+) crew more", maps=r"(\d+) danger kills nobody",
     robots=r"farms need no crew", core=r"reactors need no crew", hall=r"crews without work eat nothing", glide=r"the engines use no energy", nursery=r"a new crew grows up every (\d+) turns",
     shop=r"a workshop saves (\d+) more", job=r"every job is done (\d+) turns? sooner", press=r"(\d+) containers may leave from each world", mirror=r"you see all (\d+) traits",
-    ready=r"colonies are ready (\d+) turns sooner", advice=r"each delivery of a colony takes (\d+) steps? more off", radio=r"at each landing (\d+) child(?:ren)? less is lost",
+    ready=r"colonies are ready (\d+) turns sooner", advice=r"each delivery of a colony takes (\d+) steps? more off", radio=r"each time children are lost, (\d+) child(?:ren)? less is lost",
     field=r"each landing brings (\d+) knowledge", seeds=r"a struggling colony gets strong by itself, (\d+) turns after you left it")
 
 

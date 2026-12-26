@@ -39,7 +39,7 @@ A lab makes [knowledge](economy.md#one-question-per-resource). You pay with it f
 | Telescope | 3 | Landing maps | 14 | On each world 1 danger kills nobody |
 | Antenna | 2 | Clear line | 8 | Colonies are ready 4 turns sooner |
 | Antenna | 3 | Good advice | 14 | Each delivery of a colony takes 1 step more off |
-| Antenna | 3 | Radio school | 14 | Each time children are lost, it is 1 child less |
+| Antenna | 3 | Radio school | 14 | Each time children are lost, 1 child less is lost |
 | Lab | 2 | Second bench | 8 | Each lab makes 1 knowledge more |
 | Lab | 3 | Field lab | 14 | Each landing brings 4 knowledge |
 | Lab | 3 | Seed boxes | 14 | A struggling colony gets strong by itself, 8 turns after you left it |
