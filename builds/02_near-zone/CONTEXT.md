@@ -2,7 +2,7 @@
 type: build
 title: "02 Near zone"
 description: Does the race make you want to play again, on a screen, with a ship you build yourself?
-status: testing
+status: change
 stage: 2
 ---
 

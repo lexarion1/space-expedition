@@ -4,7 +4,12 @@ One meaning per word. Numbers live in the linked design file, not here.
 
 | Word | Meaning | Home |
 |---|---|---|
-| Cradle | The core planet. A **placeholder name**. The printed paper test says "Earth" | [open decisions](../decisions/open.md) |
+| Earth | Home, far in the future. It gives the tasks, pays first and expects results | [settled](../decisions/settled.md) |
+| Cradle | The old placeholder name for Earth. Files that still say it are not rewritten yet | [settled](../decisions/settled.md) |
+| The need | What Earth is short of in this campaign: food, medicine or room to live. It grows while you wait | [settled](../decisions/settled.md) |
+| Officer | One of about five people aboard with a name and an opinion. Each leads one kind of team | [settled](../decisions/settled.md) |
+| Team | One crew that leaves the ship under an officer, to help or to explore. It replaces the squadron | [settled](../decisions/settled.md) |
+| The ones we left | The people you gave up on, whom the old AI found and raised. You meet them in Chapter 3 | [settled](../decisions/settled.md) |
 | Company | A faction: Halden Works, Ostara Life or Quorum | [companies](../design/companies-and-rivals.md) |
 | Rival | A company you do not play | [companies](../design/companies-and-rivals.md) |
 | The hunter | The rival that hunts you in Chapter 2 | [companies](../design/companies-and-rivals.md) |

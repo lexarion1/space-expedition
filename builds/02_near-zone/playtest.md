@@ -19,13 +19,15 @@ This table is for people. What the AI actors did in two rounds, with their answe
 
 You start a second run without being asked. What we saw that says yes or no:
 
+Not judged. The race that this gate asks about is no longer the game: see [settled](../../decisions/settled.md).
+
 ## Verdict
 
 - [ ] **Passed:** start the next stage
-- [ ] **Change:** change something and test again. What?
+- [x] **Change:** change something and test again. What? Cradle's growing need takes the place of the race against Ostara, once Chapter 1 is redesigned. The ship, the stops, the offers with a price and the letters stay. Until then this build is paused
 - [ ] **Stopped**
 
-Why, in one sentence:
+Why, in one sentence: it tests a race against a rival company, and the game has no rivals any more. Alexander decided this in the chat on 2026-12-26.
 
 ## What changes because of this
 

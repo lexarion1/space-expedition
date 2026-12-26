@@ -2,6 +2,6 @@
 # Builds
 
 - [01 Paper test](01_paper-test/CONTEXT.md) - Is racing for an order through old news fun, on paper, in one evening? (passed)
-- [02 Near zone](02_near-zone/CONTEXT.md) - Does the race make you want to play again, on a screen, with a ship you build yourself? (testing)
+- [02 Near zone](02_near-zone/CONTEXT.md) - Does the race make you want to play again, on a screen, with a ship you build yourself? (change)
 - [Risks - what could kill the game](risks.md)
 - [Roadmap - eight stages, each with a gate](roadmap.md)

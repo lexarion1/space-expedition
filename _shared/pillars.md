@@ -2,7 +2,7 @@
 
 Read this before adding or changing anything. If an idea breaks a line here, it does not go in.
 
-**Main hook:** the people you leave behind decide your war. Then they decide how you are judged.
+**Main hook:** the people you leave behind don't disappear. They decide how your story ends.
 
 ## The three pillars
 

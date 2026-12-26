@@ -1,6 +1,6 @@
 {
  "brief": {
-  "_shared/pillars.md": "b16ad03939ac",
+  "_shared/pillars.md": "fe5c08f61491",
   "design/overview.md": "7240c38813fb",
   "design/star-map.md": "86404612ca87",
   "design/war-taking-cradle.md": "0f8bb0f6bbe7"
@@ -13,7 +13,7 @@
   "design/city-ship.md": "3ffc0f08aed0",
   "design/companies-and-rivals.md": "a143de0f5fd7",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "a673178aa3f8",
+  "design/last-order-and-endings.md": "94415e00a30a",
   "design/trust.md": "f8671513f95b"
  },
  "loops": {
@@ -25,7 +25,7 @@
   "design/city-ship.md": "3ffc0f08aed0",
   "design/companies-and-rivals.md": "a143de0f5fd7",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "a673178aa3f8",
+  "design/last-order-and-endings.md": "94415e00a30a",
   "design/look-and-mood.md": "1b942efdd772",
   "design/overview.md": "7240c38813fb",
   "design/voices.md": "3a51f769ba30"
@@ -46,7 +46,7 @@
   "builds/02_near-zone/rules.md": "474c4460fca8",
   "design/focus-cards.md": "b83fe8924e79",
   "design/interface-rules.md": "947c98099066",
-  "design/last-order-and-endings.md": "a673178aa3f8",
+  "design/last-order-and-endings.md": "94415e00a30a",
   "design/mechanics.md": "7d45bc5a351d",
   "design/planets-and-colonies.md": "a1027961a578",
   "design/star-map.md": "86404612ca87",
@@ -66,7 +66,7 @@
  "scenarios": {
   "design/crises.md": "ad6b10378566",
   "design/first-contact.md": "63409a0f85cd",
-  "design/last-order-and-endings.md": "a673178aa3f8",
+  "design/last-order-and-endings.md": "94415e00a30a",
   "design/mechanics.md": "7d45bc5a351d",
   "design/orders.md": "affa3457a152",
   "design/overview.md": "7240c38813fb",

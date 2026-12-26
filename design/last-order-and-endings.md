@@ -34,7 +34,7 @@ After the war, the end combines two choices: how you hold Cradle, and what you d
 
 After any ending where the ship survives, you can keep flying in **endless mode**.
 
-Whether obeying is a full ending or a weaker one is [open](../decisions/open.md).
+Obeying is a full ending, not a weaker one: this is [settled](../decisions/settled.md).
 
 ## When the war is lost
 

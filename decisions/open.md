@@ -2,6 +2,8 @@
 
 Sorted by the build stage they block. Rows marked "import", or with a link to a playtest, a check or the mechanics, were not in the brief's own list.
 
+**Out of date since 2026-12-26.** There are no rival companies and no war of conquest any more: see [settled](settled.md). The rows about rivals, claims against them, broadcasts, companies, fights and Cradle's strength stay here only until the design files they touch are rewritten. Do not settle them.
+
 | Question | Suggested | Blocks stage | Touches |
 |---|---|---|---|
 | Does a second run of stage 2 feel new now, and does the player want it? Until 2026-12-25 most [AI actors](../builds/02_near-zone/browser-screen.md) closed a second run on turn 1: "Same ship, same orders". Since then the [ship and the orders change](../builds/02_near-zone/rules.md#what-changes-from-run-to-run), but nobody has played that yet. In the [simulation](../research/starts-check.md) one good plan for every start still wins 6 of 10 runs. The [second half](../builds/02_near-zone/browser-screen.md#the-second-half-is-still-empty) of a run is still empty as well | Let new actors play two runs each, and count who plays the second one to its end. A stronger Ostara, once you have beaten it, was not tried | 2 | [rules of stage 2](../builds/02_near-zone/rules.md), [orders](../design/orders.md), [companies](../design/companies-and-rivals.md) |
@@ -14,7 +16,6 @@ Sorted by the build stage they block. Rows marked "import", or with a link to a 
 | Is a rival's patience up to 2 turns longer or shorter for each order, without telling you? In the design as a trial since 2026-12-25 | Yes. In the paper test players worked out every fixed pattern, and then waiting was free. It costs the campaign nothing | 3 | [companies](../design/companies-and-rivals.md) |
 | Can broadcasts be lies? | Yes, it decides who hunts you | 3 | [companies](../design/companies-and-rivals.md) |
 | Small drone fights in Chapter 1, or no fights at all? | 2 or 3 optional ones, to teach the rules | 3 | [threats](../design/threats.md) |
-| Is obeying Cradle a full ending, or a weaker one? | A full ending, or the choice is fake | 3 | [last order and endings](../design/last-order-and-endings.md) |
 | May the ship repair during a fight? Repairs are fast now, and an even fight breaks 3 modules a turn, which costs 12 materials to undo | No: only on a turn when it did not attack and was not hit. Otherwise a full hold wins every even fight, and "attack now, or after a repair?" is no longer a question. Then Cradle must be [about 5 weaker](../research/campaign-simulation.md#result-6-repairs-during-a-fight) | 4 | [war: fights](../design/war-fights.md), [economy](../design/economy.md), [mechanics](../design/mechanics.md) |
 | Are 62 for Cradle and 50 for your squadrons right? In the design as a trial since 2026-12-25. It was 57 before: then a third of the wars ended because the ship [starved next to Cradle](../research/war-rhythm-check.md) | Keep both until real players fight this war. The simulated play styles win 43% to 76% of their wars, the newcomer about 27% | 5 | [taking Cradle](../design/war-taking-cradle.md), [war: fights](../design/war-fights.md) |
 | Do four small rules in the war stay: salvage from destroyed units, convoys from friends, a third squadron from the drone bay, and crew's trust for the first victory in each zone? In the design as a trial since 2026-12-25 | Keep them. Wars that end in a mutiny fell from 33% to about 15%, and [each one does something](../research/war-rhythm-check.md#result-2-which-rule-does-what). If one has to go, take out the first victories | 5 | [economy](../design/economy.md), [trust](../design/trust.md), [war: fights](../design/war-fights.md) |
@@ -26,5 +27,4 @@ Sorted by the build stage they block. Rows marked "import", or with a link to a 
 | Three companies, or four? | Three, as in Rome: Total War | 7 | [companies](../design/companies-and-rivals.md) |
 | Fake 3D ship, or flat 2D? | Fake 3D for the ship only | 8 | [look and mood](../design/look-and-mood.md) |
 | How open to be about AI-made code? (import, from the risks) | None. The brief says to decide early | 8 | [Steam page](../design/steam-page.md) |
-| Name of the core planet? | Placeholder: Cradle. Not checked yet for other games with this name | 8 | everywhere |
 | Names of the game and the companies? | Not checked yet for other games or real companies with these names | 8 | everywhere |
