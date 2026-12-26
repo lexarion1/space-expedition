@@ -1,5 +1,8 @@
 /* One offer on every world: is "take it or leave it" a real choice? The trial from before seven of these went into the game.
  *
+ * OLD: it plays the race that stage 2 was until 2026-12-26, and the program in ../game/ no longer has it. To run it, take the last version with the race:
+ *   git worktree add ../space-expedition-race 88e0011 && node ../space-expedition-race/_tools/offers.ts
+ *
  *   node _tools/offers.ts                 every offer on trial, at several prices, half a minute
  *   node _tools/offers.ts --only mine     only the offers with this word in their name
  *   node _tools/offers.ts --worth         what is one crew, one room or 10 materials worth, early and late? As gifts, without a price

@@ -1,6 +1,6 @@
 # Starts check - can each run of stage 2 start differently, and still be fair?
 
-Run on 2026-12-25. [AI actors](../builds/02_near-zone/browser-offers.md) closed their second run on turn 1: "Same ship, same orders". Alexander asked to try different starting ships and the fourth order, "Settle a heavy world", in a simulation, until the game is balanced, and to see the result before any rule changes. **Taken on the same day:** Alexander saw this result and chose it. The rules now stand in the [rules of stage 2](../builds/02_near-zone/rules.md#what-changes-from-run-to-run). Below, "before" is the game until then, and "on trial" is the game now.
+Run on 2026-12-25. [AI actors](../builds/02_near-zone/browser-offers.md) closed their second run on turn 1: "Same ship, same orders". Alexander asked to try different starting ships and the fourth order, "Settle a heavy world", in a simulation, until the game is balanced, and to see the result before any rule changes. **Taken on the same day:** Alexander saw this result and chose it. The rules now stand in the [rules of the race](../builds/02_near-zone/rules-race.md#what-changes-from-run-to-run). Below, "before" is the game until then, and "on trial" is the game now.
 
 ## Question
 

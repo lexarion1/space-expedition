@@ -1,6 +1,6 @@
 # World offers check - does one offer on every world make a stop a real choice?
 
-Run on 2026-12-25, after ten AI actors had played stage 2 in a [browser](../builds/02_near-zone/browser.md). Alexander asked for about eight offers, tried in a simulation, before deciding. **The same day Alexander chose the seven of result 2 and a stronger Ostara.** They are in the [rules of stage 2](../builds/02_near-zone/rules.md#offers) and in the game. Results 1 to 5 are the trial, played on the game without them.
+Run on 2026-12-25, after ten AI actors had played stage 2 in a [browser](../builds/02_near-zone/browser.md). Alexander asked for about eight offers, tried in a simulation, before deciding. **The same day Alexander chose the seven of result 2 and a stronger Ostara.** They are in the [rules of the race](../builds/02_near-zone/rules-race.md#offers) and in the game. Results 1 to 5 are the trial, played on the game without them.
 
 ## Question
 

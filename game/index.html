@@ -7,27 +7,28 @@
     <link rel="stylesheet" href="/src/screen/style.css" />
   </head>
   <body>
+    <div id="canvas" aria-hidden="true"></div>
+    <div id="cover" hidden></div>
     <div id="game">
-      <header id="top" aria-label="Your ship and the race"></header>
+      <header id="top" aria-label="Your ship, and what counts at the end"></header>
       <aside id="far" aria-label="Far away">
-        <section id="orders" aria-label="Orders"></section>
-        <section id="news" aria-label="News" tabindex="0"></section>
+        <section id="home" aria-label="The class on Earth"></section>
+        <section id="news" aria-label="Letters"></section>
       </aside>
-      <main id="ship" aria-label="Your ship">
-        <div id="canvas" aria-hidden="true"></div>
+      <main id="ship" aria-label="Your ship and the system around it">
+        <div id="where"></div>
         <p id="strip" role="status"></p>
+        <div id="map" role="group" aria-label="The worlds"></div>
         <div id="hexes" role="group" aria-label="Rooms. The arrow keys move between them"></div>
       </main>
       <section id="side" aria-label="What you can do now">
         <div id="now"></div>
-        <div id="menu" hidden></div>
         <footer id="bottom"></footer>
       </section>
     </div>
     <div id="spot" hidden></div>
     <aside id="coach" role="status" aria-live="polite" hidden></aside>
     <dialog id="dialog"></dialog>
-    <aside id="more" role="note" hidden></aside>
     <div id="tip" role="tooltip" hidden></div>
     <script type="module" src="/src/screen/main.ts"></script>
   </body>

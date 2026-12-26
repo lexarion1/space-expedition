@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Is stage 2 a game on its own? The Near zone with two or three orders and one rival, and almost nothing else.
+"""Was the race of stage 2 a game on its own? The Near zone with two or three orders and one rival, and almost nothing else.
+Since 2026-12-26 stage 2 has other rules, and need.py plays those.
 
     python3 -I _tools/near_zone.py --turns 30 --delay 2     runs of 30 turns with the full delay, 1 minute
     python3 -I _tools/near_zone.py                          until every order is decided, also without delay, 2 minutes
@@ -9,7 +10,7 @@
     python3 -I _tools/near_zone.py --built --turns 30 --only then   with the rules that stage 2 was built with
     python3 -I _tools/near_zone.py --record 60 FILE         write runs turn by turn, so that the game can replay them
 
---built starts with a third reactor, asks for more hexes, gives Ostara its habits of stage 2, lets nobody settle at the first stop, closes the lab, darkens homes before farms, counts hungry turns over the whole run and the bonus from turn 1, and every world makes an offer: see builds/02_near-zone/rules.md. The tables always have the known ship. --record also plays the other ships and the order "Settle a heavy world".
+--built starts with a third reactor, asks for more hexes, gives Ostara its habits of stage 2, lets nobody settle at the first stop, closes the lab, darkens homes before farms, counts hungry turns over the whole run and the bonus from turn 1, and every world makes an offer: see builds/02_near-zone/rules-race.md. The tables always have the known ship. --record also plays the other ships and the order "Settle a heavy world".
 
 It plays campaign.py without satellites, tech, trust and crises, because stage 2 has none of them. Colonies are left
 out too, except where a table tries the order "Found a colony": then 3 crews stay behind, and nobody calls or writes.
@@ -30,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from campaign import BASE, Game, numbers, os  # noqa: E402
 
 
-BUILT = (Path(__file__).resolve().parent.parent / "builds/02_near-zone/rules.md").read_text(encoding="utf-8")
+BUILT = (Path(__file__).resolve().parent.parent / "builds/02_near-zone/rules-race.md").read_text(encoding="utf-8")
 BUILT_HULL = tuple(map(int, re.search(r'^\| "Build big" asks for \| (\d+), (\d+) or (\d+)', BUILT, re.M).groups()))
 
 

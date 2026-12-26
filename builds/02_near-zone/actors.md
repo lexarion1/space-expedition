@@ -72,6 +72,6 @@ Three ideas, none of them in the build. The first two need no new system.
 
 The runs and answers are in `game/play/rounds/`. `count.txt` there shows every claim and every answer. How a round is played: `game/CONTEXT.md`.
 
-**What changed between the rounds** is in the last table of the [rules](rules.md#different-from-the-design-on-purpose). The runs of round 1 were played with the older rules, so the program of today cannot replay them.
+**What changed between the rounds** is in the last table of the [rules](rules-race.md#different-from-the-design-on-purpose). The runs of round 1 were played with the older rules, so the program of today cannot replay them.
 
 **The actors:** the veterans and rule breakers ran on a stronger AI model than the explorers, and the newcomers on the smallest. So "experts stay, newcomers leave" may partly come from the models.

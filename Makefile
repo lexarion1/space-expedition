@@ -25,7 +25,7 @@ PAPER = $(or $(TMPDIR),/tmp/)signal-delay-paper-test
 
 .DEFAULT_GOAL := help
 .PHONY: help install play build preview test numbers bots check docs links guide guide-read guide-open \
-	economy campaign tables near-zone building claims record actors-setup actors-count \
+	economy campaign tables need near-zone building claims record actors-setup actors-count \
 	paper paper-rules paper-setup paper-check paper-plans
 
 help: ## Show this list
@@ -91,7 +91,10 @@ campaign: ## Play whole campaigns, 10 seconds. ARGS="--try cradle_str=60", ARGS=
 tables: ## Compare rules in one table: WHAT="friends orders". Without WHAT it lists the tables
 	$(PY) _tools/campaign_tables.py $(WHAT) $(ARGS)
 
-near-zone: ## Is stage 2 a game on its own? 1 minute. ARGS="--built --turns 30 --only then" for the rules as built
+need: ## The rules of stage 2 a second time, written apart from the game: play some runs, seconds
+	$(PY) _tools/need.py $(ARGS)
+
+near-zone: ## The race that stage 2 was until 2026-12-26, 1 minute. ARGS="--built --turns 30 --only then"
 	$(PY) _tools/near_zone.py $(or $(ARGS),--turns 30 --delay 2)
 
 building: ## How many jobs may the ship do at a time? 10 seconds
@@ -101,7 +104,7 @@ claims: ## Is "claim now or wait" a real choice? 15 seconds
 	$(PY) _tools/claims.py $(ARGS)
 
 record: ## Record 40 runs again for the tests, after a rule changed. Replaces the old recording
-	$(PY) _tools/near_zone.py --record 40 game/test/fixtures/simulated-runs.json
+	$(PY) _tools/need.py --record 40 game/test/fixtures/simulated-runs.json
 
 ##@ Rounds with AI actors
 actors-setup: ## A table for eight actors, outside the project: DIR=/tmp/round2 ROUND=2

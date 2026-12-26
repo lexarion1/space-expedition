@@ -1,92 +1,76 @@
-/* The rules of the game against the simulation in _tools/near_zone.py. Both were written apart, from the same design.
- * The simulation wrote down 40 runs. Here the game plays the same moves on the same worlds, and every turn has to match.
- * New runs: python3 -I _tools/near_zone.py --record 40 game/test/fixtures/simulated-runs.json */
+/* The rules of the game against the simulation in _tools/need.py. Both were written apart, from the same documents.
+ * The simulation wrote down 40 runs. Here the game gets the same commands on the same worlds, and after every turn the two have to be in the same state.
+ * A "!" stands before a command that the rules refuse. The game has to refuse it too, and stay as it was.
+ * If a turn differs, the text says who is right: builds/02_near-zone/rules.md. Then repair that side, never this test.
+ * New runs, from the folder above: python3 -I _tools/need.py --record 40 game/test/fixtures/simulated-runs.json */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { N, type Module } from '../src/rules/numbers.ts'
-import { act, bedsAt, containersOf, hexAt, idle, newRun, replay, touches, travel, type Run } from '../src/rules/run.ts'
-import { view } from '../src/rules/view.ts'
-import type { Offer, Setup } from '../src/rules/world.ts'
+import { act, idle, newRun, Refusal, replay, type Colony, type Run, type Side, type Start } from '../src/rules/run.ts'
+import { view, type View } from '../src/rules/view.ts'
+import { NEEDS, OFFERS, SHIPS, type Offer, type Setup } from '../src/rules/world.ts'
 
-type Turn = { t: number; offer: 'yes' | 'no' | null; ahead?: (Offer | null)[]; open: string[]; drop: Record<string, number>; load: string[]; leave: number; claim: string[]; build: [string, number, number][]; focus?: string; route: number | null; crews_at: Record<string, number>; have: Record<string, number>; crews: number; hull: number; rival: [number, number] }
-type Tape = { seed: number; start: 'first' | 'full'; setup: { ship: Setup['ship']; orders: Setup['orders']; stops: number[]; worlds: boolean[][][]; offers: Offer[]; rival: Setup['rival'] }; turns: Turn[]; lost: boolean; prize: number; orders: Record<string, { first: string | null; winner: string | null; grade: number; claims: [number, string, number][] }> }
+interface State {
+  food: number; energy: number; materials: number; containers: number; crews: number; hull: number; beds: number; growth: number; hungry: number
+  need: number; children: number; loads: number // need: below 0 it is stored. loads: what is left at this stop, 0 in flight
+  flying: number[][] // the turn it arrives and its steps, sorted
+  colonies: [stop: number, alive: number, state: Colony['state'], sent: boolean, helped: boolean, thanked: boolean][]
+}
+/** ahead: what the two next worlds offer, before the commands. known: how many traits you know of each of them, or of the world you fly to, before the "end". after: the state after it. */
+interface Turn { t: number; ahead: (Offer | null)[] | null; commands: string[]; known: number[]; after: State }
+interface Tape { seed: number; start: Start; setup: Omit<Setup, 'worlds'> & { worlds: boolean[][][] }; turns: Turn[]; over: Run['over']; result: Record<Side, number[]> }
 const tapes: Tape[] = JSON.parse(readFileSync(new URL('./fixtures/simulated-runs.json', import.meta.url), 'utf8'))
 
-const AROUND = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]]
+/** The simulation knows no names, and only how many traits you know, not which. So these two can be anything. */
+const setupOf = ({ setup }: Tape): Setup => ({ ...setup, worlds: setup.worlds.map((pair, i) => pair.map((flaws, side) => ({ name: `World ${i}${'ab'[side]}`, flaws, look: [0, 1, 2, 3, 4] }))) })
 
-/** The simulation has no map of the ship. So put each module where it disturbs nobody. */
-function quietPlace(run: Run, what: string, grows: boolean): string {
-  const places = grows
-    ? run.hexes.flatMap((h) => AROUND.map(([q, r]) => ({ q: h.q + q, r: h.r + r }))).filter((p) => !hexAt(run, p.q, p.r))
-    : run.hexes.filter((h) => !h.module)
-  const loud = what === 'reactor' || what === 'workshop'
-  const bad = (p: { q: number; r: number }) => loud ? run.hexes.filter((h) => h.module === 'homes' && touches(h, p)).length : what === 'homes' ? N.room - bedsAt(run.hexes, p) : 0
-  const best = places.sort((a, b) => bad(a) - bad(b) || a.q - b.q || a.r - b.r)[0]
-  return `${best.q},${best.r}`
-}
+/** The run, as the simulation writes it down. */
+const state = (run: Run, v: View): State => ({
+  ...v.stores, containers: v.containers, crews: v.crews, hull: v.hexes.length, beds: v.beds, growth: run.growth, hungry: run.hungry,
+  need: v.home.step - v.home.stored, children: v.home.children, loads: run.atStop ? run.loads : 0,
+  flying: v.home.flying.map((f) => [f.arrives, f.steps]).sort((a, b) => a[0] - b[0] || a[1] - b[1]),
+  colonies: v.colonies.map((c) => [c.stop, c.alive, c.state, !!c.sent, c.helped, c.thanked]),
+})
 
-function staff(run: Run, want: Record<string, number>) {
-  for (const on of [false, true]) for (const what of ['farm', 'reactor', 'workshop'] as Module[]) {
-    for (;;) {
-      const here = run.hexes.filter((h) => h.module === what), now = here.filter((h) => h.crew).length
-      if (on ? now >= want[what] : now <= want[what]) break
-      const h = on ? here.filter((x) => !x.crew).sort((a, b) => Number(b.steady) - Number(a.steady))[0] : here.filter((x) => x.crew).sort((a, b) => Number(a.steady) - Number(b.steady))[0]
-      act(run, `crew ${h.q},${h.r} ${on ? 'on' : 'off'}`)
+const traits = (v: View): number[] => [...v.stop?.next?.worlds ?? [], v.flight?.world].flatMap((w) => w ? [w.traits.filter((x) => x !== null).length] : [])
+
+test('the simulation wrote down the first campaign, all nine starts, and both answers to every offer', () => {
+  const starts = new Set(tapes.map((x) => `${x.start} ${x.setup.ship} ${x.setup.need}`)), answers = new Set<string>()
+  assert.deepEqual([...starts].sort(), ['first known food', ...SHIPS.flatMap((s) => NEEDS.map((n) => `full ${s} ${n}`))].sort())
+  for (const { turns } of tapes) {
+    let here: Offer | null = null // what the world of this stop offers. It was picked at the stop before
+    for (const { ahead, commands } of turns) {
+      for (const c of commands) if (c.startsWith('offer')) answers.add(`${here} ${c.split(' ')[1]}`)
+      if (ahead) here = ahead[commands.findLast((c) => c.startsWith('route')) === 'route left' ? 0 : 1]
     }
   }
-}
-
-const ABOUT_WORLDS = ['colony', 'heavy'] // these are claimed right after people have left
-
-test('the simulation wrote down every start that the dice can deal, and heavy worlds with each number of stars that Ostara waits for', () => {
-  const name = (s: { ship: string; orders: string[] }) => [s.ship, ...s.orders].join(' '), dealt = new Set(tapes.filter((x) => x.start === 'full').map((x) => name(x.setup)))
-  assert.deepEqual([...dealt].sort(), N.starts.map(name).sort())
-  const grades = tapes.flatMap((x) => x.orders.heavy?.claims ?? []), of = (who: string) => new Set(grades.filter(([, w]) => (w === 'you') === (who === 'you')).map(([, , g]) => g))
-  assert.deepEqual([[...of('you')].sort(), [...of('ostara')].sort()], [[1, 2, 3], [2, 3]], 'one star of Ostara is rare: it waits for more')
+  assert.deepEqual([...answers].sort(), OFFERS.flatMap((x) => [`${x} no`, `${x} yes`]).sort())
 })
 
 for (const tape of tapes) {
-  test(`run ${tape.seed}, ${tape.start}, ${tape.setup.ship} ship, ${tape.setup.orders.join(', ')}, ends with ${tape.prize} containers`, () => {
-    const setup: Setup = {
-      ship: tape.setup.ship, orders: tape.setup.orders, stops: tape.setup.stops, offers: tape.setup.offers, rival: { ...tape.setup.rival, crewShift: 0, hexShift: 0 },
-      worlds: tape.setup.worlds.map((pair) => pair.map((flaws) => ({ name: 'World', flaws, look: [0, 1, 2, 3, 4] }))),
-    }
-    const run = newRun(tape.seed, tape.start, setup)
-    for (const turn of tape.turns) {
-      if (turn.t === N.last) break // nobody acts on the last turn
-      assert.equal(run.turn, turn.t)
-      const room = () => run.hexes.length * N.hold - run.stores.food - run.stores.energy - run.stores.materials
-      if (turn.ahead) assert.deepEqual([run.ahead[0] ?? null, run.ahead[1] ?? null], turn.ahead, `turn ${turn.t}: what the next worlds offer`)
-      if (turn.offer) act(run, `offer ${turn.offer}`)
-      for (const what of turn.open) if (room()) act(run, `open ${what}`) // the simulation wastes a container on a full hold
-      if (turn.leave) act(run, `leave ${turn.leave}`)
-      for (const what of turn.claim) if (ABOUT_WORLDS.includes(what)) act(run, `claim ${what}`)
-      for (const [what, n] of Object.entries(turn.drop)) act(run, `drop ${what} ${n}`)
-      for (const what of turn.load) if (room()) act(run, `load ${what}`)
-      if (turn.focus) act(run, `focus ${turn.focus}`)
-      for (const what of turn.claim) if (!ABOUT_WORLDS.includes(what) && turn.t + travel(run) <= N.last) act(run, `claim ${what}`)
-      staff(run, turn.crews_at)
-      for (const [what, cost, grows] of turn.build) {
-        const before = run.stores.materials
-        act(run, what === 'hex' ? `build ${quietPlace(run, what, true)} hull` : `build ${quietPlace(run, what, !!grows)} ${what}`)
-        assert.equal(before - run.stores.materials, cost, `turn ${turn.t}: price of ${what}`)
+  const { seed, start, setup: { ship, need }, turns, over, result } = tape
+  test(`run ${seed}: ${start === 'first' ? 'first campaign' : `${ship} ship, ${need}`}, ${over === 'lost' ? 'a lost ship' : `${Object.values(result).map(([, stars]) => stars).join(' + ')} stars`}`, () => {
+    const setup = setupOf(tape), run = newRun(seed, start, setup)
+    let v = view(run)
+    for (const { t, ahead, commands, known, after } of turns) {
+      assert.equal(v.turn, t)
+      assert.deepEqual([0, 1].map((i) => v.stop?.next?.worlds[i].offer ?? null), ahead ?? [null, null], `turn ${t}: what the next worlds offer`)
+      for (const c of commands) {
+        if (c[0] === '!') {
+          const before = structuredClone(run)
+          assert.throws(() => act(run, c.slice(1)), Refusal, `turn ${t}: the rules refuse "${c.slice(1)}"`)
+          assert.deepEqual(run, before, `turn ${t}: "${c.slice(1)}" is refused, and still it changed something`)
+          continue
+        }
+        if (c === 'end') assert.deepEqual(traits(view(run)), known, `turn ${t}: how many traits you know`)
+        assert.doesNotThrow(() => act(run, c), `turn ${t}: ${c}`)
+        assert.ok(idle(run) >= 0, `turn ${t}: ${c}, and more crews work than are aboard`)
       }
-      if (turn.route !== null) act(run, `route ${turn.route ? 'right' : 'left'}`)
-      if (view(run).stop?.offer?.asks) { assert.equal(turn.offer, null); act(run, 'offer no') } // it became possible after people left, and the simulation does not look again
-      act(run, 'end')
-      const log = run.log.find((l) => l.turn === turn.t)!
-      assert.deepEqual({ food: log.food, energy: log.energy, materials: log.materials, crews: log.crews, hull: log.hull },
-        { ...turn.have, crews: turn.crews, hull: turn.hull }, `turn ${turn.t}`)
-      assert.deepEqual([run.rival.crews, run.rival.hull], turn.rival, `Ostara on turn ${turn.t}`)
+      v = view(run)
+      assert.deepEqual(state(run, v), after, `after turn ${t}`)
     }
-    for (const [kind, o] of Object.entries(tape.orders)) {
-      const mine = run.orders.find((x) => x.kind === kind)!
-      assert.equal(mine.first?.who ?? null, o.first?.toLowerCase() ?? null, `first with ${kind}`)
-      assert.equal(mine.decided?.winner ?? null, o.winner?.toLowerCase() ?? null, `winner of ${kind}`)
-    }
-    assert.equal(containersOf(run, 'you'), tape.prize)
-    assert.ok(idle(run) >= 0)
-    assert.deepEqual(replay(run.seed, run.start, run.commands, setup), run, 'the same commands give the same run')
+    assert.equal(v.over, over)
+    assert.deepEqual(Object.fromEntries(Object.entries(v.sides).map(([side, x]) => [side, [x.count, x.stars]])), result)
+    assert.deepEqual(replay(seed, start, run.commands, setup), run, 'the same commands give the same run')
   })
 }

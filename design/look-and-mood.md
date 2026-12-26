@@ -1,19 +1,57 @@
 ---
 type: system
 title: Look and mood
-description: The fake 3D ship, the flat maps around it, and the feeling of each chapter
-status: proposal
+description: "Everything is 2D, looks deep and looks real, like a serious space film: the ship, the solar system, the people, the light, and the feeling of each chapter"
+status: in-build
 chapter: all
-stage: 8
+stage: 2
 ---
 
 # Look and mood - a warm ship in the cold
 
-- **Ship:** fake 3D. A tilted hex view with raised modules, warm lights inside, cold darkness outside. You can see people living there. (Still [open](../decisions/open.md).)
-- **Everything else:** flat 2D. Star map, war map, news and orders are information, and must be easy to read.
-- **Rules for the fake 3D:** modules at most half a hex tall, damage always visible on top, one key for a flat view, and a locked camera.
-- **How to make it:** build each module as a simple Blender model and render all of them from one angle with the same light.
-- **Order of work:** start with flat shapes, and add this look after the game is fun.
-- **Mood:** quiet and lonely with hope in Chapter 1, tense and personal in Chapter 2. Not horror.
+**All graphics are 2D and look deep, like 2.5D, and they look real, like stills from a serious space film.** Alexander [decided](../decisions/settled.md) both on 2026-12-26. The film they named for the mood is "Project Hail Mary". Everything in our pictures is our own: no person, ship or scene of a film. How the pictures are made and how the game gives them depth stands in [art](../game/art/CONTEXT.md).
 
-The production details are still to write: [art and sound](art-and-sound.md). What the screens must show: [interface](interface.md).
+## The feeling
+
+- **Mood:** quiet and lonely with hope in Chapter 1, tense and personal in Chapter 2. Not horror.
+- **Warm against black.** Wherever people live there is warm light: rooms, windows, lamps, a colony on a dark planet, the low sun. Around it is the deep black of space. So you see at a glance where somebody is.
+- **Photographed, not painted.** Every picture looks like a photo from a real set: real skin, real cloth, scratched metal, one strong light and dark shadows. Nothing is smooth, shiny or cute.
+- **Real people.** Children, old people, workers, from all parts of the world, tired, busy or happy. Nobody poses, and nobody looks like a hero.
+- **The sun is a character.** It flares, it lights every world from one side, and it gets smaller the farther you fly.
+
+## What is deep, and how
+
+| Part | What you see | What makes it deep |
+|---|---|---|
+| The ship | You look down on it at a fixed angle. Every room is an open box: two back walls, a floor, a light rim, and people at work or at home in it. The hull with its lit windows hangs below | When the mouse moves, the floor moves against the rim, and lamps light up what is near. The ship hangs over the planet, and its engines glow |
+| The solar system | A sun, thin lines around it, all the worlds, a belt of stones: see [star map](star-map.md#what-the-player-sees) | The camera flies through it: from your ship out to the whole system, and down again to the world where you land. Far worlds are smaller, and the sun lights each of them from its own side |
+| A planet | A ball that turns, with clouds, seas that shine, a day side and a night side | It is lit from one side. Your people there are a lamp on the night side |
+| Space | Stars and fog in several layers | Far layers move less than near ones |
+| A window: the class, an offer, a landing place, the end of a run | A photo in a frame | Its near parts move more than the far ones. Dust floats in front |
+| A small picture: supplies, a container, a crew | A real little thing, seen a little from above | It is photographed that way |
+
+**Words, numbers and buttons stay flat** and stand on calm dark ground. They are information, and must be easy to read: see [interface rules](interface-rules.md).
+
+## Pictures that tell something
+
+- **The class** is the same room in every run. A lost child leaves an empty chair for good, and a candle on the desk. When it gets bad at home, more chairs are empty for a while and the lamps burn lower.
+- **A dark room is dark,** and one without a crew too. In a room that is being built stand scaffolds.
+- **Every kind of world has its own ground,** decided by its dangers: ice, desert, rock, scorched earth, ocean, steppe, forest, green hills. So you can guess a danger before you read it. The landing place, the ball and the picture on the way always show the same one.
+- **Who writes has a face.** Twelve settlers and one teacher, each a portrait that fits what they write.
+
+## Rules for every picture
+
+- One camera for all rooms, one light from the lamps inside, one sun for the planets.
+- No words, no numbers and no signs in a picture. The page writes them.
+- The words over a room stand at its top, so that they do not hide the people in it.
+- Nothing in a picture says something that the page does not say in words too.
+- **Movement can be switched off** in the settings. Then every picture stands still, and none of them loses anything.
+- The game also runs in a browser that cannot draw depth. Then the pictures are flat, and the worlds on the map are plain discs.
+
+## Still missing
+
+What a damaged room looks like, the looks of other stages, and all sound: see [art and sound](art-and-sound.md).
+
+## Touches
+
+[Interface](interface.md), [interface rules](interface-rules.md), [the need](the-need.md#what-you-see-of-home), [art and sound](art-and-sound.md)

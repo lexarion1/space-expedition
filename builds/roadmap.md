@@ -3,7 +3,7 @@
 | Stage | Build | Continue only if |
 |---|---|---|
 | 1 | Paper test of Chapter 1 | It passes its own test: see [01_paper-test](01_paper-test/CONTEXT.md) |
-| 2 | The Near zone on screen with plain shapes: hull, crews, 3 orders in 30 turns, one rival, focus cards | You start a second run without being asked |
+| 2 | The Near zone on screen: hull, crews, 6 worlds with offers, the class at home, colonies that can help it, focus cards | You start a second run without being asked |
 | 3 | All of Chapter 1 with one playable company, two rivals, colonies, satellites, both kinds of trust and the backup ending | Players argue about whether to obey the last order |
 | 4 | One war zone alone, with plain shapes: ship, squadrons, travelling news | You would play it even without Chapter 1 |
 | 5 | All of Chapter 2, connected to the colonies and satellites from Chapter 1 | Players regret or enjoy how they treated their colonies |
@@ -13,7 +13,7 @@
 
 If stage 4 fails, release Chapter 1 with the [backup ending](../design/last-order-and-endings.md).
 
-Stage 2 is being built in [02_near-zone](02_near-zone/CONTEXT.md). Folders for stages 3 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
+Stage 2 is being built in [02_near-zone](02_near-zone/CONTEXT.md). Its first version was a race for three orders against one rival. The class at home took its place on 2026-12-26. Folders for stages 3 to 8 do not exist on purpose. Each one is copied from `_templates/build/` when the gate before it passes.
 
 ## Documents still to write
 

@@ -10,7 +10,7 @@ stage: 2
 # Technical plan - how the game is made
 
 **Platform:** desktop only, [settled](../decisions/settled.md) on 2026-12-25. The plan is Steam, for Windows, macOS and Linux. Until then it runs in a browser.
-**Engine:** TypeScript with Phaser, [settled](../decisions/settled.md) on 2026-12-25. Phaser draws the ship and the map. News, orders and everything else with text are web pages around it.
+**Engine:** TypeScript with Phaser, [settled](../decisions/settled.md) on 2026-12-25. Phaser draws the ship, the solar system and all pictures. Letters, questions and everything else with words are web pages around and over it.
 **Where:** `game/` in this workspace. Its `CONTEXT.md` has the commands.
 
 ## Four parts that stay apart
@@ -18,7 +18,7 @@ stage: 2
 | Part | Knows | Never does |
 |---|---|---|
 | Numbers | The tables in `design/` and in the rules of the build | Hold a number of its own |
-| Rules | The whole truth of a run, also what Ostara does | Draw, or ask the clock or the dice of the computer |
+| Rules | The whole truth of a run, also what is wrong on a world that nobody has seen yet | Draw, or ask the clock or the dice of the computer |
 | View | Only what the player may know, taken from the rules | Pass on anything that has not arrived yet |
 | Screen, text game, simulated players | The view, and the list of actions | Read or change the truth |
 
@@ -28,15 +28,15 @@ So the same rules serve a person, thousands of simulated runs and AI actors. And
 
 - **The same start and the same actions give the same run,** always. A fault can be replayed, and every game of a test can be counted again.
 - **Undo** plays the list again without the last action. It stops where the player has learned something new: the end of a turn, and the Scout card.
-- **The dice are cut into streams:** worlds, what you see of them, Ostara. So a change in one does not shuffle the others.
+- **The dice are cut into streams:** the flights, the worlds, what the telescope sees of them, the offers, how a run starts. So a change in one does not shuffle the others. How a world looks has a stream of its own too, and it never reads anything that the player may not know.
 
 ## One turn
 
 The steps are in the [rules of stage 2](../builds/02_near-zone/rules.md#one-turn). Three of them may never swap:
 
-- **Claims reach Cradle before your mail arrives,** or a message without delay would come a turn late.
+- **What flies to Earth arrives before the children are counted,** so help that comes on the turn of a landing is still in time.
 - **Jobs are ready before you act,** so a hull hex counts on the turn it is done.
-- **Ostara acts after you,** and hears of your claim only when a message has reached it.
+- **You act before the year passes,** so what you load, open or switch on still helps on this turn.
 
 ## Messages
 
@@ -52,7 +52,7 @@ A run is short in stage 2, so there is no save file yet. Only the [settings](int
 
 ## What would change our mind about Phaser
 
-A ship in fake 3D that needs real light, or a war map that is too slow with 40 units. Both can be tried in stage 4 with plain shapes. The rules and the view would stay, and only the drawing would move.
+Pictures that need real 3D, or a page that is too slow on an ordinary laptop. The rules and the view would stay, and only the drawing would move. So far two things are enough: a picture with a depth map, see [how it gets deep](../game/art/CONTEXT.md#how-it-gets-deep), and small programs for the graphics card that draw the sun, the worlds and the lines around the sun. Where everything stands in the solar system is worked out in one file that draws nothing, `system.ts`. So a test can check that no name covers another one.
 
 ## Touches
 

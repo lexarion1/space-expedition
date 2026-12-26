@@ -26,6 +26,19 @@ The player reads this game more than they watch it. So every piece of news has a
 - **The voices only say what the rules did.** A letter never promises something that the game does not give.
 - **No text comes twice in one campaign.** Write three letters for each kind before stage 3, and six for calls.
 
+## Written so far
+
+[Stage 2](../builds/02_near-zone/rules.md) has its first texts. They live in the [program](../game/src/text/words.ts), so they stand only there.
+
+| Who writes | How much there is |
+|---|---|
+| Twelve people, each from one world only: a farmer, a doctor, a cook, a girl of 8 | Seven letters each: they are well, they struggle, a thank-you, your help has come, you asked, you hurried them, the last one |
+| People you met through an [offer](../builds/02_near-zone/rules.md#offers) | Two sentences for each answer that you would hear of |
+| The teacher | After a loss, and after every delivery that has arrived |
+
+- **A letter says what the rules did, and one small thing more.** "The pump breaks every night. Every morning I repair it."
+- **Nobody writes the same letter twice in one run,** and in the next run other people write. A test in the [game](../game/CONTEXT.md) checks it.
+
 ## Three questions the story has to answer
 
 **Why do the best worlds have no flaws?** The first expedition was sent to make worlds ready for people. It did its work, and nobody came. The rare worlds without flaws, the ones all companies race for, are the ones it finished. So the players' favourite places were prepared for them, and in the finale they learn by whom.

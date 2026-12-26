@@ -1,0 +1,303 @@
+
+breaker-a, run 1, seed 123, full: 7 stars, class 23 (3), worlds 6 (2), ship 13 (2), hungry 0 times, 81 commands, 2 refused
+  containers home 5, asked 2, helped 3, built 4, ends of a turn 36
+  Juniper: left 2, struggling, 2 steps on turn 18, hurried
+  Ambry: left 1, strong, 3 steps on turn 29
+  Bracken: left 0, strong
+  Pike: left 1, struggling
+  fun: 3
+  hard: Turn 24 at Eskar, the hungry village: 2 points or 2 crews. Sharing takes 4 of 5 supplies and left me 1 energy short of a container for Earth, so I took the people. The energy sum decided it, not the people.
+  obvious: Sending 12 energy home at every world, helping the cheap colony at once, asking Ambry when it was ready on turn 29, waking the sleepers on turn 18. The forecast tells the exact result before I press, so I only solve a sum.
+  empty: All the flying from turn 30 to 32 and turn 34 to 37. From turn 26 I had 3 or 4 crews without work and nothing worth building. Between worlds I pressed fly.
+  best: Turn 29 on Bracken, the worst world of the run. The settlers plus 16 food made a strong colony, 2 points, and I left none of my own crews.
+  worst: Turn 29, I changed my bonus to scout and it showed nothing at all, because I had rebuilt the telescope. Nothing warned me, and undo refused because I had learned something.
+  sides: Yes, a little. On turn 18 I gave one point of Juniper for the last child of a star. On turn 33 one crew was a star for the worlds or a star for the ship. The new worlds got the least, I gave them up on turn 24 when I took the village aboard.
+  news: No. Never. Everything a letter says is already in the forecast before it comes.
+  unclear: Rules say nobody is lost at the first 3 steps, but at step 3 of 5 one child is lost, so there is a step 0 nobody tells you about. Scout without a telescope is empty. The tip at the end told me to send a container from each world, and I did that at all six.
+  again: yes, because I think I know the trick now: only 1 crew on worlds that kill nobody, pay the help, and take every offer with people. I want to see if it gives 9 of 9.
+
+breaker-a, run 2, seed 223, full: 8 stars, class 23 (3), worlds 8 (2), ship 15 (3), hungry 0 times, 74 commands, 4 refused
+  containers home 4, asked 3, helped 3, built 7, ends of a turn 35
+  Bracken: left 3, strong, 3 steps on turn 15, hurried
+  Larch: left 0, strong, 2 steps on turn 26
+  Wick: left 3, strong, 3 steps on turn 24, hurried
+  Cobble: left 0, strong
+  fun: 3
+  hard: Turn 21 to 24, on the way to Cobble. Wick would send a gift on turn 25, but Earth needed its 3 steps asked by turn 24. Gift of 12 or a landing without lost children. The class star decided it, and I paid 16 energy to repair Wick.
+  obvious: Forecast says children will be lost, so send what is missing. Settlers stay, sleepers wake, always leave one crew more than the world kills. Strong colony, hurry, then help: every time the same.
+  empty: Turn 31 to 36, six turns of nothing after the last world. Also turn 18 to 20 and 27 to 29. After turn 17 I built nothing at all for 19 turns.
+  best: Turn 15 to 17: Bracken gave me its gift on turn 14, I hurried it on turn 15 for 3 steps, and then 10 food made it strong again as if nothing happened.
+  worst: Turn 30, Kestrel kills 3 crews. All five things were a question mark when I chose it, so my ninth star was a coin toss.
+  sides: Only at the end. The ship had 15, one too many, and the worlds had 8, one too few, and no world was left to trade. I gave up the ninth point on turn 30.
+  news: No. I read them for the jokes.
+  unclear: The tip says my last container could have gone home, but it came on turn 34 between the last world and the edge, and containers go home only from a world. So the tip is wrong for the second time. Also two crews live on Wick after the hurry and it still counts as struggling.
+  again: yes, one more. Not for the ninth star. I want to see how much a lazy plan gets where I never leave one of my own crews anywhere.
+
+breaker-a, run 3, seed 323, full: 4 stars, class 16 (1), worlds 3 (1), ship 12 (2), hungry 6 times, 75 commands, 2 refused
+  containers home 4, asked 2, helped 2, built 4, ends of a turn 36
+  Quill: left 0, struggling, 2 steps on turn 22, hurried
+  Inkwell: left 0, strong, 2 steps on turn 28, hurried
+  fun: 2
+  hard: Turn 28 at Inkwell: 14 crews, no food, 5 supplies. Share with the village and starve down to 12, or take them aboard and lose the class. I shared, because 3 points is a star and 12 crews still is two.
+  obvious: Loading food, because nothing else was possible from turn 17 on. Hurrying a colony that I had for less than one turn.
+  empty: Turn 8 to 12, 23 to 27 and 29 to 32. I had 5 to 7 crews without work and 3 materials, so I pressed end and watched.
+  best: Turn 4 and 5: I starved everybody for exactly two turns to pay for a farm, and it cost nothing.
+  worst: Turn 30 to 32, one crew dead every turn and not one command that could help.
+  sides: Yes, much more than in the runs I played well. Without colonies Earth cannot be saved, and too many people aboard eat the ship. I gave up the class on turn 13.
+  news: No.
+  unclear: I took settlers, helped them and emptied them on the same turn 22, and they thanked me in a letter. The leave command is offered on worlds where everybody dies, fine, but leave everybody is refused although the rules speak about it.
+  again: no. I know the good plan and I know what breaks. A fourth run would be the same sums.
+  left the table
+
+breaker-b, run 1, seed 124, first: 7 stars, class 20 (2), worlds 6 (2), ship 16 (3), hungry 0 times, 80 commands, 0 refused
+  containers home 3, asked 3, helped 3, built 5, ends of a turn 40
+  Merrin: left 0, strong, 2 steps on turn 14, hurried
+  Drift: left 3, strong, 3 steps on turn 27, hurried
+  Juniper: left 1, strong, 3 steps on turn 36, hurried
+  fun: 3
+  hard: Turn 25 at Sedge, and before it turn 19-22: when to hurry Drift. Now, or let 2 children go and take its free container on turn 27 first. Numbers decided it: 20 children is the same star as 22
+  obvious: Taking the village on turn 13, waking the sleepers on turn 25, building two farms at the start. Hurrying a colony and healing it for 10 or 13 energy, every time
+  empty: Turns 9-11, 15-18, 20-24, 28-30, 32-35 and 37-40. Between worlds I only pressed fly. I built 7 things in 41 turns and nothing after turn 21
+  best: Turn 14. I saw Earth would rob Merrin and take 3 children too, and that asking first myself was strictly better
+  worst: Turn 32 to 41. Every star was fixed, I had 7 idle crews and nothing to buy
+  sides: Yes, crews were the bridge between ship and worlds. I gave up the third class star on turn 14 without feeling it, and the third world star when I skipped Sedge on turn 25
+  news: No. All facts are in the status lines before the letter arrives
+  unclear: That the edge also counts the children is only shown at the last world. A parcel sent from world 4 lands after the plus 2, so at step 5 the delay makes it better. Dark rooms cost me nothing
+  again: yes, to test if hurry and heal on every colony gives 9 stars
+
+breaker-b, run 2, seed 224, first: 8 stars, class 23 (3), worlds 6 (2), ship 16 (3), hungry 0 times, 76 commands, 0 refused
+  containers home 6, asked 2, helped 3, built 5, ends of a turn 32
+  Wick: left 3, strong, 2 steps on turn 18
+  Drift: left 2, strong, 3 steps on turn 14, hurried
+  Orrin: left 0, strong
+  fun: 3
+  hard: Turn 18 at Kestrel: the village for 2 points or 2 crews aboard. I counted 9 crews plus 3 births, so 2 more is exactly 14, and the settlers on the next world could pay the points
+  obvious: One parcel of 12 food from every world, farms first, hurry and heal. On turn 14 I founded Drift, took its delivery and healed it in the same turn for 13 food
+  empty: Turns 10-13, 15-17, 19-23, 25-27, 29-32. All of the time between worlds
+  best: Turn 14, when found, squeeze and heal worked in one turn
+  worst: Turn 28, the last world. All stars were fixed and no choice there could change one
+  sides: Yes, only crews are scarce. Ship against worlds is a real pull. The class is just 12 food per world plus two or three deliveries. I gave up 9 points on turn 18
+  news: No, never
+  unclear: The tip at the end told me to send a container from each world, and I had sent one from all six. The rules say nobody is lost at the first 3 steps, but step 3 loses one child, because there is a step 0 nobody mentions. This run had 33 turns and the first 41, with the same star limits
+  again: yes, one more, to see if 9 is possible with the same plan
+
+breaker-b, run 3, seed 324, first: 8 stars, class 23 (3), worlds 8 (2), ship 15 (3), hungry 0 times, 80 commands, 3 refused
+  containers home 5, asked 3, helped 4, built 5, ends of a turn 37
+  Heron: left 3, strong, 3 steps on turn 22
+  Birkin: left 2, strong, 2 steps on turn 26
+  Inkwell: left 0, strong, 2 steps on turn 17, hurried
+  Ember: left 0, strong
+  fun: 4
+  hard: Turn 22 at Ember: homes full with 11 crews and I needed every birth on 27, 32 and 37. Tearing down the reactor beside the homes gave one bed at once and saved the clock. It cost 3 energy a turn for the rest of the run
+  obvious: The opening, the village on turn 17, the settlers on turn 22, and squeezing a colony and healing it in the same turn
+  empty: Turns 7-10, 12-16, 18-21, 23-25, 27-31, 33-37
+  best: Turn 22, when nine stars was still possible and I found the bed
+  worst: Turn 32: the world had 1 danger, not 0, and that alone decided nine or eight. I could not have known or changed it
+  sides: Only through crews. The ship needs 14, the worlds need 5 colonies, and one crew was missing. I gave up the third world star on turn 32
+  news: No
+  unclear: The tip at the end is about containers although the class already had three stars. Birkin gave its delivery when it was ready and unhurt, but the teacher wrote about what it cost
+  again: no, I had 8 stars twice with one recipe and the ninth looks like luck with the offers
+  left the table
+
+explorer-a, run 1, seed 123, first: 7 stars, class 23 (3), worlds 8 (2), ship 12 (2), hungry 0 times, 84 commands, 4 refused
+  containers home 5, asked 2, helped 2, built 5, ends of a turn 36
+  Juniper: left 3, strong, 3 steps on turn 13, hurried
+  Ambry: left 2, strong, 3 steps on turn 24, hurried
+  Eskar: left 0, strong
+  Pike: left 2, strong
+  fun: 4
+  hard: Turn 13 at Ambry. Three children would be lost. Choices: 100 people into the mine for good, or hurry Juniper two weeks after I left them, or let children go. I hurried Juniper, because I could send help back. On turn 9 I did not hurry them, and that cost Tara
+  obvious: Sending one container home from every world. Loading what runs out soonest. The offer at Osier was obvious for me but not for everybody
+  empty: Most of the flight. Turns 4 to 6, 11 to 12, 20 to 23, 26 to 28 and all of 30 to 32 and 34 to 36 I only flew
+  best: Turn 33, the old garden on Pike. I finished it and left people there, though it cost my ship a star
+  worst: Turns 25 to 36 on the ship. I woke 200 sleepers and never heard one word from them. The people aboard have no voice
+  sides: Yes, at the start and the end. On turn 13 the class pulled against Juniper. On turn 33 I gave up the third star of the ship. In the middle help for 10 or 13 supplies repaired everything, so it was soft
+  news: Mika on turn 10 with the stone. After that I did not want to hurry Juniper, and when I had to I sent help on the next turn. The teacher and Tara made me send food from every world
+  unclear: The rules say at the first 3 steps nobody is lost, but step 3 of 5 lost a child. There is a step 0 that I saw only on turn 25. Also an early ask cost Ambry nothing because I helped before they even struggled
+  again: yes, once. I want to meet the offers and worlds I flew past, and to keep Tara in class
+
+explorer-a, run 2, seed 223, first: 7 stars, class 24 (3), worlds 7 (2), ship 13 (2), hungry 0 times, 81 commands, 6 refused
+  containers home 4, asked 2, helped 3, built 5, ends of a turn 35
+  Bracken: left 3, strong, 3 steps on turn 6, hurried
+  Zephrin: left 2, struggling, 3 steps on turn 21, hurried
+  Cobble: left 0, strong
+  Inkwell: left 0, strong
+  fun: 3
+  hard: Turn 21 at Hollin. Two children would be lost unless I asked Zephrin early, and Zephrin had been helped already. I asked, because I thought I could send food again. I could not, and Tomas stayed poor to the end
+  obvious: Taking the 100 people instead of the cargo on turn 17. One food container home from every world, five times. Asking the first colony at once and healing it for 10 food
+  empty: Turns 9 to 11, 13 to 17, 18 to 21, 23 to 26, 27 to 30. I typed fly
+  best: The quiet valley on turn 21, warm stones and a few days of rest, and the last line, every chair in the class is taken
+  worst: Reading the same sentence about the little captains from the teacher again, and Tomas never writing after I squeezed him
+  sides: Mostly the class against the colonies, on turn 21. On turn 30 settlers aboard was a third star for the ship, settlers staying was the second star for the worlds. I gave up the ship
+  news: No, not in this run. I liked Piet and Tomas and Ila, but no letter asked me for anything
+  unclear: Zephrin was asked early and nothing told me at that moment that it can not be helped a second time. The letter of thanks for help stood before the letter of arrival. Bracken was a salt world in the first run and a sweet one in the second
+  again: no. Nobody is lost, the story is finished, and I have seen nearly every offer. New people or answers to what I did would bring me back; leave
+  left the table
+
+explorer-b, run 1, seed 124, full: 5 stars, class 22 (2), worlds 8 (2), ship 11 (1), hungry 1 times, 84 commands, 2 refused
+  containers home 4, asked 3, helped 3, built 5, ends of a turn 40
+  Merrin: left 0, strong, 2 steps on turn 15, hurried
+  Drift: left 3, strong, 3 steps on turn 21, hurried
+  Calloway: left 4, strong, 3 steps on turn 34, hurried
+  Juniper: left 1, strong
+  fun: 4. The letters and the names carry it. Without them it would be a 2 for me
+  hard: Turn 15. Teo had just died and Earth was at step 5. Ask Merrin early, two turns after I saved that village, or lose three more children. The screen said Earth would take it from Merrin anyway, so I asked. Turn 21 with Drift was the same question, and Yuki's letter decided it
+  obvious: Sending 12 energy home from every world where I had it. Loading energy. Asking early and repairing it with a help afterwards
+  empty: Turns 3 to 6, 10 to 12, 16 to 18, 26 to 30, 37 to 40. Between worlds I mostly just typed fly
+  best: Yuki's letter on turn 21, and Old Piet on turn 39: the first street, also the only street
+  worst: Turns 1 to 7: food sums, no people, and then Heron, where I could do nothing I wanted
+  sides: Yes. I gave up the ship at Juniper on turn 36, and partly at Calloway on turn 31, where I left four crews. The class and the worlds pulled hardest on turns 15, 21 and 34
+  news: Yes, twice. Teo on turn 15 and Yuki on turn 21 made me ask a colony early. The colony letters were lovely but changed nothing
+  unclear: Nobody on a colony ever complained that I hurried them. Marta wrote that she threw the root away, and I had never heard of a root. I also did not expect my crews and the settlers on Juniper to count as one colony
+  again: Yes, once. I want to meet the other people and see what the mine and the freighter say. Not for the missing star
+
+explorer-b, run 2, seed 224, full: 7 stars, class 23 (3), worlds 4 (1), ship 15 (3), hungry 0 times, 73 commands, 0 refused
+  containers home 6, asked 2, helped 2, built 4, ends of a turn 32
+  Drift: left 2, strong, 3 steps on turn 14, hurried
+  Kestrel: left 0, strong, 2 steps on turn 28, hurried
+  fun: 3. Mika and the valley were good. The rest was easier and emptier than the first run, and letters began to repeat
+  hard: Turn 28 at Bracken. Wake the sleepers or let Earth have their supplies, and then settle there with one crew dead or hurry Mika's village. I woke them, left nobody, and hurried Kestrel. What decided it: with a repayment on the same turn nobody had to die
+  obvious: Sharing with the village on turn 18, because my storage was full and the supplies were worth nothing to me. A container home from every world. Hurry a colony and help it on the same turn
+  empty: Turns 6 to 8, 10 to 13, 15 to 17, 19 to 21, 25, 27, and 29 to 33. From turn 11 to 23 the storage was full and I built nothing
+  best: Turn 26, Mika's drawing at the bottom of the container, and sending that container unopened to the class on turn 28
+  worst: The end. Nobody wrote about the drawing, and the crew in the mine never wrote at all
+  sides: A little. I gave up the new worlds on turn 28, to keep everybody alive and aboard. Before that the class and the ship were both fine
+  news: Mika's did. On turn 26 I did not hurry Kestrel because of it, and on turn 28 I sent the container home closed because of it
+  unclear: The hint at the end says I can send a container from each world, but I did send one from all six. On turn 14 I could hurry a colony on the day I founded it. Bren's two letters came in the wrong order
+  again: No. The letters repeat now, and people I leave do not answer what I do to them. I would come back for new people, not for new numbers
+  left the table
+
+newcomer-a, run 1, seed 121, first: 5 stars, class 20 (2), worlds 6 (2), ship 11 (1), hungry 0 times, 74 commands, 0 refused
+  containers home 5, asked 1, helped 0, built 4, ends of a turn 33
+  Nimbus: left 3, strong, 2 steps on turn 30
+  Larch: left 2, strong
+  Pike: left 0, strong
+  fun: 4. The letters pull me in, the big wall of numbers pushes me out
+  hard: Turn 20 on Larch. Wake the sleepers (+2 crews) or let them sleep (2 steps for Earth). 3 children would be lost, so I let them sleep. The ship fell to 8 crews and no star
+  obvious: Taking supplies every time, and sending food or a container home every time I could. I also just typed fly between worlds
+  empty: Turns 16 to 19, 23 to 29 and 31 to 34. Nothing I could afford to build, I only flew
+  best: Turn 23, Grandmother Ila sent a container because whoever left them there can be hungry too
+  worst: Turns 9 and 10: 6 materials when I needed 7, and energy running out. And the first planet with three dangers, where I could only load
+  sides: Yes. Every person I left was missing on the ship. I gave up the ship on turn 20 when I left 2 on Larch, for the children
+  news: The letter about Ines and Mara on turn 16. After it I chose the children on turn 20. Bo's letter made it stronger
+  unclear: The rules say at the first 3 steps nobody is lost, but at step 3 I lost one child on turn 20 and one on turn 30. And the end says I still have 1 container, but I had 0 on turn 32
+  again: Yes, once. I was one crew short of a ship star and I want to lose fewer children
+
+newcomer-a, run 2, seed 221, first: 6 stars, class 22 (2), worlds 4 (1), ship 15 (3), hungry 1 times, 83 commands, 0 refused
+  containers home 6, asked 2, helped 2, built 4, ends of a turn 35
+  Cobble: left 2, strong, 3 steps on turn 19, hurried
+  Ember: left 2, strong, 3 steps on turn 32, hurried
+  fun: 3.5. Finding the hurry-and-help trick was fun, but letters repeat and there is much to read
+  hard: Turn 17 to 19: hurry Cobble or lose 2 children. The letter about Nadia's books pushed me, and I waited for their box on turn 19 first
+  obvious: Load everything on the first world, send something home at every world, cargo on turn 16 because I had no food
+  empty: Turns 8 to 14, 23 to 27 and 33 to 36. No materials to build, so only fly
+  best: Turn 20 to 21: Earth got 3 steps and then I made Cobble strong again with 10 materials. And 14 crews on turn 31
+  worst: Turn 31: I noticed one turn too late that I should have hurried Ember. Noor was lost and with her the third star
+  sides: Yes. This time I gave up the new worlds on turn 32, I kept 5 idle people aboard because leaving 4 would kill 2 and cost the ship stars
+  news: Yes, the letter on turn 17 about Nadia's exercise books. I hurried Cobble because of it
+  unclear: Help only shows up when you have enough, so I thought it did not exist. Ember's box was announced for turn 30 but fly did not stop there, I saw it on turn 31. Grandmother Ila and the tree came again, on another planet
+  again: No, not right now. Two flights are enough reading for one day. Maybe tomorrow
+  left the table
+
+newcomer-b, run 1, seed 122, full: 7 stars, class 23 (3), worlds 6 (2), ship 13 (2), hungry 0 times, 80 commands, 2 refused
+  containers home 4, asked 3, helped 3, built 5, ends of a turn 37
+  Ember: left 2, strong, 3 steps on turn 13, hurried
+  Wick: left 3, strong, 3 steps on turn 21, hurried
+  Kestrel: left 2, strong, 3 steps on turn 32, hurried
+  fun: 4. The people in it got me, the wall of numbers did not
+  hard: Turn 32, Kestrel. Keep 14 crews for the third ship star, or leave 2 there and have medicine so no more children die. I chose the children, by feeling
+  obvious: Farm, then reactor at the start. Load energy, send 12 home at nearly every world. Asking a strong colony at once and then helping it with food, on turns 21 and 32: it cost some food and gave everything
+  empty: The flights between worlds after turn 16. From 22 to 25, 27 to 31 and 33 to 37 I only pressed fly
+  best: Turn 13 and 14: I hurried Ember for the medicine, then sent food to Grandmother Ila and they were strong again
+  worst: The rules at the start. Far too long, I forgot most of it. And flying the last six turns with nothing to decide
+  sides: Yes, a bit. Each person I left was missing on the ship. I gave up the third ship star on turn 32, for the class and the worlds
+  news: Yes. Turn 13, the candle for Vera. Before that I did not want to hurry Ember, after it I did at once
+  unclear: The rules say nobody is lost at the first 3 steps, but at step 3 of 5 it said 1 child will be lost. Also the command home hold is a strange name for sending medicine
+  again: Yes, one more. Two stars were missing and I want to bring everybody home without losing Vera
+
+newcomer-b, run 2, seed 222, full: 8 stars, class 24 (3), worlds 6 (2), ship 14 (3), hungry 0 times, 82 commands, 0 refused
+  containers home 3, asked 3, helped 3, built 5, ends of a turn 34
+  Verity: left 3, strong, 3 steps on turn 7, hurried
+  Quill: left 2, strong, 3 steps on turn 17, hurried
+  Lowen: left 2, strong, 3 steps on turn 26, hurried
+  fun: 3. Still nice, but the second time I already knew the trick
+  hard: Turn 17, Quill: 100 people or 2 containers. The ship was going dark, so I took the containers
+  obvious: Leave two or three, ask them for medicine, pay with food, they are strong again. Turns 7, 17 and 26. Also yes to every offer with people, and no to the mine on turn 30, because Earth had enough
+  empty: All flights between worlds, for example 8 to 11, 13 to 16, 27 to 29 and 31 to 34. Only fly
+  best: The last screen: every chair in the class is taken
+  worst: Turn 30, Ulver. The last world, and nothing there was for me
+  sides: The ship and the worlds, yes. On turn 26 the settlers could stay or come. I took them for the ship and gave up the ninth star, for the worlds. The class never pulled, it was safe the whole run
+  news: No, not this time. No child was lost, so no sad letter. I read them after I had decided
+  unclear: Why people who just gave everything become strong again at once from 10 food. And energy ran out on turn 17 though I had just built a reactor
+  again: No. Every child is safe and I have 8 stars, I am content. It would be the same trick a third time
+  left the table
+
+veteran-a, run 1, seed 121, full: 8 stars, class 23 (3), worlds 10 (3), ship 12 (2), hungry 0 times, 76 commands, 0 refused
+  containers home 6, asked 3, helped 4, built 3, ends of a turn 33
+  Aldra: left 3, strong, 2 steps on turn 6, hurried
+  Eskar: left 0, strong, 2 steps on turn 26
+  Nimbus: left 2, strong, 2 steps on turn 30
+  Larch: left 1, strong
+  Pike: left 0, strong
+  fun: 3. Good counting puzzle, thin game between the worlds
+  hard: Turn 26 at Pike: share with the village (+2 points) or take 2 crews. I counted both to 8 stars, one crew short of 9 either way. I shared because it needed no new homes. Turn 6 at Aldra was close behind: leave 3 crews and hurry them, or leave 2 and wait
+  obvious: Sending 12 food home at every world, taking every supply, two farms at the start, Grow after the first build, buying every struggling colony up to strong
+  empty: 8, 9, 10, 12, 13, 14, 16, 18, 19, 21, 22, 24, 25, 27, 28, 29 and 31 to 33. I built three rooms in the whole run, all ordered by turn 6
+  best: Turn 6: seeing that a colony can be hurried and then bought back to strong for 10 goods, so an early delivery is nearly free. Also landing on Larch where nobody dies, with the sleepers there
+  worst: Turn 26 to 34. The result was decided and I only typed fly. Before that, turn 23 with the storage completely full and nothing worth buying
+  sides: New worlds and ship pull at each other over crews. The class did not pull much, food and freighter paid for it. I gave up the third ship star on turn 26, by one crew
+  news: No. They are nicely written, but every fact in them was already in the status lines
+  unclear: The rules never say the children are counted again at the edge. A delivery that is ready at world 5 comes too late for landing 5. The end says I still have 1 container, but I had 0 sealed ones and sent one from all six worlds
+  again: Yes, once. I was one crew short of 9 stars and want to know if 9 is possible
+
+veteran-a, run 2, seed 221, full: 8 stars, class 23 (3), worlds 6 (2), ship 15 (3), hungry 1 times, 79 commands, 0 refused
+  containers home 6, asked 2, helped 2, built 5, ends of a turn 35
+  Cobble: left 2, strong, 3 steps on turn 11, hurried
+  Ember: left 2, strong, 3 steps on turn 22, hurried
+  Hollin: left 0, strong
+  fun: 3. Better first half than run 1, because beds, food and materials were really short. The second half played itself
+  hard: Turn 11 at Cobble: homes full, 20 materials, a new home costs 24. Switch to Build and slow the growth, or tear out a reactor for homes. I counted about 55 goods against one crew and took Build
+  obvious: 12 energy home at every world, workshop into a reactor, hurry the first strong colony and buy it back, village as a colony when I am short of points
+  empty: 4 to 6, 8 to 10, 13 to 15, 17 to 21, 24 to 27, 29 to 31, 33 to 35
+  best: Turn 22 at Ember: 10 materials for the garden made a harmless world that Earth looks for, and Earth went to step 0
+  worst: Turn 28 to 36, all decided. Also turn 16 at Inkwell, the second world of three that kills three crews, seen only on landing
+  sides: Ship against new worlds, yes, over crews. The class only wants one early hurried delivery and a container each time. I gave up the third star of the worlds on turn 22, when I saw that four colonies can never give 9 points
+  news: No. The same letters came again: Grandmother Ila was on Aldra and now on Ember, Mika found the same stone twice
+  unclear: Settlers: taking them aboard and leaving 2 of my own is the same strong colony as helping them stay plus 1 crew, but 2 supplies cheaper. And again the end says I still have 1 container, with 0 sealed ones and all six sent
+  again: No. 8 stars twice with the same recipe. The ninth depends on which worlds I am dealt, not on me
+  left the table
+
+veteran-b, run 1, seed 122, first: 8 stars, class 23 (3), worlds 6 (2), ship 15 (3), hungry 0 times, 90 commands, 1 refused
+  containers home 6, asked 2, helped 3, built 8, ends of a turn 37
+  Ember: left 2, strong, 3 steps on turn 19, hurried
+  Dunmere: left 3, strong, 2 steps on turn 26, hurried
+  Wick: left 2, strong
+  fun: 3. Turns 11 to 26 were a real 4, turns 26 to 38 were a 2.
+  hard: Turn 16 at Dunmere: give 4 supplies to the village for a strong colony, or take the 200 aboard and leave 3 of my own crews, of whom the water kills one. I was nearly out of everything, so 20 units for one crew decided it. Second: turn 11, hurry Ember at once or accept one lost child and get their container on turn 19 first.
+  obvious: Send one container home from every world, always. Load every supply. Build farms first. Stay on Build at the start and go to Grow at world 1. Yarrow, Ember and Wick were clearly better than the other world on offer.
+  empty: Turns 12 to 15, 17, 18, 20, 22, 23, 25 and 27 to 31. After turn 32 nothing at all, six turns to the edge.
+  best: Landing on Ember on turn 11 and seeing five good marks, and then getting the thank-you container on turn 19 just before I hurried them.
+  worst: Turn 26. I could count that 9 stars were no longer possible, and that 8 were safe. The remaining 12 turns were bookkeeping.
+  sides: Yes, over crews. Children cost me food and repairs, but ship and worlds want the same crews. I gave up the ninth star of the worlds on turn 26 because I was two crews short.
+  news: No. The numbers on the screen tell me everything before the letter does. I read Vera and the cake, but they changed nothing.
+  unclear: The rules say nobody is lost at the first 3 steps, but at step 3 a child is lost. There is a hidden step 0. The rules also say children are counted when you land, but they are counted at the edge too. And refusing the hungry village and then settling the same place with my own people feels wrong.
+  again: Yes, one more, because I am one star short and I know I wasted crews in the corridor and closed the workshop too early.
+
+veteran-b, run 2, seed 222, first: 9 stars, class 23 (3), worlds 9 (3), ship 14 (3), hungry 0 times, 81 commands, 0 refused
+  containers home 5, asked 3, helped 3, built 6, ends of a turn 34
+  Verity: left 3, strong, 2 steps on turn 15, hurried
+  Fenwick: left 0, strong, 3 steps on turn 26
+  Quill: left 1, strong, 3 steps on turn 30
+  Lowen: left 1, strong
+  Eskar: left 0, struggling
+  fun: 4. Turns 7 to 22 were a tight plan that came together. After turn 26 there was nothing left to win.
+  hard: Turn 17 at Quill: how many crews to leave on a safe world, one or two, and people or 2 containers. I took the people and left one crew, because supplies can repair a colony but nothing can buy a crew.
+  obvious: Loading every supply, the farm-farm-room opening, Build first and Grow at world 1, and hurrying a colony right after its thank-you container. Verity over Dunmere, and Lowen over Hollin.
+  empty: Turns 8 to 11, 13, 14, 16, 18 to 21, 23 to 25, 27 to 29 and 31 to 35. I only pressed fly.
+  best: Turn 22 at Lowen: no danger, sleepers, and settlers on the next world. I counted 9 points and 14 crews and it fitted exactly.
+  worst: Turns 26 to 35. All nine stars were decided and I watched.
+  sides: Yes, ship and worlds fight over crews until about turn 22. The class hardly pulled. Containers and colony deliveries covered it, and I gave away one child on turn 26 because the star allows it. I gave up no side.
+  news: No. I read them, but the screen already shows the numbers.
+  unclear: The last tip says I arrived with 18 food and could have sent more, after 9 of 9 stars, which is not useful. Help on Lowen was answered before the letter about leaving them. Still the first 3 steps wording: it is 0, 1, 2.
+  again: No. I have all nine stars and there is no harder level to go for.
+  left the table

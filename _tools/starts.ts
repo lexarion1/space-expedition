@@ -1,12 +1,15 @@
 /* Three ships, a fourth order and an Ostara that works for the orders that are open: is every start fair, and is it a new game each time?
  *
+ * OLD: it plays the race that stage 2 was until 2026-12-26, and the program in ../game/ no longer has it. To run it, take the last version with the race:
+ *   git worktree add ../space-expedition-race 88e0011 && node ../space-expedition-race/_tools/starts.ts
+ *
  *   node _tools/starts.ts                who wins, for each ship, each set of orders and each start. 40 seconds
  *   node _tools/starts.ts --stars        the same, and what it is worth to aim at one, two or three stars
  *   node _tools/starts.ts --first        a first campaign: the known ship, and no heavy world
  *   node _tools/starts.ts --plans        does a player who knows the ship and the orders do better than one with a single plan for all starts? 50 seconds
  *
  * It plays the rules and the simulated player of the game, from ../game/, and changes neither. The starts are the table in
- * ../builds/02_near-zone/rules.md. Try another table or another number there, then run "npm run numbers" in ../game/ and this again.
+ * ../builds/02_near-zone/rules.md of that version. Try another table or another number there, then run "npm run numbers" in ../game/ and this again.
  *
  * Two players, and every number twice, with other dice (runs from 0 and from 90000):
  *   skilled   for each start it plays the 4 best of 162 or 243 plans. They were found in other runs than the ones that count

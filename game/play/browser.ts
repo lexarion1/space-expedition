@@ -1,10 +1,10 @@
 /**
  * Playtests in a real browser. Every AI actor has a seat: one window, a mouse, a keyboard, and a picture after every action.
  *
- *   node play/browser.ts setup DIR URL NAME...     make a folder with a seat for everybody. It must not exist yet
+ *   node play/browser.ts setup DIR URL NAME...     make a folder with a seat for everybody. It must not exist yet. NAME=1280x720 gives a seat another window
  *   node DIR/seat.ts NAME open|look                what an actor uses, and nothing else. It prints the path of a picture
  *                    NAME click X Y | hover X Y | scroll X Y DOWN | key F     and after it, in quotes, what they think
- *   node play/browser.ts count DIR                 pauses of a flight on which a player could only press on
+ *   node play/browser.ts count DIR                 play every run again: its stars, and the pauses on which a player could only press on
  *
  * Needs a Chrome without a window: Chrome --headless=new --remote-debugging-port=9333 --user-data-dir=SOME_EMPTY_FOLDER about:blank
  * Freeze the game for a round (npx vite build --outDir ...) and serve that copy: the seats must all play the same version.
@@ -12,10 +12,12 @@
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { Saved } from '../src/screen/session.ts'
 
-const ME = fileURLToPath(import.meta.url), CHROME = 'http://127.0.0.1:9333', W = 1440, H = 900
-interface Seat { url: string; target?: string; start: number; n: number }
-interface Line { n: number; s: number; what: string; at: unknown; hit: string; turn: string; score: string; dialog: string; note: string; strip?: string; stop: string; say: string }
+const ME = fileURLToPath(import.meta.url), CHROME = 'http://127.0.0.1:9333'
+/** runs: every run of this seat, as far as it got. */
+interface Seat { url: string; size: [number, number]; target?: string; start: number; n: number; runs: Saved[] }
+interface Line { n: number; s: number; what: string; at: unknown; hit: string; turn: number; sides: string; dialog: string; note: string; strip: string; tab: string; stop: string; say: string }
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 
 async function connect(url: string) {
@@ -30,36 +32,38 @@ async function connect(url: string) {
 }
 
 function setup([dir, url, ...names]: string[]) {
-  if (!dir || !url || !names.length || names.some((n) => !/^[a-z]+$/.test(n))) throw new Error('Say a folder, the address of the game, and names in small letters.')
+  const seats = names.map((n) => n.match(/^([a-z]+)(?:=(\d+)x(\d+))?$/))
+  if (!dir || !url || !names.length || seats.some((m) => !m)) throw new Error('Say a folder, the address of the game, and names in small letters.')
   mkdirSync(dir) // stops if it is there: old seats are never written over
   copyFileSync(ME, join(dir, 'seat.ts'))
-  for (const n of names) {
+  for (const [, n, w = 1440, h = 900] of seats as RegExpMatchArray[]) {
     mkdirSync(join(dir, n))
-    writeFileSync(join(dir, n, 'seat.json'), JSON.stringify({ url, start: 0, n: 0 } satisfies Seat))
+    writeFileSync(join(dir, n, 'seat.json'), JSON.stringify({ url, size: [Number(w), Number(h)], start: 0, n: 0, runs: [] } satisfies Seat))
   }
-  console.log(`An actor plays with: node ${join(dir, 'seat.ts')} ${names[0]} open "what you think"`)
+  console.log(`An actor plays with: node ${join(dir, 'seat.ts')} ${seats[0]![1]} open "what you think"`)
 }
 
 /** What the page says, for the log. Runs inside the page. */
 const READ = `(() => {
   const t = (s) => document.querySelector(s)?.innerText?.replace(/\\s+/g, ' ').trim() ?? ''
-  return { turn: t('#top .turn b'), score: t('#top .score b'), dialog: document.querySelector('dialog')?.open ? t('dialog h1') : '', note: t('#bottom .note'), strip: t('#strip'), stop: t('#now h2') }
+  const sides = [...document.querySelectorAll('#top .side b')].map((e) => e.innerText).join(' ')
+  return { run: window.run(), sides, dialog: document.querySelector('dialog')?.open ? t('dialog h1') : '', note: t('#bottom .note'), strip: t('#strip'), tab: t('[aria-selected=true]'), stop: t('#body h2') }
 })()`
 
 async function play([name, what = 'look', ...rest]: string[]) {
   const dir = join(dirname(ME), name ?? ''), file = join(dir, 'seat.json')
   if (!/^[a-z]+$/.test(name ?? '') || !existsSync(file)) return console.log('There is no such seat.')
-  const seat = JSON.parse(readFileSync(file, 'utf8')) as Seat
+  const seat = JSON.parse(readFileSync(file, 'utf8')) as Seat, [width, height] = seat.size
   if (!seat.target) {
     const chrome = await connect((await (await fetch(`${CHROME}/json/version`)).json() as { webSocketDebuggerUrl: string }).webSocketDebuggerUrl)
     const { browserContextId } = await chrome.send('Target.createBrowserContext')
-    seat.target = (await chrome.send('Target.createTarget', { url: seat.url, browserContextId, width: W, height: H })).targetId as string
+    seat.target = (await chrome.send('Target.createTarget', { url: seat.url, browserContextId, width, height })).targetId as string
     seat.start = Date.now()
     chrome.close()
     await sleep(1500)
   }
   const page = await connect(`${CHROME.replace('http', 'ws')}/devtools/page/${seat.target}`)
-  await page.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false })
+  await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
   await page.send('Emulation.setFocusEmulationEnabled', { enabled: true })
   await page.send('Page.setWebLifecycleState', { state: 'active' })
   const js = async (expression: string) => (await page.send('Runtime.evaluate', { expression, returnByValue: true })).result.value
@@ -81,37 +85,42 @@ async function play([name, what = 'look', ...rest]: string[]) {
   } else if (what !== 'open' && what !== 'look') { page.close(); return console.log('open | look | click X Y | hover X Y | scroll X Y DOWN | key F') }
   await sleep(450)
   for (let i = 0; i < 60 && await js(`!!document.querySelector('#game.flying')`); i++) await sleep(200)
+  for (let i = 0; i < 20 && await js(`document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().endTime < 9e4)`); i++) await sleep(100) // no picture in the middle of a movement
   const shot = join(dir, `${String(++seat.n).padStart(3, '0')}.png`)
   writeFileSync(shot, Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  appendFileSync(join(dir, 'log.jsonl'), JSON.stringify({ n: seat.n, s: Math.round((Date.now() - seat.start) / 1000), what, at: what === 'key' ? rest[0] : at, hit, ...await js(READ), say } satisfies Line) + '\n')
+  const { run, ...seen } = await js(READ) as Pick<Line, 'sides' | 'dialog' | 'note' | 'strip' | 'tab' | 'stop'> & { run: Saved }, last = seat.runs.at(-1)
+  const same = last && last.seed === run.seed && last.start === run.start && run.commands.length >= last.commands.length - 1 // one undo takes one command back
+  if (same) seat.runs[seat.runs.length - 1] = run
+  else if (run.commands.length) seat.runs.push(run)
+  appendFileSync(join(dir, 'log.jsonl'), JSON.stringify({ n: seat.n, s: Math.round((Date.now() - seat.start) / 1000), what, at: what === 'key' ? rest[0] : at, hit, turn: 1 + run.commands.filter((c) => c === 'end').length, ...seen, say } satisfies Line) + '\n')
   writeFileSync(file, JSON.stringify(seat))
   await page.send('Page.setWebLifecycleState', { state: 'frozen' }) // the window sleeps while the player thinks
   page.close()
   console.log(`${hit === 'nothing' ? 'You clicked on something that is not a button.\n' : ''}Look at the picture: ${shot}`)
 }
 
-/** A pause is a turn on which a flight stopped. It is empty if the player did nothing there but press on. */
-export function pauses(log: Pick<Line, 'turn' | 'stop' | 'hit'>[], last: string): { all: string[]; empty: string[] } {
-  const all: string[] = [], empty: string[] = []
-  let turn = ''
-  log.forEach((l, i) => {
-    if (turn && l.turn && l.turn !== turn && l.turn !== last && !/^Stop \d/.test(l.stop)) {
-      all.push(l.turn)
-      const next = log.findIndex((x, j) => j > i && x.turn !== l.turn), here = log.slice(i + 1, next < 0 ? log.length : next)
-      if (next > 0 && !here.some((x) => /^(build|crew|claim|open|drop) /.test(x.hit))) empty.push(l.turn)
+/** Every run again. A pause is a turn on which a flight stopped. It is empty if the player did nothing there but press on. */
+async function count([dir]: string[]) {
+  const { act, newRun } = await import('../src/rules/run.ts'), { needsYou, view } = await import('../src/rules/view.ts'), sum = [0, 0]
+  for (const name of readdirSync(dir).filter((n) => existsSync(join(dir, n, 'seat.json')))) {
+    const seat = JSON.parse(readFileSync(join(dir, name, 'seat.json'), 'utf8')) as Seat
+    for (const [i, g] of seat.runs.entries()) {
+      const run = newRun(g.seed, g.start), all: number[] = [], empty: number[] = []
+      let stopped = false, did = false
+      for (const c of g.commands) {
+        const was = view(run), turn = run.turn
+        act(run, c)
+        if (c !== 'end') { did = true; continue }
+        if (stopped) { all.push(turn); if (!did) empty.push(turn) }
+        stopped = !run.atStop && !run.over && !!needsYou(run, was)
+        did = false
+      }
+      const v = view(run), sides = (['class', 'worlds', 'ship'] as const).map((x) => `${x} ${v.sides[x].count} (${v.sides[x].stars})`).join(', ')
+      sum[0] += all.length
+      sum[1] += empty.length
+      console.log(`${name.padEnd(8)}run ${i + 1}, seed ${g.seed} ${g.start}: ${v.over ?? `stopped on turn ${v.turn}`}, ${sides}, ${g.commands.length} commands. ${empty.length} of ${all.length} pauses empty${empty.length ? `: turn ${empty.join(', ')}` : ''}`)
     }
-    turn = l.turn || turn
-  })
-  return { all, empty }
-}
-
-function count([dir]: string[]) {
-  const sum = [0, 0]
-  for (const name of readdirSync(dir).filter((n) => existsSync(join(dir, n, 'log.jsonl')))) {
-    const log = readFileSync(join(dir, name, 'log.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l) as Line), { all, empty } = pauses(log, 'Turn 30'), end = log.at(-1)!
-    sum[0] += all.length
-    sum[1] += empty.length
-    console.log(`${name.padEnd(8)}${log.length} actions, stopped on ${end.turn} at ${end.score}. ${empty.length} of ${all.length} pauses empty${empty.length ? `: ${empty.join(', ')}` : ''}`)
+    console.log(`${name.padEnd(8)}${seat.n} actions`)
   }
   console.log(`Together ${sum[1]} of ${sum[0]} pauses of a flight were empty.`)
 }
@@ -120,6 +129,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url).endsWith(process.argv[1].s
   const [what, ...rest] = process.argv.slice(2)
   if (ME.endsWith('/seat.ts')) await play([what, ...rest])
   else if (what === 'setup') setup(rest)
-  else if (what === 'count') count(rest)
+  else if (what === 'count') await count(rest)
   else console.log('setup DIR URL NAME... | count DIR')
 }

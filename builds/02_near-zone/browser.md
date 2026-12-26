@@ -59,7 +59,7 @@ All six said it in some form, and it is about the rules:
 | **The next world is no real choice.** Before the colony you take the greenest one. After it you take the worst one, because it gives more supplies | 5 of 6 |
 | From about turn 12 on there are long stretches with nothing to want | 6 of 6 |
 
-**What was done:** since 2026-12-25 every world from the second stop on makes [one offer with a price](rules.md#offers), and Ostara builds faster. That is meant for the first three rows. Six new actors played that: see [stage 2 with offers](browser-offers.md). The next world became a choice, Ostara did not become a danger, and the long stretches stayed.
+**What was done:** since 2026-12-25 every world from the second stop on makes [one offer with a price](rules-race.md#offers), and Ostara builds faster. That is meant for the first three rows. Six new actors played that: see [stage 2 with offers](browser-offers.md). The next world became a choice, Ostara did not become a danger, and the long stretches stayed.
 
 The guided run always uses the same worlds, and Ostara may be weak in them. But the [rounds by text](actors.md) say the same about other worlds.
 

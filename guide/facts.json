@@ -74,6 +74,11 @@
 
  "flaw_loss": "planets-and-colonies.md ~ loses (\\d+) crew for each unfixed flaw",
  "strong_at": "planets-and-colonies.md ~ (\\d+) or more, it is strong",
+ "play_worlds": "builds/02_near-zone/rules.md | Worlds in a run | Number",
+ "play_flight": "builds/02_near-zone/rules.md | Steps worse with each flight | Number",
+ "play_late": "builds/02_near-zone/rules.md | Steps worse with each flight, from world 5 on | Number",
+ "play_class": "builds/02_near-zone/rules.md ~ At home a class of (\\d+) children",
+ "play_container": "builds/02_near-zone/rules.md ~ You fill it with (\\d+) units from your hold",
  "class_size": "the-need.md ~ The teacher knows (\\d+) children by name",
  "trust_start": "trust.md | Both bars at launch | Number",
  "trust_max": "trust.md | Both bars, at most | Number",

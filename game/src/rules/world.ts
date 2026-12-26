@@ -1,21 +1,22 @@
 /** The dice of a run, and everything they decide before turn 1. The same seed always gives the same worlds. */
-import { N, type Kind, type Ship } from './numbers.ts'
+import { N, type Need, type Ship } from './numbers.ts'
 
-/** One offer with a price, on every world from the second stop on. Each comes once in a run at most. */
-export const OFFERS = ['freighter', 'sleepers', 'bet', 'mine', 'valley', 'village', 'settlers'] as const
+/** One offer on every world from the second one on. Each comes once in a run at most. */
+export const OFFERS = ['wreck', 'sleepers', 'mine', 'valley', 'village', 'settlers', 'freighter', 'garden'] as const
 export type Offer = typeof OFFERS[number]
 
 export const TRAITS = ['air', 'water', 'soil', 'temperature', 'gravity'] as const
+export const NEEDS: Need[] = ['food', 'medicine', 'room']
+export const SHIPS: Ship[] = ['known', 'long', 'full']
 
 /** flaws: one for each trait. look: the order in which the telescope sees the traits. */
 export interface World { name: string; flaws: boolean[]; look: number[] }
 export interface Setup {
   ship: Ship
-  orders: Kind[] // the first two are open at launch, the third follows
-  stops: number[]
-  worlds: World[][] // for each stop the world on the left and on the right
+  need: Need
+  stops: number[] // the turns of Earth, of every world, and of the edge
+  worlds: World[][] // for each world of the way the one on the left and the one on the right. The first entry is empty: it stands for Earth
   offers: Offer[] // the pile they are dealt from, the top one first
-  rival: { stops: { turn: number; worlds: boolean[][] }[]; patience: number[]; crewShift: number; hexShift: number }
 }
 
 export type Dice = () => number
@@ -45,36 +46,16 @@ const NAMES = ('Aldra Ambry Birkin Bracken Calloway Cobble Dunmere Drift Ember E
   + 'Inkwell Jessamy Juniper Kestrel Larch Lowen Madder Merrin Nettle Nimbus Orrin Osier Pike Quill Rushen Sedge Tarn Ulver '
   + 'Verity Wick Yarrow Zephrin').split(' ')
 
-function flights(d: Dice, from: number): number[] {
-  const out = []
-  for (let t = from; t <= N.last; t += between(d, N.jumpMin, N.jumpMax)) out.push(t)
-  return out
-}
-
-/** A first campaign has the known ship and no heavy world. Later runs get one of the starts that were found fair. */
-function dealStart(seed: number, start: 'first' | 'full'): { ship: Ship; orders: Kind[] } {
-  if (start === 'first') return { ship: 'known', orders: ['colony', ...shuffled(dice(seed, 'orders'), ['build', 'grow'] as const)] }
-  const { ship, orders } = shuffled(dice(seed, 'start'), N.starts)[0]
-  return { ship, orders: [...orders] }
-}
-
 export function makeSetup(seed: number, start: 'first' | 'full'): Setup {
-  const way = dice(seed, 'way'), ground = dice(seed, 'worlds'), look = dice(seed, 'look'), rival = dice(seed, 'rival')
-  const names = shuffled(dice(seed, 'names'), NAMES)
-  const flaws = (d: Dice) => TRAITS.map(() => d() < N.flawChance)
-  const stops = flights(way, 1)
+  const way = dice(seed, 'way'), ground = dice(seed, 'worlds'), look = dice(seed, 'look'), begin = dice(seed, 'start')
+  const names = shuffled(dice(seed, 'names'), NAMES), stops = [1]
+  while (stops.length < N.worlds + 2) stops.push(stops.at(-1)! + between(way, N.jumpMin, N.jumpMax))
+  const world = (name: string): World => ({ name, flaws: TRAITS.map(() => ground() < N.flawChance), look: shuffled(look, [0, 1, 2, 3, 4]) })
   return {
-    ...dealStart(seed, start),
+    ship: start === 'first' ? 'known' : shuffled(begin, SHIPS)[0],
+    need: start === 'first' ? 'food' : shuffled(begin, NEEDS)[0],
     stops,
-    worlds: stops.map((_, i) => [0, 1].map((side) => ({
-      name: names[(2 * i + side) % names.length], flaws: flaws(ground), look: shuffled(look, [0, 1, 2, 3, 4]),
-    }))),
+    worlds: [[], ...Array.from({ length: N.worlds }, (_, i) => [world(names[2 * i]), world(names[2 * i + 1])])],
     offers: shuffled(dice(seed, 'offers'), OFFERS),
-    rival: {
-      stops: flights(rival, 1 + between(rival, 0, N.shiftMax)).map((turn) => ({ turn, worlds: [flaws(rival), flaws(rival)] })),
-      patience: [0, 1, 2].map(() => Math.max(1, N.patience + between(rival, -N.whim, N.whim))),
-      crewShift: between(rival, 0, N.rivalCrewEvery - 1),
-      hexShift: between(rival, 0, N.rivalHexEvery - 1),
-    },
   }
 }

@@ -22,7 +22,7 @@ In each campaign Earth is short of one thing: food, medicine or room to live. Th
 | 2 | Hungry | Sick | Packed | 0 |
 | 3 | Starving | Spreading | Overrun | 1 |
 | 4 | Famine | Plague | Collapse | 2 |
-| 5 | Earth takes | Earth takes | Earth takes | 3 |
+| 5 | Panic | Panic | Panic | 3 |
 
 1. **A campaign starts at step 1.** A first campaign is always about food.
 2. **Each time you fly on from a stop, it gets one step worse.** The launch doesn't count. In flight nothing gets worse, and it never goes above step 5.
@@ -106,7 +106,7 @@ You found a strong colony, and nothing else is on its way. This is what the next
 | 0, enough | 0 | 1 | Wait |
 | 1, short | 1 | 3 | Wait, and send [containers](missions.md#an-empty-container-goes-home) home meanwhile |
 | 2, hungry | 3 | 6, and Earth takes the delivery at the third stop | The hard one |
-| 3, starving | 6 | 8, and Earth takes the delivery at the second stop | Mostly claim now |
+| 3, starving | 6 | 7, and Earth takes the delivery at the second stop | Mostly claim now |
 
 **Why not always claim now?** Three flights are not the whole chapter. The colony that waited sends everything at once and stays strong. The hurried one needs your help before it sends the rest. A second colony that is almost ready changes every row, and so does a container for each stop.
 

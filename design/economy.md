@@ -30,7 +30,7 @@ If a resource stops asking its question, cut it or merge it.
 
 1. **Few loads, three wishes.** A stop gives a fixed number of loads, so every load of food is a load of materials you leave behind. All three share one hold, and what does not fit is lost.
 2. **The worse the world, the more you load.** Good worlds are for settling, bad worlds are for harvesting. You choose what each load is.
-3. **A new hull hex costs as many materials as the hull has hexes.** The price rises by itself, so nobody needs a hard limit.
+3. **A new hull hex costs as many materials as the hull has hexes.** The price rises by itself, so hardly anybody meets the limit of the [hull](city-ship.md).
 4. **An idle crew still eats.** Build it a workplace, or leave it somewhere.
 5. **Leaving people is free.** It must stay free: it is how a hungry ship saves itself. See [the simulation](../research/economy-simulation.md).
 6. **Every strong colony calls for help once,** 6 to 14 turns after you leave it. You pay in any one resource. Each call costs more than the last, so you cannot keep every promise. An answered call decides [who joins you](war-fights.md). Halden pays [extra](companies-and-rivals.md) here, not when it leaves people.
@@ -80,7 +80,7 @@ One price to remember: **12 materials is one module, and one container is worth 
 | Raise a squadron | 2 | Unit. Only for a drone bay: a colony raises its own |
 | Repair broken hexes | 1 | None. All at once, if you can pay |
 
-- **Start a job on any turn, and pay when it starts.** A module started on turn 10 works from turn 12.
+- **Start a job on any turn, and pay when it starts.** A module started on turn 10 is ready on turn 12. If it needs a crew, somebody without work starts there on that turn, and it makes something from turn 13 on.
 - **A module on a full hull needs the hull hex first,** so it keeps the building slot for both jobs.
 - **Stage 2 has no units,** so there it is simply one building at a time.
 

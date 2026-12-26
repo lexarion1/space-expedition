@@ -147,7 +147,7 @@ No rule and no number of the game changed, and neither did the moment when the j
 - The last claim left on turns 8, 11, 14, 16, 16, 18 and 25. After that only an offer could still change who wins.
 - Nadia: "Three orders, that's the whole game?" Lena: "half the game left and my big decisions were over."
 - Both opened a second run and left on turn 1. Nadia: "Same ship, same 'Found a colony', same 'Build big'. Only the worlds and names moved."
-- This is a question of the rules, not of the screen. It stands in [open](../../decisions/open.md). Since then the [ship and the orders change](rules.md#what-changes-from-run-to-run) from run to run. No actor has played that yet.
+- This is a question of the rules, not of the screen. It stands in [open](../../decisions/open.md). Since then the [ship and the orders change](rules-race.md#what-changes-from-run-to-run) from run to run. No actor has played that yet.
 
 ## For Alexander to decide
 

@@ -23,7 +23,7 @@ function text(file: string): string {
   return files.get(file)!
 }
 
-const WORDS: Record<string, number> = { one: 1, two: 2, three: 3 }
+const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, second: 2, third: 3, fourth: 4 }
 const toNumber = (s: string) => WORDS[s.toLowerCase()] ?? Number(s.replace(/,/g, ''))
 
 function rows(file: string): string[][] {
@@ -47,7 +47,7 @@ function say(file: string, pattern: RegExp): number[] {
 }
 
 type Hex = { q: number; r: number; module: string | null }
-const SHIPS = ['known', 'long', 'full'], KINDS: Record<string, string> = { 'Found a colony': 'colony', 'Build big': 'build', Grow: 'grow', 'Settle a heavy world': 'heavy' }
+const SHIPS = ['known', 'long', 'full'], TRAITS = ['air', 'water', 'soil', 'temperature', 'gravity']
 
 /** The ships that a run can start with: what is not "as at launch" stands in the table of the rules. */
 function ships(layout: Hex[], crews: number, food: number) {
@@ -61,38 +61,56 @@ function ships(layout: Hex[], crews: number, food: number) {
   }))
 }
 
-/** Which ship goes with which orders. The last order of a start comes later than the others. */
-function starts() {
-  const found = rows(RULES).filter((r) => r.length === 3 && /^known\b/i.test(r[2])).map(([open, later, list]) => ({
-    orders: [...open.matchAll(/"([^"]+)"/g), ...later.matchAll(/"([^"]+)"/g)].map((m) => KINDS[m[1]] ?? (missing.push(`no order "${m[1]}" for a start in ${RULES}.md`), '')),
-    ships: list.toLowerCase().split(', '),
+/** What Earth can be short of: the words for its steps, the traits it looks for, and the store that goes home for it. */
+function needs() {
+  const steps = rows('the-need').filter((r) => /^\d$/.test(r[0]) && r.length === 5)
+  if (steps.length !== 6) missing.push('the six steps in the-need.md')
+  return Object.fromEntries(([['food', 'Food', 1], ['medicine', 'Medicine', 2], ['room', 'Room to live', 3]] as const).map(([need, label, column]) => {
+    const traits = rows('the-need').find((r) => r[0] === label && r.length === 3)?.[1].toLowerCase().split(', ') ?? []
+    const store = text('missions').match(new RegExp(`(food|energy|materials) for ${label.toLowerCase()}`))?.[1]
+    if (traits.length !== 2 || traits.some((t) => !TRAITS.includes(t))) missing.push(`what Earth looks for with "${label}" in the-need.md`)
+    if (!store) missing.push(`which store goes home for "${label}" in missions.md`)
+    return [need, { store, wants: traits.map((t) => TRAITS.indexOf(t)), words: steps.map((r) => r[column].toLowerCase()) }]
   }))
-  if (!found.length || found.some((s) => s.orders.length !== 3 || s.ships.some((x) => !SHIPS.includes(x)))) missing.push(`cannot read the starts in ${RULES}.md`)
-  return SHIPS.flatMap((ship) => found.filter((s) => s.ships.includes(ship)).map(({ orders }) => ({ ship, orders })))
 }
 
+const stars = (side: string) => [2, 3, 4].map((column) => cell(RULES, side, column))
+
 function readAll() {
-  const [prize1, prize2, prize3] = say('orders', /(\d+) sealed container for a valid claim, (\d+) for a good one, (\d+) for a perfect one/)
-  const [colonyCrews, colonyFlaws] = say('orders', /Found a colony \| (\d+) crews on a world with (\d+) flaws or fewer/)
   const [crewSize] = say('city-ship', /shown as crews of (\d+)/)
   const energy = (name: string) => cell('city-ship', name, 2)
   const layout = rows('city-ship').filter((r) => /^-?\d+, -?\d+$/.test(r[0]))
-    .map(([at, what]) => ({ q: Number(at.split(',')[0]), r: Number(at.split(',')[1]), module: what === 'Empty' ? null : what.toLowerCase() }))
+    .map(([at, what]) => ({ q: Number(at.split(',')[0]), r: Number(at.split(',')[1]), module: what === 'Empty' || what === 'Lab' ? null : what.toLowerCase() })) // no tech here, so there is no lab
   if (!layout.length) missing.push('no ship at launch in city-ship.md')
   const extra = layout.find((h) => h.q === cell(RULES, 'One more reactor at launch') && h.r === cell(RULES, 'One more reactor at launch', 1, 1))
   if (extra && extra.module === null) extra.module = 'reactor'
   else missing.push('no empty hex for one more reactor at launch')
+  const [worseFrom] = say(RULES, /Steps worse with each flight, from world (\d+) on/)
   const crews = cell('city-ship', 'Crews at launch'), food = cell('economy', 'Food at launch')
   return {
     // one run
-    last: cell(RULES, 'Last turn'),
-    atLaunch: cell(RULES, 'Orders at launch'),
-    starts: starts(),
+    worlds: cell(RULES, 'Worlds in a run'),
     flawChance: cell(RULES, 'Chance that a trait is a flaw') / 100,
     freeHungry: cell(RULES, 'Hungry turns that cost nobody'),
-    colonyNews: cell(RULES, 'News from a colony'),
     mustStay: cell(RULES, 'Crews that must stay aboard'),
-    shiftMax: cell(RULES, 'Ostara sets out', 1, 1),
+    worse: cell(RULES, 'Steps worse with each flight'),
+    worseLate: cell(RULES, `Steps worse with each flight, from world ${worseFrom} on`),
+    worseFrom,
+    stars: { class: stars('The class'), worlds: stars('The worlds'), ship: stars('The ship') },
+    points: say(RULES, /(\d+) points for each strong colony, (\d+) for each struggling one/),
+    // the need at home
+    needs: needs(),
+    startStep: { first: cell(RULES, 'First campaign'), full: cell(RULES, 'Later campaign') },
+    storedSteps: say('the-need', /at most (\d+) steps/)[0],
+    children: say('the-need', /knows (\d+) children by name/)[0],
+    lost: [0, 1, 2, 3, 4, 5].map((k) => Number(rows('the-need').find((r) => r[0] === String(k) && r.length === 5)?.[4] ?? NaN)),
+    containerSteps: say('the-need', /That takes (\d+) step off, once at each stop/)[0],
+    // colonies
+    sends: { struggling: cell('the-need', 'Struggling'), strong: cell('the-need', 'Strong'), wanted: cell('the-need', 'Strong, on a world that has what Earth looks for') },
+    readyAfter: say('the-need', /ready when you arrive at the (\w+) stop after it/)[0],
+    colonyNews: cell(RULES, 'News from a colony'),
+    thanksAfter: cell(RULES, 'Thanks from a strong colony'),
+    thanks: cell(RULES, 'Thanks from a strong colony', 2),
     // the ship
     layout,
     ships: ships(layout, crews, food),
@@ -107,8 +125,8 @@ function readAll() {
     loud: say('city-ship', /Room for (\d+) crew less/)[0],
     farm: cell('city-ship', 'Farm'),
     reactor: cell('city-ship', 'Reactor'),
-    workshop: cell('city-ship', 'Workshop'),
-    uses: { homes: energy('Homes'), farm: energy('Farm'), reactor: 0, workshop: energy('Workshop'), lab: 0, antenna: energy('Antenna'), telescope: energy('Telescope') },
+    workshop: cell(RULES, 'What a workshop saves'),
+    uses: { homes: energy('Homes'), farm: energy('Farm'), reactor: 0, workshop: energy('Workshop'), antenna: energy('Antenna'), telescope: energy('Telescope') },
     // stores and prices
     food,
     energy: cell('economy', 'Energy at launch'),
@@ -122,8 +140,8 @@ function readAll() {
     moduleTurns: cell('economy', 'Build or change a module'),
     hexTurns: cell('economy', 'Add a hull hex'),
     cardBuild: cell('focus-cards', 'Build'),
-    cardGrow: cell('focus-cards', 'Grow'),
-    cardScout: say('focus-cards', /See (one|two|\d+) more trait/)[0],
+    cardGrow: say(RULES, /every new crew comes (\d+) turn sooner/)[0],
+    cardScout: cell(RULES, 'Traits that Scout shows'),
     // the way
     jumpMin: cell('star-map', 'Jump'),
     jumpMax: cell('star-map', 'Jump', 1, 1),
@@ -132,36 +150,17 @@ function readAll() {
     firstSlowStop: say('messages-and-satellites', /Until you reach stop (\d+),\*\* messages arrive at once/)[0],
     firstSlow: say('messages-and-satellites', /From stop \d+ on,\*\* they take (\d+) turn/)[0],
     firstFullStop: say('messages-and-satellites', /From the Middle zone on,\*\* which is stop (\d+)/)[0],
-    // orders
-    countdown: say('orders', /starts a (\d+)-turn countdown/)[0],
-    first: say('orders', /first company to claim gets (\d+) container/)[0],
-    rise: say('orders', /1 more for every (\d+) turns/)[0],
-    riseMax: say('orders', /at most (\d+) more/)[0],
-    prize: [0, prize1, prize2, prize3],
-    colonyCrews,
-    colonyFlaws,
-    hullFor: [0, 1, 2].map((k) => cell(RULES, '"Build big" asks for', 1, k)),
-    crewsFor: [1, 2, 3].map((k) => cell('orders', 'Grow', k) / crewSize),
-    heavyFor: [0, 1, 2].map((k) => cell(RULES, '"Settle a heavy world" asks for', 1, k)),
     // offers
     offers: {
-      freighter: { crews: cell(RULES, 'The broken ship'), containers: cell(RULES, 'The broken ship', 2) },
-      sleepers: { crews: cell(RULES, 'The sleepers'), ostara: cell(RULES, 'The sleepers', 1, 1), until: cell(RULES, 'The sleepers', 3) },
-      bet: { stake: cell(RULES, 'The bet') },
-      mine: { containers: cell(RULES, 'The mine'), crews: cell(RULES, 'The mine', 1, 1) },
-      valley: { crews: cell(RULES, 'The quiet valley'), loads: cell(RULES, 'The quiet valley', 1, 1), later: cell(RULES, 'The quiet valley', 1, 2), until: cell(RULES, 'The quiet valley', 3) },
-      village: { containers: cell(RULES, 'The hungry village'), loads: cell(RULES, 'The hungry village', 1, 1), birth: cell(RULES, 'The hungry village', 1, 2) },
-      settlers: { containers: cell(RULES, 'The stranded settlers'), ostara: cell(RULES, 'The stranded settlers', 1, 1), until: cell(RULES, 'The stranded settlers', 3) },
+      wreck: { crews: cell(RULES, 'The broken ship'), loads: cell(RULES, 'The broken ship', 1, 1), containers: cell(RULES, 'The broken ship', 2) },
+      sleepers: { crews: cell(RULES, 'The sleepers'), steps: cell(RULES, 'The sleepers', 2) },
+      mine: { steps: cell(RULES, 'The mine'), crews: cell(RULES, 'The mine', 1, 1) },
+      valley: { crews: cell(RULES, 'The quiet valley'), loads: cell(RULES, 'The quiet valley', 1, 1) },
+      village: { loads: cell(RULES, 'The hungry village'), crews: cell(RULES, 'The hungry village', 2), alive: say(RULES, /The village has (\d+) crews, the settlers (\d+)/)[0] },
+      settlers: { crews: cell(RULES, 'The lost settlers'), loads: cell(RULES, 'The lost settlers', 2), alive: say(RULES, /The village has (\d+) crews, the settlers (\d+)/)[1] },
+      freighter: { steps: cell(RULES, 'The slow freighter'), loads: cell(RULES, 'The slow freighter', 1, 1) },
+      garden: { flaws: cell(RULES, 'The old garden'), materials: cell(RULES, 'The old garden', 1, 1) },
     },
-    betSteps: say(RULES, /A missing hex counts (\d+), a missing crew (\d+), a missing colony (\d+)/),
-    // Ostara
-    patience: say('companies-and-rivals', /Ostara Life \| (\d+) turns \| Hurries/)[0],
-    whim: say('companies-and-rivals', /shorter or longer by up to (\d+) turns/)[0],
-    rivalCrewEvery: say('companies-and-rivals', /Ostara Life \| (\d+) turns \| \d+ crews/)[0],
-    rivalRoom: say('companies-and-rivals', /Ostara Life \| \d+ turns \| (\d+) crews/)[0],
-    rivalHexEvery: cell(RULES, 'Ostara gains a hull hex every'),
-    rivalHexSoon: cell(RULES, 'While "Build big" is open for Ostara, every'),
-    rivalKeeps: cell(RULES, 'Ostara keeps aboard at least'),
   }
 }
 

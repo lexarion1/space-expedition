@@ -15,6 +15,7 @@ One job: hold what was found out, apart from what was decided because of it.
 | [near zone check](near-zone-check.md) | Is stage 2, the Near zone alone, a game on its own? |
 | [world offers check](world-offers-check.md) | Does one offer with a price on every world make a stop, and the choice of the next world, a real question? |
 | [starts check](starts-check.md) | Can stage 2 start with another ship and other orders each time, and still be fair? |
+| [need check](need-check.md) | Is "who goes short: the class, the new worlds or your ship?" a real question on every world of stage 2? |
 | [psychology check](psychology-check.md) | Does the design respect players, and where may it lose them? |
 | [balance simulations](balance-simulations.md) | What did the rough simulations show, and what did they leave out? |
 

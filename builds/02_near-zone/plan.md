@@ -1,6 +1,8 @@
 # Plan for stage 2 - the first version you can play on a screen
 
-**Agreed on 2026-12-25,** with all four suggestions below: see [settled](../../decisions/settled.md). What the code follows is in [rules](rules.md). If this plan says something else, the rules count.
+**This was the plan for the first version, a race against a rival.** On 2026-12-26 the need at home took the place of the race: see the [scope](CONTEXT.md) and the [rules](rules.md) of today. The plan stays here because the older reports speak about it.
+
+**Agreed on 2026-12-25,** with all four suggestions below: see [settled](../../decisions/settled.md). What the code followed is in the [rules of the race](rules-race.md). If this plan says something else, those rules count.
 
 ## What it is
 

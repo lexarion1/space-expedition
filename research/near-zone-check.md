@@ -54,7 +54,7 @@ No ship was lost in 30 turns. In the pairs with "Grow" a run had 2 to 3 hungry t
 
 ## The rules that were built
 
-The numbers of Ostara, the hull that "Build big" asks for, the third reactor and the dark modules changed after the first actors had played: see [the rules](../builds/02_near-zone/rules.md#different-from-the-design-on-purpose). Since 2026-12-25 worlds also make [offers](world-offers-check.md), and with the full delay each run has [one of 16 starts](starts-check.md). This is the same question again, with the program of the game itself, and with everything that it has now.
+The numbers of Ostara, the hull that "Build big" asks for, the third reactor and the dark modules changed after the first actors had played: see [the rules](../builds/02_near-zone/rules-race.md#different-from-the-design-on-purpose). Since 2026-12-25 worlds also make [offers](world-offers-check.md), and with the full delay each run has [one of 16 starts](starts-check.md). This is the same question again, with the program of the game itself, and with everything that it has now.
 
 | 200 runs for each plan, against Ostara | Order | Valid | Good | Perfect |
 |---|---|---|---|---|

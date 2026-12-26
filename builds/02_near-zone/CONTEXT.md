@@ -1,54 +1,54 @@
 ---
 type: build
 title: "02 Near zone"
-description: Does the race make you want to play again, on a screen, with a ship you build yourself?
-status: change
+description: Does "who gets it: the class, the new worlds or your ship?" make you want to play again, on a screen?
+status: testing
 stage: 2
 ---
 
-# 02 Near zone - the first version on a screen
+# 02 Near zone - the first part of Chapter 1 on a screen
 
-**It must prove:** the race makes you want to play again, now that a computer does the counting and the ship is yours to build.
+**It must prove:** deciding who goes short makes you want to play again. A class at home, new worlds and your own ship want the same people and the same supplies, and it is never enough for all three.
+
+**This is the second version.** The first one was a race against a rival. Alexander's [verdict](playtest.md#verdict) on it was "change": the growing need at home takes the place of the race, and the ship, the stops, the offers and the letters stay. On 2026-12-26 Alexander asked to build it, in Phaser, with graphics that look deep, made with Higgsfield. What the race was like stands in [rules-race](rules-race.md).
 
 ## Inputs
 - Working (this build): `rules.md`, what counts here and what differs from the design
-- Working (this build): `plan.md`, the steps Alexander agreed to on 2026-12-25
-- Working (this build): `../../design/technical.md`
-- Working (this build): `../../design/interface.md`
-- Working (this build): `../../design/interface-rules.md`, when you change the screen
+- Working (this build): `../../design/the-need.md`
+- Working (this build): `../../design/planets-and-colonies.md`
 - Working (this build): `../../design/city-ship.md`
 - Working (this build): `../../design/economy.md`
-- Working (this build): `../../design/orders.md`
 - Working (this build): `../../design/star-map.md`
 - Working (this build): `../../design/focus-cards.md`
 - Working (this build): `../../design/messages-and-satellites.md`
-- Working (this build): `../../design/companies-and-rivals.md`
-- Working (this build): `../01_paper-test/playtest.md`
+- Working (this build): `../../design/voices.md`
+- Working (this build): `../../design/technical.md`
+- Working (this build): `../../design/interface.md`
+- Working (this build): `../../design/interface-rules.md`, when you change the screen
+- Working (this build): `../../design/look-and-mood.md`, and `../../game/art/CONTEXT.md`, when you change a picture
 - Reference (every session): `../roadmap.md`
 - Reference (every session): `../../_shared/pillars.md`
 
-Do NOT load: design files that are not in this list, older builds.
+Do NOT load: design files that are not in this list, older builds, `rules-race.md` and `plan.md` unless you ask about the race.
 
 ## Scope
-**In:** everything in `rules.md`: three ships, stores, stops, offers, three of four orders in a run, Ostara, late news, three focus cards, the end of a run, a new run with one key.
+**In:** everything in `rules.md`: three ships, three needs, six worlds with offers, the class, colonies that send a delivery, late letters, three focus cards, the end of a run with stars, a new run with one key.
 **Out:** the list at the end of `rules.md`. Most of it comes in stage 3.
 **Different from the design on purpose:** the table in `rules.md`.
 
 ## Process
-1. Written rules: `rules.md`, the technical plan, the interface, the ship at launch.
-2. The rules as code, without graphics. Compare them with the [simulation](../../research/near-zone-check.md).
-3. Eight AI actors play by text. Report and repair.
-4. The screen.
-5. Comfort: fly on, the end of a run, a new run, a log line for every turn.
+1. Written rules: `rules.md`, the technical plan, the interface.
+2. The rules as code, without graphics. A second program, written from the text alone, has to agree with it.
+3. Simulated players try every plan: no answer may be right all the time. See the [need check](../../research/need-check.md).
+4. The pictures, and the screen.
+5. AI actors play in the browser and by text. Report and repair.
 6. Alexander plays when they like, answers the gate, and sets `status` above. Alexander answers in the chat, and an agent may write it down.
 
 ## Outputs
 - The game in `../../game/`. The [README](../../README.md) says how to start it
-- `actors.md`, what the AI actors found in two rounds. **Their check was missed:** 4 of 8 started a second run, and the [plan](plan.md#the-steps) asks for 6. Steps 4 and 5 were built anyway, so that a person can play and judge
-- `browser.md`, what ten more actors found in a real browser, before and after the screen was repaired
-- `browser-offers.md`, what six actors found there after offers and a faster Ostara were added
-- `browser-screen.md`, what the same six found on the new screen, what was repaired after it, and what Alexander has to decide
+- `actors-need.md`, what fifteen AI actors made of this version, and what was repaired after it
 - `playtest.md`, filled in
+- About the first version, the race: `plan.md`, `actors.md`, `browser.md`, `browser-offers.md`, `browser-screen.md`
 
 ## Check
 You start a second run without being asked. A person confirms it. An agent never writes `passed`.

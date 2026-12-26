@@ -1,6 +1,6 @@
 # Stage 2 with offers - six AI actors in the browser
 
-Played on 2026-12-25, after every world got an [offer](rules.md#offers) and Ostara began to build faster. The six are the same kinds of people as the last six in the [first browser round](browser.md), on the same AI model: a fan of hard short runs, a board gamer, a teenager, a retired librarian, a man with simple English, a reviewer. Nobody was told what had changed. After their report each answered four more questions. **An actor can show where a game is unclear or empty. It cannot show that it is fun.**
+Played on 2026-12-25, after every world got an [offer](rules-race.md#offers) and Ostara began to build faster. The six are the same kinds of people as the last six in the [first browser round](browser.md), on the same AI model: a fan of hard short runs, a board gamer, a teenager, a retired librarian, a man with simple English, a reviewer. Nobody was told what had changed. After their report each answered four more questions. **An actor can show where a game is unclear or empty. It cannot show that it is fun.**
 
 ## In short
 
@@ -57,7 +57,7 @@ Played on 2026-12-25, after every world got an [offer](rules.md#offers) and Osta
 
 ## What Alexander changed after this round
 
-The same day, all four in the [rules](rules.md) and in the game. The same six actors have played them since: see [what became of them](browser-screen.md#what-became-of-the-four-changes).
+The same day, all four in the [rules](rules-race.md) and in the game. The same six actors have played them since: see [what became of them](browser-screen.md#what-became-of-the-four-changes).
 
 | Change | What we know |
 |---|---|

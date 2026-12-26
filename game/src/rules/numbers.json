@@ -1,141 +1,103 @@
 {
- "last": 30,
- "atLaunch": 2,
- "starts": [
-  {
-   "ship": "known",
-   "orders": [
-    "colony",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "known",
-   "orders": [
-    "colony",
-    "build",
-    "heavy"
-   ]
-  },
-  {
-   "ship": "known",
-   "orders": [
-    "colony",
-    "grow",
-    "build"
-   ]
-  },
-  {
-   "ship": "known",
-   "orders": [
-    "colony",
-    "grow",
-    "heavy"
-   ]
-  },
-  {
-   "ship": "known",
-   "orders": [
-    "heavy",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "known",
-   "orders": [
-    "heavy",
-    "grow",
-    "build"
-   ]
-  },
-  {
-   "ship": "long",
-   "orders": [
-    "colony",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "long",
-   "orders": [
-    "colony",
-    "build",
-    "heavy"
-   ]
-  },
-  {
-   "ship": "long",
-   "orders": [
-    "colony",
-    "grow",
-    "build"
-   ]
-  },
-  {
-   "ship": "long",
-   "orders": [
-    "heavy",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "long",
-   "orders": [
-    "heavy",
-    "grow",
-    "build"
-   ]
-  },
-  {
-   "ship": "full",
-   "orders": [
-    "colony",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "full",
-   "orders": [
-    "colony",
-    "grow",
-    "build"
-   ]
-  },
-  {
-   "ship": "full",
-   "orders": [
-    "colony",
-    "grow",
-    "heavy"
-   ]
-  },
-  {
-   "ship": "full",
-   "orders": [
-    "heavy",
-    "build",
-    "grow"
-   ]
-  },
-  {
-   "ship": "full",
-   "orders": [
-    "heavy",
-    "grow",
-    "build"
-   ]
-  }
- ],
+ "worlds": 6,
  "flawChance": 0.5,
  "freeHungry": 2,
- "colonyNews": 3,
  "mustStay": 1,
- "shiftMax": 3,
+ "worse": 2,
+ "worseLate": 3,
+ "worseFrom": 5,
+ "stars": {
+  "class": [
+   15,
+   19,
+   23
+  ],
+  "worlds": [
+   3,
+   6,
+   9
+  ],
+  "ship": [
+   10,
+   12,
+   14
+  ]
+ },
+ "points": [
+  2,
+  1
+ ],
+ "needs": {
+  "food": {
+   "store": "food",
+   "wants": [
+    2,
+    1
+   ],
+   "words": [
+    "enough",
+    "short",
+    "hungry",
+    "starving",
+    "famine",
+    "panic"
+   ]
+  },
+  "medicine": {
+   "store": "energy",
+   "wants": [
+    1,
+    3
+   ],
+   "words": [
+    "enough",
+    "short",
+    "sick",
+    "spreading",
+    "plague",
+    "panic"
+   ]
+  },
+  "room": {
+   "store": "materials",
+   "wants": [
+    0,
+    4
+   ],
+   "words": [
+    "enough",
+    "crowded",
+    "packed",
+    "overrun",
+    "collapse",
+    "panic"
+   ]
+  }
+ },
+ "startStep": {
+  "first": 1,
+  "full": 2
+ },
+ "storedSteps": 2,
+ "children": 24,
+ "lost": [
+  0,
+  0,
+  0,
+  1,
+  2,
+  3
+ ],
+ "containerSteps": 1,
+ "sends": {
+  "struggling": 1,
+  "strong": 2,
+  "wanted": 3
+ },
+ "readyAfter": 3,
+ "colonyNews": 3,
+ "thanksAfter": 8,
+ "thanks": 1,
  "layout": [
   {
    "q": 0,
@@ -155,7 +117,7 @@
   {
    "q": 3,
    "r": 0,
-   "module": "lab"
+   "module": null
   },
   {
    "q": 4,
@@ -219,7 +181,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": "lab"
+     "module": null
     },
     {
      "q": 4,
@@ -285,7 +247,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": "lab"
+     "module": null
     },
     {
      "q": 4,
@@ -356,7 +318,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": "lab"
+     "module": null
     },
     {
      "q": 4,
@@ -400,7 +362,7 @@
     }
    ],
    "crews": 11,
-   "food": 5
+   "food": 10
   }
  },
  "crewSize": 100,
@@ -414,13 +376,12 @@
  "loud": 1,
  "farm": 3,
  "reactor": 3,
- "workshop": 2,
+ "workshop": 4,
  "uses": {
   "homes": 1,
   "farm": 1,
   "reactor": 0,
   "workshop": 1,
-  "lab": 0,
   "antenna": 1,
   "telescope": 1
  },
@@ -436,8 +397,8 @@
  "moduleTurns": 2,
  "hexTurns": 1,
  "cardBuild": 3,
- "cardGrow": 2,
- "cardScout": 1,
+ "cardGrow": 1,
+ "cardScout": 2,
  "jumpMin": 4,
  "jumpMax": 6,
  "seen": 3,
@@ -445,77 +406,41 @@
  "firstSlowStop": 4,
  "firstSlow": 1,
  "firstFullStop": 5,
- "countdown": 10,
- "first": 1,
- "rise": 8,
- "riseMax": 3,
- "prize": [
-  0,
-  1,
-  2,
-  3
- ],
- "colonyCrews": 3,
- "colonyFlaws": 2,
- "hullFor": [
-  14,
-  16,
-  18
- ],
- "crewsFor": [
-  12,
-  13,
-  14
- ],
- "heavyFor": [
-  3,
-  5,
-  8
- ],
  "offers": {
-  "freighter": {
+  "wreck": {
    "crews": 1,
-   "containers": 1
+   "loads": 3,
+   "containers": 3
   },
   "sleepers": {
    "crews": 2,
-   "ostara": 2,
-   "until": 22
-  },
-  "bet": {
-   "stake": 2
+   "steps": 2
   },
   "mine": {
-   "containers": 1,
+   "steps": 2,
    "crews": 1
   },
   "valley": {
    "crews": 1,
-   "loads": 5,
-   "later": 2,
-   "until": 22
+   "loads": 4
   },
   "village": {
-   "containers": 1,
    "loads": 4,
-   "birth": 6
+   "crews": 2,
+   "alive": 2
   },
   "settlers": {
-   "containers": 2,
-   "ostara": 3,
-   "until": 22
+   "crews": 1,
+   "loads": 2,
+   "alive": 1
+  },
+  "freighter": {
+   "steps": 1,
+   "loads": 5
+  },
+  "garden": {
+   "flaws": 2,
+   "materials": 10
   }
- },
- "betSteps": [
-  1,
-  2,
-  3
- ],
- "patience": 4,
- "whim": 2,
- "rivalCrewEvery": 5,
- "rivalRoom": 14,
- "rivalHexEvery": 3,
- "rivalHexSoon": 2,
- "rivalKeeps": 5
+ }
 }
