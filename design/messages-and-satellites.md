@@ -22,7 +22,7 @@ The last column follows from the 10-turn countdown in [orders](orders.md). If th
 - **The chain works** if there are never two stops in a row without a satellite. Only your last 4 stops count: each needs a satellite, or the stop before it does. So a gap heals after a few stops.
 - **A working chain also tells you how good a rival's claim is.** Cradle reads you its file. Without a chain, the news says only who claimed what. So a chain tells you which claims are worth [defending](orders.md), and which are lost.
 - **It makes [teams](teams.md#what-can-go-wrong) safer.** Younger news from a colony means less danger for the people you send there.
-- **You need one antenna** on the ship. It has no levels.
+- **You need one antenna** on the ship. [Improvements](tech-and-scientists.md) make it better.
 - **Your satellites stay there.** In Chapter 2 you meet them again, and they decide who gets news fast. See [outrun the news](war-outrun-the-news.md).
 - **Every message shows how many turns old it is.** See [interface](interface.md).
 

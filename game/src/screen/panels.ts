@@ -149,7 +149,7 @@ function colonyCard(s: Session, c: ColonyView): string {
 }
 /** The panel with all of your people on other worlds. at: also the console shows them, and two buttons never have one name. */
 export function colonies(s: Session, ui: Ui): string {
-  const v = s.view, list = s.order.flatMap((id) => v.colonies.find((c) => c.id === id) ?? []), open = ui.colony !== null || readyNow(v).length ? openColony(s, ui) : null
+  const v = s.view, list = s.order.flatMap((id) => v.colonies.find((c) => c.id === id) ?? []), open = ui.colony === 0 ? null : ui.colony !== null || readyNow(v).length ? openColony(s, ui) : null // 0: the player has closed the card
   return list.length ? list.map((c) => colonyLine(v, c, c === open, 'far') + (c === open ? colonyCard(s, c) : '')).join('') : '<p class="why">You have left nobody yet. From the first world on you can.</p>'
 }
 
@@ -218,7 +218,7 @@ export const sunSize = (v: View) => (u: SunSpot, shot: Shot): { w: number; h: nu
   if (!u.sun || shot === 'ship' || (u.role !== 'here' && !(shot === 'suns' && u.role === 'been'))) return null
   return shot === 'sun' && v.sun === u.sun ? { w: Math.max(...sunShort(u.sun).map((x) => small(x) + 2.8), 9), h: 5.1 } : null
 }
-export const HOLE_SIZE = { w: 15.4, h: 3.3 }
+export const HOLE_SIZE = { w: 15.4, h: 3.3 }, HOLE_LOW = { w: 13.8, h: 1.8 }
 /** The names on the map, and a button for each world that you can choose now. The worlds themselves are drawn behind the page. */
 export function map(s: Session, c: Chart): string {
   const v = s.view, low = isLow(c.area, c.rem), px = (n: number) => `${n.toFixed(1)}px`, box = (b: Box, from = { x: 0, y: 0 }) => `left:${px(b.x - from.x)};top:${px(b.y - from.y)};width:${px(b.w)};height:${px(b.h)}`, round = (x: number, y: number, r: number): Box => ({ x: x - r, y: y - r, w: 2 * r, h: 2 * r }), next = v.stop?.next ?? null
@@ -229,7 +229,7 @@ export function map(s: Session, c: Chart): string {
     return pick ? `<button type="button" tabindex="-1" class="at next ${w.on ? 'on' : ''}" data-do="route ${w.side ? 'right' : 'left'}" aria-pressed="${w.on}" style="${box(at)}" ${more}>${name}</button>` : `<div class="at ${w.role}" style="${box(at)}" ${more}>${name}</div>`
   })
   const suns = c.suns.map(({ sun: u, x, y, r, tag }) => `<div class="at sun ${u.role}" style="${box(round(x, y, r))}" ${u.sun ? `data-tip="sun ${u.sun}"` : u.role === 'ours' ? 'data-tip="Your own sun. Earth is there."' : 'data-tip="Nobody has seen yet which sun this is."'}>${tag && u.sun ? `<span class="tag big" style="${box(tag, round(x, y, r))}"><b>${sunSign(u.sun)}${SUN[u.sun].name}</b>${both(u.sun)}</span>` : ''}</div>`)
-  const g = next?.find((x) => x.hole) ?? (v.flight?.hole ? v.flight.world : null), hole = c.hole ? `<div class="at" style="${box(round(c.hole.x, c.hole.y, c.hole.r))}" data-tip="hole">${c.hole.tag ? `<span class="tag big" style="${box(c.hole.tag, round(c.hole.x, c.hole.y, c.hole.r))}"><b>${icon('hole')}${HOLE.name}</b><small>${g ? `${turns(v.flight?.left ?? g.turns)} for you, ${g.outside} outside` : 'time runs slowly here'}</small></span>` : ''}</div>` : ''
+  const g = next?.find((x) => x.hole) ?? (v.flight?.hole ? v.flight.world : null), hole = c.hole ? `<div class="at" style="${box(round(c.hole.x, c.hole.y, c.hole.r))}" data-tip="hole">${c.hole.tag ? `<span class="tag big" style="${box(c.hole.tag, round(c.hole.x, c.hole.y, c.hole.r))}"><b>${icon('hole')}${HOLE.name}</b>${low ? '' : `<small>${g ? `${turns(v.flight?.left ?? g.turns)} for you, ${g.outside} outside` : 'time runs slowly here'}</small>`}</span>` : ''}</div>` : ''
   const edge = c.edge ? `<span class="tag edge" style="${box(c.edge.tag)}" data-tip="place ${v.places.length - 1}">The edge</span>` : ''
   const crates = c.home.map((f) => `<i class="crate" style="${box(round(f.x, f.y, Math.max(f.r, c.rem * 0.7)))}" data-tip="${f.of ? `The delivery from ${f.of}` : 'What you sent'} is on its way. It reaches Earth on turn ${f.turn}: ${steps(f.steps)} better."></i>`)
   return [...suns, hole, ...worlds, edge, ...crates].join('') + (c.ship ? `<button type="button" tabindex="-1" class="at you" data-view="ship" data-tip="Your ship. Click to go back to it." aria-label="Your ship" style="${box(c.ship)}"></button>` : '')
@@ -310,10 +310,10 @@ export function leads(s: Session, open: Step | null): Step | null {
   if (offer && !offer.no && !offer.done && !seen('offer') && open !== 'offer') return 'offer'
   return all.find((x) => !x.no && x.id !== open && (x.must ? !x.done : !x.done && !x.idle && !seen(x.id)))?.id ?? save
 }
-/** The question that comes next by itself after an answer: the first one that is not done. */
+/** The question that comes next by itself, on a new world and after an answer: the first one that nobody has looked at. So you see where you are before the map asks where you go. */
 export function nextStep(s: Session): Step | null {
   const all = stepsOf(s).filter((x) => !x.no)
-  return (all.find((x) => x.id === 'offer' && !x.done && !s.looked.has('offer')) ?? all.find((x) => x.must) ?? all.find((x) => !x.done && !x.idle && !s.looked.has(x.id)) ?? all.find((x) => !x.done && !x.idle) ?? all.at(-1))?.id ?? null
+  return (all.find((x) => x.id === 'offer' && !x.done && !s.looked.has('offer')) ?? all.find((x) => !x.done && !x.idle && !s.looked.has(x.id)) ?? all.find((x) => x.must) ?? all.find((x) => !x.done && !x.idle) ?? all.at(-1))?.id ?? null
 }
 /** What you would leave behind if you flew now. It stops nobody, it only says it. */
 function leaving(s: Session): string {
@@ -550,7 +550,7 @@ export function shortOf(x: TreeNode): string {
   const says: Record<string, string> = {
     'double-decks': `+${n} beds each`, nursery: `a new crew every ${turns(n)}`, 'sleeping-hall': 'only whoever works eats', 'tall-farms': `+${n} food each`, 'harvest-robots': 'no crew needed', 'night-harvest': `+${n} food each, once more`, 'hot-core': `+${n} energy each`, 'self-running-core': 'no crew needed', 'twin-core': `+${n} energy each, once more`,
     'big-tools': `building costs ${n} less`, 'fast-hands': `every job ${turns(n)} faster`, 'container-press': `${n} containers from each world`, 'big-mirror': `you see all ${n} signs of a world`, 'survey-probes': `+${n} supplies on each world`, 'landing-maps': `${n} danger kills nobody`,
-    'clear-line': `colonies ready ${turns(n)} sooner`, 'good-advice': `each delivery +${count(n, 'step')}`, 'radio-school': `${n} child less lost at each landing`, 'second-bench': `+${n} knowledge each`, 'field-lab': `+${n} knowledge at each landing`, 'seed-boxes': `strong again in ${turns(n)}`, 'ion-engines': `flights ${turns(n)} shorter`, 'star-engines': `${turns(n)} shorter, once more`, 'cold-engines': 'engines use no energy',
+    'clear-line': `colonies ready ${turns(n)} sooner`, 'good-advice': `each delivery +${count(n, 'step')}`, 'radio-school': `${n} child less lost each time`, 'second-bench': `+${n} knowledge each`, 'field-lab': `+${n} knowledge at each landing`, 'seed-boxes': `strong again in ${turns(n)}`, 'ion-engines': `flights ${turns(n)} shorter`, 'star-engines': `${turns(n)} shorter, once more`, 'cold-engines': 'engines use no energy',
   }
   return says[x.key] ?? x.says
 }

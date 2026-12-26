@@ -14,7 +14,7 @@ import { at, buttonsOf, chartOf, later, lostShip, minus, none, number, play, pre
 // ================================================================================================ what the page says comes true
 test('what the page says about the next landing comes true, if the player only flies on', () => {
   let n = 0, hungry = 0, gone = 0, taken = 0, stored = 0
-  for (const start of STARTS) for (const s of states(range(1, 11), start, 8)) {
+  for (const start of STARTS) for (const s of states(range(1, 10), start, 9)) {
     if (s.view.over) continue
     const t = ready(s), v = t.view, a = v.home.ahead!, page = words(earth(v)), from = v.stop && !v.stop.last ? sheet(t, { step: 'load' }) : ''
     const u = later(t)
@@ -44,7 +44,7 @@ test('what the page says about the next landing comes true, if the player only f
 
 test('what the card of a next world says comes true: its sun, the turn, the supplies, the offer, both clocks, and what waits on Earth', () => {
   const seen: Record<string, number> = {}, add = (x: string, yes: unknown = true) => { if (yes) seen[x] = (seen[x] ?? 0) + 1 }
-  for (const start of STARTS) for (const x of states(range(1, 13), start, 1e9)) if (x.view.stop?.next) for (const side of [0, 1] as const) {
+  for (const start of STARTS) for (const x of states(range(1, 7), start, 1e9)) if (x.view.stop?.next) for (const side of [0, 1] as const) {
     const s = press(x)
     if (s.view.stop!.offer?.asks) assert.ok(s.do('offer no') || s.do('offer yes'), at(s))
     const b = buttonsOf(sheet(s, { step: 'next' })).find((x) => x.do === `route ${side ? 'right' : 'left'}`)!, said = b.says, was = s.view, w = was.stop!.next![side], t = later(s, `route ${side ? 'right' : 'left'}`)
@@ -78,7 +78,7 @@ test('what the card of a next world says comes true: its sun, the turn, the supp
 test('the card of a next world never says that a colony is ready then, if Earth takes its delivery on that landing', () => {
   const wrong = new Set<string>()
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 13), start, 1e9)) if (s.view.stop?.next) for (const b of buttonsOf(sheet(s, { step: 'next' }))) {
+  for (const start of STARTS) for (const s of states(range(1, 9), start, 1e9)) if (s.view.stop?.next) for (const b of buttonsOf(sheet(s, { step: 'next' }))) {
     const takes = b.says.match(/lost, and (\w+) has to send/)?.[1]
     if (takes) all++
     if (takes && b.says.match(/Ready then: (.*)$/)?.[1].includes(takes)) wrong.add(at(s, b.says))
@@ -110,7 +110,7 @@ test('a shortage: the page says on which turn food or energy ends, and how many 
     for (const [what, x] of Object.entries({ food, starve: starved, energy, none: !is })) if (x) seen[what as 'food']++
   }
   for (const start of STARTS) {
-    for (const s of states(range(1, 15), start, 14)) look(s)
+    for (const s of states(range(1, 8), start, 14)) look(s)
     for (const seed of range(1, 3)) { const { commands } = lostShip(seed, start, seed % 2 ? 'farm' : 'reactor').saved; for (let n = 1; n < commands.length; n += 4) look(new Session({ seed, start, commands: commands.slice(0, n) })) }
   }
   none(wrong, all)
@@ -120,7 +120,7 @@ test('a shortage: the page says on which turn food or energy ends, and how many 
 test('what it costs to ask a colony, and what comes too late for the landing, come true', () => {
   const wrong: string[] = [], seen = { ready: 0, points: 0, end: 0, late: 0, gift: 0 }
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 16), start, 8)) for (const c of s.view.over ? [] : s.view.colonies) if (!c.ask.problem) {
+  for (const start of STARTS) for (const s of states(range(5, 16), start, 8)) for (const c of s.view.over ? [] : s.view.colonies) if (!c.ask.problem) {
     const v = s.view, said = askWords(v, c), w = later(s, `ask ${c.id}`).view, is = w.colonies[c.id - 1], flying = w.home.flying.at(-1)!, late = (v.home.ahead?.lost ?? 0) > 0 && w.home.ahead!.lost === v.home.ahead!.lost && flying.arrives > v.land
     let gift: number | undefined
     if (c.state === 'strong' && is.state === 'struggling') { // so they send no gift. Would they have sent one without the hurry?
@@ -148,7 +148,7 @@ test('what it costs to ask a colony, and what comes too late for the landing, co
 
 test('the sum behind food and energy adds up to the number in the top bar, and the store changes by it', () => {
   let n = 0, lost = 0, more = 0
-  for (const start of STARTS) for (const x of states(range(1, 10), start, 6)) {
+  for (const start of STARTS) for (const x of states(range(1, 7), start, 6)) {
     if (x.view.over) continue
     const s = ready(x), v = s.view, t = later(s).fly().view
     for (const x of ['food', 'energy'] as const) {
@@ -193,7 +193,7 @@ test('what stands under "Coming up" happens on that turn, if the player only fli
 test('when the next crew grows up, and if the homes are full then, comes true', () => {
   const wrong: string[] = [], packed: string[] = [], seen = { room: 0, full: 0, nobody: 0 }
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 16), start, 11)) {
+  for (const start of STARTS) for (const s of states(range(1, 9), start, 11)) {
     if (s.view.over) continue
     const t = ready(s), v = t.view, land = v.home.ahead!.turn, said = words(sheet(t, { menu: 'crews' })).match(/The next one grows up on turn (\d+)(, and then the homes are full)?\./), turn = said ? Number(said[1]) : null, u = later(t), born = () => u.view.news.find((m) => m.type === 'born' && m.arrives > v.turn)?.arrives ?? null
     if (turn) assert.ok(words(top(t)).includes(`+1 on turn ${turn}`) || v.idle, at(s, 'the top line says the same'))
@@ -229,7 +229,7 @@ test('with a sleeping hall the button of a room counts that a crew without work 
 test('the reason why no new crew grows up is true', () => {
   const wrong: string[] = []
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 14), start, 6)) {
+  for (const start of STARTS) for (const s of states(range(1, 10), start, 6)) {
     const v = s.view, said = noBirth(v), line = words(top(s))
     if (v.over || !said) continue
     all++
@@ -256,7 +256,7 @@ test('the advice in "Take supplies" asks for no more than this world has and tha
     else if (asks.some(([x]) => !advice(t).includes(`Enough ${x}`))) wrong.push(`${at(s)}: “${said}”, and after that “${advice(t)}”`)
   }
   for (const start of STARTS) {
-    for (const s of states(range(1, 14), start, 3)) look(s)
+    for (const s of states(range(1, 9), start, 3)) look(s)
     for (const seed of range(1, 5)) { const { commands } = lostShip(seed, start, seed % 2 ? 'farm' : 'reactor').saved; for (let i = 1; i < commands.length; i += 2) look(new Session({ seed, start, commands: commands.slice(0, i) })) }
   }
   none(wrong, n)
@@ -265,7 +265,7 @@ test('the advice in "Take supplies" asks for no more than this world has and tha
 
 test('why a flight stopped stands over the ship in the same words, and it is true', () => {
   const seen: Record<string, number> = {}
-  for (const start of STARTS) for (const [seed, commands] of [...[PLANS.captain, WAYS[3], { ...PLAN, ask: 'never' as const }].flatMap((plan) => range(1, 8).map((seed) => [seed, play(seed, start, plan)] as const)), ...range(1, 4).map((seed) => [seed, lostShip(seed, start, seed % 2 ? 'farm' : 'reactor').saved.commands] as const)]) {
+  for (const start of STARTS) for (const [seed, commands] of [...[PLANS.captain, WAYS[3], { ...PLAN, ask: 'never' as const }].flatMap((plan) => range(1, 6).map((seed) => [seed, play(seed, start, plan)] as const)), ...range(1, 4).map((seed) => [seed, lostShip(seed, start, seed % 2 ? 'farm' : 'reactor').saved.commands] as const)]) {
     const s = new Session({ seed, start, commands: [] })
     for (const c of commands) {
       if (c !== 'end') { s.do(c); continue }

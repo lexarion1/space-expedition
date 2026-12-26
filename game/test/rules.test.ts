@@ -165,6 +165,7 @@ test('the ship at launch: 12 beds, 7 posts, one empty hex, no knowledge, no seal
   assert.deepEqual([v.year.made.food, cost(run), v.knowledge], [2 * N.farm, CHEAP, { have: 0, each: N.lab }], 'on turn 1 every crew has worked there before')
   assert.ok(Object.values(v.levels).every((x) => x === 1) && v.tree.every((x) => x.state === (x.level === 2 ? 'open' : 'later') && x.problem))
   assert.deepEqual([v.visited, v.stop!.send.of, v.stop!.send.left], [[{ name: 'Earth', traits: TRAITS.map(() => false), given: [], rock: false, sun: null }], 0, 0])
+  assert.deepEqual([v.stop!.world.wanted, v.places[0].rock, v.places.at(-1)!.rock], [false, false, false], 'Earth is good, but nobody looks for it')
 })
 
 test('the five ships: rooms, crews, food, and what they have learned', () => {
@@ -1855,6 +1856,14 @@ const dull = (run: Run) => Object.assign(run, { knowledge: -999 })
 /** The flight from Earth, with a sealed container aboard or without one. */
 const leaving = (containers = 0, flight = PACE) => Object.assign(dull(start([], { flights: [flight] })), { containers })
 
+test('a store that is empty now and one that is empty next turn are not the same words', () => {
+  for (const store of ['food', 'energy'] as const) {
+    const run = go(leaving(), 'route left', 'end'), less = -view(run).year[store], says = (have: number) => { run.stores[store] = have; return inWords(run, [store]) }
+    assert.ok(less > 0)
+    assert.deepEqual([less - 1, less, 2 * less - 1, 2 * less].map(says), [`there is not enough ${store} for this turn`, `${store} runs out next turn`, `${store} runs out next turn`, ''])
+  }
+})
+
 test('a quiet flight costs one key: it stops when you land, and at the edge the run is over', () => {
   const run = dull(start())
   for (let stop = 1; stop <= N.worlds + 1; stop++) {
@@ -1960,6 +1969,10 @@ test('a new room helps only if its crew works before you land: it is ready after
     const run = leaving(0, flight), land = 1 + flight, ends = 4, [first] = stops(run, { food: 30, materials: CHEAP, ...lasts(run, store, ends) })
     const works = ends - 1 + N.moduleTurns + 1
     assert.deepEqual(first, works < land ? [ends - 1, store] : [land, 'land'], `${store}, and you land on turn ${land}`)
+  }
+  for (const flight of [4, 5, 6, 7]) {
+    const run = Object.assign(dull(learn(start([], { flights: [flight] }), 'harvest-robots')), { containers: 0 }), land = 1 + flight, ends = 4, [first] = stops(run, { materials: CHEAP, ...lasts(run, 'food', ends) })
+    assert.deepEqual(first, ends - 1 + N.moduleTurns < land ? [ends - 1, 'food'] : [land, 'land'], `a farm without a crew works as soon as it is ready, and you land on turn ${land}`)
   }
 })
 
@@ -2320,6 +2333,15 @@ test('the least that is left also comes true with a full hold: what does not fit
     if (low.food >= 0 && low.energy >= 0) count.enough++
   }
   assert.ok(Object.values(count).every((n) => n > 200), JSON.stringify(count))
+  // There is more energy on every turn until new homes need light and make the ship bigger. In a full hold nothing of that can be saved for later
+  const run = learn(start([], { flights: [9] }), 'hot-core'), { q, r } = rim(run)[0]
+  go(rich(run), 'route left', `build ${q},${r} homes`)
+  assert.ok(view(run).year.energy > 0)
+  for (const [food, energy, free] of [[capacity(run) - 1, 1, 0], [5, 1, 0], [0, 1, 1], [0, 0, 1]]) {
+    Object.assign(run.stores, { food, energy, materials: capacity(run) - food - energy - free })
+    assert.deepEqual(view(run).low, fed(run, view(run).land), `${food} food, ${energy} energy and ${free} free`)
+    assert.ok(view(run).low.energy < 0, 'so little does not last until you land')
+  }
 })
 
 // ------------------------------------------------------------------------------------------------ thousands of odd moments
@@ -2495,6 +2517,13 @@ test('300 random runs: nothing breaks, the page tells what will happen and no se
       if (!['end', 'ask', 'home', 'offer', 'leave', 'help', 'improve', 'route'].includes(verb)) assert.deepEqual(v.home, was.home, text)
       assert.equal(v.crews, people, `${text}: nobody appears or disappears`)
       assert.equal(new Set(sent).size, sent.length, `${text}: a colony has sent twice`)
+      assert.deepEqual(v.places.map((p) => p.colony), v.places.map((_, k) => v.colonies.find((c) => c.stop === k)?.id ?? null), `${text}: which place has which colony`)
+      if (v.stop) assert.equal(v.stop.colony, v.colonies.find((c) => c.here)?.id ?? null, text)
+      assert.equal(v.hexes.reduce((n, h) => n + h.beds, 0), v.beds, `${text}: the beds of each homes`)
+      for (const c of v.colonies) {
+        const since = v.outside - run.colonies[c.id - 1].out - (v.levels.antenna === 1 ? 12 : 8), none = !!c.sent || c.state === 'dead'
+        assert.deepEqual([c.here, c.ready, c.readyIn, c.waits], [c.stop === v.stop?.number, !none && since >= 0, none ? null : Math.max(0, -since), none || since < 0 ? null : since], `${text}: the delivery of ${c.name}`)
+      }
       // secrets
       for (const w of v.stop?.next ?? (v.flight?.world ? [v.flight.world] : [])) {
         const real = run.setup.systems.flat().flatMap((s) => s.worlds).find((x) => x.name === w.name)!, sure = w.rock ? 5 : ['yellow', 'red'].includes(w.sun) ? 1 : 0

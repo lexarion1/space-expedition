@@ -35,8 +35,8 @@ npm run dev
 | Button | What you get |
 |---|---|
 | Learn by playing | A guide points at one thing at a time on Earth, and helps when something new happens. Start here |
-| Play without a guide | The same campaign: Earth needs food, and letters get slower as you fly away. New worlds every time. After your first run it is called "First campaign again" |
-| A harder run | Earth needs food, medicine or room to live, you get one of five ships, and letters are slow from the first turn. After your first run it is called "New run" and stands on top |
+| Play without a guide | The same start: Earth needs food, and letters get slower as you fly away. New worlds every time. After your first run it is called "First run again" |
+| A harder run | Earth needs food, medicine or a place to live, you get one of five ships, and letters are slow from the first turn. After your first run it is called "New run" and stands on top |
 | Go on | Back to the run you left, also after you closed the page |
 
 **How to play** is one page with six pictures, and a link to all rules and numbers. You find it on the first screen and at the top left.

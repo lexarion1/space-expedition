@@ -101,7 +101,7 @@ function colonyView(run: Run, c: Colony, i: number, takes: string | null): Colon
   const end = run.over ? 0 : t.left * t.pace + (lastStop(run) ? 0 : run.stop === N.worlds - 1 ? Math.max(N.flight.min, N.flight.edge - faster(run)) : Infinity) // turns outside until the edge, if you can tell
   return {
     id: i + 1, name: c.name, stop: c.stop, turn: c.turn, left: c.left, natives: c.natives, alive: c.alive, state: c.state, wanted: c.wanted, here: colonyHere(run) === c,
-    ask: ask(run, c), ready: wait === 0, readyIn: wait, waits: wait === 0 ? -readyIn(run, c) : null, sent: c.sent && { ...c.sent }, hurried: !!c.sent?.hurried,
+    ask: ask(run, c), ready: wait === 0, readyIn: wait, waits: wait === 0 ? 0 - readyIn(run, c) : null, sent: c.sent && { ...c.sent }, hurried: !!c.sent?.hurried,
     help: helpProblem(run, c), helped: c.helped, thanked: c.thanked,
     thanksAt: !c.thanked && !c.helped && (c.state === 'strong' || grows) && gift > 0 && gift < end && (takes !== c.name || at <= t.land) ? at : null,
   }

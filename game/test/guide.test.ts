@@ -66,6 +66,8 @@ test('the worlds of the guide teach well: the first choice can be seen, one kind
   const there = ['left', 'right'].map((way) => { const t = later({ saved: { seed: GUIDED, start: 'first', commands: ['load food', `route ${way}`] } }); while (!t.view.stop?.number) t.fly(); return t })
   assert.deepEqual(there.map((t) => t.view.stop!.deaths).sort(), [0, 1], 'one is kind, and the other costs one crew')
   assert.deepEqual(near.map((w) => !!w.wanted), there.map((t) => t.view.stop!.deaths === 0), 'and Earth looks for the kind one')
+  const [kind, hard] = there.map((t) => t.view).sort((a, b) => a.stop!.deaths - b.stop!.deaths)
+  assert.ok(hard.sun === 'blue' && hard.stop!.allLoads > kind.stop!.allLoads, 'so the other one has to have something too: more supplies, and the sun that gives more energy')
   assert.notDeepEqual(near[0].traits, near[1].traits, 'the two worlds do not show the same signs')
   for (const w of near) assert.ok(w.traits.includes(true), 'the telescope shows a ✕')
   assert.ok(Math.hypot(...look(near[0]).tone.map((x, i) => x - look(near[1]).tone[i])) > 0.2, 'they do not look the same from afar')

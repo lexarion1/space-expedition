@@ -212,6 +212,8 @@ test('the end names what every side has, with its stars, a last message and a la
     assert.ok(words(html).includes(`${all.reduce((n, x) => n + x.stars, 0)} of 9 stars.`), `world ${seed}`)
     assert.ok(html.includes(lastLetter(v)) && lastWord(v).length > 20 && !html.includes(lastWord(v)), 'the message without a name stands alone, before this page')
     assert.equal(html.split('<tr').length - 2, v.turn - 1, 'one line for every turn')
+    const worth = { 1: 0, 2: 1, a: 2, b: 2 }, there = [...v.hexes.map((h) => h.module!).filter((m) => m in v.levels), 'engines' as const], best = Math.max(...there.map((m) => worth[v.levels[m as keyof typeof v.levels]])), tag = words(html).match(new RegExp(v.tree.filter((x) => there.includes(x.room) && worth[x.level] === best).map((x) => x.name).join('|') || '(Farm|Homes)'))
+    assert.ok(tag, `world ${seed}: the picture of the ship shows its best room, of ${JSON.stringify(v.levels)}`)
     const other = html.match(/In a new run Earth needs ([^,]*),/)![1]
     assert.ok(!other.includes(v.need) && other.includes(' or '), other)
   }

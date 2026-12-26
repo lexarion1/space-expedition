@@ -29,7 +29,7 @@ One module fills one hex. **One crew runs one working module.** A working module
 | Workshop | Building and repairs cost 2 less | 1 | 1 |
 | Lab | 2 knowledge | 1 | 1 |
 | Antenna | Messages | 1 | none |
-| Telescope | A look at the next planets. Without it you see no [traits](star-map.md) before you choose a route | 1 | none |
+| Telescope | A look at the next planets. Without it you see only those [traits](star-map.md) that are sure before you choose a route | 1 | none |
 | Shield | Half the hull damage, rounded up | 1 | none |
 
 **Every kind of room but the shield can get better, twice:** see [improvements](tech-and-scientists.md#improvements). Then all rooms of that kind change, and you see it on the ship.

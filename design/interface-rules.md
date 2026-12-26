@@ -121,7 +121,7 @@ For the guide:
 - **One new thing at a time,** at the moment when it is needed, and only once.
 - **First only the ship and its food.** The rest of the screen waits.
 - **Never after the fact.** If the player has done it already, or its reason is gone, the note never comes.
-- **It never opens a question for the player.** A note about a question waits until that question is open, and it leaves with it.
+- **It never opens a question for the player.** A note about a question waits until that question is open, and it leaves with it. There is one exception, because it is the choice that nobody can take back: the first time that people can stay on a world, the guide opens "Who stays here?".
 - **At most three notes on one turn,** the most important first. The others wait for the next one.
 - **Never before an answer.** If the game has asked something, the player answers first.
 - **One click ends it,** and the first screen offers a run without it.

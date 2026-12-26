@@ -17,7 +17,7 @@ One job: the current [build](../builds/_index.md) as a program. It decides no ru
 | `art/` | How the pictures are made, and how to make a new one: see its [CONTEXT](art/CONTEXT.md) |
 | `public/art/` | The pictures that the game loads. `art/cut.py` writes them |
 | `play/` | `player.ts` a simulated player, `bots.ts` thousands of runs, `table.ts` the text game for AI actors, `browser.ts` seats for actors in a real browser, `rounds/` what the actors did |
-| `test/` | The tests, and 40 runs recorded from `../_tools/need.py`. `rules`: the rules. `replay`: the recorded runs. `screen`: every sentence, picture and button of the page. `true`: what the page promises really happens. `worlds`: pictures and words of every world. `system`: the maps. `guide`: the guide of a first run. `page.ts` and `dom.ts` are what they share |
+| `test/` | The tests, and 40 runs recorded from `../_tools/need.py`. `rules`: the rules. `replay`: the recorded runs. `screen`: every sentence, picture and button of the page. `true`: what the page promises really happens. `worlds`: pictures and words of every world. `system`: the maps. `guide`: the guide of a first run. `live`: a player clicks and presses keys on the whole page. `page.ts` and `dom.ts` are what they share |
 
 ## Inputs
 - Working (this change): the `rules.md` of the current build

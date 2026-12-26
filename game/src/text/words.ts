@@ -580,7 +580,7 @@ ${Object.values(OFFER).map((x) => `- ${x.name}. ${x.yes.label}: ${x.yes.gains.ma
 - Supplies in an offer are supplies of that world, before you load them.
 
 MESSAGES
-- ${full ? `Everything that flies between you and Earth needs ${turns(N.delay)}: letters, containers and deliveries. Only what the office writes is there at once.` : `In a first campaign you are still close to Earth: letters reach you at once until world ${N.firstSlowStop - 2}. At world ${N.firstSlowStop - 1} they need ${turns(N.firstSlow)}, and from world ${N.firstFullStop - 1} on ${turns(N.delay)}. What you send to Earth needs the same time, but never less than 1 turn. What the office writes is always there at once.`}
+- ${full ? `Everything that flies between you and Earth needs ${turns(N.delay)}: letters, containers and deliveries. Only what the office writes is there at once.` : `In a first run you are still close to Earth: letters reach you at once until world ${N.firstSlowStop - 2}. At world ${N.firstSlowStop - 1} they need ${turns(N.firstSlow)}, and from world ${N.firstFullStop - 1} on ${turns(N.delay)}. What you send to Earth needs the same time, but never less than 1 turn. What the office writes is always there at once.`}
 - What reaches Earth on the turn on which you land still helps in time.
 - A new colony writes after ${turns(N.colonyNews)}. So does whoever has something to say about what you did.`
 }

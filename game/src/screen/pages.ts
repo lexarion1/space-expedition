@@ -16,7 +16,7 @@ export const back = '<button type="button" class="main" data-go="back" autofocus
 /** The first screen lies on one big picture. After the first campaign a new run is what most players want: only there the ship and the need of Earth change. run: one that is not over. */
 export function title(played: boolean, run: View | null): string {
   const guide = line('data-start="guide"', 'Learn by playing', 'a guide goes with you', !run && !played)
-  const plain = line('data-start="first"', played ? 'First campaign again' : 'Play without a guide', 'Earth needs food')
+  const plain = line('data-start="first"', played ? 'First run again' : 'Play without a guide', 'Earth needs food')
   const next = line('data-start="full"', played ? 'New run' : 'A harder run', 'another need, another ship, slow letters', !run && played)
   return `<h1>Every Sun<br>We Leave</h1><p class="big">You leave Earth with a city-ship. This class stays.</p>
     <p>Three suns, two worlds at each, and then the edge, where your flight ends. Feed the class, settle new worlds, keep your ship alive: <b>it is rarely enough for all three.</b></p>

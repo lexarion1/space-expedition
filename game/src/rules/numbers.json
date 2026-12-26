@@ -692,7 +692,7 @@
    "level": "b",
    "price": 14,
    "value": 1,
-   "says": "At each landing 1 child less is lost"
+   "says": "Each time children are lost, it is 1 child less"
   },
   {
    "key": "second-bench",
@@ -834,7 +834,7 @@
   "young": {
    "name": "Young sun",
    "good": "Each lab makes 1 knowledge more",
-   "bad": "Dust hides its worlds. You see no traits before you land",
+   "bad": "Dust hides its worlds. A telescope shows nothing before you land",
    "loads": 0,
    "flight": 0,
    "farm": 0,

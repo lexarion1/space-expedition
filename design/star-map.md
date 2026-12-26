@@ -43,7 +43,7 @@ A run has every kind of sun once, in another order. You fly to three of the six.
 | Blue sun | Each reactor makes 1 energy more | The flight to its second world takes 1 turn more |
 | Two suns | Each farm makes 1 food more | It never gets dark, so each homes holds 1 crew less |
 | Dead sun | 2 supplies more on each of its worlds | Its rays kill 1 crew more on each of its worlds |
-| Young sun | Each lab makes 1 knowledge more | Dust hides its worlds. You see no traits before you land |
+| Young sun | Each lab makes 1 knowledge more | Dust hides its worlds. A telescope shows nothing before you land |
 
 - **You see which sun it is before you choose,** also without a telescope. So you know what it says about the temperature.
 - **On the page a sun is always called a sun.** The word "star" belongs to what a side wins at the end.
@@ -102,7 +102,7 @@ The map shows the whole run from the first turn, and it fills with light as you 
 | A spark that runs to your ship | A letter arrives: blue from your people, gold from Earth. It shows only when it is there, so nobody learns early that one is on its way |
 | A dashed line behind the last sun | The edge |
 
-- **There are three views,** from near to far: your ship, this sun, all suns. The camera moves between them, so the ship and the map are one place. The [interface](interface.md#the-map) says when each of them opens.
+- **There are three views,** from near to far: your ship, this sun, all suns. The camera moves between them, so the ship and the map are one place. The [interface](interface.md#the-maps) says when each of them opens.
 - **Behind the ship you see where you are:** the sun of this system, and the world below you.
 - **The map is a picture, not a rule.** Where a world lies on its line says nothing about it.
 

@@ -15,6 +15,7 @@ interface Happening { type: string; target: El; defaultPrevented: boolean; preve
 const ALONE = /^(input|br|img|meta|link|hr)$/, ENTITY: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' }
 const plain = (t: string) => t.replace(/&(\w+);/g, (all, x: string) => ENTITY[x] ?? all), camel = (x: string) => x.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), kebab = (x: string) => x.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 let version = 0 // every change of an element counts up: what was worked out before it does not count any more
+let shape = 0 // goes up when elements come or go
 let doc: Doc | null = null
 
 export class El {
@@ -59,15 +60,23 @@ export class El {
   #html = ''
   get innerHTML() { return this.#html }
   set innerHTML(html: string) { this.replace(parse(html)); this.#html = html }
-  replace(kids: Child[]) { version++; for (const x of this.children) x.parentElement = null; this.kids = kids; for (const x of this.children) x.parentElement = this; this.#html = ''; doc?.lost() }
-  append(...x: El[]) { version++; for (const y of x) { y.parentElement = this; this.kids.push(y) } }
-  remove() { const p = this.parentElement; if (p) { version++; p.kids = p.kids.filter((x) => x !== this); this.parentElement = null; doc?.lost() } }
-  *all(): Generator<El> { for (const x of this.kids) if (x instanceof El) { yield x; yield* x.all() } }
+  replace(kids: Child[]) { version++; shape++; for (const x of this.children) x.parentElement = null; this.kids = kids; for (const x of this.children) x.parentElement = this; this.#html = ''; doc?.lost() }
+  append(...x: El[]) { version++; shape++; for (const y of x) { y.parentElement = this; this.kids.push(y) } }
+  remove() { const p = this.parentElement; if (p) { version++; shape++; p.kids = p.kids.filter((x) => x !== this); this.parentElement = null; doc?.lost() } }
+  #flat: { shape: number; list: El[] } | null = null
+  /** Everything inside, in the order of the page. Most clicks ask for it many times, so it is made only when something has come or gone. */
+  all(): readonly El[] {
+    if (this.#flat?.shape === shape) return this.#flat.list
+    const list: El[] = [], walk = (e: El) => { for (const x of e.kids) if (x instanceof El) { list.push(x); walk(x) } }
+    walk(this)
+    this.#flat = { shape, list }
+    return list
+  }
   contains(x: unknown) { for (let e = x as El | null; e; e = e.parentElement) if (e === this) return true; return false }
   get isConnected() { return !!doc?.root.contains(this) }
   matches(q: string) { return select(q).some((s) => fits(s, this, this)) }
   closest(q: string) { for (let e: El | null = this; e; e = e.parentElement) if (e.matches(q)) return e; return null }
-  querySelectorAll(q: string) { const s = select(q); return [...this.all()].filter((e) => s.some((x) => fits(x, e, this))) }
+  querySelectorAll(q: string) { const s = select(q); return this.all().filter((e) => s.some((x) => fits(x, e, this))) }
   querySelector(q: string) { const s = select(q); for (const e of this.all()) if (s.some((x) => fits(x, e, this))) return e; return null }
   addEventListener(type: string, fn: Listener, more: boolean | { capture?: boolean } = false) { this.listeners.push({ type, fn, capture: typeof more === 'object' ? !!more.capture : more }) }
   focus() { doc?.focus(this) }
@@ -282,7 +291,7 @@ export class Page {
     const globals: Record<string, unknown> = {
       document: this.#doc, window: globalThis, location: { search: address }, innerWidth: WINDOW.w, innerHeight: WINDOW.h, devicePixelRatio: 1,
       localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, x: string) => { store.set(k, x) }, removeItem: (k: string) => { store.delete(k) } },
-      matchMedia: () => ({ matches: false, addEventListener() {} }), getComputedStyle: () => ({ fontSize: '16px' }), addEventListener: () => {}, requestAnimationFrame: (fn: () => void) => later(fn, 16), setTimeout: later, clearTimeout: forget,
+      matchMedia: () => ({ matches: false, addEventListener() {} }), getComputedStyle: () => ({ fontSize: '16px' }), addEventListener: () => {}, requestAnimationFrame: (fn: () => void) => later(fn, 16), setTimeout: later, clearTimeout: forget, performance: { now: () => this.#now + 1000 }, // the page and its timers have the same clock
       navigator: { clipboard: { writeText: (t: string) => { this.copied = t; return Promise.resolve() } } }, DOMRect: class { left: number; top: number; right: number; bottom: number; constructor(x = 0, y = 0, w = 0, h = 0) { this.left = x; this.top = y; this.right = x + w; this.bottom = y + h } },
       stageOfTest: new Proxy(stage, { get: (s, k) => (k in s ? s[k as string] : (...x: unknown[]) => { asked.push([String(k), ...x]) }) }),
     }

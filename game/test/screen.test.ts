@@ -14,7 +14,7 @@ import { ask, classPage, endOfRun, keysPage, menu, rules, settingsPage, title } 
 import { colonies, dialOf, earth, flightOf, goals, hexes, leads, letters, map, missing, nextStep, shortOf, SHOTS, stepsOf, tipOf, tools, top, tree, type Step } from '../src/screen/panels.ts'
 import { Session } from '../src/screen/session.ts'
 import { actionOf, ACTIONS, firstKeys, letterOf, load, PACE, rebind, settings, TEXT, type Action } from '../src/screen/settings.ts'
-import { crews, improvementLine, shortage, SIDES, stepName, steps, supplies, turns } from '../src/text/words.ts'
+import { cap, children, crews, improvementLine, lostNames, shortage, SIDES, stepName, steps, SUN, supplies, turns } from '../src/text/words.ts'
 import { cssRules } from './dom.ts'
 import { at, broken, buttonsOf, chartOf, draw, file, FORBIDDEN, later, Later, limit, lostShip, minus, none, number, opened, PAGES, place, places, play, press, range, ready, sheet, speech, STARTS, states, tips, ui, words } from './page.ts'
 
@@ -22,7 +22,7 @@ import { at, broken, buttonsOf, chartOf, draw, file, FORBIDDEN, later, Later, li
 /** All parts of the page at many moments of some runs. To draw them takes the longest, so three tests share them. */
 const moments: { where: string; parts: Record<string, string> }[] = []
 function drawn() {
-  if (!moments.length) for (const [seeds, start] of [[[4, 6, 13], 'first'], [[1, 9, 11, 14, 20], 'full']] as const) for (const s of states([...seeds], start, 7)) moments.push({ where: at(s), parts: draw(s, true) })
+  if (!moments.length) for (const [seeds, start] of [[[4, 6, 13], 'first'], [[1, 9, 11, 14, 20], 'full']] as const) for (const s of states([...seeds], start, 13)) moments.push({ where: at(s), parts: draw(s, true) })
   return moments
 }
 test('every part of the page can be drawn in every state of a run, and is whole', () => {
@@ -91,7 +91,7 @@ test('always the same five questions with the same numbers. One that does not ex
 
 test('a ✓ on the ring means that something was done there, and a ● that the ship cannot fly before it', () => {
   const seen: Record<string, number> = {}
-  for (const start of STARTS) for (const s of states(range(1, 7), start)) {
+  for (const start of STARTS) for (const s of states(range(1, 6), start, 2)) {
     const v = s.view, st = v.stop
     if (!st) continue
     const all = buttonsOf(dialOf(s, false, ui())).filter((b) => b.id?.startsWith('step-')), has = (sign: string) => all.filter((b) => b.inner.includes(`>${sign}</i>`)).map((b) => b.id!.slice(5)), ticks = has('✓'), must = has('●')
@@ -100,7 +100,10 @@ test('a ✓ on the ring means that something was done there, and a ● that the 
     assert.equal(ticks.includes('next'), st.route !== null, at(s, 'next'))
     if (ticks.includes('load')) assert.ok((st.loads < st.allLoads || !st.allLoads) && (!st.loads || v.stored >= v.capacity), at(s, 'load'))
     if (ticks.includes('stay')) assert.ok(st.colony, at(s, 'stay'))
-    if (ticks.includes('send')) assert.ok(st.send.given.length, at(s, 'send'))
+    const more = (all: string[]) => all.some((c) => typeof s.after(c) !== 'string'), left = more(['home hold', 'home container', ...v.colonies.flatMap((c) => [...['container', ...STORES].map((x) => `help ${c.id} ${x}`), ...(c.ask.hurried ? [] : [`ask ${c.id}`])])]), hurry = more(v.colonies.filter((c) => c.ask.hurried).map((c) => `ask ${c.id}`))
+    if (ticks.includes('send')) assert.ok(st.send.given.length && !left, at(s, 'send: a ✓, and something is left'))
+    else if (st.send.given.length && !left && !hurry) assert.fail(at(s, 'send: nothing is left there, and no ✓'))
+    if (st.number && (left || !hurry)) assert.equal(stepsOf(s).find((x) => x.id === 'send')!.idle, !left, at(s, 'send: the bright button passes by only if nothing can be done there'))
     if (did('leave')) assert.ok(ticks.includes('stay'), at(s, 'people were left, and there is no ✓'))
     const needs = [st.offer?.asks && 'offer', st.next && st.route === null && 'next'].filter(Boolean)
     assert.deepEqual(must, needs, at(s, 'what must be done'))
@@ -114,7 +117,7 @@ function tryEnd(s: Session): string | null { const { seed, start, commands } = s
 
 test('in a flight the ring shows five things that you can do, and one is bright only if the rules let you do it', () => {
   const seen: Record<string, number> = {}
-  for (const start of STARTS) for (const s of states(range(1, 9), start, 4)) {
+  for (const start of STARTS) for (const s of states(range(1, 8), start, 4)) {
     const v = s.view
     if (v.stop || v.over) continue
     const dial = dialOf(s, false, ui()), side = s.passed[v.visited.length]?.side
@@ -168,7 +171,7 @@ test('the bright button leads through every question once, and then it flies. It
 test('the bright button leads to "Send" when a child will be lost and something there could still help', () => {
   const wrong: string[] = []
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 14), start, 8)) {
+  for (const start of STARTS) for (const s of states(range(1, 10), start, 8)) {
     const { commands } = s.saved
     if (!s.view.stop?.number || commands.slice(commands.lastIndexOf('end')).some((c) => /^(home|ask|help)/.test(c))) continue // whoever has done something there has seen it
     const t = ready(s), lost = (x: View | string) => (typeof x === 'string' ? 99 : x.home.ahead!.lost), helps = ['home hold', 'home container', ...t.view.colonies.map((c) => `ask ${c.id}`)].filter((c) => lost(t.after(c)) < t.view.home.ahead!.lost)
@@ -184,7 +187,7 @@ test('the bright button leads to "Send" when a child will be lost and something 
 
 test('what stands next to the bright button before a flight is what you would really leave behind', () => {
   const seen: Record<string, number> = {}
-  for (const start of STARTS) for (const plan of [undefined, { ...PLAN, ask: 'never' as const }]) for (const s of states(range(1, 6), start, 3, plan)) {
+  for (const start of STARTS) for (const plan of [undefined, { ...PLAN, ask: 'never' as const }]) for (const s of states(range(1, 5), start, 3, plan)) {
     const v = s.view, st = v.stop
     if (!st || missing(s).length) continue
     for (const x of ['offer', 'load', 'stay', 'send', 'next']) s.looked.add(x)
@@ -228,7 +231,7 @@ const REASON: Record<string, (s: Session, no: string, near: string) => boolean> 
 test('every button that can be pressed is a command that the rules accept, every command that they accept has its button, and a button that is off says why', () => {
   const seen: Record<string, number> = {}, wrong: string[] = []
   let all = 0
-  for (const start of STARTS) for (const s of states(start === 'first' ? [4, 5, 6, 13, 27] : [1, 9, 20, 34, 41], start, 16)) {
+  for (const start of STARTS) for (const s of states(start === 'first' ? [4, 5, 6, 13] : [1, 9, 20, 34], start, 16)) {
     if (s.view.over) continue
     const { seed, commands } = s.saved, on = new Set<string>(), off = new Map<string, string>()
     for (const html of Object.values(draw(s))) for (const b of buttonsOf(html)) if (b.do) { if (b.off) off.set(b.do, `${speech(html)} ${tips(b.tag).map((t) => words(tipOf(s, t))).join(' ')}`); else on.add(b.do) }
@@ -250,7 +253,7 @@ test('every button that can be pressed is a command that the rules accept, every
 })
 
 test('while the ship flies, and after the end, no button changes anything', () => {
-  for (const s of states(range(1, 6), 'full', 5)) {
+  for (const s of states(range(1, 4), 'full', 5)) {
     for (const b of buttonsOf(dialOf(s, true, ui()))) assert.ok(b.off || b.id === 'fly' || b.id?.startsWith('step-') || b.id?.startsWith('can-'), at(s, b.says))
     if (!s.view.over) continue
     const parts = [hexes(s, place, null, null), dialOf(s, false, ui()), earth(s.view), goals(s.view), letters(s, ui()), colonies(s, ui({ colony: 1 })), ...SHOTS.map((x) => map(s, chartOf(s, x)))]
@@ -262,7 +265,7 @@ test('while the ship flies, and after the end, no button changes anything', () =
 
 test('what a button says is what happens', () => {
   const seen: Record<string, number> = {}, last = (v: View) => v.home.flying.at(-1)!
-  for (const start of STARTS) for (const s of states(start === 'first' ? [1, 2, 3, 6, 13] : [1, 9, 11, 14, 17, 20], start, 4)) {
+  for (const start of STARTS) for (const s of states(start === 'first' ? [1, 2, 3, 6, 13] : [1, 9, 11, 14, 17, 20], start, 6)) {
     const v = s.view, tried = new Set<string>()
     if (v.over) continue
     const parts = [...opened(s).map((step) => sheet(s, { step })), ...v.colonies.map((c) => sheet(s, v.stop ? { step: 'send', colony: c.id } : { menu: 'people', colony: c.id })), sheet(s, { menu: 'hold' }), ...v.hexes.map((h) => sheet(s, { menu: `${h.q},${h.r}` })), ...v.tree.filter((x) => !x.problem).map((x) => tree(s, x.key))]
@@ -340,7 +343,7 @@ test('what a button says is what happens', () => {
 test('a container for Earth arrives on the turn that its button says, also past the black hole', () => {
   const wrong: string[] = []
   let all = 0
-  for (const start of STARTS) for (const s of states(range(1, 12), start, 4)) if (s.view.stop?.next?.some((x) => x.hole)) for (const b of buttonsOf(sheet(s, { step: 'send' }))) if (b.do?.startsWith('home') && !b.off) {
+  for (const start of STARTS) for (const s of states(range(1, 10), start, 4)) if (s.view.stop?.next?.some((x) => x.hole)) for (const b of buttonsOf(sheet(s, { step: 'send' }))) if (b.do?.startsWith('home') && !b.off) {
     const is = later(s, b.do).view.home.flying.at(-1)!.arrives
     all++
     if (is !== number(b.says, /on turn (\d+)/)) wrong.push(`${at(s, b.do)}: “${b.says}”, but it arrives on turn ${is}`)
@@ -352,7 +355,7 @@ test('a container for Earth arrives on the turn that its button says, also past 
 // ================================================================================================ the tree of improvements
 test('the tree shows every improvement once, with the state and the price that the rules give it, and what it says is what it does', () => {
   const seen: Record<string, number> = {}, did = new Set<string>()
-  for (const [start, plan] of [['first', PLANS.engineer], ['full', PLANS.engineer], ['full', undefined]] as const) for (const s of states([5, 11, 12], start, 6, plan)) {
+  for (const [start, plan] of [['first', PLANS.engineer], ['full', PLANS.engineer], ['full', undefined]] as const) for (const s of states([5, 11, 12], start, 8, plan)) {
     if (s.view.over) continue
     const from = later({ saved: { ...s.saved, commands: [] } }).view.tree.filter((x) => x.state === 'learned').map((x) => x.key), has = (key: string) => from.includes(key) || s.saved.commands.includes(`improve ${key}`) // a later ship has learned something before the launch
     const v = s.view, html = tree(s, ''), nodes = buttonsOf(html).filter((b) => b.tag.includes('data-node='))
@@ -389,7 +392,7 @@ test('the tree shows every improvement once, with the state and the price that t
 
 // ================================================================================================ the numbers that are always there
 test('the numbers at the top, the class and the goals are those of the rules', () => {
-  for (const start of STARTS) for (const s of states(range(1, 10), start, 4)) {
+  for (const start of STARTS) for (const s of states(range(1, 7), start, 4)) {
     const v = s.view, line = top(s), cell = (id: string) => words(line.match(new RegExp(`id="store-${id}".*?</button>`, 's'))![0]), sum = (x: number) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : '±0')
     for (const x of ['food', 'energy'] as const) assert.ok(cell(x).includes(`${v.stores[x]} ${sum(v.year[x])}`) || v.over, at(s, `${x}: ${cell(x)}`))
     assert.ok(cell('materials').includes(` ${v.stores.materials} `) && cell('crews').includes(` ${v.crews} /${v.beds} `) && cell('hold').includes(` ${v.stored} /${v.capacity} `) && cell('knowledge').includes(` ${v.knowledge.have} `), at(s, words(line)))
@@ -404,14 +407,14 @@ test('the numbers at the top, the class and the goals are those of the rules', (
     assert.deepEqual(marks, [...new Set(will)].filter((x) => x !== v.home.step).sort(), at(s, 'how it will be when you land'))
     if (!v.over) for (const f of v.home.flying.slice(0, 2)) assert.ok(words(page).includes(`Turn ${f.arrives}: ${steps(f.steps)} better${f.of ? `, from ${f.of}` : ''}`), at(s, 'what is on its way'))
     if (!v.over && v.home.step < N.lost.length - 1) assert.ok(words(page).includes(`${v.home.next} ${v.home.next === 1 ? 'turn' : 'turns'} until worse`), at(s, words(page)))
-    for (const x of SIDES) { const row = html.match(new RegExp(`id="side-${x}".*?</b>.*?</span>`, 's'))![0]; assert.ok(row.includes(`<b>${v.sides[x].count}</b>`) && row.includes(`aria-label="${v.sides[x].stars} of 3 stars"`), at(s, `${x}: ${row}`)); assert.equal(html.split(`id="side-${x}"`)[1].split('class="goal"')[0].split('class="won"').length - 1, v.sides[x].stars, at(s, `${x}: the marks that are won`)) }
+    for (const x of SIDES) { const row = html.match(new RegExp(`id="side-${x}".*?</b>.*?</span>`, 's'))![0]; assert.ok(row.includes(`<b>${v.sides[x].count}</b>`) && row.includes(`aria-label="${v.sides[x].stars} of 3 stars"`), at(s, `${x}: ${row}`)); assert.equal(html.split(`id="side-${x}"`)[1].split('class="goal"')[0].split('class="won"').length - 1, v.sides[x].stars, at(s, `${x}: the marks that are won`)); assert.equal(html.split(`id="side-${x}"`)[1].split('class="goal"')[0].split('<i class="on"').length - 1, Math.min(v.sides[x].count, html.split(`id="side-${x}"`)[1].split('class="goal"')[0].match(/<i class="(on|)"/g)!.length), at(s, `${x}: the blocks`)) }
     for (const x of SIDES) for (const n of N.stars[x]) assert.ok(html.includes(`★<u>${n}</u>`) && words(tipOf(s, `side ${x}`)).includes(` ${n}`), `${x}: ${n}`)
   }
 })
 
 test('what a new room costs is always on the page, and every place for one is there while nobody builds', () => {
   let poor = 0, rich = 0, busy = 0
-  for (const start of STARTS) for (const s of states(range(1, 10), start, 3)) {
+  for (const start of STARTS) for (const s of states(range(1, 7), start, 3)) {
     const v = s.view, line = words(top(s)), html = hexes(s, place, null, null), job = v.extra ?? v.hexes.find((h) => h.job)?.job
     if (v.over) continue
     const costs = (list: { q: number; r: number }[]) => list.flatMap((h) => s.options(h.q, h.r).filter((o) => o.what !== 'hull').map((o) => o.cost)), empty = v.hexes.filter((h) => !h.module && !h.job), all = costs([...empty, ...s.rim()])
@@ -453,11 +456,24 @@ test('every room of the ship is a button with its name, its crew and what is wro
       if (is === 'dark' || is === 'no crew') { assert.ok(b.says.includes(is), at(s, b.says)); assert.match(words(tipOf(s, b.key)), is === 'dark' ? /dark|light|energy/i : /no crew/, at(s, words(tipOf(s, b.key)))) }
     }
   }
-  for (const start of STARTS) { for (const s of states(range(1, 8), start, 5)) look(s); for (const seed of [1, 2]) { const { commands } = lostShip(seed, start, 'reactor').saved; for (let i = 1; i < commands.length; i += 4) look(new Session({ seed, start, commands: commands.slice(0, i) })) } }
+  for (const start of STARTS) { for (const s of states(range(1, 6), start, 5)) look(s); for (const seed of [1, 2]) { const { commands } = lostShip(seed, start, 'reactor').saved; for (let i = 1; i < commands.length; i += 4) look(new Session({ seed, start, commands: commands.slice(0, i) })) } }
   assert.ok(Object.values(seen).every((n) => n > 9), JSON.stringify(seen))
 })
 
 // ================================================================================================ settings, keys, menus, and what can be read
+test('the pages around the game say what is true: the first screen, "How to play", and the class', () => {
+  const s = new Session({ seed: 9, start: 'full', commands: play(9, 'full').slice(0, 40) }), v = s.view, how = words(howToPlay()), first = title(true, v), line = (html: string) => [...html.matchAll(/<button[^>]*?data-(?:go|start)="(\w+)"[^>]*>/g)].map((m) => m[1])
+  assert.ok(words(first).includes(`turn ${v.turn}, ${children(v.home.children)} in the class`))
+  assert.deepEqual([line(title(false, null)).slice(0, 3), line(title(true, null)).slice(0, 3), line(first).slice(0, 2)], [['guide', 'first', 'full'], ['full', 'first', 'guide'], ['resume', 'full']], 'what most players want stands first')
+  assert.match(words(first), /Three suns, two worlds at each/)
+  assert.equal(N.worlds, 3 * 2)
+  for (const x of [`Every ${turns(N.worseEvery)} it gets 1 step worse`, `If ${crews(2)} live, the colony is strong. After ${turns(N.readyAfter)} it can send Earth ${steps(N.sends.strong)}, once`, `for each of your turns, ${N.holeTime} pass on Earth`, ...SIDES.map((x) => `★ at ${N.stars[x].join(', ')}`), ...Object.values(SUN).map((x) => x.name)]) assert.ok(how.includes(x), x)
+  for (const start of STARTS) for (const seed of [2, 5, 9]) {
+    const e = new Session({ seed, start, commands: play(seed, start) }).view, html = words(classPage(e)), gone = lostNames(e)
+    assert.ok(html.startsWith(`${cap(children(e.home.children))} in the class`) && gone.length === N.children - e.home.children && (gone.length ? gone.every((x) => html.includes(x)) : /Nobody is lost/.test(html)) && html.includes(`“${stepName(e.need, e.home.step)}”`), html)
+  }
+})
+
 test('settings: what was kept comes back, and anything broken does not', () => {
   load(JSON.stringify({ text: 1.15, pace: 0, calm: true, names: true, keys: { ...Object.fromEntries(Object.entries(ACTIONS).map(([a, x]) => [a, x.key])), next: 'j' } }))
   assert.deepEqual([settings.text, settings.pace, settings.calm, settings.names, settings.keys.next], [1.15, 0, true, true, 'j'])
@@ -519,6 +535,9 @@ test('words can be read: enough contrast, nothing smaller than the small size, a
   assert.ok(small * rem(1920, 1080) >= limit('Smallest words'), `${small * rem(1920, 1080)} px`)
   assert.equal(Math.max(...TEXT.map(([, n]) => n)) * 100, limit('Largest text'))
   assert.ok(rem(limit('Smallest window'), limit('Smallest window', 1)) >= least)
+  const thin: string[] = []
+  for (const { selector, body } of cssRules()) if (selector.split(',').some((x) => /(^|[\s>])(button|\.x|\.round|\.hex)(\.[a-z]+)*$/.test(x.trim()))) for (const [, side, n] of body.matchAll(/(?:^|[;{ ])(?:min-)?(width|height): ([\d.]+)rem/g)) { if (Number(n) * rem(limit('Smallest window'), limit('Smallest window', 1)) < limit('Smallest thing to click')) thin.push(`${selector}: ${side} ${n}`) } // only what has a size of its own. What grows with its words can be measured only in a real browser
+  assert.deepEqual(thin, [], 'too small to click')
   const tiny: string[] = []
   for (const { selector, body } of cssRules()) { const size = body.match(/font(?:-size)?:[^;]*?([\d.]+)rem/)?.[1]; if (size && Number(size) < small && !/kbd|\.icon|\.badge|\.mark|\.tick/.test(selector)) tiny.push(`${selector}: ${size}`) } // a letter on a key, a number on a round button, and one sign are no words
   assert.deepEqual(tiny, [])

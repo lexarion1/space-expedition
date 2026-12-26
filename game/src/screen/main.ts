@@ -9,7 +9,7 @@ import { howToPlay } from './howto.ts'
 import { frame, type FrameKind, type Hole } from './hud.ts'
 import { landOf, lookOf } from './looks.ts'
 import { ask, classPage, endOfRun, keysPage, menu, rules, settingsPage, title } from './pages.ts'
-import { chartMap, classState, colonies, consoleOf, dialOf, earth, flightOf, freeToGrow, goals, hexes, HOLE_SIZE, isLow, kindOf, leads, letters, map, missing, newUi, nextStep, OPEN, PANELS, picture, readyNow, SHOTS, sign, stepsOf, strip, sunSize, tipOf, tools, top, tree, views, worldSize, type Group, type PanelId, type Step, type Ui } from './panels.ts'
+import { chartMap, classState, colonies, consoleOf, dialOf, earth, flightOf, freeToGrow, goals, hexes, HOLE_LOW, HOLE_SIZE, isLow, kindOf, leads, letters, map, missing, newUi, nextStep, OPEN, PANELS, picture, readyNow, SHOTS, sign, stepsOf, strip, sunSize, tipOf, tools, top, tree, views, worldSize, type Group, type PanelId, type Step, type Ui } from './panels.ts'
 import { Session, type Saved } from './session.ts'
 import { actionOf, firstKeys, letterOf, load, rebind, settings, type Action } from './settings.ts'
 import { startStage } from './stage.ts'
@@ -168,7 +168,7 @@ function free(): Box {
   for (const e of [$('top'), parts.tools, parts.views, ...Object.values(PANEL), $('console'), parts.dial, $('word')]) {
     if (!e.checkVisibility()) continue
     const b = e.getBoundingClientRect(), top = e.id === 'top', pad = 0.4 * rem
-    all.push(top ? { x: b.x, y: 0, w: b.width, h: b.height + 2.4 * rem } : { x: b.x - pad, y: b.y - pad, w: b.width + 2 * pad, h: b.height + 2 * pad })
+    all.push(top ? { x: b.x, y: 0, w: b.width, h: Math.max(b.height + 2.4 * rem, shot() === 'ship' ? 0 : parts.strip.getBoundingClientRect().bottom) } : { x: b.x - pad, y: b.y - pad, w: b.width + 2 * pad, h: b.height + 2 * pad })
   }
   const left = [0, ...all.map((b) => b.x + b.w)], up = [0, ...all.map((b) => b.y + b.h)], right = [W, ...all.map((b) => b.x)], down = [H, ...all.map((b) => b.y)]
   let best: Box = { x: 0, y: 0, w: W, h: H }, most = -1
@@ -183,10 +183,11 @@ function free(): Box {
 /** Where everything on the map is. */
 function plan(area: Box): Chart {
   const v = session.view
-  const c = chart(system(v, session.passed), shot(), area, rem, { world: worldSize(v, isLow(area, rem)), sun: sunSize(v), hole: HOLE_SIZE })
+  const low = isLow(area, rem), c = chart(system(v, session.passed), shot(), area, rem, { world: worldSize(v, low), sun: sunSize(v), hole: low ? HOLE_LOW : HOLE_SIZE })
   if (c.shot !== 'ship') return c
   const rooms = [...v.hexes, ...session.rim()].map((h) => stage.place(h.q, h.r)), on = (b: Box) => rooms.some((p) => covers({ left: p.x - p.size * 0.8, right: p.x + p.size * 0.8, top: p.y - p.size * 0.7, bottom: p.y + p.size * 0.7 }, b.x, b.y, b.w, b.h) > 0)
-  return { ...c, worlds: c.worlds.map((w) => (w.tag && on(w.tag) ? { ...w, tag: null } : w)) } // a world behind your ship keeps its name for itself
+  const line = parts.strip.getBoundingClientRect()
+  return { ...c, worlds: c.worlds.map((w) => (w.tag && (on(w.tag) || covers(line, w.tag.x, w.tag.y, w.tag.w, w.tag.h) > 0) ? { ...w, tag: null } : w)) } // a world behind your ship, or behind the line at the top, keeps its name for itself
 }
 
 /** Draw the frame of every panel for its real size. A window in it is a hole, so that nothing of the panel lies before the deep picture. */
@@ -337,9 +338,10 @@ let wants: HTMLElement | null = null // the button of the note that stands there
 function showCoach() {
   const c = state(), note = flying || pages.length || looking ? null : guide.tip(c)
   for (const h of HIDDEN) game.classList.toggle(`no-${h}`, !!note?.hide?.includes(h))
-  if (!note) { coach.hidden = spot.hidden = true; wants = null; return }
+  const target = note?.at(c).map(shown).find(Boolean), early = !!note && !target && game.classList.contains('moving') // the ship still comes into the picture: the note about it waits, and so does the key
+  game.classList.toggle('waits', early)
+  if (!note || early) { coach.hidden = spot.hidden = true; wants = null; return }
   guide.show(note, c)
-  const target = note.at(c).map(shown).find(Boolean)
   const html = `<svg class="frame" data-frame="tip" aria-hidden="true"></svg><p>${note.text(c)}</p><div class="row">${note.next ? `<button type="button" class="main" data-go="tip">${note.next}</button>` : '<span class="why">Your turn.</span>'}<button type="button" class="link" data-go="noguide">Leave the guide</button><small>${guide.progress}</small></div>`
   const fresh = coach.dataset.note !== note.id || coach.hidden
   const did = `${session.saved.commands.length} ${ui.step} ${ui.menu} ${ui.stay}`
@@ -507,6 +509,7 @@ async function fly() {
     render()
     light(session.view)
     if (!hurry && settings.pace) await new Promise<void>((ok) => { wake = ok; setTimeout(ok, settings.pace) })
+    if (halt) break // Esc stops here, and not one turn later
   }
   flying = false
   land(was, session.view)
@@ -540,6 +543,7 @@ function openAt(id: Step, focus: 'ring' | 'body' | null) {
   ui.step = id
   session.note = ''
   render()
+  keepRun() // also what you have looked at comes back
   if (was) slide($('console'), 0, 1.5)
   if (focus === 'ring') $(`step-${id}`)?.focus({ preventScroll: true })
   if (focus === 'body') enter(parts.console)
@@ -565,6 +569,7 @@ function advance() {
     const key = byKey
     ui.step = nextStep(session)
     render()
+    keepRun()
     if (key) enter(parts.console)
   }, BEAT)
 }
@@ -755,7 +760,7 @@ world.addEventListener('wheel', (e) => { // it brings the ship nearer, or goes f
   lookAt(to)
 }, { passive: false })
 stage.onShip = ({ k, x, y }) => { parts.hexes.style.transform = k === 1 && !x && !y ? '' : `translate(${x}px, ${y}px) scale(${k})`; parts.hexes.style.setProperty('--k', String(k)) }
-stage.onMove = (on) => game.classList.toggle('moving', on)
+stage.onMove = (on) => { game.classList.toggle('moving', on); if (!on) setTimeout(showCoach, 200) } // then the names and the rooms can be seen again, and a note finds its place
 
 document.addEventListener('pointerdown', () => { byKey = false }, true)
 document.addEventListener('click', (e) => {
@@ -854,7 +859,7 @@ document.addEventListener('keydown', (e): void => {
   if (looking) { if (actionOf(letter) === 'next') go('result'); return }
   const number = Number(/^[1-5]$/.test(letter) && letter), action = actionOf(letter)
   if (number) { const s = stepsOf(session)[number - 1]; if (!s) return can(flightOf(session)[number - 1].id); return s.no ? undefined : openAt(s.id, 'body') }
-  if (action) { e.preventDefault(); go(action === 'next' && !coach.hidden && coach.querySelector('[data-go=tip]') ? 'tip' : action) } // the bright button is the one of the guide, as long as a note stands there
+  if (action) { e.preventDefault(); if (action === 'next' && game.classList.contains('waits')) return; go(action === 'next' && !coach.hidden && coach.querySelector('[data-go=tip]') ? 'tip' : action) } // the bright button is the one of the guide, as long as a note stands there
 })
 dialog.addEventListener('cancel', (e) => e.preventDefault()) // Esc goes through back(), like every other way back
 
