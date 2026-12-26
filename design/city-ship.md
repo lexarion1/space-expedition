@@ -32,6 +32,8 @@ One module fills one hex. **One crew runs one working module.** A working module
 | Telescope | A look at the next planets. Without it you see no [traits](star-map.md) before you choose a route | 1 | none |
 | Shield | Half the hull damage, rounded up | 1 | none |
 
+**Every kind of room but the shield can get better, twice:** see [improvements](tech-and-scientists.md#improvements). Then all rooms of that kind change, and you see it on the ship.
+
 In Chapter 2 some modules become weapons: see [war: fights](war-fights.md).
 
 ## Neighbours

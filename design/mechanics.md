@@ -9,6 +9,8 @@ stage: 2
 
 # Mechanics - eight verbs and one turn
 
+**Out of date since 2026-12-26:** there are no rival companies and no war of conquest any more, and home is Earth: see [settled](../decisions/settled.md). The verbs about them stay here until Chapter 2 has a new design. What the player does in stage 2 stands in the [rules](../builds/02_near-zone/rules.md).
+
 A mechanic here is a verb with a question in it. If the player has nothing to decide, it is a chore, and it goes out. Rules and numbers stay in the linked files. This file says what each verb is for.
 
 ## The eight verbs
@@ -48,7 +50,7 @@ Late news is the point of this game, but a player who sees nothing happen thinks
 ## One turn
 
 1. **News lands.** Everything due this turn, oldest first. Finished jobs are ready.
-2. **You arrive,** if this turn is a stop. Load, leave people, place a satellite, pick a focus, then a route.
+2. **You arrive,** if this turn is a stop. Load, leave people, place a satellite, then pick a route.
 3. **You act,** as often as you like and in any order. Crews and stores are the limit, not a number of actions. Only building has slots: [one building and one unit at a time](economy.md#building-takes-time).
 4. **The year passes.** Modules work, engines burn, people eat, crews are born, research adds up.
 5. **Danger hits last:** a [crisis](crises.md) comes at the end of the turn, so the player always has a whole turn to answer it.

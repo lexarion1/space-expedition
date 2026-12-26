@@ -13,11 +13,11 @@ One job: the current [build](../builds/_index.md) as a program. It decides no ru
 | `tools/numbers.ts` | Reads the tables of the design into `src/rules/numbers.json`. It stops and names a row it cannot find |
 | `src/rules/` | `world.ts` the dice, `run.ts` everything that is true, `view.ts` what the player may know |
 | `src/text/words.ts` | Every sentence of the game, for the screen and for the text game |
-| `src/screen/` | `session.ts` one run, `panels.ts` the page, `pages.ts` the menu and every other page over the game, `settings.ts` text size, speed and keys, `style.css` the look, `guide.ts` the guide of a first run, `howto.ts` the page with six pictures, `main.ts` clicks, keys and the flight. The solar system: `system.ts` works out where every world, orbit, name and camera is, and draws nothing. The pictures: `stage.ts` draws all of them and the solar system on one canvas behind the page, `shaders.ts` gives them depth, `art.ts` says which picture belongs to what |
+| `src/screen/` | **The page:** `session.ts` one run, `panels.ts` what every panel says, `hud.ts` frames, signs and dials, `pages.ts` the menu and every other page over the game, `settings.ts` text size, speed and keys, `style.css` the look, `guide.ts` the guide of a first run, `howto.ts` the page with six pictures, `main.ts` clicks, keys and the flight. **The world behind it:** `stage.ts` the one canvas, and the pictures in the panels. `hull.ts` your ship with its people. `system.ts` works out where every sun, world, name and camera is, and draws nothing. `space.ts` draws that. `shaders.ts` and `space-shaders.ts` give depth and light. `pen.ts` what all of them share. `art.ts` and `looks.ts` say which picture and which ground belong to what |
 | `art/` | How the pictures are made, and how to make a new one: see its [CONTEXT](art/CONTEXT.md) |
 | `public/art/` | The pictures that the game loads. `art/cut.py` writes them |
 | `play/` | `player.ts` a simulated player, `bots.ts` thousands of runs, `table.ts` the text game for AI actors, `browser.ts` seats for actors in a real browser, `rounds/` what the actors did |
-| `test/` | The tests, and 40 runs recorded from `../_tools/need.py`. `rules`: the rules. `replay`: the recorded runs. `screen`: every sentence, picture and button of the page. `system`: the map. `guide`: the guide |
+| `test/` | The tests, and 40 runs recorded from `../_tools/need.py`. `rules`: the rules. `replay`: the recorded runs. `screen`: every sentence, picture and button of the page. `true`: what the page promises really happens. `worlds`: pictures and words of every world. `system`: the maps. `guide`: the guide of a first run. `page.ts` and `dom.ts` are what they share |
 
 ## Inputs
 - Working (this change): the `rules.md` of the current build
@@ -40,7 +40,7 @@ One job: the current [build](../builds/_index.md) as a program. It decides no ru
 3. Four personalities play, twice each. What a seat can do is in the comment at the top of `play/table.ts`.
 4. `node play/table.ts count DIR` counts the round. Copy the seats to `play/rounds/ROUND/`, and write the report into the folder of the build.
 
-**In a real browser:** the same, with `play/browser.ts`. It shows whether the screen is clear, and the text game shows whether the rules are good. The steps are in the comment at its top. Its logs are in `play/rounds/browser/`, `browser2/` and `browser3/`.
+**In a real browser:** the same, with `play/browser.ts`. It shows whether the screen is clear, and the text game shows whether the rules are good. The steps are in the comment at its top. Its logs are in `play/rounds/browser/`, and `browser2/` to `browser5/`.
 
 ## Outputs
 - A game that runs with one command. `npm run build` puts a version for any web server into `dist/`

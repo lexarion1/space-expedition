@@ -1,59 +1,25 @@
 /** Which picture shows what. It needs no browser, so the tests can read it too. Every picture lies in public/art. */
-import type { Module } from '../rules/numbers.ts'
-import { dice, makeSetup, type Offer } from '../rules/world.ts'
+import type { Kind, Level, Module } from '../rules/numbers.ts'
+import type { Offer } from '../rules/world.ts'
+import type { GROUNDS } from './looks.ts'
 
-/** Every kind of ground. Each has a map for the ball in space (map_NAME) and a landscape (land_NAME). */
-export const GROUNDS = ['earth', 'green', 'ocean', 'steppe', 'desert', 'ice', 'taiga', 'scorched', 'rock'] as const
-export type Ground = typeof GROUNDS[number]
-/**
- * How a world looks. clouds: how much of it they hide, 0 to 1. haze: bad air. size: 1 is normal, a heavy world is bigger.
- * spin, tilt: how it stands in space. tone: the colour of its clouds. day: the light on its ground. fog: what hangs before everything far away there, and how much.
- */
-export interface Look { ground: Ground; clouds: number; haze: number; size: number; ring: boolean; spin: number; tilt: number; tone: number[]; day: number[]; fog: number[] }
-
-/** Every world has clouds and daylight of its own. The colours of the clouds stand in a circle: sand, rose, violet, blue, green, cream. */
-const TONES = [[1, 0.88, 0.7], [1, 0.78, 0.76], [0.84, 0.78, 1], [0.7, 0.88, 1], [0.74, 0.96, 0.8], [1, 0.97, 0.9]]
-const DAYS = [[1.06, 0.98, 0.93], [1, 1, 1], [1.14, 0.94, 0.78], [0.86, 0.94, 1.12]]
-const between = (a: number[], b: number[], t: number) => a.map((x, i) => Math.round((x + (b[i] - x) * t) * 100) / 100)
-/** The two worlds of one landing never have the same clouds, and never two that are next to each other in the circle. It reads only the names of the run, never what a world is like. */
-let run = { seed: NaN, names: [] as string[] }
-function clouds(seed: number, name: string): number[] {
-  if (run.seed !== seed) run = { seed, names: makeSetup(seed, 'first').worlds.flat().map((w) => w.name) }
-  const i = run.names.indexOf(name), d = dice(seed, `clouds ${i >> 1}`), first = Math.floor(d() * TONES.length), other = 2 + Math.floor(d() * (TONES.length - 3))
-  return TONES[(first + (i & 1) * other) % TONES.length]
+// ---------------------------------------------------------------------------------------------- the rooms
+export const KINDS = ['homes', 'farm', 'reactor', 'workshop', 'telescope', 'antenna', 'lab'] as const satisfies readonly Module[]
+export const LEVELS = [1, 2, 'a', 'b'] as const satisfies readonly Level[]
+/** Every room and every engine in each of its four versions, an empty room, and one where people still build. */
+export type RoomArt = `${Module}_${Level}` | `engines_${Level}` | 'bare' | 'site'
+/** All of them in the small sheet for lists: 6 in a row, 6 rows. */
+export const ROOMS: readonly RoomArt[] = [...KINDS.flatMap((k) => LEVELS.map((l) => `${k}_${l}` as const)), 'bare', 'site', ...LEVELS.map((l) => `engines_${l}` as const)]
+/** The picture of a room of this kind and this version. An empty room has only one. */
+export const roomArt = (what: Kind | 'hull' | null, level: Level = 1): RoomArt => (what === null || what === 'hull' ? 'bare' : `${what}_${level}`)
+/** The big sheet with this picture, its cell there (2 in a row), and how many rows the sheet has. */
+export function sheet(art: RoomArt): { key: string; cell: [number, number]; rows: number } {
+  if (art === 'bare' || art === 'site') return { key: 'hall_other', cell: [art === 'bare' ? 0 : 1, 0], rows: 1 }
+  const [kind, level] = art.split('_'), i = LEVELS.findIndex((l) => `${l}` === level)
+  return { key: kind === 'engines' ? 'engines' : `hall_${kind}`, cell: [i % 2, Math.floor(i / 2)], rows: 2 }
 }
-
-/**
- * A world looks like what the player knows about it, and never like more: what the telescope has not seen lies under clouds.
- * traits: air, water, soil, temperature, gravity. true is a danger, null is not known yet.
- */
-export function lookOf(seed: number, name: string, traits: readonly (boolean | null)[]): Look {
-  const d = dice(seed, `look ${name}`), hot = d() < 0.5, odd = d(), spin = d(), tilt = d() * 0.7 - 0.35, day = DAYS[Math.floor(d() * DAYS.length)]
-  if (name === 'Earth') return { ground: 'earth', clouds: 0.5, haze: 0, size: 1, ring: false, spin: 0.55, tilt: 0.3, tone: [1, 1, 1], day: [1, 1, 1], fog: [0, 0, 0, 0] }
-  const [air, water, soil, temperature, gravity] = traits, own = clouds(seed, name), hidden = [water, soil, temperature].includes(null)
-  const ground: Ground = temperature ? (hot ? (soil ? 'scorched' : 'desert') : soil || water ? 'ice' : 'taiga')
-    : water ? (soil ? (odd < 0.5 ? 'rock' : 'desert') : 'steppe') : soil ? 'ocean' : 'green'
-  // what is known also colours the clouds: a hot or a cold world, a dry or a wet one
-  const known = temperature ? (hot ? [1, 0.6, 0.36] : [0.66, 0.84, 1]) : water ? [0.95, 0.76, 0.5] : water === false ? [0.62, 0.84, 1] : soil === false ? [0.66, 0.92, 0.66] : soil ? [0.8, 0.76, 0.86] : null
-  return { ground, tone: known ? between(own, known, 0.5) : own, day, fog: air ? [0.74, 0.82, 0.34, 0.62] : [0, 0, 0, 0], clouds: hidden ? 0.97 : ground === 'rock' || ground === 'desert' ? 0.3 : 0.5, haze: air ? 1 : 0, size: gravity ? 1.12 : 1, ring: !!gravity && odd < 0.6, spin, tilt }
-}
-
-/** A world that nobody has seen yet. */
-export const DARK: Look = { ground: 'rock', clouds: 0.12, haze: 0, size: 1, ring: false, spin: 0.2, tilt: 0.2, tone: [0.62, 0.74, 1.05], day: [1, 1, 1], fog: [0, 0, 0, 0] }
 
 // ---------------------------------------------------------------------------------------------- one sheet, many pictures
-/** The rooms in their sheet: 4 in a row, 512 pixels each. The frame is the last one. */
-export const ROOMS = ['homes_a', 'homes_b', 'farm_a', 'farm_b', 'reactor_a', 'reactor_b', 'workshop', 'antenna', 'telescope', 'site', 'bare', 'frame'] as const
-export type RoomArt = typeof ROOMS[number]
-/** Where the rim of a room lies in its cell: its width and height, and its middle, in parts of the cell. */
-export const RIM = { w: 341 / 512, h: 302 / 512, y: (95.5 + 151) / 512 }
-/** Two rooms of one kind next to each other do not look the same. */
-export function roomArt(what: Module | 'hull' | null, q: number, r: number): RoomArt {
-  if (what === null || what === 'hull') return 'bare'
-  if (what === 'homes' || what === 'farm' || what === 'reactor') return `${what}_${(q + r) % 2 ? 'b' : 'a'}`
-  return what
-}
-
 /** The signs: 4 in a row, 128 pixels each. */
 const ICONS = ['food', 'energy', 'materials', 'crews', 'container', 'letter', 'star', 'time', 'air', 'water', 'soil', 'temperature', 'gravity', 'class', 'worlds', 'ship'] as const
 export type IconName = typeof ICONS[number]
@@ -67,11 +33,11 @@ export const face = (i: number, more = '') => `<i class="face ${more}" aria-hidd
 /** Whoever writes after an offer has the picture of that offer. */
 export const offerFace = (what: Offer) => `<i class="face" aria-hidden="true" style="background:url(art/offer_${what}.webp) center / cover"></i>`
 export const TEACHER = '<i class="face teacher" aria-hidden="true"></i>'
-/** Eight people, standing. One for each crew that stays on a world. */
+/** Eight people who stay on a world, seen from behind. suit: where nobody can breathe. A picture is half as wide as it is high. */
 export const PEOPLE = 8
-export const person = (i: number, more = '', style = '') => `<i class="person ${more}" aria-hidden="true" style="${cell(i % PEOPLE, PEOPLE, 2).replace(/ [^ ]+$/, ' 0')};${style}"></i>`
+export const person = (i: number, more = '', style = '', suit = false) => `<i class="person ${more}" aria-hidden="true" style="${cell((i % PEOPLE) + (suit ? PEOPLE : 0), PEOPLE, 2)};${style}"></i>`
 /** The picture of a room, on a card. */
-export const roomPic = (art: RoomArt) => `<i class="room" aria-hidden="true" style="${cell(ROOMS.indexOf(art), 4, 4)}"></i>`
+export const roomPic = (art: RoomArt) => `<i class="room" aria-hidden="true" style="${cell(ROOMS.indexOf(art), 6, 6)}"></i>`
 
 // ---------------------------------------------------------------------------------------------- the class
 /**
@@ -94,4 +60,4 @@ export const SEATS = PLACES.map(([head, left, right, a, b, c, d], i) => {
 })
 
 /** Every picture that a window of the page can show, by the word in its data-art. */
-export type Art = 'class' | 'home' | 'key' | 'end' | `offer:${Offer}` | `land:${Ground}` | `room:${RoomArt}` | `ball:${string}`
+export type Art = 'class' | 'home' | 'key' | 'end' | `offer:${Offer}` | `land:${typeof GROUNDS[number]}` | `room:${RoomArt}` | `ball:${string}` | `sun:${string}`

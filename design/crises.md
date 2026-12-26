@@ -69,4 +69,4 @@ It needs a cause the player can see and change, and two answers that are each ri
 
 ## Still missing
 
-- The black hole, a shortcut and not a crisis: how many turns it saves, and what it breaks.
+- The black hole is a shortcut and not a crisis. How it works stands in [star map](star-map.md#the-black-hole). Whether it also breaks something is decided with the crises.

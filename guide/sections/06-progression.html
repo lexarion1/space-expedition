@@ -11,20 +11,29 @@ sources: overview.md tech-and-scientists.md city-ship.md star-map.md planets-and
 <tbody>
 <tr><td data-l="What">Hull</td><td data-l="At launch">{{hull_start}} hexes</td><td data-l="Later">About {{hull_max}}</td><td data-l="Held back by">Each new hex costs as many materials as the hull has hexes, and a bigger ship burns more energy</td></tr>
 <tr><td data-l="What">Crews</td><td data-l="At launch">{{crews_start}}, or {{people_start}} people</td><td data-l="Later">One more every {{birth}}</td><td data-l="Held back by">They need food and a free bed</td></tr>
-<tr><td data-l="What">Tech</td><td data-l="At launch">Nothing</td><td data-l="Later">About {{tech_branches}} of three branches</td><td data-l="Held back by">Level by level the price rises. A whole branch costs {{branch_cost}} knowledge</td></tr>
+<tr><td data-l="What">Rooms</td><td data-l="At launch">As they were built</td><td data-l="Later">Every kind can get better twice, and the engines too</td><td data-l="Held back by">Knowledge from a lab: {{improve_first}} for the first time, {{improve_second}} for the second. And the second time you get only one of two</td></tr>
+<tr><td data-l="What">Tech, in the older plan</td><td data-l="At launch">Nothing</td><td data-l="Later">About {{tech_branches}} of three branches</td><td data-l="Held back by">Level by level the price rises. A whole branch costs {{branch_cost}} knowledge</td></tr>
 <tr><td data-l="What">News</td><td data-l="At launch">{{delay_none}} old, but fresh in your first campaign</td><td data-l="Later">{{delay_chain}} old, and you hear how good a rival’s claim is</td><td data-l="Held back by">You need a satellite at least at every second stop</td></tr>
 <tr><td data-l="What">Colonies</td><td data-l="At launch">None</td><td data-l="Later">As many as you dare</td><td data-l="Held back by">Every one costs crews now and a promise later</td></tr>
 </tbody></table>
 
-<h3>Three zones, richer and stranger</h3>
-{{table star-map.md # Star map - three zones and the void}}
+<h3 id="rooms">Better rooms: what you learn decides what your ship becomes</h3>
+<p><strong>This part is new, and you can play it.</strong> A lab makes knowledge. You pay with it on any turn, and all rooms of that kind are rebuilt before your eyes. The first step is open from the start. After it you choose one of two, and the other one is closed for this run. One lab pays for {{improve_run}} improvements in a run, so you never get them all.</p>
+<details open><summary>All {{improvements}} improvements</summary>{{table tech-and-scientists.md # Improvements}}</details>
+{{para tech-and-scientists.md # Improvements ~ Example:}}
 
-<h3>Tech: what you learn decides how you fight</h3>
-<p>Each branch has {{tech_levels}} levels, and the price is {{tech_price}}. It also decides which planets are good for you, because tech fixes some flaws. It never fixes gravity.</p>
-{{table tech-and-scientists.md # Tech and scientists - what you learn decides how you fight}}
+<h3>Three zones, richer and stranger</h3>
+{{table star-map.md # Star map - suns, worlds and the dark between them}}
+<p>You fly from sun to sun. What each kind of sun does to your ship, and what a black hole does to time, stands in <a href="#suns">How to play</a>. A flight to another sun takes {{flight_sun}} turns, one to the second world of the same sun {{flight_world}}, and better engines make both shorter.</p>
+<details><summary>How long every flight takes</summary>{{table star-map.md # Flights}}</details>
+
+<h3>Tech: the older plan for the full game</h3>
+<p>It was made before the better rooms, and whether both stay is still open. Each branch has {{tech_levels}} levels, and the price is {{tech_price}}. It also decides which planets are good for you, because tech fixes some flaws. It never fixes gravity.</p>
+{{table tech-and-scientists.md # The three branches of the full game}}
 <details><summary>Your own scientists, or the company’s?</summary>{{table tech-and-scientists.md # Your scientists or company scientists? | as=Question; Your scientists; Company scientists}}</details>
 
 <h3>What Chapter 1 is worth in Chapter 2</h3>
+<p>This list still comes from the design with a war. One idea in it stays: each colony picks a side, and it remembers how you treated it.</p>
 <table class="turns">
 <thead><tr><th scope="col">On the way out you</th><th scope="col">On the way back it</th></tr></thead>
 <tbody>
@@ -39,4 +48,4 @@ sources: overview.md tech-and-scientists.md city-ship.md star-map.md planets-and
 </tbody></table>
 
 <h3>Between campaigns</h3>
-<p>You unlock the other companies, new ships and other starting crews. Unlocks add variety, never power, so your second campaign is different and not easier. One thing even gets harder: in your first campaign messages start fast and slow down on the way, and later campaigns have the full delay from the start.</p>
+<p>You unlock the other companies, new ships and other starting crews. Unlocks add variety, never power, so your second campaign is different and not easier. The game that you can play has nothing to unlock: each new run gives you another one of {{play_ships}} ships, and Earth needs something else. One thing even gets harder: in your first campaign messages start fast and slow down on the way, and later campaigns have the full delay from the start.</p>

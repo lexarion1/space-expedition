@@ -33,7 +33,7 @@ const drawShip = () => {
   out += `<circle cx="104" cy="356" r="92" fill="url(#world)"/><path d="M20 322q84 -30 162 -6M13 366q92 -34 183 -6M28 408q72 -26 146 -4" stroke="#d6e8ec" stroke-width="5" opacity=".22" fill="none"/>
     <path d="M${way[0]}C${way.slice(1).join(" ")}" fill="none" stroke="#ff9b62" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
     ${[.15, .35].map(along).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#ff9b62"/>`).join("")}
-    <text class="far" x="66" y="250">Cradle</text><text class="far" x="126" y="100">Your orders, ${many(F.delay_none_n, "turn")} old</text>`;
+    <text class="far" x="66" y="250">Earth</text><text class="far" x="126" y="100">A message, ${many(F.delay_none_n, "turn")} old</text>`;
   const names = [];
   [...SHIP].sort((a, b) => a[1] - b[1]).forEach(([q, r, kind]) => {
     const [x, y] = place(q, r), at = p => `${(x + p[0]).toFixed(1)} ${(y + p[1]).toFixed(1)}`;

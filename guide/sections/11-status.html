@@ -1,23 +1,24 @@
 <!--
 title: Where it stands
-sources: _shared/doc-rules.md technical.md interface.md interface-rules.md steam-page.md builds/roadmap.md research/need-check.md builds/01_paper-test/playtest.md builds/02_near-zone/plan.md builds/02_near-zone/actors-need.md builds/02_near-zone/actors.md builds/02_near-zone/browser.md builds/02_near-zone/browser-offers.md builds/02_near-zone/browser-screen.md
+sources: _shared/doc-rules.md technical.md interface.md interface-rules.md look-and-mood.md steam-page.md builds/roadmap.md research/need-check.md builds/01_paper-test/playtest.md builds/02_near-zone/plan.md builds/02_near-zone/actors-need.md builds/02_near-zone/actors.md builds/02_near-zone/browser.md builds/02_near-zone/browser-offers.md builds/02_near-zone/browser-screen.md
 -->
 <h2>Where the project stands</h2>
 <p class="lead">Now at {{now}}. A stage starts only after a person has written that the one before it passed.</p>
 
 <h3>The game is changing direction</h3>
-<p>Alexander chose a new shape for the game. No rival companies race you any more. Home is Earth now, not Cradle. It gives the tasks, pays first, and its need gets worse while you wait. You may break with it, but there is no war to conquer it. Officers with names lead teams that leave the ship. In a third chapter you meet the people you gave up on. <strong>The rest of this page still shows the design before that,</strong> until its files are rewritten. The choices stand under “What is settled”.</p>
+<p>Alexander chose a new shape for the game. No rival companies race you any more. Home is Earth now, not Cradle. It gives the tasks, pays first, and its need gets worse while you wait. You may break with it, but there is no war to conquer it. Officers with names lead teams that leave the ship. In a third chapter you meet the people you gave up on. <strong>Much of this page still shows the design before that,</strong> until its files are rewritten. The choices stand under “What is settled”.</p>
 
 <h3>The newest result</h3>
-<p>The first part of the game has this new shape already, and you can play it. The race is gone. Now a class of children on Earth, the new worlds and your own ship want the same people and the same supplies. The map is a whole solar system, and the pictures look like photos from a film about space. They are made with Higgsfield, and the people in them are nobody we know.</p>
-<p>AI actors have played it in a real browser, before and after the solar system and the new pictures:</p>
+<p>The first part of the game has this new shape already, and you can play it. The race is gone. Now a class of children on Earth, the new worlds and your own ship want the same people and the same supplies.</p>
+<p>Then Alexander asked for more, and it is in: <a href="#suns">many suns</a> with asteroids and a black hole, <a href="#rooms">rooms and engines that get better</a>, a ship where the crew walks around, and a screen where the world fills the window and every panel closes. The pictures look like photos from a film about space. Most of them are made with Higgsfield, and no person, ship or scene of a film is in them.</p>
+<p><strong>Nobody has played this newest version yet, not even an AI actor.</strong> What follows is about the version before it, with one sun, six worlds and four bonus cards. Seven actors played it in a real browser, twice. Each row shows up to three marks from one to five: for the race, for the first round with the class, and for the second one with pictures like photos. The look has only the last two.</p>
 {{table builds/02_near-zone/actors-need.md # Before and after}}
-<p>What they still miss, or find too easy:</p>
+<p>What was open after that. The suns, the better rooms and the {{play_ships}} ships are the answer to some of it:</p>
 {{table builds/02_near-zone/actors-need.md # What is still open}}
 <p>Actors find dead turns and unclear words, but they cannot feel fun. That is for a person to say.</p>
 <details><summary>What was wrong, and what was repaired</summary>{{table builds/02_near-zone/actors-need.md # What was wrong, and what was repaired}}</details>
 <details><summary>Is every choice a real question?</summary>
-<p>Simulated players answered every choice in both ways, and played on. This is how often each answer was the better one, in a hundred cases:</p>
+<p>Simulated players answered every choice in both ways, and played on. That was before the suns and the better rooms too. This is how often each answer was the better one, in a hundred cases:</p>
 {{table research/need-check.md # Result 3: most choices are questions}}</details>
 <details><summary>The first version: a race against a rival</summary>
 <p>Alexander tried it and got lost: no tutorial, a messy screen, empty turns. So the screen was built again after <a href="../design/interface-rules.md">rules for good game screens</a>, worlds got offers with a price, and the rival got faster. After every one of these steps AI actors played it. The screen got better, but its marks did not rise, and the second half of a run stayed empty:</p>
@@ -33,10 +34,11 @@ sources: _shared/doc-rules.md technical.md interface.md interface-rules.md steam
 {{stages}}
 
 <h3>What is settled</h3>
-<p>Only these choices are fixed. Every other name and number on this page is a proposal, even when it sounds certain.</p>
+<p>Only these choices are fixed. Every other name and number on this page is a proposal, even when it sounds certain. The newest choices stand on top. An older row stays when a newer one replaces it, so where two of them disagree, the newer one counts.</p>
 {{settled}}
 
 <h3>Still open for later stages</h3>
+<p>The questions about rivals, claims, fights and Cradle’s strength are out of date, because the new design has none of these. They go when the files are rewritten, and nobody has to settle them.</p>
 {{open}}
 
 <h3>How far the design files are</h3>

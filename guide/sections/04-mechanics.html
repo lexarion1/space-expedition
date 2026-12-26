@@ -5,10 +5,12 @@ sources: mechanics.md the-need.md missions.md teams.md mutiny.md orders.md messa
 <h2>Mechanics: eight things you do</h2>
 <p class="lead">Every mechanic is a verb with a question in it. If you have nothing to decide, it does not belong in the game. The three in bold are the heart: if time runs out, the others are cut first.</p>
 {{table mechanics.md # The eight verbs | cols=Verb; The question it asks; In Chapter 2 it becomes}}
+<p>This list still has the race and the war in it, so Claim, Signal and Strike will change.</p>
 
 <h3 id="need">The need at home: claim now, or wait?</h3>
-<p><strong>This part is new.</strong> It takes the place of the race against rivals, which comes next on this page and will go. Earth is short of one thing: food, medicine or room to live. Each time you fly on, it gets one step worse, and you see that before you leave.</p>
-<p>You see home as one classroom with {{class_size}} children. When it gets bad, some chairs are empty, and they stay empty. The teacher writes to you.</p>
+<p><strong>This part is new.</strong> It takes the place of the race against rivals, which stands <a href="#race">further down</a> and will go. Earth is short of one thing: food, medicine or room to live. In this plan it gets one step worse each time you fly on, and you see that before you leave.</p>
+<p><strong>The game that you can play tries it another way.</strong> There it gets worse every {{play_worse}} turns, so a faster ship helps the children, and a colony is ready after a number of turns. If that works, this plan follows. A colony that you hurry sends everything at once there, but it pays for good: a strong one struggles to the end of the run, and a struggling one dies. Whether the full game does the same is still open.</p>
+<p>You see home as one classroom with {{class_size}} children. When it gets bad, some children stay home until it gets better. When it gets worse, children are lost, and their chairs stay empty. The teacher writes to you.</p>
 {{table the-need.md # The steps}}
 <p>A colony can help Earth once, but it needs time to settle first. Claim at once, and Earth gets help soon, but you hurry your own people. Wait, and the colony stays strong while the children pay. A hurried colony sends the missing part later, once it is strong again.</p>
 {{table the-need.md # What a colony sends}}
@@ -66,7 +68,8 @@ sources: mechanics.md the-need.md missions.md teams.md mutiny.md orders.md messa
   <div class="crews" id="leave-row" aria-hidden="true"></div>
   <p class="say" id="leave-say" aria-live="polite"></p>
 </div>
-<p>You never manage a colony. You hear how it went years later. Every strong colony then asks for help once, and each answer costs more than the one before.</p>
+<p>You never manage a colony. You hear how it went years later. In the full game every strong colony then asks for help once, and each answer costs more than the one before. The claim and the war in the answer above belong to the older design.</p>
+<p>In the game that you can play no colony asks. You see who struggles, and you may send your container there. And bad air kills nobody, because your company builds domes.</p>
 <details><summary>Letters from home</summary>{{section planets-and-colonies.md # Letters}}</details>
 
 <h3 id="teams">Send: teams that leave and come back</h3>
@@ -84,13 +87,14 @@ sources: mechanics.md the-need.md missions.md teams.md mutiny.md orders.md messa
 
 <h3>Signal: who knows what, and when</h3>
 <p>Every message has a fixed delay: orders, claims, news and unlock codes. Satellites make it shorter, and a working chain also tells you how good a rival’s claim is. In the war they turn around, because then late news is your weapon.</p>
+<p>The delay stays in the new design, but the rivals and the war go. Then old news means that you have to guess what is true today: when a colony calls for help, its call is already old.</p>
 {{table messages-and-satellites.md # Messages and satellites - the delay | as=Your messages; One way; Question and answer; Time left to answer a rival}}
-<p><strong>In your first campaign</strong> messages start fast, and slow down as you fly away. So you learn the race first, and the delay second.</p>
+<p><strong>In your first campaign</strong> messages start fast, and slow down as you fly away. So you learn one rule at a time.</p>
 <details><summary>When messages slow down in a first campaign</summary>{{section messages-and-satellites.md # Your first campaign}}</details>
 <details><summary>How a satellite chain works</summary>{{section messages-and-satellites.md # Messages and satellites - the delay}}</details>
 
 <h3 id="trust">Two kinds of trust</h3>
-<p>Cradle and your crew want different things. Both bars start at {{trust_start}} and stop at {{trust_max}}. You choose whom to disappoint this time. In the new design only your crew’s trust is left: the need at home and your debts take the place of the other one.</p>
+<p>Cradle and your crew want different things. Both bars start at {{trust_start}} and stop at {{trust_max}}. You choose whom to disappoint this time. In the new design your crew’s trust stays. Whether Cradle’s trust goes is still open: then the need at home and your debts take its place.</p>
 {{table trust.md # Two kinds of trust - two masters | as=Trust; Cradle’s; Your crew’s}}
 <h4>What your crew does at each level</h4>
 {{table trust.md # What each level of your crew's trust does}}
@@ -117,8 +121,9 @@ sources: mechanics.md the-need.md missions.md teams.md mutiny.md orders.md messa
 {{table crises.md # The three crises | cols=Crisis; The question; First answer; Second answer}}
 <details><summary>When a crisis comes, and how hard it hits</summary>{{section crises.md # When a crisis comes}}{{table crises.md # The three crises | nth=2}}</details>
 
-<h3>Focus cards: one boost for each jump</h3>
-{{table focus-cards.md # Focus cards - one boost per jump}}
+<h3>Better rooms: what a lab is for</h3>
+<p><strong>This part is new.</strong> A lab makes knowledge. You pay with it on any turn, and at once all rooms of one kind get better, for the rest of the run. So you decide which room comes first, and which of two versions it becomes in the end. All of them stand under <a href="#rooms">Progression</a>.</p>
+<details><summary>The older idea: a focus card for each jump</summary>{{para focus-cards.md # Focus cards - one boost per jump ~ Out of stage 2}}{{table focus-cards.md # Focus cards - one boost per jump}}</details>
 
 <details><summary>Laws and secret orders, planned for stage {{stage laws-and-secret-orders.md}}</summary>
 <h4>Laws</h4>{{section laws-and-secret-orders.md # Laws (from the agenda phase)}}

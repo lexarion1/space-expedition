@@ -2,6 +2,8 @@
 
 Run on 2026-12-26, on the [rules](../builds/02_near-zone/rules.md) of the second version of stage 2, in which the need of Earth takes the place of the race. A simulation can say whether a choice has two good answers. It cannot say whether the choice is fun: for that see [what the actors made of it](../builds/02_near-zone/actors-need.md).
 
+**These numbers are from the version before this one:** one sun with six worlds, four bonus cards, and on Earth it got worse with each flight. The rules behind the link are newer. They have many suns, the black hole, five ships and [improvements](../design/tech-and-scientists.md#improvements).
+
 ## Question
 
 1. Does the program do what the text says?
@@ -22,7 +24,7 @@ Run on 2026-12-26, on the [rules](../builds/02_near-zone/rules.md) of the second
 
 | Check | How much | Differences |
 |---|---|---|
-| The game against the simulation, final rules | 8,000 runs, 269,000 turns. 616,000 commands were legal, and 816,000 had to be refused | 0 |
+| The game against the simulation, the last rules of that version | 8,000 runs, 269,000 turns. 616,000 commands were legal, and 816,000 had to be refused | 0 |
 | The same before the last repairs | 27,400 runs, 874,000 turns | 0 |
 | A third program, which an AI wrote from the text alone | 7,800 runs, 243,000 turns | 0 |
 
@@ -75,7 +77,7 @@ How often each answer is the better one, in 100 cases. The rest made no differen
 | The container for a colony, and not for Earth | 67 | 19 | 74 | 13 |
 
 - **What works:** left or right, the broken ship, the sleepers, the mine and the settlers. Good players answer each of them in both ways. The two worlds of a choice differ by 0.4 stars, and the greener one is right in 7 of 10 cases that matter.
-- **What is a little too easy:** the slow freighter, the quiet valley, and the hungry village. Of the cases that matter, "yes" is right in 88, 82 and 83 of 100 in a later campaign. **Higher prices were tried:** with 6 supplies instead of 5 the freighter came down by 8 points, and with 5 instead of 4 the valley did not come down at all. So the price should be of another kind, and that is a [proposal](../decisions/open.md).
+- **What is a little too easy:** the slow freighter, the quiet valley, and the hungry village. Of the cases that matter, "yes" is right in 88, 82 and 83 of 100 in a later campaign. **What was done:** the valley costs 5 supplies now and no longer 4, which brings "yes" down to about 70 of 100. A higher price did little for the freighter, so its help now arrives 4 turns later: see the [rules](../builds/02_near-zone/rules.md).
 - **What matters too rarely:** the garden. In more than half of the cases nothing changes, because nobody wants to live there anyway.
 - **"Ask a colony now, or wait?"** Now is right in about 1 of 4 cases, and it matters in almost 9 of 10. On the day when they land it is 1 of 3. Before this version it was 1 of 7.
 - **A container** is nearly always better than none. The question is who gets it.

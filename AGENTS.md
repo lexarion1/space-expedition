@@ -1,6 +1,6 @@
-# Signal Delay - game development workspace
+# Every Sun We Leave - game development workspace
 
-The documentation for a turn-based strategy game (working title). You run one company's city-ship, fly away from the core planet, then fight your way back. What leaves this workspace: one playable build per stage, each with a written verdict.
+The documentation for a turn-based strategy game (working title). You run one company's city-ship and fly away from Earth, sun after sun, while a class of children there lives on what you send. What leaves this workspace: one playable build per stage, each with a written verdict.
 
 ## Where things live
 

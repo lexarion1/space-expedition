@@ -1,9 +1,11 @@
 # Roadmap - eight stages, each with a gate
 
+**Out of date since 2026-12-26:** there are no rival companies and no war of conquest any more, and home is Earth: see [settled](../decisions/settled.md). The rows about them stay until Chapter 2 has a new design.
+
 | Stage | Build | Continue only if |
 |---|---|---|
 | 1 | Paper test of Chapter 1 | It passes its own test: see [01_paper-test](01_paper-test/CONTEXT.md) |
-| 2 | The Near zone on screen: hull, crews, 6 worlds with offers, the class at home, colonies that can help it, focus cards | You start a second run without being asked |
+| 2 | The Near zone on screen: hull, crews, three suns with two worlds each, offers, the class at home, colonies that can help it, rooms that get better | You start a second run without being asked |
 | 3 | All of Chapter 1 with one playable company, two rivals, colonies, satellites, both kinds of trust and the backup ending | Players argue about whether to obey the last order |
 | 4 | One war zone alone, with plain shapes: ship, squadrons, travelling news | You would play it even without Chapter 1 |
 | 5 | All of Chapter 2, connected to the colonies and satellites from Chapter 1 | Players regret or enjoy how they treated their colonies |
@@ -29,4 +31,4 @@ Proposed during the import. A stub already holds the questions to answer.
 | 7 | | [laws and secret orders](../design/laws-and-secret-orders.md): full lists. [Companies](../design/companies-and-rivals.md): Ostara and Quorum as playable |
 | 8 | [art and sound](../design/art-and-sound.md), [Steam page and demo](../design/steam-page.md) | [look and mood](../design/look-and-mood.md) |
 
-**Watch out in stage 2:** colonies come alive in stage 3. In stage 2 you only leave people and hear how many lived. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds. And a [first campaign](../design/messages-and-satellites.md#your-first-campaign) shows the delay only on the last flight of the Near zone. So let testers also play with the full delay, or the stage says nothing about it.
+**Watch out in stage 2:** a colony can send Earth one delivery, write and thank you, and you can help it with one container. Calls, trust and more come in stage 3. [Crises](../design/crises.md) belong to stage 3 too, so in stage 2 a neighbour changes only beds. And in a [first campaign](../design/messages-and-satellites.md#your-first-campaign) letters start fast and get slower on the way. So let testers also play with the full delay, or the stage says nothing about it.

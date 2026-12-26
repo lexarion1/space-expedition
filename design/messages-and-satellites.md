@@ -28,11 +28,11 @@ The last column follows from the 10-turn countdown in [orders](orders.md). If th
 
 ## Your first campaign
 
-**In your first campaign messages start fast, and slow down as the ship flies away.** This is [settled](../decisions/settled.md). So a new player learns the race first and the delay second. The steps and the rest of this section are a proposal, and nobody has played them:
+**In your first campaign messages start fast, and slow down as the ship flies away.** This is [settled](../decisions/settled.md). So a new player learns first what Earth needs, and the delay second. The steps and the rest of this section are a proposal, and nobody has played them:
 
 1. **Until you reach stop 4,** messages arrive at once. That is about turn 16.
 2. **From stop 4 on,** they take 1 turn.
-3. **From the Middle zone on,** which is stop 5, the table above counts: 2 turns, or 1 with a satellite chain.
+3. **From stop 5 on,** the table above counts: 2 turns, or 1 with a satellite chain.
 
 - **Cradle announces each step** in one message, for example: "From here on, our words need a turn to reach you."
 - **Satellites get their reason at the right moment.** If you build a chain in the Near zone, messages do not get slower again at stop 5.

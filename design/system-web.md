@@ -18,11 +18,11 @@ No system changes another one directly. **They meet in eight shared things.** Or
 | [Crews](city-ship.md) | Births | Colonies, mines, hunger, sickness, squadrons | Every module, crises, orders, the landing |
 | [Stores](economy.md) | Modules, stops, containers | People, engines, building, calls | Everything that has a price |
 | [Hull](city-ship.md) | Building | Meteors, breakdowns, fights | Hold, engines, orders, the ship's health |
-| [Knowledge](tech-and-scientists.md) | Labs, probes, ruins | Never: it becomes tech | Flaws, farms, weapons |
+| [Knowledge](tech-and-scientists.md) | Labs, probes, ruins | Every improvement costs some of it | What every room can do |
 | [Age of news](messages-and-satellites.md) | Distance, a jammer | Satellites | Orders, rivals, Cradle's fleets |
 | [Colonies](planets-and-colonies.md) | People you leave, calls you answer | Flaws, calls you ignore | Squadrons, bases, endings, the finale |
 | [Your crew's trust](trust.md) | Clean colonies, promises kept, rest | Deaths, hunger, promises broken | Free hands or unrest, mutiny, endings |
-| [The need at home](the-need.md) | Each flight | Deliveries from colonies, containers you send home | Your crew's trust, the class, and Earth at the worst step |
+| [The need at home](the-need.md) | Each flight. In stage 2 time, turn by turn | Deliveries from colonies, containers you send home | Your crew's trust, the class, and Earth at the worst step |
 
 **The need took the place of Cradle's trust** on 2026-12-26, as a proposal. Your debts are not a ninth one: only [missions](missions.md) read them, and there are never more than 2.
 

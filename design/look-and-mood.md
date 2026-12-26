@@ -1,7 +1,7 @@
 ---
 type: system
 title: Look and mood
-description: "Everything is 2D, looks deep and looks real, like a serious space film: the ship, the solar system, the people, the light, and the feeling of each chapter"
+description: "Everything is 2D, looks deep and looks real, like a serious space film: the ship, the suns, the people, the panels, the light, and the feeling of each chapter"
 status: in-build
 chapter: all
 stage: 2
@@ -17,20 +17,38 @@ stage: 2
 - **Warm against black.** Wherever people live there is warm light: rooms, windows, lamps, a colony on a dark planet, the low sun. Around it is the deep black of space. So you see at a glance where somebody is.
 - **Photographed, not painted.** Every picture looks like a photo from a real set: real skin, real cloth, scratched metal, one strong light and dark shadows. Nothing is smooth, shiny or cute.
 - **Real people.** Children, old people, workers, from all parts of the world, tired, busy or happy. Nobody poses, and nobody looks like a hero.
-- **The sun is a character.** It flares, it lights every world from one side, and it gets smaller the farther you fly.
+- **Every sun is a character.** A calm yellow one, a red one with dark spots, a hot blue one, two that share their fire, a dead one that turns like a lighthouse, a young one in a ring of dust. Each lights its worlds and your ship in its own colour, and it gets smaller when you leave it.
 
 ## What is deep, and how
 
 | Part | What you see | What makes it deep |
 |---|---|---|
-| The ship | You look down on it at a fixed angle. Every room is an open box: two back walls, a floor, a light rim, and people at work or at home in it. The hull with its lit windows hangs below | When the mouse moves, the floor moves against the rim, and lamps light up what is near. The ship hangs over the planet, and its engines glow |
-| The solar system | A sun, thin lines around it, all the worlds, a belt of stones: see [star map](star-map.md#what-the-player-sees) | The camera flies through it: from your ship out to the whole system, and down again to the world where you land. Far worlds are smaller, and the sun lights each of them from its own side |
+| The ship | You look down on it at a fixed angle: see [the ship](#the-ship) | When the mouse moves, the floors move against the walls. People walk behind the front walls. The nearest sun lights the hull from its side |
+| The suns and their worlds | Suns with thin lines around them, worlds, asteroids, a black hole: see [star map](star-map.md#what-the-player-sees) | The camera flies through it: from your ship out to one sun, out to all of them, and down again to the world where you land. Far worlds are smaller, and their sun lights each of them from its own side |
 | A planet | A ball that turns, with clouds, seas that shine, a day side and a night side | It is lit from one side. Your people there are a lamp on the night side |
 | Space | Stars and fog in several layers | Far layers move less than near ones |
 | A window: the class, an offer, a landing place, the end of a run | A photo in a frame | Its near parts move more than the far ones. Dust floats in front |
 | A small picture: supplies, a container, a crew | A real little thing, seen a little from above | It is photographed that way |
 
 **Words, numbers and buttons stay flat** and stand on calm dark ground. They are information, and must be easy to read: see [interface rules](interface-rules.md).
+
+## The ship
+
+**It must look like something that people built for space, and like a place where they live.** Alexander asked for that twice: no toy, no cartoon.
+
+- **True size.** A room is a hall, 25 metres wide, with walls of 4 metres and a door in each of its six sides. The machines stand in the middle, on an island with a line of light around it. Around the island is a way for people. Neighbours share a wall, so the rooms make one ship and not a pile of boxes.
+- **Dark metal, warm lamps.** The hull is grey steel with scratches, a few yellow plates and small lit windows. The light comes from the ship itself: from lamps, screens, plants, the water of a reactor.
+- **The outside belongs to it.** Engines at the left end of the rows, as many as the ship needs. The bridge at the right end. Black wings that give off heat above, tanks below, lamps that blink.
+- **It breathes.** Lamps swell and flicker, water boils, plants sway, sparks jump, and somebody always repairs the outer hull.
+- **The crew walks.** People walk around the machines, stop to work, and go through the doors into the next room. Their clothes fit the room. In homes there are children. A room without a crew has nobody in it, and a dark room neither.
+- **A better room looks better.** Every kind of room and the engines have four pictures, one for each step of the [improvements](tech-and-scientists.md). When you learn one, a line of light runs through all rooms of that kind and builds the new version while you watch.
+
+## The panels
+
+They look like the instruments of a ship: dark blue glass, thin light blue lines, cut corners, a strong corner piece, small ticks. **The world is always behind them, and every panel can be closed.** Where each one is: see [interface](interface.md).
+
+- **Four colours that mean something.** Light blue is the frame and what you can press. Gold is the one thing to do now, or what Earth looks for. Green is good. Red is a loss or a danger, and nothing else is red.
+- **Titles, short labels and numbers** have letters of their own, drawn for this game: wide, square, with cut corners. Sentences and letters from people have the plain letters of the computer, because they are read and not looked at.
 
 ## Pictures that tell something
 
@@ -41,12 +59,12 @@ stage: 2
 
 ## Rules for every picture
 
-- One camera for all rooms, one light from the lamps inside, one sun for the planets.
+- One camera for all rooms, and the light comes from the lamps inside.
 - No words, no numbers and no signs in a picture. The page writes them.
 - The words over a room stand at its top, so that they do not hide the people in it.
 - Nothing in a picture says something that the page does not say in words too.
 - **Movement can be switched off** in the settings. Then every picture stands still, and none of them loses anything.
-- The game also runs in a browser that cannot draw depth. Then the pictures are flat, and the worlds on the map are plain discs.
+- The game also runs in a browser that cannot draw depth. Then the pictures are flat, and suns and worlds on the map are plain discs.
 
 ## Still missing
 
@@ -54,4 +72,4 @@ What a damaged room looks like, the looks of other stages, and all sound: see [a
 
 ## Touches
 
-[Interface](interface.md), [interface rules](interface-rules.md), [the need](the-need.md#what-you-see-of-home), [art and sound](art-and-sound.md)
+[Improvements](tech-and-scientists.md), [star map](star-map.md), [interface](interface.md), [interface rules](interface-rules.md), [the need](the-need.md#what-you-see-of-home), [art and sound](art-and-sound.md)

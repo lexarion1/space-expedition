@@ -1,4 +1,4 @@
-# Signal Delay
+# Every Sun We Leave
 
 A turn-based strategy game in the making (working title). You leave Earth with a city-ship. A class of 24 children stays behind and lives on what you send, new worlds want your people, and your ship needs both. It is rarely enough for all three.
 
@@ -36,10 +36,12 @@ npm run dev
 |---|---|
 | Learn by playing | A guide points at one thing at a time on Earth, and helps when something new happens. Start here |
 | Play without a guide | The same campaign: Earth needs food, and letters get slower as you fly away. New worlds every time. After your first run it is called "First campaign again" |
-| A harder run | Earth needs food, medicine or room to live, you get one of three ships, and letters are slow from the first turn. After your first run it is called "New run" and stands on top |
-| Continue | Back to the run you left, as long as the page stays open |
+| A harder run | Earth needs food, medicine or room to live, you get one of five ships, and letters are slow from the first turn. After your first run it is called "New run" and stands on top |
+| Go on | Back to the run you left, also after you closed the page |
 
-**How to play** is one page with six pictures, and a link to all rules and numbers. You find it on the first screen and at the top right.
+**How to play** is one page with six pictures, and a link to all rules and numbers. You find it on the first screen and at the top left.
+
+**The world fills the window, and panels lie over it.** Every panel closes with its ×. The round buttons at the top left open and close them, and X hides all of them at once.
 
 The mouse does everything, and so does the keyboard. The key stands on its button:
 
@@ -49,11 +51,14 @@ The mouse does everything, and so does the keyboard. The key stands on its butto
 | E | End one turn |
 | U | Take back |
 | B | Go to the ship, to build |
-| M, or the mouse wheel | Look from farther away: your ship, this flight, the whole solar system |
-| 1 to 5 | Open one of the five questions at a world |
+| M | Change the view: your ship, this sun, all suns. The mouse wheel does it too, and brings your ship nearer |
+| 1 to 5 | The five round buttons around the bright one |
+| T | Better rooms: what your labs can learn |
+| R, G, C, L | Open or close a panel: Earth, goals, your people, letters |
+| X | Hide all panels, and show them again |
+| N | Show a name on every room |
 | Arrows, Tab, Enter | Move inside a part of the screen, go to the next part, choose |
 | H | How to play |
-| N | Start a new run, on the last screen |
 | Esc | Go back, or open the menu. On the way it stops the ship |
 
 **Settings** are in the menu: bigger text, the speed of a flight, less movement, full screen, and other keys.

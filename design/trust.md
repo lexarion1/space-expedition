@@ -11,7 +11,7 @@ stage: 3
 
 Cradle and your crew want different things. The player chooses whom to disappoint this time.
 
-**In the new design only your crew's trust is left.** The [need at home](the-need.md) and your [debts](missions.md#what-you-owe) take the place of Cradle's trust. Its numbers stay here until the old files are rewritten, because the playable game and the simulations still use them. Whether it really goes is [open](../decisions/open.md).
+**In the new design your crew's trust stays. Whether Cradle's trust goes is [open](../decisions/open.md):** then the [need at home](the-need.md) and your [debts](missions.md#what-you-owe) take its place. Its numbers stay here until the old files are rewritten, because the simulations still use them.
 
 | | Cradle's trust | Your crew's trust |
 |---|---|---|

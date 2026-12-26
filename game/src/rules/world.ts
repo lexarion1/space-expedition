@@ -1,21 +1,24 @@
 /** The dice of a run, and everything they decide before turn 1. The same seed always gives the same worlds. */
-import { N, type Need, type Ship } from './numbers.ts'
+import { N, type Need, type Ship, type Sun } from './numbers.ts'
 
 /** One offer on every world from the second one on. Each comes once in a run at most. */
-export const OFFERS = ['wreck', 'sleepers', 'mine', 'valley', 'village', 'settlers', 'freighter', 'garden'] as const
+export const OFFERS = ['wreck', 'sleepers', 'mine', 'station', 'engine', 'freighter', 'valley', 'village', 'settlers', 'garden'] as const
 export type Offer = typeof OFFERS[number]
 
 export const TRAITS = ['air', 'water', 'soil', 'temperature', 'gravity'] as const
 export const NEEDS: Need[] = ['food', 'medicine', 'room']
-export const SHIPS: Ship[] = ['known', 'long', 'full']
+export const SHIPS: Ship[] = ['known', 'long', 'full', 'fast', 'learned']
+export const SUNS: Sun[] = ['yellow', 'red', 'blue', 'two', 'dead', 'young']
+const COLD = TRAITS.indexOf('temperature')
 
-/** flaws: one for each trait. look: the order in which the telescope sees the traits. */
-export interface World { name: string; flaws: boolean[]; look: number[] }
+/** rock: an asteroid. flaws: one for each trait, true is bad. look: the order in which a telescope reads the traits. */
+export interface World { name: string; rock: boolean; flaws: boolean[]; look: number[] }
+/** worlds: the one you land on first, and the two between which you choose there, left and right. turns: the flight to this sun. inner: the flights to the second and the third world, before the sun changes them. hole: the way to this sun leads past the black hole. */
+export interface System { sun: Sun; turns: number; hole: boolean; worlds: [World, World, World]; inner: [number, number] }
 export interface Setup {
   ship: Ship
   need: Need
-  stops: number[] // the turns of Earth, of every world, and of the edge
-  worlds: World[][] // for each world of the way the one on the left and the one on the right. The first entry is empty: it stands for Earth
+  systems: [System, System][] // the two suns of each choice: from Earth, and from the last world of each sun but the third
   offers: Offer[] // the pile they are dealt from, the top one first
 }
 
@@ -42,20 +45,30 @@ export function shuffled<T>(d: Dice, list: readonly T[]): T[] {
   return out
 }
 
-const NAMES = ('Aldra Ambry Birkin Bracken Calloway Cobble Dunmere Drift Ember Eskar Fallow Fenwick Garnet Gorse Heron Hollin '
-  + 'Inkwell Jessamy Juniper Kestrel Larch Lowen Madder Merrin Nettle Nimbus Orrin Osier Pike Quill Rushen Sedge Tarn Ulver '
-  + 'Verity Wick Yarrow Zephrin').split(' ')
+export const NAMES = ('Aldra Anser Arbor Ashlar Bracken Briar Burrel Calder Clover Cobble Dapple Dorrin Dunmere Eskar Fallow Farrel Fennel Fescue Garnet Gorse Hadder Harebell '
+  + 'Hazelin Heron Hollin Inkwell Isling Jessamy Jorren Kelda Larch Linnet Lorrel Lowen Madder Mallow Marl Nessel Nettle Oakum Orrin Osier Pellar Plover Quillan '
+  + 'Rill Rowan Rushen Sallow Sedge Sorrel Tansy Tarn Teasel Thistle Tolley Ulmin Umbel Verity Withy Wren Yarrow Yewden Zephrin Zinnel').split(' ')
+
+/** What the sun says about the temperature of its worlds: true and false are sure, null is rolled. */
+export const sure = (sun: Sun, trait: number): boolean | null => (trait === COLD ? N.suns[sun].cold : null)
 
 export function makeSetup(seed: number, start: 'first' | 'full'): Setup {
-  const way = dice(seed, 'way'), ground = dice(seed, 'worlds'), look = dice(seed, 'look'), begin = dice(seed, 'start')
-  const names = shuffled(dice(seed, 'names'), NAMES), stops = [1]
-  while (stops.length < N.worlds + 2) stops.push(stops.at(-1)! + between(way, N.jumpMin, N.jumpMax))
-  const world = (name: string): World => ({ name, flaws: TRAITS.map(() => ground() < N.flawChance), look: shuffled(look, [0, 1, 2, 3, 4]) })
+  const way = dice(seed, 'way'), ground = dice(seed, 'worlds'), look = dice(seed, 'look'), begin = dice(seed, 'start'), rocks = dice(seed, 'rocks')
+  const names = shuffled(dice(seed, 'names'), NAMES), suns = shuffled(dice(seed, 'suns'), SUNS), choices = N.worlds / 2
+  const hole = Math.floor(dice(seed, 'hole')() * (start === 'first' ? 2 : 2 * (choices - 1))) + (start === 'first' ? 2 * (choices - 1) : 2) // one of the ways to the second and the third sun, in a first campaign to the third
+  const all = suns.map((sun, i): System => {
+    const world = (): World => ({ name: names.pop()!, rock: false, flaws: TRAITS.map((_, t) => { const roll = ground() < N.flawChance; return sure(sun, t) ?? roll }), look: shuffled(look, TRAITS.map((_, t) => t)) })
+    const turns = between(way, N.flight.sun[0], N.flight.sun[1]), inner = (): number => between(way, N.flight.world[0], N.flight.world[1])
+    return { sun, turns: i === hole ? N.flight.hole : turns, hole: i === hole, worlds: [world(), world(), world()], inner: [inner(), inner()] }
+  })
+  const systems = Array.from({ length: choices }, (_, i): [System, System] => [all[2 * i], all[2 * i + 1]])
+  for (const pair of systems.flatMap(([a, b]) => [[a.worlds[0], b.worlds[0]], a.worlds.slice(1), b.worlds.slice(1)])) {
+    const rock = rocks() < N.rockChance, w = pair[rocks() < 0.5 ? 0 : 1]
+    if (rock) Object.assign(w, { rock, flaws: TRAITS.map(() => true) })
+  }
   return {
     ship: start === 'first' ? 'known' : shuffled(begin, SHIPS)[0],
     need: start === 'first' ? 'food' : shuffled(begin, NEEDS)[0],
-    stops,
-    worlds: [[], ...Array.from({ length: N.worlds }, (_, i) => [world(names[2 * i]), world(names[2 * i + 1])])],
-    offers: shuffled(dice(seed, 'offers'), OFFERS),
+    systems, offers: shuffled(dice(seed, 'offers'), OFFERS),
   }
 }

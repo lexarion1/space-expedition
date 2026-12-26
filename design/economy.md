@@ -23,7 +23,7 @@ If a resource stops asking its question, cut it or merge it.
 | Food | How many people can I keep aboard? | Farms, stops | 1 per crew each turn, colony calls |
 | Energy | How big can my ship be? | Reactors, stops | Modules, engines, colony calls. In the war: cannons |
 | Materials | Build now, or save? | Stops, mines, letters. In the war: salvage, convoys | Modules, hull, repairs, satellites, colony calls, defending a claim. In the war: weapons |
-| Knowledge | Which branch first? | Labs, probes, ruins | [Tech](tech-and-scientists.md). It goes straight into the next level and is never stored |
+| Knowledge | Which room gets better first? | Labs | [Improvements](tech-and-scientists.md#improvements). It has no weight and takes no room in the hold. The probes, ruins and tech levels of the full game come later |
 | [Trust](trust.md), two kinds | Whom do I disappoint? | Orders won, promises kept | Forced containers, hunger, broken promises |
 
 ## Rules
@@ -66,7 +66,7 @@ One price to remember: **12 materials is one module, and one container is worth 
 | Energy at launch | 15 | |
 | Materials at launch | 12 | One module, so turn 1 starts with a choice |
 
-**Discounts add up, but nothing ever costs less than 2.** Satellites and squadrons get no discount. Without this rule a repair with a workshop and the Build card would pay you 1.
+**Discounts add up, but nothing ever costs less than 2.** Satellites and squadrons get no discount. Without this rule a workshop with better tools could make a repair free.
 
 ## Building takes time
 

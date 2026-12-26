@@ -15,7 +15,7 @@ These rules hold for every screen, now and in later stages. What each screen sho
 
 ## Three ideas
 
-1. **The ship has the attention.** Everything around it competes with it, so every word and every line has to earn its place.
+1. **The world has the attention.** It fills the window. Everything over it competes with it, so every panel can be closed, and every word and every line has to earn its place.
 2. **What you do often must be fast.** Nobody dies here while they look for a button, because the turns wait. But there are many turns, so a quiet one costs one key, and the next step always stands in the same corner.
 3. **To answer is the first job of a screen.** If a crew dies because the player misread it, the screen was wrong.
 
@@ -25,22 +25,27 @@ Ask what happens to a player who misses it.
 
 | Level | Who misses it | Where it stands | In stage 2 |
 |---|---|---|---|
-| 1. To survive | Loses people | Always in view, in the top line and on the left | Food, energy, crews and beds, materials, storage: how much there is, how it changes, and when it ends. How bad it is at home, and how many children will be lost when you land |
-| 2. To choose well | Chooses badly | In view during play, in its own part | The three sides and their stars, the map, the questions of this world, your people on other worlds, the letters |
+| 1. To survive | Loses people | In the top bar, which is always there, and in the panel of Earth. If that is closed, a warning about it stands at the bright button | Food, energy, crews and beds, materials, storage: how much there is, how it changes, and when it ends. How bad it is at home, and how many children will be lost when you land |
+| 2. To choose well | Chooses badly | In a panel of its own. The player opens and closes it | The three sides and their stars, the small map, the questions of this world, your people on other worlds, the letters, better rooms |
 | 3. To understand | Has to guess | Only when the player asks, one click away | The sum behind a store, prices, all rules, the run turn by turn |
 
-**Level 3 never moves onto the home screen** just in case. If something new needs a place in the top line, something else leaves it.
+**Level 3 never moves onto the home screen** just in case. If something new needs a place in the top bar, something else leaves it.
 
 ## Where everything stands
 
 | Place | The question it answers | What stands there |
 |---|---|---|
-| Top | How is my ship, and what counts at the end? | The stores, the three sides with their stars, help and the menu |
-| Left | How are the people far away? | The class at home and the need, and below them the letters |
-| Middle | Where am I, and how does my ship look? | The turn, one line about this moment, and below it the ship or the map: they are one place, and the camera moves between them |
-| Right | What can I do now? | The questions of a world, or what a flight lets you do. The menu of a room opens below the questions, never over them or over the ship |
-| Corner at the bottom right | What comes next? | One bright button |
+| Behind everything | Where am I, and how does my ship look? | The world: your ship, one sun, or all suns. It is one place, and the camera moves between them |
+| Top, in the middle | How is my ship? | The stores, the crews, knowledge, the turn, and below them one line about this moment |
+| Top left | What can I open? | A round button for the menu, for help, and for every panel |
+| Left | How are the people far away, and what counts at the end? | The class at home and the need, the three sides with their stars, your people on other worlds |
+| Right | Where am I on the whole way, and what is new? | The three views, the small map, the letters |
+| Bottom right | What comes next, and what can I do now? | One bright button, and around it what this moment allows |
+| Bottom, in the middle | What have I opened? | One question of a world, one room, or one sum. Never two at once |
 
+- **Every panel has a × and a round button with a key.** Both do the same. One more key hides everything but the world, and the same key brings it back.
+- **A panel never covers the thing that it speaks about.** When it opens, the ship or the map moves into the part that is still free.
+- **What must be answered cannot be missed.** If its panel is closed, the bright button opens it.
 - **Nothing moves under the mouse.** What is new appears inside its own part, and buttons keep their places. So buttons stand above the text that changes, an open question never gets shorter, a line that is done stays where it was, with a ✓, and every room has its own place in the list of prices.
 - **Always the same five questions, with the same numbers.** One that does not exist here is grey and says why.
 - **One thing is bright: the next step.** If the choice that comes next is open already, nothing is bright: the button points at the choice.
@@ -65,8 +70,8 @@ What is simple shows on the ship itself. What has a number or a reason stands ne
 ## What comes and goes
 
 - **Warnings come when they matter.** A store gets a yellow frame when it ends soon, and a red one when it is too little this turn.
-- **The right side follows the moment:** the questions at a world, what you can do in a flight, the prices after a click on a room.
-- **What you would leave undone is said where you look:** right above the bright button, and only when it would really fly.
+- **The ring follows the moment:** the questions at a world, what you can do in a flight. The panel in the middle shows what you opened there, or the prices after a click on a room.
+- **What you would leave undone is said where you look:** right next to the bright button, and only when it would really fly.
 - **A line goes when its reason goes.** "You can open a container" is wrong as soon as it is open.
 - **Free places around the ship** stay in view, so that the ship never jumps. They are bright only while you can build there.
 - **Numbers for planning always stay.** A shooter hides them in quiet moments. Here the quiet moments are for planning.
@@ -75,17 +80,18 @@ What is simple shows on the ship itself. What has a number or a reason stands ne
 
 | Page | You get there | It leads to |
 |---|---|---|
-| First screen | At the start, and from the menu | A new run, or back into the one you left. How to play, settings |
+| First screen | At the start, and from the menu | A new run, or back into the one you left, also after the window was closed. How to play, settings |
 | Menu | Esc | Go on, how to play, settings, the same run again, first screen |
-| How to play | H, the top line, the menu and the first screen | All rules and numbers |
+| How to play | H, its round button, the menu and the first screen | All rules and numbers |
 | Settings | From the menu and the first screen | Keys |
 | End of a run | By itself, after a look at the whole system | A new run, or back to that look |
 
-- **The first button is what most players want:** "Go on" in the menu, "Continue" on the first screen. It is bright and has the focus, so Enter is enough.
+- **The first button is what most players want:** "Go on", in the menu and on the first screen. It is bright and has the focus, so Enter is enough.
 - **Every page has a way back,** on a button and on Esc. Only the first screen and the end of a run have none, because nothing lies under them.
 - **The game waits behind a page.** It is dark there, and no turn passes. Esc in a flight stops the flight first.
 - **A page is there at once:** nothing to load, no logo, no advert.
-- **Before a run is given up, the game asks once,** and the safe answer has the focus. Closing the page in the browser still loses a run: see [parked](../decisions/parked.md).
+- **Before a run is given up, the game asks once,** and the safe answer has the focus.
+- **A run is kept after every action.** Close the window whenever you like: the first screen offers to go on. How it works stands in the [technical plan](technical.md#saving).
 
 ## Settings
 
@@ -140,7 +146,7 @@ For the guide:
 - **Each of them can do everything alone,** also in the menus.
 - **The key stands on the button,** and it is the one that counts now, also after the player has changed it.
 - **A key does what its button says.** It never only points at the button. A button that has nothing to do shows no key.
-- **The map can be left alone.** Every world on it is also a card on the right, so nobody has to aim at a planet or to reach it with the keys.
+- **The map can be left alone.** Every world on it is also a card in the panel below, so nobody has to aim at a planet or to reach it with the keys.
 - **The same everywhere:** arrows move inside a group, Tab goes to the next part, Enter chooses, Esc goes back, numbers open the questions.
 - **The player always sees where the keys are.** When a button disappears, the focus goes to the next one near it.
 - **Keyboards with other letters work too.** If a key writes no Latin letter, its place counts.
@@ -168,7 +174,8 @@ For the guide:
 | ★ | How well one of the three sides does. Three are the most |
 | ● | You must do this before you fly |
 | ! | A colony that struggles, or something that needs you |
-| Gold | Something you can do, or what Earth looks for |
+| Gold | The one thing to do now, what you have picked, or what Earth looks for |
+| Light blue | The frame, and what you can press |
 | Green, red | Good, bad |
 
 **Color never works alone.** Everything it says also has a sign or a word.
@@ -202,13 +209,13 @@ The first five are read by `npm test` in `game/`, so a limit changes here first.
 | In the guide | Here | Why |
 |---|---|---|
 | Health and ammunition | Food, energy, crews, storage | They decide here whether people live |
-| Health at the bottom left, ammunition at the bottom right | Stores on top, home on the left, actions on the right | Those corners are a habit of shooters. In strategy games players look at the top for their stores |
+| Health at the bottom left, ammunition at the bottom right | Stores on top, home on the left, actions at the bottom right | Those corners are a habit of shooters. In strategy games players look at the top for their stores |
 | Alarms in the middle of the screen | One line over the ship | The turns wait, so nothing is urgent enough to cover the ship |
-| A small map in a corner | A big one in the middle | The map is the place where you are. It takes turns with the ship, and nothing has to be read twice |
+| A small map in a corner | A small one in a corner and a big one behind everything | Alexander asked for it with the new screen. The small one shows the whole way at every moment, and a click opens the big one |
 | The screen empties in quiet moments | Only warnings and questions come and go | Quiet moments are for planning |
 | Hints stop after a few times | A note of the guide comes once. Keys stay on the buttons | Players come back after days, and a small letter disturbs nobody |
 | A mode for color-blind players | None | Every color also has a sign or a word, so one screen fits all |
-| Load, quit | Not yet | A run is [not saved](technical.md#saving) in stage 2, and a browser closes the page. Both come later |
+| Load, quit | "Go on" on the first screen | There is only one run at a time, and a browser closes the page |
 | Sound | Stage 8 | It is [not in this build](../builds/02_near-zone/rules.md#not-in-this-build) |
 | Controller, vibration, wheel menus, text for a TV | Left out | Desktop only. If that ever changes: arrows, Enter and Esc already reach everything |
 | View angle, mouse speed, help with aiming, screen shake | Left out | Nothing here is aimed or shaken |

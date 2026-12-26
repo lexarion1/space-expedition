@@ -1,4 +1,4 @@
-# Signal Delay - how the work flows
+# Every Sun We Leave - how the work flows
 
 The flow in one line: pick the next stage, build only that, play it, write the verdict, fold what you learned back into the design.
 

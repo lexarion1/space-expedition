@@ -1,11 +1,12 @@
 /**
- * The system as a place: a sun, the orbits around it, and all worlds of this run. It needs no browser, so the tests can measure it.
- * Distance is time: the orbit where you land on turn 14 lies as far out as 14 turns fly. The two worlds that you can choose between lie on one orbit, because both flights are equally long.
- * Nothing here is a rule. Where a world lies on its orbit says nothing about it.
+ * Space as a place: our own sun, the three pairs of suns between which you choose, the worlds around them, the black hole and the edge. It needs no browser, so the tests can measure it.
+ * The run goes to the right: x is ahead, y is to the left of somebody who flies that way. The left one of two suns or worlds is always the left one on the page too.
+ * Nothing here is a rule. Where a sun or a world lies says nothing about it. How long a flight takes stands on the way as dots, one for each turn.
  */
+import type { Sun } from '../rules/numbers.ts'
 import type { Glimpse, View } from '../rules/view.ts'
-import { dice, type Offer } from '../rules/world.ts'
-import { DARK, lookOf, type Look } from './art.ts'
+import { dice, makeSetup, type Offer } from '../rules/world.ts'
+import { DARK, lookOf, type Look } from './looks.ts'
 
 export interface Point { x: number; y: number }
 export interface Box { x: number; y: number; w: number; h: number }
@@ -13,198 +14,373 @@ export interface Box { x: number; y: number; w: number; h: number }
 export type Passed = Glimpse & { side: 0 | 1 }
 /** here: you are there. next: you could fly there now, or you are on your way. been: you were there. passed: you flew past. dark: nobody has seen it yet. */
 export type Role = 'here' | 'next' | 'been' | 'passed' | 'dark'
-/** side: 0 is the left one of the two. on: you have chosen it. lamp: how brightly your people light it. */
-export interface World extends Point { id: string; stop: number; side: 0 | 1; role: Role; name: string; look: Look; turn: number; lamp: number; mark: 'strong' | 'struggling' | 'dead' | null; on: boolean; offer: Offer | null }
-/** The way from where you are, or where you started, to a world or to the edge. */
-export interface Way { to: World | null; side: 0 | 1; on: boolean; from: { turn: number; angle: number }; end: { turn: number; angle: number } }
+/** side: 0 is the left one of the two. sun: null is our own sun. star: the id of its sun. on: you have chosen it. turn: when you landed or will land there. lamp: how brightly your people light it. */
+export interface World extends Point { id: string; stop: number; side: 0 | 1; role: Role; name: string; look: Look; rock: boolean; sun: Sun | null; star: string; turn: number | null; lamp: number; mark: 'strong' | 'struggling' | 'dead' | null; on: boolean; offer: Offer | null }
+/** sun: null as long as nobody has seen which one it is. ours: the sun of Earth. ahead: the way on from there, as an angle. rings: how far out its worlds go around it. on: you have chosen it. */
+export interface SunSpot extends Point { id: string; choice: number; side: 0 | 1; sun: Sun | null; role: Role | 'ours'; on: boolean; ahead: number; rings: number[] }
+/** One flight. from, end: the turns on which you leave and land. path: places on it, all equally far from each other. star: the sun around which it goes, or null between two suns. */
+export interface Way { to: World | null; side: 0 | 1; on: boolean; hole: boolean; from: number; end: number; star: string | null; path: Point[] }
 export interface System {
   seed: number
   turn: number // where the ship is
-  at: number // the last world where you were. 0 is Earth
-  angle: number // where that stop lies, seen from the sun
-  worlds: World[]
-  orbits: { turn: number; r: number; kind: 'been' | 'next' | 'far' | 'edge' }[] // Earth first, then every landing, then the edge
-  ways: Way[]
-  trail: Way[] // the way that you have flown: from Earth to the first world, and on to the last one
-  home: { from: Point; at: Point; turn: number; steps: number; of?: string }[] // what flies home, and when it is there
+  at: number // the last stop where you were. 0 is Earth
+  star: string // the sun of that stop
+  over: boolean // you have passed the edge
+  lost: boolean // nobody is left aboard. The View has forgotten where your ship was flying
+  suns: SunSpot[]; worlds: World[]
+  ways: Way[] // from the last stop to where you can go now
+  trail: Way[] // the way that you have flown, from Earth to the last stop
+  frame: Point[] // where the ways to both worlds of this choice lead, also after you have left for one of them: the picture holds all of it
+  hole: (Point & { choice: number; side: 0 | 1 }) | null // the black hole, as soon as somebody has seen it
+  edge: Point[] // the line behind the last suns
+  beyond: Point // something out there
+  home: { from: Point; at: Point; turn: number; steps: number; of?: string }[] // what flies to Earth, and when it is there
 }
 
 const rad = (degrees: number) => (degrees * Math.PI) / 180
-/** How far from the sun you are on this turn. Earth is 1. */
-export const orbit = (turn: number) => 1 + (turn - 1) * 0.115
-const round = (r: number, angle: number): Point => ({ x: r * Math.cos(angle), y: r * Math.sin(angle) })
+const round = (r: number, angle: number, c: Point = { x: 0, y: 0 }): Point => ({ x: c.x + r * Math.cos(angle), y: c.y + r * Math.sin(angle) })
+const fit = (n: number, least: number, most: number) => Math.max(least, Math.min(most, n))
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
+const far = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
+function shortest(angle: number): number { const a = angle % (2 * Math.PI); return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a }
 const LAMP = { strong: 1, struggling: 0.55, dead: 0 }
-/** The next stop lies so many degrees further around the sun, and its two worlds a little before and a little behind that. */
-const [STEP, SPREAD] = [54, 17]
+const CHOICES = 3, LAST = 2 * CHOICES
+/** How far it is from one choice to the next, how far the two suns of a choice lie from the middle, and where the edge is. */
+const [STEP, APART, EDGE] = [7.6, 2.95, 3 * 7.6 + 4.4]
 
-/** Where everything is now. passed: the worlds that you did not choose, by stop. */
+// ---------------------------------------------------------------------------------------------- where everything is
+/** One sun with its worlds: the one on which you land first, and the two between which you choose there. */
+interface Star extends Point { ahead: number; worlds: Point[]; rings: number[] }
+let made: { seed: number; ours: Star; pairs: [Star, Star][] } | null = null
+/** The places of a run. The seed alone decides them, so nothing ever moves. */
+function places(seed: number): { ours: Star; pairs: [Star, Star][] } {
+  if (made?.seed === seed) return made
+  const d = dice(seed, 'places'), some = (n: number) => (d() - 0.5) * 2 * n
+  const at = Array.from({ length: CHOICES }, (_, i) => ([1, -1] as const).map((s) => ({ x: STEP * (i + 1) + some(0.5), y: s * (APART + some(0.25)) })) as [Point, Point])
+  const ahead = (p: Point, i: number) => { const to = at[i]; return to ? Math.atan2((to[0].y + to[1].y) / 2 - p.y, (to[0].x + to[1].x) / 2 - p.x) : Math.atan2(-p.y * 0.4, EDGE - p.x) }
+  const pairs = at.map((two, i) => two.map((p, side): Star => {
+    const out = side ? -1 : 1, on = ahead(p, i + 1), wide = d() < 0.5, rings = [1.5 + some(0.08), (wide ? 2.02 : 2.4) + some(0.06), (wide ? 2.4 : 2.02) + some(0.06)]
+    const angles = [on + out * rad(124 + some(6)), on + rad(out > 0 ? 62 + some(6) : 96 + some(6)), on - rad(out > 0 ? 96 + some(6) : 62 + some(6))] // the first world lies outside and in front, so that its sun never hides it from where you come
+    return { ...p, ahead: on, rings, worlds: angles.map((a, k) => round(rings[k], a, p)) }
+  }) as [Star, Star])
+  const side = d() < 0.5 ? 1 : -1
+  made = { seed, ours: { x: 0, y: 0, ahead: 0, rings: [1.45], worlds: [round(1.45, side * rad(98 + some(8)))] }, pairs }
+  return made
+}
+/** The line of the edge, and a place beyond it. */
+const EDGES = Array.from({ length: 41 }, (_, i) => round(17, rad(-24 + i * 1.2), { x: EDGE - 17, y: 0 })), BEYOND: Point = { x: EDGE + 4.6, y: 1.5 }
+
+/** So many places on a line, all equally far from each other. */
+function even(line: (t: number) => Point, n = 48): Point[] {
+  const raw = Array.from({ length: 121 }, (_, i) => line(i / 120)), sum = [0]
+  for (let i = 1; i < raw.length; i++) sum.push(sum[i - 1] + far(raw[i], raw[i - 1]))
+  let k = 0
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const want = (sum.at(-1)! * i) / n
+    while (k < raw.length - 2 && sum[k + 1] < want) k++
+    const t = (want - sum[k]) / Math.max(1e-9, sum[k + 1] - sum[k])
+    return i === n ? raw.at(-1)! : { x: mix(raw[k].x, raw[k + 1].x, t), y: mix(raw[k].y, raw[k + 1].y, t) }
+  })
+}
+/** Around the sun, from one world to another. */
+function around(c: Point, a: Point, b: Point): Point[] {
+  const ra = far(a, c), rb = far(b, c), from = Math.atan2(a.y - c.y, a.x - c.x), turn = shortest(Math.atan2(b.y - c.y, b.x - c.x) - from)
+  return even((t) => round(mix(ra, rb, t * t * (3 - 2 * t)), from + turn * t, c))
+}
+/** From one sun to another. It bows away from the sun that you leave, so it never goes through it. bow: more than that, for the way past the black hole. */
+function across(a: Point, b: Point, sun: Point, bow = 0): Point[] {
+  const d = { x: b.x - a.x, y: b.y - a.y }, side = Math.sign(d.x * (sun.y - a.y) - d.y * (sun.x - a.x)) || 1, k = -side * 0.1 + bow, n = { x: -d.y, y: d.x }
+  const late = bow ? k * 0.15 : k * 0.8, p = { x: a.x + d.x * 0.33 + n.x * k, y: a.y + d.y * 0.33 + n.y * k }, q = { x: a.x + d.x * 0.67 + n.x * late, // in the end it is straight, or it would go through the other sun
+    y: a.y + d.y * 0.67 + n.y * late }
+  return even((t) => { const u = 1 - t, [e, f, g, h] = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; return { x: e * a.x + f * p.x + g * q.x + h * b.x, y: e * a.y + f * p.y + g * q.y + h * b.y } })
+}
+/** Where the black hole lies on such a way: beside its middle, on the side away from the other way. The ship bends around it. */
+function besides(a: Point, b: Point, side: 0 | 1): Point { const out = side ? -1 : 1, n = Math.hypot(b.x - a.x, b.y - a.y); return { x: mix(a.x, b.x, 0.47) - (out * (b.y - a.y) / n) * 0.5, y: mix(a.y, b.y, 0.47) + (out * (b.x - a.x) / n) * 0.5 } }
+
+/** Everything as it is now. passed: the worlds that you did not choose, by stop. */
 export function system(v: View, passed: readonly (Passed | undefined)[]): System {
-  const at = v.visited.length - 1, from = v.places[at], to = v.places[at + 1] ?? null, worlds: World[] = []
-  let far = rad(dice(v.seed, 'orbit')() * 360)
-  const middle = v.places.map((_, i) => (i ? (far += rad(STEP - 4 + dice(v.seed, `orbit ${i}`)() * 8)) : far))
-  const angle = (stop: number, side: 0 | 1) => middle[stop] + (stop ? (side ? 1 : -1) * rad(SPREAD - 2 + dice(v.seed, `apart ${stop}`)() * 4) : 0)
-  const add = (stop: number, side: 0 | 1, role: Role, w: { name: string; traits: readonly (boolean | null)[]; offer?: Offer | null } | null, on = false) => {
-    const c = w && role !== 'passed' && role !== 'next' ? v.colonies.find((x) => x.stop === stop) ?? null : null
-    worlds.push({ id: `${stop}-${side}`, stop, side, role, name: w?.name ?? '', look: w ? lookOf(v.seed, w.name, w.traits) : DARK, turn: v.places[stop].turn, lamp: !stop ? 1 : c ? LAMP[c.state] : 0, mark: c?.state ?? null, on, offer: role === 'next' ? w?.offer ?? null : null, ...round(orbit(v.places[stop].turn), angle(stop, side)) })
+  const map = places(v.seed), at = v.visited.length - 1, over = v.over === 'time'
+  const picked = (i: number): 0 | 1 | null => v.suns[i].picked ?? (at === 2 * i && v.stop ? v.stop.route : null)
+  /** Which of the two worlds or suns of a stop it was. */
+  const side = (stop: number): 0 | 1 => (!stop ? 0 : stop % 2 ? v.suns[(stop - 1) / 2].picked ?? 0 : passed[stop] ? (1 - passed[stop].side) as 0 | 1 : 0)
+  const star = (stop: number, s = side(stop)) => (!stop ? 'ours' : stop % 2 ? `sun ${(stop + 1) / 2}-${s}` : `sun ${stop / 2}-${v.suns[stop / 2 - 1].picked ?? 0}`)
+  const spot = (stop: number, s = side(stop)): Point => (!stop ? map.ours.worlds[0] : stop % 2 ? map.pairs[(stop - 1) / 2][s].worlds[0] : map.pairs[stop / 2 - 1][v.suns[stop / 2 - 1].picked ?? 0].worlds[1 + s])
+  const home = star(at)
+  const suns: SunSpot[] = [{ id: 'ours', choice: 0, side: 0, sun: null, role: 'ours', on: true, x: 0, y: 0, ahead: 0, rings: map.ours.rings }]
+  map.pairs.forEach((two, i) => two.forEach((p, s) => {
+    const { pair } = v.suns[i], id = `sun ${i + 1}-${s}`, to = picked(i), been = at > 2 * i
+    suns.push({ id, choice: i + 1, side: s as 0 | 1, sun: pair?.[s] ?? null, x: p.x, y: p.y, ahead: p.ahead, rings: p.rings, on: to === s, role: !pair ? 'dark' : been ? (to !== s ? 'passed' : id === home && !over ? 'here' : 'been') : to === null || to === s || !!v.stop ? 'next' : 'passed' })
+  }))
+
+  const worlds: World[] = []
+  const add = (stop: number, s: 0 | 1, role: Role, w: { name: string; traits: readonly (boolean | null)[]; rock: boolean; offer?: Offer | null } | null, on = false, turn: number | null = null, sun = star(stop, s), p = spot(stop, s)) => {
+    const c = w && (role === 'here' || role === 'been') ? v.colonies.find((x) => x.stop === stop) ?? null : null
+    worlds.push({ id: `${stop}-${s}`, stop, side: s, role, name: w?.name ?? '', look: w ? lookOf(v.seed, w.name, w.traits) : DARK, rock: !!w?.rock, sun: suns.find((x) => x.id === sun)!.sun, star: sun, turn, lamp: !stop ? 1 : c ? LAMP[c.state] : 0, mark: c?.state ?? null, on, offer: role === 'next' ? w?.offer ?? null : null, x: p.x, y: p.y })
   }
-  const sideOf = (stop: number) => (passed[stop] ? 1 - passed[stop].side : 0) as 0 | 1
   v.visited.forEach((w, i) => {
-    add(i, sideOf(i), i === at && !!v.stop ? 'here' : 'been', w)
+    add(i, side(i), i === at && !!v.stop ? 'here' : 'been', w, false, v.places[i].turn)
     if (i && passed[i]) add(i, passed[i].side, 'passed', passed[i])
   })
-  const next = v.stop?.next?.worlds ?? null, away = v.flight?.world ?? null
-  if (next) for (const side of [0, 1] as const) add(at + 1, side, 'next', next[side], v.stop!.route === side)
-  if (away) { add(at + 1, sideOf(at + 1), 'next', away, true); if (passed[at + 1]) add(at + 1, passed[at + 1]!.side, 'passed', passed[at + 1]!) }
-  v.places.forEach((p, i) => { if (p.kind === 'world' && !worlds.some((w) => w.stop === i)) for (const side of [0, 1] as const) add(i, side, 'dark', null) })
+  const next = v.stop?.next ?? null, away = v.flight?.world ?? null, stop = at + 1
+  if (next) for (const s of [0, 1] as const) add(stop, s, 'next', next[s], v.stop!.route === s, next[s].land)
+  if (away) { add(stop, side(stop), 'next', away, true, v.flight!.turn); if (passed[stop]) add(stop, passed[stop].side, 'passed', passed[stop]) }
+  for (const x of suns) if (x.sun && x.role !== 'ours') for (const s of [0, 1] as const) { // the other two worlds of a sun: nobody sees them before the first landing there
+    const n = 2 * x.choice
+    if (!worlds.some((w) => w.stop === n && w.star === x.id && w.side === s) && !(x.role === 'here' && at >= n)) { add(n, s, 'dark', null, false, null, x.id, map.pairs[x.choice - 1][x.side].worlds[1 + s]); worlds.at(-1)!.id += ` ${x.side}` }
+  }
 
-  const start = { turn: from.turn, angle: angle(at, sideOf(at)) }, ahead = worlds.filter((w) => w.stop === at + 1 && w.role === 'next')
-  const ways: Way[] = !to ? [] : ahead.length ? ahead.map((w) => ({ to: w, side: w.side, on: w.on, from: start, end: { turn: w.turn, angle: angle(w.stop, w.side) } })) : [{ to: null, side: 0, on: true, from: start, end: { turn: to.turn, angle: middle[at + 1] } }]
-  const trail = v.visited.slice(1).map((_, i): Way => ({ to: null, side: 0, on: true, from: { turn: v.places[i].turn, angle: angle(i, sideOf(i)) }, end: { turn: v.places[i + 1].turn, angle: angle(i + 1, sideOf(i + 1)) } }))
-  const turn = v.stop ? from.turn : Math.min(v.turn, to?.turn ?? v.turn), here = shipAt({ ways, at, worlds }, turn)
-  const home = v.home.flying.map((f) => {
-    const stop = v.visited.findLastIndex((_, i) => v.places[i].turn <= f.sent), source = worlds.find((w) => w.role !== 'passed' && (f.of ? w.name === f.of : w.stop === stop)) ?? here
-    return { from: { x: source.x, y: source.y }, at: arc(source, worlds[0], Math.max(0, Math.min(1, (v.turn - f.sent + 0.35) / Math.max(1, f.arrives - f.sent)))), turn: f.arrives, steps: f.steps, of: f.of }
+  // The rules tell about the black hole when you can see it. Here its place is read from the seed, but only for ways that the player has been shown.
+  const setup = makeSetup(v.seed, v.start).systems
+  let hole: System['hole'] = null
+  setup.forEach((two, i) => two.forEach((x, s) => { if (x.hole && v.suns[i].pair && i) hole = { ...besides(spot(2 * i), spot(2 * i + 1, s as 0 | 1), s as 0 | 1), choice: i + 1, side: s as 0 | 1 } }))
+  const way = (from: number, to: World | null, s: 0 | 1, on: boolean, begin: number, end: number): Way => {
+    const a = spot(from), sun = suns.find((x) => x.id === star(from))!, inner = !!to && to.star === sun.id, hit = hole as System['hole'], past = !!to && !inner && !!hit && hit.choice === (to.stop + 1) / 2 && hit.side === s
+    const path = !to ? across(a, round(17.6, rad(clampEdge(a.y)), { x: EDGE - 17, y: 0 }), sun) : inner ? around(sun, a, to) : across(a, to, sun, past ? (s ? 0.12 : -0.12) : 0)
+    return { to, side: s, on, hole: past, from: begin, end, star: inner ? sun.id : null, path }
+  }
+  const start = v.places[at].turn ?? v.turn, trail = v.visited.slice(1).map((_, i) => way(i, worlds.find((w) => w.stop === i + 1 && w.role !== 'passed' && w.role !== 'dark')!, side(i + 1), true, v.places[i].turn!, v.places[i + 1].turn!))
+  const ways = worlds.filter((w) => w.stop === stop && w.role === 'next').map((w) => way(at, w, w.side, w.on, start, w.turn!))
+  if (at === LAST) { const end = v.stop?.edge?.land ?? v.flight?.turn ?? v.places.at(-1)!.turn ?? v.turn; ways.push(way(at, null, 0, true, start, Math.max(start + 1, end))) }
+  const frame = worlds.filter((w) => w.stop === stop && w.role !== 'dark').flatMap((w) => way(at, w, w.side, false, 0, 1).path.filter((_, i) => i % 6 === 0))
+  const s: System = { seed: v.seed, turn: v.turn, at, star: home, over, lost: v.over === 'lost', suns, worlds, ways, trail, frame, hole, edge: EDGES, beyond: BEYOND, home: [] }
+  const here = shipAt(s, v.turn), earth = spot(0)
+  s.home = v.home.flying.map((f, i) => {
+    const n = v.visited.findLastIndex((_, k) => v.places[k].turn! <= f.sent), source = worlds.find((w) => (w.role === 'here' || w.role === 'been') && (f.of ? w.name === f.of : w.stop === n)) ?? here
+    const a = { x: source.x, y: source.y }
+    return { from: a, at: arc(a, earth, fit((v.turn - f.sent + 0.35) / Math.max(1, f.arrives - f.sent), 0, 1), i), turn: f.arrives, steps: f.steps, of: f.of }
   })
-  return { seed: v.seed, turn, at, angle: middle[at], worlds, ways, trail, home, orbits: v.places.map((p, i) => ({ turn: p.turn, r: orbit(p.turn), kind: p.kind === 'edge' ? 'edge' : i <= at ? 'been' : i === at + 1 ? 'next' : 'far' })) }
+  return s
 }
+const clampEdge = (y: number) => fit(y * 1.6, -9, 9)
 /** A place on a way. turn: also between two turns. */
 export function along(w: Way, turn: number): Point {
-  const t = Math.max(0, Math.min(1, (turn - w.from.turn) / (w.end.turn - w.from.turn)))
-  return round(orbit(w.from.turn + t * (w.end.turn - w.from.turn)), w.from.angle + t * (w.end.angle - w.from.angle))
+  const n = w.path.length - 1, t = fit((turn - w.from) / (w.end - w.from), 0, 1) * n, i = Math.min(n - 1, Math.floor(t)), a = w.path[i], b = w.path[i + 1]
+  return { x: mix(a.x, b.x, t - i), y: mix(a.y, b.y, t - i) }
 }
-/** Where the ship is on this turn: at its last world, or on the way that you have chosen. */
+const last = (s: Pick<System, 'at' | 'worlds'>) => s.worlds.find((w) => w.stop === s.at && (w.role === 'here' || w.role === 'been'))!
+/** Where the ship is on this turn: at its last stop, or on the way that you have chosen. */
 export function shipAt(s: Pick<System, 'ways' | 'at' | 'worlds'>, turn: number): Point {
   const way = s.ways.find((w) => w.on)
-  return way ? along(way, turn) : s.worlds.find((w) => w.stop === s.at && w.role !== 'passed')!
+  return way ? along(way, turn) : last(s)
 }
-/** A place on the way home: around the sun, and never through it. */
-export function arc(a: Point, b: Point, t: number): Point {
-  const ra = Math.hypot(a.x, a.y), rb = Math.hypot(b.x, b.y), from = Math.atan2(a.y, a.x)
-  return round(ra + (rb - ra) * t, from + shortest(Math.atan2(b.y, b.x) - from) * t)
+/** A place on the way to Earth. It bows a little, each time to the other side, so that two containers do not fly on one line. */
+export function arc(a: Point, b: Point, t: number, i = 0): Point {
+  const k = Math.sin(t * Math.PI) * (i % 2 ? -1 : 1) * (0.07 + 0.03 * (i % 3))
+  return { x: mix(a.x, b.x, t) - (b.y - a.y) * k, y: mix(a.y, b.y, t) + (b.x - a.x) * k }
 }
-function shortest(angle: number): number { const a = angle % (2 * Math.PI); return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a }
 
 // ---------------------------------------------------------------------------------------------- the camera
-/** x and y: the place on the plane that it looks at, and px, py is where that place lies on the page. yaw: which way it looks. pitch: how steeply down. far: how far away it is. lens: in pixels. */
+/** x and y: the place on the plane that it looks at, and px, py is where that place lies in the window. yaw: which way it looks. pitch: how steeply down. far: how far away it is. lens: in pixels. */
 export interface Pose { x: number; y: number; yaw: number; pitch: number; far: number; px: number; py: number; lens: number }
-/** size: pixels for one unit there. deep: how far from the camera. */
-export interface Seen { x: number; y: number; size: number; deep: number }
+/** size: pixels for one unit there. deep: how far from the camera. behind: you cannot see it, it lies behind you. */
+export interface Seen { x: number; y: number; size: number; deep: number; behind: boolean }
 export function project(p: Point, c: Pose): Seen {
   const dx = p.x - c.x, dy = p.y - c.y, right = dx * Math.cos(c.yaw) + dy * Math.sin(c.yaw), away = dy * Math.cos(c.yaw) - dx * Math.sin(c.yaw)
-  const deep = Math.max(0.05, c.far + away * Math.cos(c.pitch)), size = c.lens / deep
-  return { x: c.px + right * size, y: c.py - away * Math.sin(c.pitch) * size, size, deep }
+  const real = c.far + away * Math.cos(c.pitch), deep = Math.max(0.05, real), size = c.lens / deep
+  return { x: c.px + right * size, y: c.py - away * Math.sin(c.pitch) * size, size, deep, behind: real < 0.3 }
 }
-/** From where the light of the sun comes, for a ball at this place: to the right, up, and towards you. A little of it always comes from your side, so that you can see what kind of world it is. */
-export function sunlight(p: Point, c: Pose, soft = 0.42): [number, number, number] {
-  const n = Math.max(0.001, Math.hypot(p.x, p.y)), dx = -p.x / n, dy = -p.y / n, right = dx * Math.cos(c.yaw) + dy * Math.sin(c.yaw), away = dy * Math.cos(c.yaw) - dx * Math.sin(c.yaw)
+/** From where the light of its sun comes, for a ball at this place: to the right, up, and towards you. A little of it always comes from your side, so that you can see what kind of world it is. */
+export function sunlight(p: Point, sun: Point, c: Pose, soft = 0.42): [number, number, number] {
+  const n = Math.max(0.001, far(p, sun)), dx = (sun.x - p.x) / n, dy = (sun.y - p.y) / n, right = dx * Math.cos(c.yaw) + dy * Math.sin(c.yaw), away = dy * Math.cos(c.yaw) - dx * Math.sin(c.yaw)
   const d = [right, away * Math.sin(c.pitch), Math.max(soft, -away * Math.cos(c.pitch))], k = Math.hypot(...d)
   return [d[0] / k, d[1] / k, d[2] / k]
 }
 /** Between two poses. t: 0 to 1. What is far away and what is near change equally fast. */
 export function between(a: Pose, b: Pose, t: number): Pose {
   if (t >= 1) return b
-  const mix = (x: number, y: number) => x + (y - x) * t, slow = (x: number, y: number) => Math.exp(mix(Math.log(x), Math.log(y)))
-  return { x: mix(a.x, b.x), y: mix(a.y, b.y), yaw: a.yaw + shortest(b.yaw - a.yaw) * t, pitch: mix(a.pitch, b.pitch), far: slow(a.far, b.far), px: mix(a.px, b.px), py: mix(a.py, b.py), lens: slow(a.lens, b.lens) }
+  const slow = (x: number, y: number) => Math.exp(mix(Math.log(x), Math.log(y), t))
+  return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), yaw: a.yaw + shortest(b.yaw - a.yaw) * t, pitch: mix(a.pitch, b.pitch, t), far: slow(a.far, b.far), px: mix(a.px, b.px, t), py: mix(a.py, b.py, t), lens: slow(a.lens, b.lens) }
 }
 /** What must be in the picture: a place, and how many pixels it needs on each side. */
 type Must = Point & { left: number; right: number; up: number; down: number }
-/** The nearest camera that has all of them in this part of the page. */
-function frame(all: Must[], yaw: number, pitch: number, area: Box): Pose {
-  let c: Pose = { x: 0, y: 0, yaw, pitch, far: 9, px: area.x + area.w / 2, py: area.y + area.h / 2, lens: Math.max(area.w, area.h) * 1.5 }
-  for (let i = 0; i < 30; i++) {
+/** The nearest camera that has all of them in this part of the window. */
+function frame(all: Must[], yaw: number, pitch: number, area: Box, long: number): Pose {
+  let c: Pose = { x: all[0].x, y: all[0].y, yaw, pitch, far: 14, px: area.x + area.w / 2, py: area.y + area.h / 2, lens: Math.max(area.w, area.h) * long }
+  for (let i = 0; i < 40; i++) {
     const p = all.map((m) => ({ m, ...project(m, c) })), left = Math.min(...p.map((q) => q.x - q.m.left)), right = Math.max(...p.map((q) => q.x + q.m.right)), top = Math.min(...p.map((q) => q.y - q.m.up)), low = Math.max(...p.map((q) => q.y + q.m.down))
     const size = c.lens / c.far, dx = ((left + right) / 2 - c.px) / size, dy = (c.py - (top + low) / 2) / size / Math.sin(pitch), over = Math.max((right - left) / area.w, (low - top) / area.h)
-    c = { ...c, x: c.x + (dx * Math.cos(yaw) - dy * Math.sin(yaw)) * 0.8, y: c.y + (dx * Math.sin(yaw) + dy * Math.cos(yaw)) * 0.8, far: Math.max(1.2, c.far * (1 + (over - 1) * 0.8)) }
+    c = { ...c, x: c.x + (dx * Math.cos(yaw) - dy * Math.sin(yaw)) * 0.7, y: c.y + (dx * Math.sin(yaw) + dy * Math.cos(yaw)) * 0.7, far: Math.max(2.4, c.far * (1 + (over - 1) * 0.7)) }
   }
   return c
 }
 
-/** ship: you look at your ship, and past it back to the sun. flight: from where you are to where you can go. all: everything, up to the edge. */
-export type Shot = 'ship' | 'flight' | 'all'
-export const SHOTS: Shot[] = ['ship', 'flight', 'all']
-/** area: the free part of the page. In the shot of the ship it is only a band above it. rem: the size of the words there. */
-export function pose(s: System, shot: Shot, area: Box, rem: number): Pose {
-  const wide = area.w > area.h * 1.4, must = (p: Point, x: number, up: number, down = up): Must => ({ x: p.x, y: p.y, left: x * rem, right: x * rem, up: up * rem, down: down * rem })
-  if (shot === 'ship') { // from behind the ship, looking home
-    const p = shipAt(s, s.turn)
-    return { x: 0, y: 0, yaw: Math.atan2(p.y, p.x) + rad(90), pitch: rad(8.5), far: Math.hypot(p.x, p.y) + 1.25, px: area.x + area.w * 0.46, py: area.y + area.h * 0.44, lens: area.w * 0.46 }
-  }
-  if (shot === 'flight') { // the frame stays the same from the choice to the landing
-    const next = s.worlds.filter((w) => w.stop === s.at + 1), ends: Point[] = next.length ? next : s.ways.map((w) => along(w, w.end.turn))
-    return frame([must({ x: 0, y: 0 }, 1, 1), must(s.worlds.find((w) => w.stop === s.at && w.role !== 'passed')!, 4.2, 5.6, 4.4), ...ends.map((p) => must(p, 5.8, 4.4, 5.4))], s.angle + rad(79), rad(wide ? 38 : 50), area)
-  }
-  const r = s.orbits.at(-1)!.r + 0.28
-  return frame(Array.from({ length: 12 }, (_, i) => must(round(r, (i * Math.PI) / 6), 0.5, 0.5)), s.angle + rad(79), rad(wide ? 40 : 52), area)
-}
+/** ship: you look at your ship, and past it at the sun of this place. sun: this sun with its worlds, and the way on. suns: the whole run. */
+export type Shot = 'ship' | 'sun' | 'suns'
+export const SHOTS: Shot[] = ['ship', 'sun', 'suns']
+/** How big the name plates are, in rem, or null for something without one. */
+export interface Plates { world(w: World, shot: Shot): { w: number; h: number } | null; sun(s: SunSpot, shot: Shot): { w: number; h: number } | null; hole: { w: number; h: number }; edge?: { w: number; h: number } }
+const NONE: Plates = { world: () => null, sun: () => null, hole: { w: 0, h: 0 } }
 
-const fit = (n: number, least: number, most: number) => Math.max(least, Math.min(most, n))
-/** How big a world is on the page, in pixels: what counts now is big, wherever it is. */
-export function ball(w: Pick<World, 'role' | 'stop' | 'look'>, seen: Seen, shot: Shot, rem: number): number {
-  const [real, least, most] = shot === 'ship' ? [0.085, 0.52, 1.15]
-    : shot === 'all' ? (w.role === 'next' || w.role === 'here' ? [0.16, 1.05, 1.5] : w.role === 'been' ? [0.14, 0.85, 1.3] : [0.1, w.role === 'dark' ? 0.68 : 0.6, 0.9])
-    : w.role === 'next' ? [0.3, 2.5, 3.5] : w.role === 'here' ? [0.3, 2, 2.8] : w.role === 'been' ? [0.17, 1, 2] : [0.12, 0.65, 1.2]
-  return fit(real * seen.size, least * rem, most * rem) * w.look.size
+/** In a small part of the window everything is a little smaller. */
+const small = (area: Box, rem: number) => fit(Math.min(area.w / (62 * rem), area.h / (36 * rem)), 0.62, 1.2)
+/** Where you see the sun of this place from your ship, when you are at a world: high on the right. */
+export const high = (area: Box): Point => ({ x: area.x + area.w * 0.83, y: area.y + area.h * 0.17 })
+/** How far the flight is on this turn, 0 to 1. 0 at a stop. */
+export function gone(s: System, turn = s.turn): number { const w = s.ways.find((x) => x.on); return w ? fit((turn - w.from) / (w.end - w.from), 0, 1) : 0 }
+
+/** The nearest camera for a shot. size: of the plates, because they need room too. */
+export function pose(s: System, shot: Shot, area: Box, rem: number, size: Plates = NONE, turn = s.turn): Pose {
+  const sun = s.suns.find((x) => x.id === s.star)!, k = small(area, rem), way = s.ways.find((w) => w.on)
+  if (shot === 'ship') { // from behind the ship, over it to the sun. Between two suns it turns from the one to the other
+    const from = (p: Point, c: Point): Pose => ({ x: c.x, y: c.y, yaw: Math.atan2(c.y - p.y, c.x - p.x) - rad(90), pitch: rad(9), far: far(p, c) + 1.2, px: high(area).x, py: high(area).y, lens: Math.max(area.w, area.h * 1.3) * 0.52 })
+    const here = from(shipAt(s, way && way.star ? turn : way ? way.from : turn), sun)
+    if (!way || way.star || !way.to) return !way || way.star ? here : { ...here, far: here.far + 5 * gone(s, turn) }
+    return between(here, from(way.to, s.suns.find((x) => x.id === way.to!.star)!), smooth(gone(s, turn)))
+  }
+  const plate = (b: { w: number; h: number } | null) => (b ? { w: b.w * rem, h: b.h * rem } : { w: 0, h: 0 }), gap = 0.5 * rem
+  const must = (p: Point, r: number, b = { w: 0, h: 0 }, where: 'up' | 'down' | 'left' | 'right' = 'down'): Must => {
+    const flat = where === 'left' || where === 'right', x = Math.max(r, flat ? 0 : b.w / 2), y = Math.max(r, flat ? b.h / 2 : 0), more = flat ? (b.w ? b.w + gap : 0) : b.h ? b.h + gap : 0
+    return { x: p.x, y: p.y, left: x + (where === 'left' ? more : 0), right: x + (where === 'right' ? more : 0), up: y + (where === 'up' ? more : 0), down: y + (where === 'down' ? more : 0) }
+  }
+  const best = (all: Must[][], yaws: number[], pitches: number[], long: number, want: (c: Pose) => number) => all.flatMap((m) => yaws.flatMap((y) => pitches.map((p) => frame(m, y, rad(p), area, long)))).sort((a, b) => want(b) - want(a))[0]
+  if (shot === 'suns') {
+    const all = s.suns.map((x) => must(x, (x.sun ? 2.4 : 1.4) * rem * k)).concat([...s.edge.filter((_, i) => i % 10 === 0).map((p) => must(p, 0.8 * rem)), must(s.worlds[0], 1.6 * rem * k)], s.over ? [must(s.beyond, 1.4 * rem)] : [], s.hole ? [must(s.hole, 1.4 * rem * k)] : [])
+    return best([all], [-12, -20, -28, -36, -44].map(rad), [34, 44, 54], 2.6, (c) => c.lens / c.far)
+  }
+  // The frame stays the same from the choice until the landing: so both worlds count as they were when you chose, whatever has become of them.
+  const base = last(s), next = s.worlds.filter((w) => w.stop === s.at + 1 && w.role !== 'dark'), way0 = s.ways.find((w) => !w.to), all: Must[] = [must(base, (WORLD.sun.here[2] + 0.5) * rem * k), must({ x: base.x, y: base.y }, 0, { w: 6.4 * rem * k, h: 5.4 * rem * k }, 'up')]
+  const yaw = sun.ahead - rad(90)
+  if (!next.length && !way0) for (const r of [0, 90, 180, 270]) all.push(must(round(sun.rings.at(-1)!, rad(r), sun), 0.6 * rem)) // the run was lost here: all of this sun
+  if (s.at % 2 === 0 || !next.length) all.push(must(sun, 2.6 * rem * k)) // on the way to another sun, this one may be cut a little
+  else all.push(must(sun, 3 * rem * k, plate(size.sun({ ...sun, role: 'here' }, shot)), 'up'))
+  if (way0) { const end = way0.path.at(-1)!; all.push(must(end, 3 * rem * k)); if (s.over) all.push(must(s.beyond, 2.4 * rem)); return best([all], [yaw], [30, 38, 46], 1.5, (c) => c.lens / c.far) }
+  for (const p of s.frame) all.push(must(p, 0.7 * rem * k))
+  const other = [...new Set(next.map((w) => w.star))].filter((id) => id !== sun.id).map((id) => s.suns.find((x) => x.id === id)!)
+  for (const x of other) all.push(must(x, 2.2 * rem * k, plate(size.sun({ ...x, role: 'next' }, shot)), 'up'))
+  if (s.hole && s.hole.choice === (s.at + 2) / 2) all.push(must(s.hole, 2 * rem * k))
+  const with2 = (where: (w: World) => 'down' | 'left' | 'right') => [...all, ...next.map((w) => must(w, (WORLD.sun.next[2] + 0.3) * rem * k, plate(size.world({ ...w, role: 'next', on: false }, shot)), where(w)))]
+  return best([with2(() => 'down'), with2((w) => (w.side ? 'right' : 'left'))], [yaw], [22, 30, 38, 46, 54], 1.5, (c) => c.lens / c.far)
 }
-export const sunSize = (seen: Seen, shot: Shot, rem: number) => (shot === 'ship' ? fit(0.1 * seen.size, 0.5 * rem, 0.95 * rem) : shot === 'all' ? fit(0.22 * seen.size, 0.85 * rem, 1.6 * rem) : fit(0.22 * seen.size, 1.1 * rem, 2.8 * rem))
+const smooth = (t: number) => t * t * (3 - 2 * t)
+
+/** Pixels for one unit, and the least and the most, in rem: the radius of a world in each shot. */
+const WORLD: Record<Shot, Record<Role, [number, number, number]>> = {
+  ship: { here: [0.2, 0.6, 1.3], next: [0.2, 0.6, 1.3], been: [0.2, 0.55, 1.3], passed: [0.16, 0.45, 1], dark: [0.16, 0.45, 1] },
+  sun: { here: [0.34, 2.2, 3], next: [0.36, 1.9, 3], been: [0.2, 0.7, 1.7], passed: [0.18, 0.6, 1.4], dark: [0.16, 0.36, 1.2] },
+  suns: { here: [0.3, 0.95, 1.4], next: [0.3, 1.05, 1.5], been: [0.24, 0.62, 1.1], passed: [0.18, 0.42, 0.8], dark: [0.16, 0.26, 0.6] },
+}
+/** How big a world is in the window, in pixels: what counts now is big, wherever it is. */
+export function ball(w: Pick<World, 'role' | 'look'>, seen: Seen, shot: Shot, rem: number, k = 1): number {
+  const [real, least, most] = WORLD[shot][w.role]
+  return fit(real * seen.size, least * rem * k, most * rem * k) * w.look.size
+}
+/** How big each kind of sun is, for a yellow one of 1. young: the ball in its disc. */
+export const BIG: Record<Sun | 'ours', number> = { ours: 1, yellow: 1, red: 1.75, blue: 0.6, two: 0.95, dead: 0.2, young: 0.72 }
+/** How far its bright body reaches, in radii of the ball: two suns stand next to each other, a young one has its disc, a dead one its glow. */
+export const BODY: Record<Sun | 'ours', number> = { ours: 1, yellow: 1, red: 1, blue: 1.5, two: 1.6, dead: 4, young: 3.4 }
+/** The radius of a sun in the window. */
+export function sunSize(s: Pick<SunSpot, 'sun' | 'role'>, seen: Seen, shot: Shot, rem: number, k = 1): number {
+  const near = s.role === 'here' || s.role === 'ours' || s.role === 'been'
+  if (!s.sun && s.role !== 'ours') return 0.16 * rem // a far light
+  const one = shot === 'suns' ? fit(0.42 * seen.size, 0.72 * rem * k, 1.5 * rem * k) : shot === 'sun' ? fit(0.4 * seen.size, (near ? 1.1 : 1.05) * rem * k, 2.9 * rem * k) : fit(0.36 * seen.size, 0.12 * rem, 2.7 * rem * k)
+  return one * BIG[s.sun ?? 'ours']
+}
+export const holeSize = (seen: Seen, shot: Shot, rem: number, k = 1): number => (shot === 'ship' ? fit(0.3 * seen.size, 0.2 * rem, 2 * rem) : shot === 'sun' ? fit(0.34 * seen.size, 0.95 * rem * k, 1.9 * rem * k) : fit(0.34 * seen.size, 0.62 * rem * k, 1.1 * rem * k))
+
 /** Where the ship flies on the map, and how wide it is. At a world it hovers above it. turn: also between two turns. */
-export function shipSpot(s: System, c: Pose, shot: Shot, rem: number, turn: number): Seen & { w: number } {
-  const seen = project(shipAt(s, turn), c), way = s.ways.find((w) => w.on), w = (shot === 'all' ? 3 : 5.6) * rem, last = s.worlds.find((x) => x.stop === s.at && x.role !== 'passed')!
-  const over = (world: World, near: number) => (near > 0 ? near * (ball(world, project(world, c), shot, rem) + w * 0.32) : 0)
-  const up = over(last, way ? fit(1 - (turn - way.from.turn) / 2.2, 0, 1) : 1) + (way?.to ? over(way.to, fit(1 - (way.end.turn - turn) / 2.2, 0, 1)) : 0)
-  return { ...seen, y: seen.y - up, w }
+export function shipSpot(s: System, c: Pose, shot: Shot, area: Box, rem: number, turn: number): Seen & { w: number } {
+  const seen = project(shipAt(s, turn), c), way = s.ways.find((w) => w.on), k = small(area, rem), w = (shot === 'suns' ? 3 : 5.6) * rem * Math.max(0.78, k)
+  const out = { x: 0, y: 0 }, over = (world: World, near: number) => {
+    if (near <= 0) return
+    const p = project(world, c), sun = s.suns.find((x) => x.id === world.star)!, q = project(sun, c), r = ball(world, p, shot, rem, k), up = r + w * 0.32, body = sunSize(sun, q, shot, rem, k)
+    const hides = fit(1 - (Math.hypot(p.x - q.x, (p.y - up - q.y) * 1.4) - body - w * 0.3) / (w * 0.4), 0, 1), side = p.x < q.x ? -1 : 1 // it never hovers in front of the sun: then it goes to the side
+    out.x += near * hides * side * (r + w * 0.62)
+    out.y -= near * up * (1 - hides * 0.92)
+  }
+  over(last(s), way ? fit(1 - (turn - way.from) / 1.6, 0, 1) : 1)
+  if (way?.to) over(way.to, fit(1 - (way.end - turn) / 1.6, 0, 1))
+  return { ...seen, x: seen.x + out.x, y: seen.y + out.y, w }
+}
+/** What you see from your ship is arranged like a stage. The sun of this place stands high on the right. On the way to another one it moves to the left and gets small, and the new one comes from the right. t: how far the flight is. null: this sun has no part in it. */
+export function stand(s: System, id: string, area: Box, rem: number, t: number): { x: number; y: number; size: number } | null {
+  const way = s.ways.find((w) => w.on), sun = s.suns.find((x) => x.id === id)!, h = high(area), full = 2.7 * rem * small(area, rem) * BIG[sun.sun ?? 'ours'], leaves = !!way && !way.star
+  if (s.over) return id === s.star ? { x: area.x + area.w * 0.07, y: h.y, size: full * 0.06 } : null
+  if (id === s.star) return !leaves ? { ...h, size: full } : { x: h.x - area.w * 0.76 * smooth(t), y: h.y + area.h * 0.05 * Math.sin(t * Math.PI), size: Math.max(0.1 * rem, full * (1 - t) ** 2) }
+  if (leaves && way.to?.star === id) return { x: area.x + area.w * mix(0.97, 0.83, smooth(t)), y: mix(h.y + area.h * 0.06, h.y, t), size: Math.max(0.1 * rem, full * t ** 2.2) }
+  return null
+}
+/** The black hole when the ship flies past it: it comes from the right, and in the middle of the flight it fills the sky behind the ship. size: of its black disc. */
+export function pass(area: Box, t: number): { x: number; y: number; size: number } {
+  const big = Math.min(area.h * 0.26, area.w * 0.21)
+  return { x: area.x + area.w * (0.5 + 0.52 * Math.cos(Math.PI * smooth(fit(t, 0, 1)))), y: area.y + area.h * (0.34 - 0.06 * Math.cos(Math.PI * t) ** 2), size: big * (0.04 + 0.96 * Math.sin(Math.PI * fit(t, 0, 1)) ** 0.9) }
 }
 
-// ---------------------------------------------------------------------------------------------- the names next to them
-/** A thing on the page that needs a place for its words. first: the smaller, the sooner it gets its place. w and h: of its words, in pixels. spots: other places than around the ball. */
-export interface Named { id: string; x: number; y: number; r: number; w: number; h: number; first: number; need?: boolean; spots?: Box[] }
+// ---------------------------------------------------------------------------------------------- the name plates
+/** A thing in the window that needs a place for its words. first: the smaller, the sooner it gets its place. w and h: of its words, in pixels. need: it always gets one. up: rather above than below. spots: other places than around the ball. */
+export interface Named { id: string; x: number; y: number; r: number; w: number; h: number; first: number; need?: boolean; up?: boolean; spots?: Box[] }
 export const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
-/** A place for every name, where it covers no other name and no world. A name that finds none is left out, unless it is needed. keep: what nothing may cover. soft: what a name covers only if there is no better place. */
+/** A place for every plate, where it covers no other plate and nothing that counts. One that finds none is left out, unless it is needed. keep: what nothing may cover. soft: what a plate covers only if there is no better place. */
 export function names(all: readonly Named[], area: Box, gap: number, keep: readonly Box[] = [], soft: readonly Box[] = []): Map<string, Box> {
   const out = new Map<string, Box>(), balls = all.filter((n) => n.r > 0).map((n) => ({ x: n.x - n.r, y: n.y - n.r, w: 2 * n.r, h: 2 * n.r }))
+  const sum = (list: Iterable<Box>, p: Box) => { let s = 0; for (const o of list) s += overlap(p, o); return s }
   for (const n of [...all].sort((a, b) => a.first - b.first)) {
     const places: Box[] = [...(n.spots ?? [])]
     if (!n.spots) for (const far of [1, 2.2, 4]) {
-      const d = n.r + gap * far, mid = { x: n.x - n.w / 2, y: n.y - n.h / 2 }, slope = d * 0.72
-      for (const [x, y] of [[mid.x, n.y + d], [n.x + d, mid.y], [mid.x, n.y - d - n.h], [n.x - d - n.w, mid.y], [n.x + slope, n.y + slope * 0.7], [n.x - slope - n.w, n.y + slope * 0.7], [n.x + slope, n.y - slope * 0.7 - n.h], [n.x - slope - n.w, n.y - slope * 0.7 - n.h]]) places.push({ x, y, w: n.w, h: n.h })
+      const d = n.r + gap * far, mid = { x: n.x - n.w / 2, y: n.y - n.h / 2 }, slope = d * 0.72, up = [mid.x, n.y - d - n.h], down = [mid.x, n.y + d]
+      for (const [x, y] of [n.up ? up : down, n.up ? down : up, [n.x + d, mid.y], [n.x - d - n.w, mid.y], [n.x + slope, n.y + slope * 0.7], [n.x - slope - n.w, n.y + slope * 0.7], [n.x + slope, n.y - slope * 0.7 - n.h], [n.x - slope - n.w, n.y - slope * 0.7 - n.h]]) places.push({ x, y, w: n.w, h: n.h })
     }
-    if (n.need) for (const p of [...places]) places.push({ ...p, x: fit(p.x, area.x, area.x + area.w - p.w), y: fit(p.y, area.y, area.y + area.h - p.h) })
-    const sum = (list: readonly Box[], p: Box) => list.reduce((s, o) => s + overlap(p, o), 0)
-    const cost = (p: Box) => p.w * p.h - overlap(p, area) + 3 * sum([...out.values()], p) + 3 * sum(keep, p) + sum(balls, p)
-    const best = places.map((p, i) => { const hard = cost(p); return { p, hard, c: hard + 0.4 * sum(soft, p) + i * 2 } }).sort((a, b) => a.c - b.c)[0]
+    for (const p of [...places]) places.push({ ...p, x: fit(p.x, area.x, area.x + area.w - p.w), y: fit(p.y, area.y, area.y + area.h - p.h) })
+    const cost = (p: Box) => p.w * p.h - overlap(p, area) + 4 * sum(out.values(), p) + 3 * sum(keep, p) + sum(balls, p)
+    const rank = (list: Box[], far = 0) => list.map((p, i) => { const hard = cost(p); return { p, hard, c: hard + (hard < 1 ? 0 : 1e4) + 0.4 * sum(soft, p) + (far ? far * Math.hypot(p.x + p.w / 2 - n.x, p.y + p.h / 2 - n.y) : i * 2) } }).reduce<{ p: Box; hard: number; c: number } | null>((a, b) => (!a || b.c < a.c ? b : a), null)
+    let best = rank(places)
+    if (n.need && best && best.hard >= 1) { // look everywhere
+      const step = gap * 1.2, grid: Box[] = []
+      for (let y = area.y; y <= area.y + area.h - n.h; y += step) for (let x = area.x; x <= area.x + area.w - n.w; x += step) grid.push({ x, y, w: n.w, h: n.h })
+      const free = rank(grid, 0.6)
+      if (free && free.hard < best.hard) best = free
+    }
     if (best && (best.hard < 1 || n.need)) out.set(n.id, best.p)
   }
   return out
 }
 
-/** Everything about the map that the page and the stage both need, in pixels from the corner of the middle part. */
+/** Everything about the map that the page and the stage both need, in pixels of the window. */
 export interface Chart {
   system: System; shot: Shot; pose: Pose; area: Box; rem: number
-  worlds: { world: World; x: number; y: number; r: number; tag: Box | null }[] // tag: where its name stands
-  orbits: { turn: number; edge: boolean; tag: Box }[]
+  worlds: { world: World; x: number; y: number; r: number; tag: Box | null }[] // tag: where its name plate stands
+  suns: { sun: SunSpot; x: number; y: number; r: number; tag: Box | null }[] // r: of its bright body
+  hole: { x: number; y: number; r: number; tag: Box | null } | null
+  edge: { tag: Box } | null
   home: { x: number; y: number; r: number; turn: number; steps: number; of?: string }[]
   ship: Box | null // null: it is not on the map, because you are on it
 }
-/** tag: how big the words of a world are, in rem, or null if it has none. */
-export function chart(s: System, shot: Shot, area: Box, rem: number, tag: (w: World, shot: Shot) => { w: number; h: number } | null): Chart {
-  const c = pose(s, shot, area, rem), sun = project({ x: 0, y: 0 }, c), glow = sunSize(sun, shot, rem)
-  const seen = s.worlds.filter((w) => shot !== 'ship' || w.role === 'been').map((world) => { const p = project(world, c); return { world, x: p.x, y: p.y, r: ball(world, p, shot, rem) } })
-  const [one, two] = seen.filter((w) => w.world.role === 'next'), apart = two ? Math.hypot(one.x - two.x, one.y - two.y) : 0
-  if (two && one.r + two.r > apart * 0.94) { const k = (apart * 0.94) / (one.r + two.r); one.r *= k; two.r *= k } // you can always tell them apart
-  const spot = shot === 'ship' ? null : shipSpot(s, c, shot, rem, s.turn), ship = spot && { x: spot.x - spot.w / 2, y: spot.y - spot.w * 0.36, w: spot.w, h: spot.w * 0.72 }
-  const home = s.home.map((f) => { const p = project(f.at, c); return { x: p.x, y: p.y, r: (shot === 'ship' ? 0.65 : 0.85) * rem, turn: f.turn, steps: f.steps, of: f.of } })
-  const flying = !s.worlds.some((w) => w.role === 'here')
-  const FIRST: Record<Role, number> = { next: 0, here: 1, been: 2, passed: 5, dark: 9 }
-  const all: Named[] = seen.map(({ world, x, y, r }) => { const t = tag(world, shot); return { id: world.id, x, y, r, w: (t?.w ?? 0) * rem, h: (t?.h ?? 0) * rem, first: FIRST[world.role] + (world.stop ? 0 : 0.5), need: !!t && world.role === 'next' } })
-  if (shot !== 'ship') s.orbits.forEach((o, i) => { // the turn stands on the line itself, as near to the front as it can
-    if (o.kind === 'been' || (shot === 'flight' && o.kind === 'far')) return
-    const w = (o.kind === 'edge' ? 9.6 : 4.4) * rem, h = 1.4 * rem, spots = Array.from({ length: 60 }, (_, k) => project(round(o.r, c.yaw + rad(-90 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 6)), c)).map((p) => ({ x: p.x - w / 2, y: p.y - h / 2, w, h }))
-    all.push({ id: `orbit ${i}`, x: 0, y: 0, r: 0, w, h, first: o.kind === 'next' ? 3 : o.kind === 'edge' ? 3.5 : 4, spots })
+export function chart(s: System, shot: Shot, area: Box, rem: number, size: Plates): Chart {
+  const c = pose(s, shot, area, rem, size), k = small(area, rem), way = s.ways.find((w) => w.on), t = gone(s), inside = (p: Point, r = 0) => p.x > area.x - r && p.x < area.x + area.w + r && p.y > area.y - r && p.y < area.y + area.h + r
+  const big = shot === 'ship' ? new Set([last(s).id, way?.to?.id]) : new Set() // from your ship, these are not small balls
+  const near = new Set([s.star, way?.to?.star]), worlds = s.worlds.filter((w) => shot !== 'ship' || (near.has(w.star) && !big.has(w.id))).flatMap((world) => { const p = project(world, c); return shot === 'ship' && (p.behind || !inside(p)) ? [] : [{ world, x: p.x, y: p.y, r: ball(world, p, shot, rem, k) }] })
+  const [one, two] = worlds.filter((w) => w.world.role === 'next'), apart = two ? Math.hypot(one.x - two.x, one.y - two.y) : 0
+  if (two && one.r + two.r > apart * 0.94) { const f = (apart * 0.94) / (one.r + two.r); one.r *= f; two.r *= f } // you can always tell them apart
+  const suns = s.suns.flatMap((sun) => {
+    const at = shot === 'ship' ? stand(s, sun.id, area, rem, t) : null, body = BODY[sun.sun ?? 'ours'], p = project(sun, c)
+    return at ? [{ sun, x: at.x, y: at.y, r: at.size * body }] : shot === 'ship' && (p.behind || !inside(p) || s.over) ? [] : [{ sun, x: p.x, y: p.y, r: sunSize(sun, p, shot, rem, k) * (sun.sun || sun.role === 'ours' ? body : 1) }]
   })
-  const square = (p: Point, r: number): Box => ({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r }), dots = shot === 'ship' ? [] : s.ways.flatMap((w) => Array.from({ length: w.end.turn - w.from.turn - 1 }, (_, i) => square(project(along(w, w.from.turn + i + 1), c), 0.55 * rem)))
-  const inner = { x: area.x + 0.4 * rem, y: area.y, w: area.w - 0.8 * rem, h: area.h - (shot === 'ship' ? 0 : 0.4 * rem) }
-  const tags = names(all.filter((n) => n.w), inner, 0.35 * rem, [square(sun, glow * 1.1), ...(ship && !flying ? [ship] : []), ...all.filter((n) => !n.w).map((n) => square(n, n.r))], [...dots, ...home.map((p) => square(p, p.r))]) // during a flight the names stand still, whatever flies past them
-  return {
-    system: s, shot, pose: c, area, rem, home, ship, worlds: seen.map((x) => ({ ...x, tag: tags.get(x.world.id) ?? null })),
-    orbits: s.orbits.flatMap((o, i) => { const t = tags.get(`orbit ${i}`); return t ? [{ turn: o.turn, edge: o.kind === 'edge', tag: t }] : [] }),
+  const past = shot === 'ship' && way?.hole && s.hole ? pass(area, t) : null, q = s.hole && project(s.hole, c), hole = past ? { x: past.x, y: past.y, r: past.size } : q && (shot !== 'ship') ? { x: q.x, y: q.y, r: holeSize(q, shot, rem, k) } : null
+  const spot = shot === 'ship' ? null : shipSpot(s, c, shot, area, rem, s.turn), ship = spot && { x: spot.x - spot.w / 2, y: spot.y - spot.w * 0.36, w: spot.w, h: spot.w * 0.72 }
+  const home = s.home.map((f) => { const p = project(f.at, c); return { x: p.x, y: p.y, r: (shot === 'ship' ? 0.65 : 0.85) * rem, turn: f.turn, steps: f.steps, of: f.of } })
+  const flying = !s.worlds.some((w) => w.role === 'here'), px = (b: { w: number; h: number } | null) => ({ w: (b?.w ?? 0) * rem, h: (b?.h ?? 0) * rem })
+  const FIRST: Record<Role | 'ours', number> = { next: 0, here: 2, been: 4, ours: 4.5, passed: 6, dark: 9 }
+  const all: Named[] = worlds.map(({ world, x, y, r }) => { const b = size.world(world, shot); return { id: world.id, x, y, r, ...px(b), first: FIRST[world.role] + (world.on ? 0 : 0.1), need: !!b && world.role === 'next' } })
+  for (const { sun, x, y, r } of suns) { const b = size.sun(sun, shot); all.push({ id: sun.id, x, y, r, ...px(b), first: FIRST[sun.role] + 1, need: !!b && sun.role === 'next', up: true }) }
+  if (hole && shot !== 'ship') all.push({ id: 'hole', x: hole.x, y: hole.y, r: hole.r * 2, ...px(size.hole), first: 1.5, need: size.hole.w > 0 && s.ways.some((w) => w.hole) })
+  if (shot === 'suns' || (shot === 'sun' && s.at === LAST)) {
+    const b = px(size.edge ?? { w: 5.6, h: 1.5 }), line = s.edge.map((p) => project(p, c)), order = line.map((_, i) => i).sort((a, z) => Math.abs(a - 8) - Math.abs(z - 8))
+    all.push({ id: 'edge', x: 0, y: 0, r: 0, ...b, first: 5, spots: order.flatMap((i) => [{ x: line[i].x + 0.5 * rem, y: line[i].y - b.h / 2, ...b }, { x: line[i].x - 0.5 * rem - b.w, y: line[i].y - b.h / 2, ...b }]) })
   }
+  const square = (p: Point, r: number): Box => ({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r }), dots = shot === 'ship' ? [] : s.ways.flatMap((w) => Array.from({ length: Math.max(0, w.end - w.from - 1) }, (_, i) => square(project(along(w, w.from + i + 1), c), 0.55 * rem)))
+  const inner = { x: area.x + 0.4 * rem, y: area.y + 0.3 * rem, w: area.w - 0.8 * rem, h: area.h - 0.6 * rem }
+  const tags = names(all.filter((n) => n.w && (n.spots || inside(n, n.r))), inner, 0.35 * rem, [...(ship && !flying ? [ship] : []), ...all.filter((n) => n.r).map((n) => square(n, n.r))], [...dots, ...(ship && flying ? [ship] : []), ...home.map((p) => square(p, p.r))])
+  const edge = tags.get('edge')
+  return {
+    system: s, shot, pose: c, area, rem, home, ship, worlds: worlds.map((x) => ({ ...x, tag: tags.get(x.world.id) ?? null })), suns: suns.map((x) => ({ ...x, tag: tags.get(x.sun.id) ?? null })),
+    hole: hole && { ...hole, tag: tags.get('hole') ?? null }, edge: edge ? { tag: edge } : null,
+  }
+}
+
+/** The small map in the corner: flat, from above, in a box of w x h. The run goes to the right, or up if the box is higher than wide. */
+export function mini(s: System, w: number, h: number): { suns: (Point & { sun: Sun | null; role: SunSpot['role']; on: boolean })[]; flown: Point[]; ways: { from: Point; to: Point; on: boolean; hole: boolean }[]; ship: Point; edge: Point[] } {
+  const wide = w >= h, [long, broad] = wide ? [w, h] : [h, w], pad = Math.min(long, broad) * 0.12, [x0, x1, y1] = [-1.6, EDGE + 0.4, 6.2]
+  const at = (p: Point): Point => { const a = pad + ((p.x - x0) / (x1 - x0)) * (long - 2 * pad), b = broad / 2 - (p.y / y1) * (broad / 2 - pad); return wide ? { x: a, y: b } : { x: b, y: h - a } }
+  const some = (list: Point[]) => list.filter((_, i) => i % 6 === 0).map(at), way = s.ways.find((x) => x.on), cut = way ? Math.round(gone(s) * (way.path.length - 1)) : 0
+  const flown = [...(s.trail.length ? s.trail.flatMap((x) => some(x.path)) : [at(s.worlds[0])]), ...(way && cut ? [...some(way.path.slice(0, cut + 1)), at(way.path[cut])] : [])]
+  return { suns: s.suns.map((x) => ({ ...at(x), sun: x.sun, role: x.role, on: x.on })), flown, ways: s.ways.map((x) => ({ from: at(x.path[0]), to: at(x.path.at(-1)!), on: x.on, hole: x.hole })), ship: at(shipAt(s, s.turn)), edge: s.edge.filter((_, i) => i % 5 === 0).map(at) }
 }

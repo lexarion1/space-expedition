@@ -21,7 +21,7 @@ PARTS =
 need = $(if $($(1)),,$(error Say $(1), for example: make $@ $(2)))
 page = /$(if $(SEED),?seed=$(SEED)&start=$(START))
 site = http://127.0.0.1:$(PORT)
-PAPER = $(or $(TMPDIR),/tmp/)signal-delay-paper-test
+PAPER = $(or $(TMPDIR),/tmp/)every-sun-paper-test
 
 .DEFAULT_GOAL := help
 .PHONY: help install play build preview test numbers bots check docs links guide guide-read guide-open \
@@ -40,7 +40,7 @@ $(DEPS): game/package.json game/package-lock.json
 install: $(DEPS) ## Install what the game needs, once. The other commands do it for you
 
 play: $(DEPS) ## Play in the browser. SEED=101 START=full for chosen worlds, PORT=5174, OPEN=no
-	@if curl -fs "$(site)/" 2>/dev/null | grep -q "<title>Signal Delay"; then \
+	@if curl -fs "$(site)/" 2>/dev/null | grep -q "<title>Every Sun We Leave"; then \
 		echo "The game is already running: $(site)$(page)"; $(if $(filter yes,$(OPEN)),$(BROWSE) "$(site)$(page)";) \
 	else $(NPM) run dev -- --port $(PORT) $(if $(filter yes,$(OPEN)),--open "$(page)"); fi
 

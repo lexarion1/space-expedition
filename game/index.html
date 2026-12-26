@@ -2,29 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Signal Delay</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23e8b25c'/></svg>" />
+    <title>Every Sun We Leave</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 2h14l7 7v14l-7 7H9l-7-7V9z' fill='%230a1c30' stroke='%234fc1e0' stroke-width='2'/><circle cx='16' cy='16' r='6' fill='%23ffc65c'/></svg>" />
     <link rel="stylesheet" href="/src/screen/style.css" />
   </head>
   <body>
     <div id="canvas" aria-hidden="true"></div>
     <div id="cover" hidden></div>
     <div id="game">
-      <header id="top" aria-label="Your ship, and what counts at the end"></header>
-      <aside id="far" aria-label="Far away">
-        <section id="home" aria-label="The class on Earth"></section>
-        <section id="news" aria-label="Letters"></section>
-      </aside>
-      <main id="ship" aria-label="Your ship and the system around it">
-        <div id="where"></div>
-        <p id="strip" role="status"></p>
+      <main id="world" aria-label="Your ship, and space around it">
         <div id="map" role="group" aria-label="The worlds"></div>
         <div id="hexes" role="group" aria-label="Rooms. The arrow keys move between them"></div>
       </main>
-      <section id="side" aria-label="What you can do now">
-        <div id="now"></div>
-        <footer id="bottom"></footer>
-      </section>
+      <header id="top" aria-label="Your stores and the turn"><svg class="frame" data-frame="top" aria-hidden="true"></svg><div class="in"></div></header>
+      <p id="strip" role="status"></p>
+      <nav id="tools" aria-label="Menu and panels"></nav>
+      <aside id="left">
+        <section class="panel" id="earth" aria-labelledby="t-earth"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-earth">Earth</h2><button type="button" class="x" data-go="earth" aria-label="Close Earth"></button><div class="in"></div></section>
+        <section class="panel" id="goals" aria-labelledby="t-goals"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-goals">Goals</h2><button type="button" class="x" data-go="goals" aria-label="Close the goals"></button><div class="in"></div></section>
+        <section class="panel" id="colonies" aria-labelledby="t-colonies"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-colonies">Your people</h2><button type="button" class="x" data-go="colonies" aria-label="Close your people"></button><div class="in" data-scroll></div></section>
+      </aside>
+      <aside id="right">
+        <div id="views" role="group" aria-label="How far you look"></div>
+        <section class="panel" id="chart" aria-label="The map"><svg class="frame" data-frame="map" aria-hidden="true"></svg><button type="button" class="x" data-go="chart" aria-label="Close the map"></button><div class="in"></div></section>
+        <section class="panel" id="letters" aria-labelledby="t-letters"><svg class="frame" data-frame="letters" aria-hidden="true"></svg><h2 id="t-letters">Letters</h2><button type="button" class="x" data-go="letters" aria-label="Close the letters"></button><div class="in" data-scroll></div></section>
+      </aside>
+      <section class="panel" id="console" aria-labelledby="t-console" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><h2 id="t-console"></h2><button type="button" class="x" data-go="close" aria-label="Close this"></button><div class="in"></div></section>
+      <section id="dial" aria-label="Your next step"></section>
+      <section class="panel" id="tree" aria-labelledby="t-tree" hidden><svg class="frame" data-frame="tree" aria-hidden="true"></svg><h2 id="t-tree">Better rooms</h2><button type="button" class="x" data-go="tree" aria-label="Close the better rooms"></button><div class="in"></div></section>
+      <section class="panel" id="word" aria-label="The last message" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><div class="in"></div></section>
     </div>
     <div id="spot" hidden></div>
     <aside id="coach" role="status" aria-live="polite" hidden></aside>

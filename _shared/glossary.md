@@ -6,9 +6,9 @@ One meaning per word. Numbers live in the linked design file, not here.
 |---|---|---|
 | Earth | Home, far in the future. It gives the tasks, pays first and expects results | [settled](../decisions/settled.md) |
 | Cradle | The old placeholder name for Earth. Files that still say it are not rewritten yet | [settled](../decisions/settled.md) |
-| The need | What Earth is short of in this campaign: food, medicine or room to live. It gets one step worse each time you fly on | [the need](../design/the-need.md) |
+| The need | What Earth is short of in this campaign: food, medicine or room to live. It gets one step worse again and again. In stage 2 by the turn, not by the flight | [the need](../design/the-need.md) |
 | Step | How bad the need is right now | [the need](../design/the-need.md) |
-| Delivery | What one colony sends Earth after your claim: food, medicine or homes. Not a load, which goes to your own ship | [the need](../design/the-need.md) |
+| Delivery | What one colony sends Earth when you ask for it: food, medicine or homes. Not a load, which goes to your own ship | [the need](../design/the-need.md) |
 | Mission | A task from Earth's office. It is paid before you start | [missions](../design/missions.md) |
 | Enough, good, great | The three grades of a finished mission. They take the place of valid, good, perfect | [missions](../design/missions.md) |
 | Debt | One container that Earth paid for and got nothing back. At most 2 | [missions](../design/missions.md) |
@@ -27,6 +27,11 @@ One meaning per word. Numbers live in the linked design file, not here.
 | The hunter | The rival that hunts you in Chapter 2 | [companies](../design/companies-and-rivals.md) |
 | Crew | The unit of people. One crew is 100 people | [city-ship](../design/city-ship.md) |
 | Cradle-born, ship-born | People born before and after launch | [city-ship](../design/city-ship.md) |
+| Sun | A star that you fly to. On the page it is always called a sun, because stars are what a side wins at the end. Each kind of sun changes what your ship can do | [star map](../design/star-map.md#suns) |
+| Asteroid | A world with five bad traits. It is no place to settle, and it gives the most supplies | [star map](../design/star-map.md#asteroids) |
+| Outside | Everything that is not aboard: Earth, colonies, letters, deliveries. Past a black hole more time passes there | [star map](../design/star-map.md#the-black-hole) |
+| Improvement | A better version of one kind of room, bought with knowledge. Then all rooms of that kind change | [tech](../design/tech-and-scientists.md#improvements) |
+| Room | The same as a module. The page says room | [city-ship](../design/city-ship.md) |
 | Stop | A place where the ship harvests, probes and settles | [star map](../design/star-map.md) |
 | Jump | The flight from one stop to the next | [star map](../design/star-map.md) |
 | Fly on | One key that ends turns until something needs you | [mechanics](../design/mechanics.md) |
@@ -52,7 +57,7 @@ One meaning per word. Numbers live in the linked design file, not here.
 | Mutiny | Your crew's trust is gone, and half of your people want to leave the ship. It is not the end of the game | [mutiny](../design/mutiny.md) |
 | The talk | What you get before a mutiny: give your word, let them go, or bar the doors | [mutiny](../design/mutiny.md) |
 | Unrest, devoted | Your crew's trust is so low that a module stands still, or so high that one works without a crew | [trust](../design/trust.md) |
-| Focus | The card you pick for one jump | [focus cards](../design/focus-cards.md) |
+| Focus | The card you pick for one jump. Out of stage 2, where [improvements](../design/tech-and-scientists.md#improvements) took its place | [focus cards](../design/focus-cards.md) |
 | Flaw | A bad planet trait that your tech has not fixed | [planets](../design/planets-and-colonies.md) |
 | Strong, struggling | The two states of a living colony | [planets](../design/planets-and-colonies.md) |
 | Squadron | A war unit that costs one crew | [war: fights](../design/war-fights.md) |

@@ -1,34 +1,46 @@
 <!--
 title: How to play
-sources: mechanics.md voices.md last-order-and-endings.md planets-and-colonies.md star-map.md focus-cards.md the-need.md interface.md interface-rules.md builds/01_paper-test/playtest.md builds/02_near-zone/rules.md
+sources: mechanics.md voices.md last-order-and-endings.md planets-and-colonies.md star-map.md the-need.md interface.md interface-rules.md builds/01_paper-test/playtest.md builds/02_near-zone/rules.md
 -->
 <h2>How to play</h2>
 <p class="lead">Keep a city alive, send home just enough, and choose who stays behind on strange worlds. Later, those people remember it.</p>
 
 <h3>What you can play today</h3>
 <p>The first part of Chapter 1, in a browser. The project is at {{now}}. <a href="../README.md">This file</a> says how to start it, and on your first run a guide goes with you.</p>
-<p>You leave Earth with a city-ship, and a class of {{play_class}} children stays there. Earth is short of food, of medicine or of room to live. With every flight it gets {{play_flight}} steps worse, and {{play_late}} with each of the last two. You land on {{play_worlds}} worlds, one after the other, on your way out of the solar system. At the edge the run ends. <strong>Three sides want the same people and the same supplies, and it is rarely enough for all three:</strong></p>
+<p>You leave Earth with a city-ship, and a class of {{play_class}} children stays there. Earth is short of food, of medicine or of room to live. Every {{play_worse}} turns it gets one step worse there, also while you fly. You fly to {{play_suns}} suns and land on {{play_worlds}} worlds, two at each sun. Behind the last one is the edge, and there the run ends. <strong>Three sides want the same people and the same supplies, and it is rarely enough for all three:</strong></p>
 {{table builds/02_near-zone/rules.md # A run | nth=2}}
-<p>On every world wait the same five questions:</p>
+<p>On every world wait the same five questions. Only the first world has no offer, and after the last one there is nothing to pick:</p>
 <ol class="steps">
   <li><strong>What do you say to the offer?</strong> Two sides want it, and you decide who gets it. No offer comes twice in a run.</li>
-  <li><strong>What do you load?</strong> A dangerous world gives more. Food, energy and materials share one hold.</li>
-  <li><strong>Who stays here for good?</strong> Every danger of the world kills one crew. If two crews live, the colony is strong. It can help Earth once, and much more than you can.</li>
-  <li><strong>Who gets your container?</strong> Only one leaves from each world, with {{play_container}} units of what you have: for the children, or for a colony that struggles.</li>
-  <li><strong>Where next?</strong> One of two worlds. You see them on a map of the whole solar system, with some of their dangers and what they offer.</li>
+  <li><strong>What do you load?</strong> A dangerous world gives more, and an asteroid gives the most. Food, energy and materials share one hold.</li>
+  <li><strong>Who stays here for good?</strong> Every danger of the world kills one crew, only bad air kills nobody. If two crews or more live, the colony is strong. Each colony can help Earth once, and a strong one helps more than a container does.</li>
+  <li><strong>Who gets your container?</strong> One leaves from each world, with {{play_container}} units from your hold: what Earth needs, for the children, or any one store, for a struggling colony that you never hurried.</li>
+  <li><strong>Where next?</strong> Two routes lead on: to two other worlds of this sun, or to two new suns. You see how long each flight is, what the sun does, what the world offers, and, with a telescope, some of its dangers.</li>
 </ol>
-<p>Ask a colony too early, and it struggles. Ask it too late, and children are lost. And what you send flies as long as a letter, so on Earth it is always later than you think.</p>
-<details><summary>The eight offers</summary>{{table builds/02_near-zone/rules.md # Offers}}</details>
-<details><summary>What is different in the next run</summary>{{table builds/02_near-zone/rules.md # What changes from run to run}}<p>Earth needs something else each time, too. In a first campaign it is always food.</p></details>
-<p>Not in it yet: missions, trust, teams, satellites and tech. There is no sound, and a run is not saved when you close the page.</p>
+<p>Ask a strong colony too early, and it struggles for good. Ask a struggling one too early, and it dies. Ask too late, and children are lost. And what you send flies as long as a letter, so on Earth it is always later than you think.</p>
+
+<h4 id="suns">Every sun changes your ship</h4>
+<p>There are six kinds of sun. Each has something good and something bad, from the turn on which you land there until you land at the next one. They lie in another order in every run, and you see which sun it is before you choose.</p>
+{{table star-map.md # Suns}}
+<p><strong>An asteroid</strong> is one of the two worlds in {{asteroids}} of the choices. Everything about it is dangerous, so it is no place to settle, but it gives the most supplies.</p>
+<p><strong>The black hole</strong> lies on one route in every run. For your ship it is a shortcut: {{hole_turns}} turns to the next sun, and not {{flight_sun}}. But in each of them {{hole_outside}} turns pass outside. On Earth it gets worse twice as fast, and your colonies are ready sooner.</p>
+
+<h4>Your rooms get better</h4>
+<p>A lab makes knowledge, and with it you pay for better rooms: farms that need no crew, a telescope that shows every danger, engines that make each flight shorter. A faster ship saves children, because on Earth it gets worse by the turn. All {{improvements}} improvements stand under <a href="#rooms">Progression</a>.</p>
+
+<details><summary>The {{play_offers}} offers</summary>{{table builds/02_near-zone/rules.md # Offers}}</details>
+<details><summary>What is different in the next run</summary>{{table builds/02_near-zone/rules.md # What changes from run to run | cols=Ship; Crews; Food; It has already learned | as=Ship; Crews; Food; Already learned}}<p>“As at launch” means {{crews_start}} crews and {{food_start}} food. The long ship has more empty hexes, the full one has no telescope, and the fast one has no workshop.</p><p>You get one of these {{play_ships}} ships, and Earth needs food, medicine or room to live. A new run never has the ship or the need of the one before. The suns, the worlds and the offers change too. In a first campaign Earth always needs food, and you fly the known ship.</p></details>
+<p>Not in it yet: missions, trust, teams, satellites, crises and ruins. There is no sound. A run is kept after every action, so you can close the page and go on later.</p>
 
 <h3>How to read the screen</h3>
-<p>It goes from far away on the left to what you do now on the right. In the middle is where you are: your ship, and behind it the solar system. The camera can go from the ship to the flight and to the whole system. The mouse can do everything, and so can the keyboard. The game is made for a desktop computer, not for a phone.</p>
+<p>The world fills the whole window: your ship, one sun, or all suns. The camera flies between the three, so the ship and the map are one place. Panels lie over it like the instruments of a ship. You can open and close them. If one is closed, a warning about people you could lose still stands at the top or next to the bright button. One more key hides everything, and then you see only the world.</p>
+<p>The bright button at the bottom right is always the next step. The mouse can do everything, and so can the keyboard. The game is made for a desktop computer, not for a phone.</p>
 {{table interface-rules.md # Where everything stands | as=Place; It answers; You find there}}
-<details><summary>What stands on the map</summary>{{table star-map.md # What the player sees}}</details>
+<details><summary>What each panel shows</summary>{{table interface.md # The home screen in stage 2 | cols=Part; Shows; You can}}</details>
+<details><summary>The three views, and what stands on the map</summary>{{table interface.md # The maps}}{{table star-map.md # What the player sees}}</details>
 
 <h3>The full game</h3>
-<p>The rest of this part is the plan for the whole game. It still has the orders, the rivals and the war that <a href="#status">will be replaced</a>.</p>
+<p>The rest of this part is the plan for the whole game. It still has the orders, the rivals and the war that <a href="#status">will be replaced</a>, and the focus cards that <a href="#mechanics">better rooms may replace</a>.</p>
 
 <div class="trio">
   <div><h3>You want to</h3><p>In Chapter 1, win orders, learn tech and found colonies that like you. In Chapter 2, take Cradle.</p></div>
@@ -46,7 +58,7 @@ sources: mechanics.md voices.md last-order-and-endings.md planets-and-colonies.m
   <li><strong>Leave people, or don’t.</strong> Found a colony, leave one crew to dig a mine, or keep everybody aboard.</li>
   <li><strong>Place a satellite</strong> if you built one on the way.</li>
   <li><strong>Claim an order,</strong> or wait for a better world.</li>
-  <li><strong>Pick a focus card, then one of two routes.</strong> You see every danger on both, but only {{traits_seen}} traits of each world.</li>
+  <li><strong>Pick one of two routes.</strong> You see the sun and the length of both flights, but only {{traits_seen}} traits of each world.</li>
 </ol>
 
 <h3>What a good player learns</h3>

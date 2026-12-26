@@ -11,7 +11,7 @@ stage: 3
 
 In each campaign Earth is short of one thing: food, medicine or room to live. The player decides who pays for that: the children at home, who wait, or the people in a new colony, who are hurried.
 
-**What is chosen:** the eight rows about the need in [settled](../decisions/settled.md). Every number, name and detail below is a proposal, and nobody has played it.
+**What is chosen:** the eight rows about the need in [settled](../decisions/settled.md). Every number, name and detail below is a proposal. **[Stage 2](../builds/02_near-zone/rules.md#the-need-at-home) tries it by the turn:** there it gets worse as time passes, and not with each flight, so that a faster ship helps the children. If that works, this page follows.
 
 ## The steps
 

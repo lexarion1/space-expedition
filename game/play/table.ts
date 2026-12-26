@@ -10,20 +10,20 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { N } from '../src/rules/numbers.ts'
-import { act, CARDS, Refusal, replay, STORES, undo, type Run, type Start } from '../src/rules/run.ts'
+import { act, CREWED, Refusal, replay, STORES, undo, type Run, type Start } from '../src/rules/run.ts'
 import { flyOn, options, rim, view, type Glimpse, type View } from '../src/rules/view.ts'
 import { TRAITS } from '../src/rules/world.ts'
-import { askWords, better, CARD, colonyNote, comingText, crews, dangerLine, energyUse, foodUse, homeAhead, howTo, kinds, lastLetter, lasts, NEED, nextStar, nextTime, noBirth, OFFER, offerGains, offerNow, review, shipLine, shortage, SIDE, SIDES, sight, STATE, stepName, supplies, tell, turns, verdict } from '../src/text/words.ts'
+import { askWords, better, cap, colonyNote, comingText, count as amount, crews, dangerLine, energyUse, flightLine, foodUse, homeAhead, HOLE, howTo, improvementLine, kinds, lastLetter, lasts, lastWord, list, MODULE, NEED, nextStar, nextTime, noBirth, OFFER, offerGains, offerNow, review, shipLine, shortage, SIDE, SIDES, sight, STATE, stepName, steps, SUN, sunLine, sunSight, supplies, tell, turns, verdict } from '../src/text/words.ts'
 
 type Game = { seed: number; start: Start; commands: string[]; refused: string[]; answers: Record<string, string> }
 type Seat = { start: Start; seeds: number[]; games: Game[]; left: boolean }
 
 const HOME = fileURLToPath(new URL('..', import.meta.url)), SEATS = join(HOME, 'seats')
-/** Four people, each twice: once in a first campaign, once in a later one. Each pair has its own worlds. Rounds 1 and 2 were played with the race, under other rules. */
+/** Four people, each twice: once in a first campaign, once in a later one. Each pair has its own worlds. Rounds 1 to 3 were played under other rules. */
 const ROUNDS: Record<string, Record<string, [Start, number[]]>> = {
-  3: {
-    'newcomer-a': ['first', [121, 221, 321]], 'newcomer-b': ['full', [122, 222, 322]], 'veteran-a': ['full', [121, 221, 321]], 'veteran-b': ['first', [122, 222, 322]],
-    'explorer-a': ['first', [123, 223, 323]], 'explorer-b': ['full', [124, 224, 324]], 'breaker-a': ['full', [123, 223, 323]], 'breaker-b': ['first', [124, 224, 324]],
+  4: {
+    'newcomer-a': ['first', [141, 241, 341]], 'newcomer-b': ['full', [142, 242, 342]], 'veteran-a': ['full', [141, 241, 341]], 'veteran-b': ['first', [142, 242, 342]],
+    'explorer-a': ['first', [143, 243, 343]], 'explorer-b': ['full', [144, 244, 344]], 'breaker-a': ['full', [143, 243, 343]], 'breaker-b': ['first', [144, 244, 344]],
   },
 }
 const QUESTIONS: Record<string, string> = {
@@ -43,7 +43,9 @@ const save = (seat: string, s: Seat) => writeFileSync(join(SEATS, `${seat}.json`
 const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`)
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n)
 const traits = (w: Glimpse) => TRAITS.map((t, i) => `${t} ${w.traits[i] === null ? '?' : w.traits[i] ? '✕' : '✓'}`).join(', ')
-const world = (v: View, w: Glimpse) => `${w.name}: ${traits(w)}.${w.offer ? ` ${OFFER[w.offer].far}.` : ''}${w.wanted === null ? '' : w.wanted ? ` Earth looks for such a world.` : ` It is not what Earth looks for (${NEED[v.need].looks}).`}`
+const world = (v: View, w: Glimpse) => `${w.name}${w.rock ? ', an asteroid' : ''}: ${traits(w)}.${w.loads === null ? '' : ` ${supplies(w.loads)}.`}${w.offer ? ` ${OFFER[w.offer].far}.` : ''}${w.wanted === null ? '' : w.wanted ? ` Earth looks for such a world.` : ` It is not what Earth looks for (${NEED[v.need].looks}).`}`
+/** The way to this world, and what waits at home then. */
+const way = (v: View, w: Glimpse) => [`${flightLine(w)}, you land on turn ${w.land}. ${w.newSun ? sunLine(w.sun) : ''}`.trim(), `    on Earth then: “${stepName(v.need, w.home.step)}”, step ${w.home.step}${w.home.stored ? `, and ${w.home.stored} in store` : ''}. ${homeAhead(v, w).text}${w.ready.length ? ` Ready for Earth by then: ${list(w.ready)}.` : ''}`]
 
 function news(v: View, since: number): string[] {
   const list = v.news.filter((m) => m.arrives > since)
@@ -55,31 +57,32 @@ const sides = (v: View) => SIDES.map((x) => { const n = v.sides[x], next = nextS
 function look(run: Run, since = run.turn - 1): string {
   const v = view(run), y = v.year, out: string[] = [], a = homeAhead(v), h = v.home
   if (v.over) return [`=== ${v.over === 'lost' ? 'Nobody is left aboard' : `You have reached the edge. ${SIDES.reduce((n, x) => n + v.sides[x].stars, 0)} of 9 stars`}, on turn ${v.turn}.`, verdict(v),
-    ...SIDES.map((x) => `- ${SIDE[x].name}: ${SIDE[x].count(v.sides[x].count)} ${stars(v.sides[x].stars)}. ${review(v, x)}`), `The teacher: ${lastLetter(v)}`, ...(nextTime(v) ? [`Next time: ${nextTime(v)}`] : [])].join('\n')
+    ...SIDES.map((x) => `- ${SIDE[x].name}: ${SIDE[x].count(v.sides[x].count)} ${stars(v.sides[x].stars)}. ${review(v, x)}`), `The teacher: ${lastLetter(v)}`, ...(lastWord(v) ? [`A message without a name: ${lastWord(v)}`] : []), ...(nextTime(v) ? [`Next time: ${nextTime(v)}`] : [])].join('\n')
   const at = v.stop ? (v.stop.number ? `at world ${v.stop.number} of ${N.worlds}, ${v.stop.world.name}` : 'on Earth') : v.flight?.world ? `on the way to ${v.flight.world.name}` : 'on the way to the edge'
-  out.push(`=== Turn ${v.turn} of ${v.places.at(-1)!.turn}, ${at}`, sides(v))
+  out.push(`=== Turn ${v.turn}, ${at}${v.sun ? `, ${SUN[v.sun].name}` : ''}`, sides(v))
   if (shipLine(v)) out.push(shipLine(v))
-  out.push(`${NEED[v.need].name.toUpperCase()}   now "${stepName(v.need, h.step)}", step ${h.step} of ${N.lost.length - 1}${h.stored ? `, and ${h.stored} in store` : ''}. ${a.when}, on turn ${h.ahead.turn}: "${stepName(v.need, h.ahead.step)}", step ${h.ahead.step}. ${a.text}${h.worse.next > h.worse.now && h.worse.now ? ` The flight after that makes it ${h.worse.next} steps worse, not ${h.worse.now}.` : ''}`)
+  out.push(`${NEED[v.need].name.toUpperCase()}   now “${stepName(v.need, h.step)}”, step ${h.step} of ${N.lost.length - 1}${h.stored ? `, and ${h.stored} in store` : ''}. It gets 1 step worse every ${turns(h.every)}, next in ${turns(h.next)}. ${h.ahead ? `${a.when}, on turn ${h.ahead.turn}: “${stepName(v.need, h.ahead.step)}”, step ${h.ahead.step}. ${a.text}` : 'How it is when you land depends on your route: see NEXT.'}`)
   out.push(`STORAGE   food ${v.stores.food} (${sign(y.food)}: ${foodUse(v)})${lasts(v, 'food') && `, ${lasts(v, 'food')}`}   energy ${v.stores.energy} (${sign(y.energy)}: ${energyUse(v)})${lasts(v, 'energy') && `, ${lasts(v, 'energy')}`}   materials ${v.stores.materials}   ${v.capacity - v.stored} of ${v.capacity} places free   sealed containers: ${v.containers}`)
   out.push(`CREWS   ${v.crews}, ${v.idle} without work, beds for ${v.beds}. ${noBirth(v) ? `${noBirth(v)}.` : `The next one grows up on turn ${v.bornAt}.`}`)
+  out.push(`KNOWLEDGE   ${v.knowledge.have} (${sign(v.knowledge.each)})${v.tree.some((x) => x.state === 'learned') ? `. Learned: ${v.tree.filter((x) => x.state === 'learned').map((x) => x.name).join(', ')}` : ''}${v.engines.turns ? `. Every flight is ${turns(v.engines.turns)} shorter` : ''}`)
   if (shortage(v)) out.push(`!! ${shortage(v)}`)
   if (y.dark.length) out.push(`!! Not enough energy: ${kinds(y.dark.map((x) => x.module!))} will be dark at the end of this turn.`)
   const fresh = news(v, since)
   if (fresh.length) out.push('LETTERS', ...fresh)
-  const work = (x: View['hexes'][number]) => (x.dark ? ' [GOES DARK]' : x.module === 'homes' ? ` [${x.beds} beds]` : !['farm', 'reactor', 'workshop'].includes(x.module!) ? '' : x.dim && x.module === 'workshop' ? ' [was dark, no use now]' : x.works ? ' [crew]' : x.crew ? ' [crew, starts next turn]' : ' [NO CREW]')
+  const work = (x: View['hexes'][number]) => (x.dark ? ' [GOES DARK]' : x.module === 'homes' ? ` [${x.beds} beds]` : !CREWED.includes(x.module!) || (!x.crew && !x.waits) ? '' : x.dim && x.module === 'workshop' ? ' [was dark, no use now]' : x.works ? ' [crew]' : x.crew ? ' [crew, starts next turn]' : ' [NO CREW]')
   out.push(`SHIP, room by room\n  ${v.hexes.map((x) => `${x.q},${x.r} ${x.job ? `(${x.job.what === 'hull' ? 'empty room' : x.job.what}, ready on turn ${x.job.done})` : x.module ? x.module + work(x) : 'EMPTY'}`).join(' | ')}`)
   if (v.extra) out.push(`  Your people are building outside, at ${v.extra.q},${v.extra.r}: ${v.extra.what === 'hull' ? 'a new empty room' : `a new room with ${v.extra.what === 'homes' ? '' : 'a '}${v.extra.what}`}, ready on turn ${v.extra.done}`)
   if (v.colonies.length) out.push('COLONIES', ...v.colonies.map((c) => `  ${c.id}. ${c.name}: ${c.state === 'dead' ? STATE.dead : `${STATE[c.state]}, ${crews(c.alive)}. ${colonyNote(c).text}.${c.wanted ? ' Earth looks for such a world.' : ''}`}`))
   const s = v.stop
   if (s) {
-    if (s.number) out.push(`${s.world.name.toUpperCase()}   ${sight(v)}`, `  ${TRAITS.map((t, i) => `${t} ${s.world.traits[i] ? '✕' : '✓'}`).join(', ')}. ${dangerLine(s.world.traits)}${s.world.wanted ? ' Earth looks for such a world.' : ''}`)
+    if (s.number) out.push(`${s.world.name.toUpperCase()}   ${[s.world.rock ? 'An asteroid.' : '', sunSight(v), sight(v)].filter(Boolean).join(' ')}`, `  ${TRAITS.map((t, i) => `${t} ${s.world.traits[i] ? '✕' : '✓'}`).join(', ')}. ${dangerLine(s.world.traits, s)}${s.world.wanted ? ' Earth looks for such a world.' : ''}`)
     else out.push(`EARTH   ${sight(v)}`)
     if (s.offer) { const o = OFFER[s.offer.what]; out.push(`  OFFER. ${o.name}. ${o.story} ${s.offer.answer ? `You said: ${o[s.offer.answer].label}.` : s.offer.yes && s.offer.no ? s.offer.yes : offerNow(v)}`) }
-    out.push(`  ${s.loads ? `${supplies(s.loads)} left to take` : 'No supplies left here'}.${s.send.given ? ` The container of this world has left for ${s.send.given}.` : ''}`)
-    if (s.next) out.push(`NEXT, on turn ${s.next.turn}`, ...s.next.worlds.map((w, i) => `  ${i ? 'right' : 'left'}: ${world(v, w)}${s.route === i ? '   <- your choice' : ''}`))
-    else out.push(`NEXT   the edge, on turn ${v.places.at(-1)!.turn}. This is the last world.`)
-  } else if (v.flight) out.push(v.flight.world ? `FLIGHT   you land on turn ${v.flight.turn}. ${world(v, v.flight.world)}` : `FLIGHT   you are at the edge on turn ${v.flight.turn}.`)
-  out.push(`COMING   ${v.coming.map((c) => `turn ${c.turn}: ${comingText(c)}`).join(' | ')}`, `BONUS   ${CARD[v.focus].name}: ${CARD[v.focus].note}`, ...commands(run, v))
+    out.push(`  ${s.loads ? `${supplies(s.loads)} left to take` : 'No supplies left here'}.${s.send.given.length ? ` ${s.send.given.length === 1 ? 'A container has' : 'Containers have'} left for ${list(s.send.given)}.` : ''}`)
+    if (s.next) out.push('NEXT', ...s.next.flatMap((w, i) => { const [first, ...rest] = way(v, w); return [`  ${i ? 'right' : 'left'}: ${world(v, w)}${s.route === i ? '   <- your choice' : ''}`, `    ${first}`, ...rest] }))
+    else out.push(`NEXT   the edge, on turn ${s.edge!.land}. This is the last world.`)
+  } else if (v.flight) out.push(v.flight.world ? `FLIGHT   ${turns(v.flight.left)} of ${v.flight.of} left, you land on turn ${v.flight.turn}.${v.flight.hole ? ` ${HOLE.name}: ${HOLE.story}` : ''} ${world(v, v.flight.world)}` : `FLIGHT   you are at the edge on turn ${v.flight.turn}.`)
+  out.push(`COMING   ${v.coming.map((c) => `turn ${c.turn}: ${comingText(c)}`).join(' | ')}`, ...commands(run, v))
   return out.join('\n')
 }
 
@@ -100,24 +103,29 @@ function commands(run: Run, v: View): string[] {
   for (const c of v.colonies) {
     if (!c.ask.problem) { const w = askWords(v, c); out.push(`> ask ${c.id}   ${c.ask.hurried ? 'hurry' : 'ask'} ${c.name}: ${w.gain}. ${w.cost}`) }
   }
+  const learn = v.tree.filter((x) => !x.problem), later = v.tree.filter((x) => x.state === 'open' && x.problem)
+  for (const x of learn) out.push(`> improve ${x.key}   ${x.name}, for ${x.price} knowledge: ${improvementLine(x)}`)
+  if (later.length) out.push(`  Not enough knowledge yet: ${later.map((x) => `${x.name} ${x.price}`).join(', ')}   (tree: all improvements)`)
   if (s) {
     if (s.offer?.asks) for (const a of ['yes', 'no'] as const) { const x = OFFER[s.offer.what][a]; out.push(`> offer ${a}   ${x.label}: ${offerGains(v, a).map((g) => g.text).join(', ')}${s.offer[a] ? `. Not possible: ${s.offer[a]}` : ''}`) }
     if (s.loads) out.push(`> load food | load energy | load materials   ${N.load} each. Add a number for more: load food 2`)
     if (s.number) out.push('> leave NUMBER   so many crews stay here for good')
-    if (s.number && !s.send.given) {
+    if (s.number && s.send.left) {
       const weak = v.colonies.filter((c) => !c.help), ways = [...STORES.filter((x) => v.stores[x] >= N.container), ...(v.containers ? ['container'] : [])]
-      if (!s.send.container || !s.send.hold || weak.length) out.push('  One container can leave from this world, for Earth or for a colony:')
+      if (!s.send.container || !s.send.hold || weak.length) out.push(`  ${cap(amount(s.send.left, 'container'))}${s.send.given.length ? ' more' : ''} can leave from this world, for Earth or for a colony:`)
       if (!s.send.container) out.push(`> home container   a sealed container for Earth: ${better(N.containerSteps, s.send.counts)}`)
       if (!s.send.hold) out.push(`> home hold   ${N.container} ${N.needs[v.need].store} from your storage for Earth: ${better(N.containerSteps, s.send.counts)}`)
       for (const c of weak) out.push(`${ways.length ? `> help ${c.id} ${ways.join(' | ')}` : `  help ${c.id} (you do not have enough now)`}   ${c.name} becomes strong, for ${N.container} food, energy or materials, or for a sealed container: ${N.points[0] - N.points[1]} point more`)
     }
-    if (!s.turned) out.push(`> focus ${CARDS.filter((c) => c !== v.focus).join(' | ')}   change your bonus: ${CARDS.filter((c) => c !== v.focus).map((c) => `${CARD[c].name}: ${CARD[c].note}`).join('. ')}`)
     if (s.next) out.push('> route left | route right')
   }
   if (v.containers) out.push(`> open food | open energy | open materials   one sealed container: ${N.container} of it`)
-  out.push('> end   one turn     > fly   end turns until something needs you     > any time: look, news (all letters), undo, drop WHAT NUMBER, rules')
+  out.push('> end   one turn     > fly   end turns until something needs you     > any time: look, news (all letters), tree, undo, drop WHAT NUMBER, rules')
   return out
 }
+
+/** All improvements, room by room. */
+const tree = (v: View) => ['BETTER ROOMS', ...v.tree.map((x) => `  ${cap(MODULE[x.room])}, level ${x.level === 2 ? 2 : 3}: ${x.name} (${x.key}), ${x.price} knowledge. ${improvementLine(x)} ${x.state === 'learned' ? 'LEARNED' : x.problem ?? 'You can pay for it now.'}`)]
 
 const asking = (g: Game) => ['The run is over. Answer as the person you play, then decide what this person does next:',
   ...Object.entries(QUESTIONS).filter(([k]) => !g.answers[k]).map(([k, q]) => `> answer ${k} = ...   ${q}`)].join('\n')
@@ -152,6 +160,7 @@ function play(seat: string, words: string[]) {
   for (const command of text.split(';').map((x) => x.trim()).filter(Boolean)) {
     if (command === 'look') continue
     if (command === 'news') { all = true; continue }
+    if (command === 'tree') { say(...tree(view(run))); continue }
     if (command === 'places') { say(`Places for a new room: ${rim(run).map(bedNote(run)).join(' ')}`); continue }
     try {
       if (command === 'fly') {
@@ -187,7 +196,7 @@ function count(dir: string) {
     for (const [i, g] of s.games.entries()) {
       const run = replay(g.seed, g.start, g.commands), v = view(run), n = (what: string) => g.commands.filter((c) => c.startsWith(what)).length
       say(`\n${file.replace('.json', '')}, run ${i + 1}, seed ${g.seed}, ${g.start}: ${v.over ? `${v.over === 'lost' ? 'lost the ship' : `${SIDES.reduce((x, y) => x + v.sides[y].stars, 0)} stars`}, ${SIDES.map((x) => `${x} ${v.sides[x].count} (${v.sides[x].stars})`).join(', ')}` : `not finished, turn ${v.turn}`}, hungry ${v.log.filter((l) => l.hungry).length} times, ${g.commands.length} commands, ${g.refused.length} refused`)
-      say(`  containers home ${n('home')}, asked ${n('ask')}, helped ${n('help')}, built ${n('build')}, ends of a turn ${n('end')}`, ...v.colonies.map((c) => `  ${c.name}: left ${c.left}, ${c.state}${c.sent ? `, ${c.sent.steps} steps on turn ${c.sent.turn}${c.sent.hurried ? ', hurried' : ''}` : ''}`))
+      say(`  containers home ${n('home')}, asked ${n('ask')}, helped ${n('help')}, built ${n('build')}, ends of a turn ${n('end')}`, `  suns: ${v.suns.map((x) => (x.pair && x.picked !== null ? SUN[x.pair[x.picked]].name : '-')).join(', ')}. ${turns(v.outside)} outside. Learned: ${run.learned.join(', ') || 'nothing'}`, ...v.colonies.map((c) => `  ${c.name}: left ${c.left}, ${c.state}${c.sent ? `, ${steps(c.sent.steps)} on turn ${c.sent.turn}${c.sent.hurried ? ', hurried' : ''}` : ''}`))
       for (const [k, a] of Object.entries(g.answers)) say(`  ${k}: ${a}`)
     }
     say(s.left ? '  left the table' : '  still sitting')

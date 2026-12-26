@@ -17,7 +17,9 @@ import type { Saved } from '../src/screen/session.ts'
 const ME = fileURLToPath(import.meta.url), CHROME = 'http://127.0.0.1:9333'
 /** runs: every run of this seat, as far as it got. */
 interface Seat { url: string; size: [number, number]; target?: string; start: number; n: number; runs: Saved[] }
-interface Line { n: number; s: number; what: string; at: unknown; hit: string; turn: number; sides: string; dialog: string; note: string; strip: string; tab: string; stop: string; say: string }
+/** What the page showed after an action. asks: the open question at the bottom. next: what the big button does now. view: how far you look. open: the panels that are open. */
+interface Seen { sides: string; dialog: string; asks: string; next: string; strip: string; coach: string; view: string; open: string }
+interface Line extends Seen { n: number; s: number; what: string; at: unknown; hit: string; turn: number; say: string }
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 
 async function connect(url: string) {
@@ -45,9 +47,10 @@ function setup([dir, url, ...names]: string[]) {
 
 /** What the page says, for the log. Runs inside the page. */
 const READ = `(() => {
-  const t = (s) => document.querySelector(s)?.innerText?.replace(/\\s+/g, ' ').trim() ?? ''
-  const sides = [...document.querySelectorAll('#top .side b')].map((e) => e.innerText).join(' ')
-  return { run: window.run(), sides, dialog: document.querySelector('dialog')?.open ? t('dialog h1') : '', note: t('#bottom .note'), strip: t('#strip'), tab: t('[aria-selected=true]'), stop: t('#body h2') }
+  const there = (e) => !!e && e.checkVisibility({ visibilityProperty: true }), t = (s) => { const e = document.querySelector(s); return there(e) ? e.innerText.replace(/\\s+/g, ' ').trim() : '' }
+  const sides = [...document.querySelectorAll('#goals .goal')].map((e) => (e.querySelector('b')?.innerText ?? '?') + ' ' + '★'.repeat(+(e.querySelector('.stars')?.getAttribute('aria-label')?.[0] ?? 0))).join(', ')
+  return { run: window.run(), sides, dialog: document.querySelector('dialog')?.open ? t('dialog h1') : '', asks: t('#console h2'), next: [t('#says'), t('#dial .note')].filter(Boolean).join(': '), strip: t('#strip'), coach: t('#coach'),
+    view: document.querySelector('#views [aria-pressed=true][data-view]')?.dataset.view ?? '', open: ['earth', 'goals', 'colonies', 'chart', 'letters', 'console', 'tree', 'word'].filter((id) => there(document.getElementById(id))).join(' ') }
 })()`
 
 async function play([name, what = 'look', ...rest]: string[]) {
@@ -84,11 +87,11 @@ async function play([name, what = 'look', ...rest]: string[]) {
     await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key, windowsVirtualKeyCode: code })
   } else if (what !== 'open' && what !== 'look') { page.close(); return console.log('open | look | click X Y | hover X Y | scroll X Y DOWN | key F') }
   await sleep(450)
-  for (let i = 0; i < 60 && await js(`!!document.querySelector('#game.flying')`); i++) await sleep(200)
+  for (let i = 0; i < 60 && await js(`!!document.querySelector('#game.flying, #game.moving')`); i++) await sleep(200)
   for (let i = 0; i < 20 && await js(`document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().endTime < 9e4)`); i++) await sleep(100) // no picture in the middle of a movement
   const shot = join(dir, `${String(++seat.n).padStart(3, '0')}.png`)
   writeFileSync(shot, Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  const { run, ...seen } = await js(READ) as Pick<Line, 'sides' | 'dialog' | 'note' | 'strip' | 'tab' | 'stop'> & { run: Saved }, last = seat.runs.at(-1)
+  const { run, ...seen } = await js(READ) as Seen & { run: Saved }, last = seat.runs.at(-1)
   const same = last && last.seed === run.seed && last.start === run.start && run.commands.length >= last.commands.length - 1 // one undo takes one command back
   if (same) seat.runs[seat.runs.length - 1] = run
   else if (run.commands.length) seat.runs.push(run)

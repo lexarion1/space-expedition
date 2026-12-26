@@ -2,12 +2,14 @@
 type: system
 title: Focus cards
 description: The five boosts you choose from at every jump
-status: in-build
+status: proposal
 chapter: 1
-stage: 2
+stage: 3
 ---
 
 # Focus cards - one boost per jump
+
+**Out of stage 2 since 2026-12-26.** The test at the end of this page came out badly: 17 of 18 runs of AI actors ended with the card Grow. [Improvements](tech-and-scientists.md#improvements) for each kind of room took their place there. Whether the cards go for good is [open](../decisions/open.md).
 
 From the strategy cards in Twilight Imperium. At every jump, pick one of five. **A card is a boost to something you already do,** chosen for your next move. All normal actions stay available. The idea of five simple boosts is [settled](../decisions/settled.md).
 

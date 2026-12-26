@@ -11,7 +11,7 @@ stage: 3
 
 Earth has two voices. **The office** gives missions and pays for them before you start. **The class** needs [deliveries](the-need.md#what-a-colony-sends) and pays nothing. The player decides whom to work for, and who pays if it goes wrong.
 
-**What is chosen:** you are the only company, and Earth gives the tasks, pays first and expects results. That is [settled](../decisions/settled.md). Everything else below is a proposal, and nobody has played it. It takes the place of the race in [orders](orders.md), which is still what the playable game does.
+**What is chosen:** you are the only company, and Earth gives the tasks, pays first and expects results. That is [settled](../decisions/settled.md). Everything else below is a proposal, and nobody has played it. It takes the place of the race in [orders](orders.md). The playable game has neither of them yet.
 
 ## A mission
 

@@ -9,6 +9,8 @@ stage: 2
 
 # Companies and rivals - three ways to bend a contract
 
+**Out of date since 2026-12-26:** there are no rival companies and no war of conquest any more, and home is Earth: see [settled](../decisions/settled.md). This file stays until Chapter 2 has a new design, because the simulations of the whole game read it.
+
 You play one company, and the other two are your rivals. Cradle's contract asks for **living people** on a **habitable** world under a **captain**. Each company bends one word.
 
 | Company | Direction | Word it bends | Price |

@@ -1,28 +1,35 @@
 /** What a player may change about the screen: how big, how fast, how still, and which keys. No rule changes. */
 
-export type Action = 'next' | 'end' | 'undo' | 'ship' | 'map' | 'help'
+export type Action = 'next' | 'end' | 'undo' | 'ship' | 'map' | 'hide' | 'earth' | 'goals' | 'colonies' | 'tree' | 'letters' | 'names' | 'help'
 /** Every key of the game that can be changed, with its first letter and what it does. */
 export const ACTIONS: Record<Action, { key: string; what: string }> = {
   next: { key: 'f', what: 'The bright button: your next step, or fly' },
   end: { key: 'e', what: 'End exactly one turn' },
   undo: { key: 'u', what: 'Take back' },
-  ship: { key: 'b', what: 'Go to your ship, to build' },
-  map: { key: 'm', what: 'Change the view: your ship, the flight, the whole system' },
+  ship: { key: 'b', what: 'Go to the rooms of your ship' },
+  map: { key: 'm', what: 'Change the view: your ship, this sun, all suns' },
+  hide: { key: 'x', what: 'Hide all panels, and show them again' },
+  tree: { key: 't', what: 'Better rooms: what your labs can learn' },
+  earth: { key: 'r', what: 'The class on Earth, on or off' },
+  goals: { key: 'g', what: 'The stars of the three sides, on or off' },
+  colonies: { key: 'c', what: 'Your people on other worlds, on or off' },
+  letters: { key: 'l', what: 'Go to the letters, or close them' },
+  names: { key: 'n', what: 'A name on every room, on or off' },
   help: { key: 'h', what: 'How to play' },
 }
 /** Keys that stay as they are, because every desktop game has them there. */
 export const FIXED: [string, string][] = [
-  ['1 to 5', 'Open one of the five questions at a world'], ['Arrows', 'Move between rooms, questions and choices'], ['Tab', 'Go to the next part of the screen'], ['Enter', 'Choose'], ['Esc', 'Go back, or open the menu'],
+  ['1 to 5', 'The five round buttons around the bright one'], ['Arrows', 'Move between rooms and choices, and scroll what is long'], ['Tab', 'Go to the next part of the screen'], ['Enter', 'Choose'], ['Esc', 'Go back, or open the menu'],
 ]
 
-/** text: how big, 1 is normal. pace: milliseconds for one turn of a flight. calm: less movement, or null for what the computer says. */
-export interface Settings { text: number; pace: number; calm: boolean | null; keys: Record<Action, string> }
+/** text: how big, 1 is normal. pace: milliseconds for one turn of a flight. calm: less movement, or null for what the computer says. names: a name on every room, and not only where the mouse is. */
+export interface Settings { text: number; pace: number; calm: boolean | null; names: boolean; keys: Record<Action, string> }
 export const TEXT: [string, number][] = [['Normal', 1], ['Large', 1.15], ['Larger', 1.3]]
 export const PACE: [string, number][] = [['Slow', 650], ['Normal', 330], ['Fast', 140], ['At once', 0]]
 
 const names = Object.keys(ACTIONS) as Action[]
 const first = () => Object.fromEntries(names.map((a) => [a, ACTIONS[a].key])) as Record<Action, string>
-export const settings: Settings = { text: 1, pace: 330, calm: null, keys: first() }
+export const settings: Settings = { text: 1, pace: 330, calm: null, names: false, keys: first() }
 
 /** Take over what was kept. Whatever is broken or unknown stays as it was at first. */
 export function load(kept: string | null) {
@@ -31,7 +38,9 @@ export function load(kept: string | null) {
   settings.text = TEXT.some(([, n]) => n === x.text) ? x.text! : 1
   settings.pace = PACE.some(([, n]) => n === x.pace) ? x.pace! : 330
   settings.calm = typeof x.calm === 'boolean' ? x.calm : null
-  const keys = Object.fromEntries(names.map((a) => [a, x.keys?.[a] ?? ACTIONS[a].key])) as Record<Action, string>, all = Object.values(keys) // an action that is new since then gets its first letter
+  settings.names = x.names === true
+  const mine = names.map((a) => x.keys?.[a]).filter(Boolean), free = 'abcdefghijklmnopqrstuvwxyz'.split('').filter((k) => !mine.includes(k) && !names.some((a) => ACTIONS[a].key === k))
+  const keys = Object.fromEntries(names.map((a) => [a, x.keys?.[a] ?? (mine.includes(ACTIONS[a].key) ? free.shift() : ACTIONS[a].key)])) as Record<Action, string>, all = Object.values(keys) // an action that is new since then gets its first letter, or a free one
   settings.keys = all.every((k) => /^[a-z]$/.test(k)) && new Set(all).size === names.length ? keys : first()
 }
 

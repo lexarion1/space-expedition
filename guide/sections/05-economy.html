@@ -1,12 +1,12 @@
 <!--
 title: Economy
-sources: economy.md city-ship.md
+sources: economy.md city-ship.md builds/02_near-zone/rules.md
 -->
 <h2>Economy: no money, never enough people</h2>
 <p class="lead">There is no shop and no trading. You decide what to carry, what to build and whom to leave behind. Remember one price: a module costs {{module_price}}, and a sealed container holds {{container}} of anything.</p>
 
 <h3>Why every stop matters</h3>
-<p>The ship you start with loses food and energy every single turn, even when every module works. That is on purpose: only stops, orders and hard choices keep it alive.</p>
+<p>The ship you start with loses food and energy every single turn, even when every module works. That is on purpose: only stops, orders, better rooms and hard choices keep it alive.</p>
 <div class="balance">
   <div><h4>Food each turn</h4>
     <p class="bar in" style="--n:{{food_made}}"><i></i><span>{{food_made}} made by {{farms}} farms</span></p>
@@ -17,9 +17,11 @@ sources: economy.md city-ship.md
     <p class="bar use" style="--n:{{energy_used}}"><i></i><span>{{energy_used}} used by modules and engines</span></p>
     <p>You start with {{energy_start}}. Without a stop you go dark on turn {{energy_ends}}.</p></div>
 </div>
+<p><strong>This part shows the numbers of the full game.</strong> In the game that you can play the ship starts with one more reactor, and a workshop saves more. There the ship picks for you what goes dark, and hungry turns are counted over the whole run. <a href="../builds/02_near-zone/rules.md">The rules</a> name every difference.</p>
 
 <h3>What flows in, what flows out</h3>
 {{table economy.md # One question per resource | cols=Comes in; Resource; Goes out; The question it asks | as=Comes in; Resource; Goes out; It asks you | class=flow}}
+<p>Knowledge is not like the others. You don’t load it, it takes no room, and it never gets lost. A lab makes it, and it pays for <a href="#rooms">better rooms</a>.</p>
 
 <h3>The rules that make it tight</h3>
 {{section economy.md # Rules}}
@@ -33,8 +35,9 @@ sources: economy.md city-ship.md
 {{table economy.md # Building takes time}}
 
 <h3>Prices in the war</h3>
+<p>There will be no war to conquer Cradle any more, so these prices go when the files are rewritten.</p>
 {{table economy.md # Chapter 2 and the finale}}
 
 <details><summary>How we check that the economy is healthy</summary>
-<p>A simulation plays Chapter 1 with these prices and checks every target. No person has played it yet.</p>
+<p>A simulation plays Chapter 1 with these prices and checks every target but the last, which needs the war. No person has played this whole chapter yet.</p>
 {{table economy.md # What healthy looks like}}</details>

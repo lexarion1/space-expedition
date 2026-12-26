@@ -11,3 +11,4 @@ game/dist/
 
 # The pictures as they came, 500 MB with the first, painted set and the tests. The game has its own small copies in game/public/art/
 game/art/raw/
+game/art/base/crew.png

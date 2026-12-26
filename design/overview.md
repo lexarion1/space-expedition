@@ -9,6 +9,8 @@ stage: 1
 
 # Overview - the whole game on one page
 
+**Out of date since 2026-12-26:** there are no rival companies and no war of conquest any more, and home is Earth: see [settled](../decisions/settled.md). The rivals and the war stay on this page until Chapter 2 has a new design.
+
 You command one company's city-ship. In Chapter 1 you fly away from Cradle, the core planet, and race two rival companies to fulfil its orders. Then comes an order your people cannot accept. In Chapter 2 you arm the ship, fight your way back through everything you left behind, and take Cradle itself. Then someone else comes home: the first expedition, which Cradle kept secret.
 
 ## The two chapters
@@ -30,8 +32,8 @@ What the player does, verb by verb, and what happens in one turn: [mechanics](me
 
 ## Core loop, Chapter 1
 
-1. **Pick a focus, then a route** for the next jump. See [focus cards](focus-cards.md) and [star map](star-map.md).
-2. **Run the city.** Assign crews, build on the hull, research, send messages.
+1. **Pick one of two routes,** to another sun or to another world of the same sun. See [star map](star-map.md).
+2. **Run the city.** Assign crews, build on the hull, make rooms better, send messages. See [improvements](tech-and-scientists.md#improvements).
 3. **End the turn: one year passes.** Old orders and old news arrive, people are born, something may go wrong.
 4. **Arrive.** Harvest, probe the planet, decide how many people to leave here, and place a satellite if you have one ready.
 5. **Claim an order now, or wait for something better.** Then fly on.

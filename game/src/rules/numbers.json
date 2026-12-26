@@ -3,9 +3,7 @@
  "flawChance": 0.5,
  "freeHungry": 2,
  "mustStay": 1,
- "worse": 2,
- "worseLate": 3,
- "worseFrom": 5,
+ "worseEvery": 2,
  "stars": {
   "class": [
    15,
@@ -75,8 +73,8 @@
   }
  },
  "startStep": {
-  "first": 1,
-  "full": 2
+  "first": -2,
+  "full": -1
  },
  "storedSteps": 2,
  "children": 24,
@@ -94,7 +92,7 @@
   "strong": 2,
   "wanted": 3
  },
- "readyAfter": 3,
+ "readyAfter": 12,
  "colonyNews": 3,
  "thanksAfter": 8,
  "thanks": 1,
@@ -117,7 +115,7 @@
   {
    "q": 3,
    "r": 0,
-   "module": null
+   "module": "lab"
   },
   {
    "q": 4,
@@ -181,7 +179,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": null
+     "module": "lab"
     },
     {
      "q": 4,
@@ -225,7 +223,8 @@
     }
    ],
    "crews": 10,
-   "food": 15
+   "food": 15,
+   "learned": []
   },
   "long": {
    "layout": [
@@ -247,7 +246,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": null
+     "module": "lab"
     },
     {
      "q": 4,
@@ -293,10 +292,16 @@
      "q": 2,
      "r": 2,
      "module": null
+    },
+    {
+     "q": 3,
+     "r": 2,
+     "module": null
     }
    ],
    "crews": 8,
-   "food": 15
+   "food": 15,
+   "learned": []
   },
   "full": {
    "layout": [
@@ -318,7 +323,7 @@
     {
      "q": 3,
      "r": 0,
-     "module": null
+     "module": "lab"
     },
     {
      "q": 4,
@@ -362,7 +367,146 @@
     }
    ],
    "crews": 11,
-   "food": 10
+   "food": 10,
+   "learned": []
+  },
+  "fast": {
+   "layout": [
+    {
+     "q": 0,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 1,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 0,
+     "module": "farm"
+    },
+    {
+     "q": 3,
+     "r": 0,
+     "module": "lab"
+    },
+    {
+     "q": 4,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 5,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 2,
+     "r": -1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": -1,
+     "module": "farm"
+    },
+    {
+     "q": 4,
+     "r": -1,
+     "module": "antenna"
+    },
+    {
+     "q": 1,
+     "r": 1,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": 1,
+     "module": "telescope"
+    }
+   ],
+   "crews": 9,
+   "food": 15,
+   "learned": [
+    "ion-engines"
+   ]
+  },
+  "learned": {
+   "layout": [
+    {
+     "q": 0,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 1,
+     "r": 0,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 0,
+     "module": "farm"
+    },
+    {
+     "q": 3,
+     "r": 0,
+     "module": "lab"
+    },
+    {
+     "q": 4,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 5,
+     "r": 0,
+     "module": "homes"
+    },
+    {
+     "q": 2,
+     "r": -1,
+     "module": "workshop"
+    },
+    {
+     "q": 3,
+     "r": -1,
+     "module": "farm"
+    },
+    {
+     "q": 4,
+     "r": -1,
+     "module": "antenna"
+    },
+    {
+     "q": 1,
+     "r": 1,
+     "module": "reactor"
+    },
+    {
+     "q": 2,
+     "r": 1,
+     "module": null
+    },
+    {
+     "q": 3,
+     "r": 1,
+     "module": "telescope"
+    }
+   ],
+   "crews": 9,
+   "food": 10,
+   "learned": [
+    "second-bench"
+   ]
   }
  },
  "crewSize": 100,
@@ -377,14 +521,234 @@
  "farm": 3,
  "reactor": 3,
  "workshop": 4,
+ "lab": 2,
  "uses": {
   "homes": 1,
   "farm": 1,
   "reactor": 0,
   "workshop": 1,
+  "telescope": 1,
   "antenna": 1,
-  "telescope": 1
+  "lab": 1
  },
+ "tree": [
+  {
+   "key": "double-decks",
+   "name": "Double decks",
+   "room": "homes",
+   "level": 2,
+   "price": 8,
+   "value": 2,
+   "says": "Each homes holds 2 crews more"
+  },
+  {
+   "key": "nursery",
+   "name": "Nursery",
+   "room": "homes",
+   "level": "a",
+   "price": 14,
+   "value": 4,
+   "says": "A new crew grows up every 4 turns"
+  },
+  {
+   "key": "sleeping-hall",
+   "name": "Sleeping hall",
+   "room": "homes",
+   "level": "b",
+   "price": 14,
+   "value": 0,
+   "says": "Crews without work eat nothing"
+  },
+  {
+   "key": "tall-farms",
+   "name": "Tall farms",
+   "room": "farm",
+   "level": 2,
+   "price": 8,
+   "value": 1,
+   "says": "Each farm makes 1 food more"
+  },
+  {
+   "key": "harvest-robots",
+   "name": "Harvest robots",
+   "room": "farm",
+   "level": "a",
+   "price": 14,
+   "value": 0,
+   "says": "Farms need no crew"
+  },
+  {
+   "key": "night-harvest",
+   "name": "Night harvest",
+   "room": "farm",
+   "level": "b",
+   "price": 14,
+   "value": 1,
+   "says": "Each farm makes 1 food more again"
+  },
+  {
+   "key": "hot-core",
+   "name": "Hot core",
+   "room": "reactor",
+   "level": 2,
+   "price": 8,
+   "value": 1,
+   "says": "Each reactor makes 1 energy more"
+  },
+  {
+   "key": "self-running-core",
+   "name": "Self-running core",
+   "room": "reactor",
+   "level": "a",
+   "price": 14,
+   "value": 0,
+   "says": "Reactors need no crew"
+  },
+  {
+   "key": "twin-core",
+   "name": "Twin core",
+   "room": "reactor",
+   "level": "b",
+   "price": 14,
+   "value": 1,
+   "says": "Each reactor makes 1 energy more again"
+  },
+  {
+   "key": "big-tools",
+   "name": "Big tools",
+   "room": "workshop",
+   "level": 2,
+   "price": 8,
+   "value": 2,
+   "says": "A workshop saves 2 more"
+  },
+  {
+   "key": "fast-hands",
+   "name": "Fast hands",
+   "room": "workshop",
+   "level": "a",
+   "price": 14,
+   "value": 1,
+   "says": "Every job is done 1 turn sooner"
+  },
+  {
+   "key": "container-press",
+   "name": "Container press",
+   "room": "workshop",
+   "level": "b",
+   "price": 14,
+   "value": 2,
+   "says": "2 containers may leave from each world"
+  },
+  {
+   "key": "big-mirror",
+   "name": "Big mirror",
+   "room": "telescope",
+   "level": 2,
+   "price": 8,
+   "value": 5,
+   "says": "You see all 5 traits of the next worlds"
+  },
+  {
+   "key": "survey-probes",
+   "name": "Survey probes",
+   "room": "telescope",
+   "level": "a",
+   "price": 14,
+   "value": 2,
+   "says": "Each world gives 2 supplies more"
+  },
+  {
+   "key": "landing-maps",
+   "name": "Landing maps",
+   "room": "telescope",
+   "level": "b",
+   "price": 14,
+   "value": 1,
+   "says": "On each world 1 danger kills nobody"
+  },
+  {
+   "key": "clear-line",
+   "name": "Clear line",
+   "room": "antenna",
+   "level": 2,
+   "price": 8,
+   "value": 4,
+   "says": "Colonies are ready 4 turns sooner"
+  },
+  {
+   "key": "good-advice",
+   "name": "Good advice",
+   "room": "antenna",
+   "level": "a",
+   "price": 14,
+   "value": 1,
+   "says": "Each delivery of a colony takes 1 step more off"
+  },
+  {
+   "key": "radio-school",
+   "name": "Radio school",
+   "room": "antenna",
+   "level": "b",
+   "price": 14,
+   "value": 1,
+   "says": "At each landing 1 child less is lost"
+  },
+  {
+   "key": "second-bench",
+   "name": "Second bench",
+   "room": "lab",
+   "level": 2,
+   "price": 8,
+   "value": 1,
+   "says": "Each lab makes 1 knowledge more"
+  },
+  {
+   "key": "field-lab",
+   "name": "Field lab",
+   "room": "lab",
+   "level": "a",
+   "price": 14,
+   "value": 4,
+   "says": "Each landing brings 4 knowledge"
+  },
+  {
+   "key": "seed-boxes",
+   "name": "Seed boxes",
+   "room": "lab",
+   "level": "b",
+   "price": 14,
+   "value": 8,
+   "says": "A struggling colony gets strong by itself, 8 turns after you left it"
+  },
+  {
+   "key": "ion-engines",
+   "name": "Ion engines",
+   "room": "engines",
+   "level": 2,
+   "price": 8,
+   "value": 1,
+   "says": "Each flight takes 1 turn less"
+  },
+  {
+   "key": "star-engines",
+   "name": "Star engines",
+   "room": "engines",
+   "level": "a",
+   "price": 14,
+   "value": 1,
+   "says": "Each flight takes 1 turn less again"
+  },
+  {
+   "key": "cold-engines",
+   "name": "Cold engines",
+   "room": "engines",
+   "level": "b",
+   "price": 14,
+   "value": 0,
+   "says": "The engines use no energy"
+  }
+ ],
  "food": 15,
  "energy": 15,
  "materials": 12,
@@ -396,11 +760,107 @@
  "cheapest": 2,
  "moduleTurns": 2,
  "hexTurns": 1,
- "cardBuild": 3,
- "cardGrow": 1,
- "cardScout": 2,
- "jumpMin": 4,
- "jumpMax": 6,
+ "suns": {
+  "yellow": {
+   "name": "Yellow sun",
+   "good": "The temperature is right on its worlds",
+   "bad": "1 supply less on each of its worlds",
+   "loads": -1,
+   "flight": 0,
+   "farm": 0,
+   "reactor": 0,
+   "lab": 0,
+   "beds": 0,
+   "rays": 0,
+   "cold": false,
+   "dust": false
+  },
+  "red": {
+   "name": "Red sun",
+   "good": "The flight to its second world takes 1 turn less",
+   "bad": "It is too cold on its worlds",
+   "loads": 0,
+   "flight": -1,
+   "farm": 0,
+   "reactor": 0,
+   "lab": 0,
+   "beds": 0,
+   "rays": 0,
+   "cold": true,
+   "dust": false
+  },
+  "blue": {
+   "name": "Blue sun",
+   "good": "Each reactor makes 1 energy more",
+   "bad": "The flight to its second world takes 1 turn more",
+   "loads": 0,
+   "flight": 1,
+   "farm": 0,
+   "reactor": 1,
+   "lab": 0,
+   "beds": 0,
+   "rays": 0,
+   "cold": null,
+   "dust": false
+  },
+  "two": {
+   "name": "Two suns",
+   "good": "Each farm makes 1 food more",
+   "bad": "It never gets dark, so each homes holds 1 crew less",
+   "loads": 0,
+   "flight": 0,
+   "farm": 1,
+   "reactor": 0,
+   "lab": 0,
+   "beds": -1,
+   "rays": 0,
+   "cold": null,
+   "dust": false
+  },
+  "dead": {
+   "name": "Dead sun",
+   "good": "2 supplies more on each of its worlds",
+   "bad": "Its rays kill 1 crew more on each of its worlds",
+   "loads": 2,
+   "flight": 0,
+   "farm": 0,
+   "reactor": 0,
+   "lab": 0,
+   "beds": 0,
+   "rays": 1,
+   "cold": null,
+   "dust": false
+  },
+  "young": {
+   "name": "Young sun",
+   "good": "Each lab makes 1 knowledge more",
+   "bad": "Dust hides its worlds. You see no traits before you land",
+   "loads": 0,
+   "flight": 0,
+   "farm": 0,
+   "reactor": 0,
+   "lab": 1,
+   "beds": 0,
+   "rays": 0,
+   "cold": null,
+   "dust": true
+  }
+ },
+ "flight": {
+  "sun": [
+   5,
+   6
+  ],
+  "world": [
+   3,
+   4
+  ],
+  "edge": 3,
+  "hole": 4,
+  "min": 2
+ },
+ "holeTime": 2,
+ "rockChance": 0.25,
  "seen": 3,
  "delay": 2,
  "firstSlowStop": 4,
@@ -420,13 +880,27 @@
    "steps": 2,
    "crews": 1
   },
+  "station": {
+   "knowledge": 10,
+   "steps": 2
+  },
+  "engine": {
+   "turns": 1,
+   "materials": 12,
+   "energy": 15
+  },
+  "freighter": {
+   "steps": 1,
+   "turns": 4,
+   "loads": 5
+  },
   "valley": {
    "crews": 1,
-   "loads": 4
+   "loads": 5
   },
   "village": {
-   "loads": 4,
-   "crews": 2,
+   "loads": 5,
+   "crews": 1,
    "alive": 2
   },
   "settlers": {
@@ -434,13 +908,9 @@
    "loads": 2,
    "alive": 1
   },
-  "freighter": {
-   "steps": 1,
-   "loads": 5
-  },
   "garden": {
    "flaws": 2,
-   "materials": 10
+   "materials": 15
   }
  }
 }

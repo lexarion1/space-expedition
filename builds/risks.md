@@ -1,5 +1,7 @@
 # Risks - what could kill the game
 
+**Out of date since 2026-12-26:** there are no rival companies and no war of conquest any more, and home is Earth: see [settled](../decisions/settled.md). The rows about them stay until Chapter 2 has a new design.
+
 Read this when you scope a build. The last column says which stage gives the first answer; it was added during the import.
 
 | Risk | What to do about it | First answer in stage |
