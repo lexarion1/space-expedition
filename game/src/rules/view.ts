@@ -237,6 +237,8 @@ const freshlyReady = (run: Run) => run.colonies.filter((c) => c.state !== 'dead'
 
 /** Why a flight stops. */
 export type Reason = 'over' | 'land' | 'starved' | 'food' | 'energy' | 'ask' | 'teacher' | 'ready' | 'learn' | 'build' | 'staff'
+/** Can you pay for an improvement of level 2, or for one of level 3? The prices differ, and a flight must not stop for each of them, one turn after the other. */
+const payable = (v: View, two: boolean) => v.tree.some((x) => !x.problem && (x.level === 2) === two)
 /**
  * Every reason to stop a flight on this turn, the most urgent one first. None: there is nothing new to do. was: the turn before.
  * No letter stops it but one: the teacher, when a chair stays empty. All the others wait until it stops anyway.
@@ -247,7 +249,7 @@ export function reasons(run: Run, was?: View): Reason[] {
   if (v.stop) return ['land']
   const is: [Reason, unknown][] = [
     ['starved', hungry?.type === 'hungry' && hungry.died], ['food', runsShort(run, v, 'food', was)], ['energy', runsShort(run, v, 'energy', was)], ['ask', lastCall(run, v)],
-    ['teacher', fresh('home')], ['ready', freshlyReady(run).length], ['learn', v.tree.some((x, i) => !x.problem && (!was || was.tree[i].problem))], ['build', fresh('ready') && can.build], ['staff', (fresh('ready') || fresh('born')) && can.staff],
+    ['teacher', fresh('home')], ['ready', freshlyReady(run).length], ['learn', [true, false].some((two) => payable(v, two) && !(was && payable(was, two)))], ['build', fresh('ready') && can.build], ['staff', (fresh('ready') || fresh('born')) && can.staff],
   ]
   return is.filter(([, yes]) => yes).map(([r]) => r)
 }

@@ -442,7 +442,7 @@ export function offerWorth(run: Run): { steps: number; points: number } {
   return { steps: o && 'steps' in o ? counting(run, o.steps, offerTravel(run)) : 0, points: result(then).worlds.count - result(run).worlds.count }
 }
 /** Offers where also a No brings something to somebody. */
-export const TWO_SIDED: Offer[] = ['wreck', 'sleepers', 'station', 'engine', 'village', 'settlers']
+export const TWO_SIDED: Offer[] = ['wreck', 'sleepers', 'station', 'engine', 'valley', 'village', 'settlers']
 /** The ship may not leave before the player has answered. */
 export const offerAsks = (run: Run) => run.atStop && !!run.offer && !run.answer && (!offerProblem(run, 'yes') || (TWO_SIDED.includes(run.offer) && !offerProblem(run, 'no')))
 
@@ -450,26 +450,24 @@ function answerOffer(run: Run, yes: boolean) {
   const o = N.offers, what = run.offer!, steps = (n: number) => fly(run, n, 'offer', undefined, offerTravel(run))
   run.answer = yes ? 'yes' : 'no'
   switch (what) {
-    case 'wreck': if (yes) { run.loads -= o.wreck.loads; run.crews += o.wreck.crews } else run.containers += o.wreck.containers; break
+    case 'wreck': if (yes) { run.loads -= o.wreck.loads; run.crews += o.wreck.crews } else { run.containers += o.wreck.containers; steps(o.wreck.steps) } break
     case 'sleepers': if (yes) run.crews += o.sleepers.crews; else steps(o.sleepers.steps); break
     case 'mine': if (yes) { loseCrews(run, o.mine.crews); steps(o.mine.steps) } break
     case 'station': if (yes) run.knowledge += o.station.knowledge; else steps(o.station.steps); break
     case 'engine': if (yes) { run.stores.materials -= o.engine.materials; run.drift += o.engine.turns } else take(run, 'energy', o.engine.energy); break
     case 'freighter': if (yes) { run.loads -= o.freighter.loads; steps(o.freighter.steps) } break
-    case 'valley': if (yes) { run.loads -= o.valley.loads; run.crews += o.valley.crews } break
+    case 'valley': if (yes) { run.loads -= o.valley.loads; run.crews += o.valley.crews } else steps(o.valley.steps); break
     case 'village': if (yes) { run.loads -= o.village.loads; settle(run, 0, o.village.alive) } else run.crews += o.village.crews; break
     case 'settlers': if (yes) run.crews += o.settlers.crews; else { run.loads -= o.settlers.loads; settle(run, 0, o.settlers.alive) } break
     case 'garden': if (yes) repair(run)
   }
   if (yes ? what !== 'village' : TWO_SIDED.includes(what) && what !== 'settlers') write(run, { type: 'echo', name: run.world.name, offer: what, answer: run.answer }, N.colonyNews) // a colony writes itself, and where nothing changed nobody writes
 }
-/** The old garden: the first flaws are gone, and so are the supplies for them, as far as you have not taken them yet. */
+/** The old garden: the first flaws are gone. The supplies stay as they were when the ship landed. */
 function repair(run: Run) {
-  const gone = mends(run.world.flaws), less = Math.min(run.loads, gone.length * N.flawLoads), c = colonyHere(run)
+  const gone = mends(run.world.flaws), c = colonyHere(run)
   run.stores.materials -= N.offers.garden.materials
   run.world = { ...run.world, flaws: run.world.flaws.map((x, i) => x && !gone.includes(i)) }
-  run.loads -= less
-  run.allLoads -= less
   if (c) weigh(run, c)
 }
 

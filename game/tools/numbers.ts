@@ -191,13 +191,13 @@ function readAll() {
     firstFullStop: say('messages-and-satellites', /From stop (\d+) on,\*\* the table above counts/)[0],
     // offers
     offers: {
-      wreck: { crews: cell(RULES, 'The broken ship'), loads: cell(RULES, 'The broken ship', 1, 1), containers: cell(RULES, 'The broken ship', 2) },
+      wreck: { crews: cell(RULES, 'The broken ship'), loads: cell(RULES, 'The broken ship', 1, 1), containers: cell(RULES, 'The broken ship', 2), steps: cell(RULES, 'The broken ship', 2, 1) },
       sleepers: { crews: cell(RULES, 'The sleepers'), steps: cell(RULES, 'The sleepers', 2) },
       mine: { steps: cell(RULES, 'The mine'), crews: cell(RULES, 'The mine', 1, 1) },
       station: { knowledge: cell(RULES, 'The silent station'), steps: cell(RULES, 'The silent station', 2) },
       engine: { turns: cell(RULES, 'The drifting engine'), materials: cell(RULES, 'The drifting engine', 1, 1), energy: cell(RULES, 'The drifting engine', 2) },
       freighter: { steps: cell(RULES, 'The slow freighter'), turns: cell(RULES, 'The slow freighter', 1, 1), loads: cell(RULES, 'The slow freighter', 1, 2) },
-      valley: { crews: cell(RULES, 'The quiet valley'), loads: cell(RULES, 'The quiet valley', 1, 1) },
+      valley: { crews: cell(RULES, 'The quiet valley'), loads: cell(RULES, 'The quiet valley', 1, 1), steps: cell(RULES, 'The quiet valley', 2) },
       village: { loads: cell(RULES, 'The hungry village'), crews: cell(RULES, 'The hungry village', 2), alive: say(RULES, /The village has (\d+) crews, the settlers (\d+)/)[0] },
       settlers: { crews: cell(RULES, 'The lost settlers'), loads: cell(RULES, 'The lost settlers', 2), alive: say(RULES, /The village has (\d+) crews, the settlers (\d+)/)[1] },
       garden: { flaws: cell(RULES, 'The old garden'), materials: cell(RULES, 'The old garden', 1, 1) },

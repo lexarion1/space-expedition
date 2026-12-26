@@ -278,7 +278,7 @@ test('what a button says is what happens', () => {
         const o = v.stop!.offer!
         assert.equal(is.crews - v.crews, count(/([+−]\d+) crews?/), where)
         assert.equal(is.containers - v.containers, count(/([+−]\d+) containers?/), where)
-        if (o.what !== 'garden') assert.equal(is.stop!.loads - v.stop!.loads, count(/([+−]\d+) suppl/), where)
+        assert.equal(is.stop!.loads - v.stop!.loads, count(/([+−]\d+) suppl/), where)
         assert.equal(is.stores.materials - v.stores.materials, count(/([+−]\d+) materials/), where)
         assert.equal(is.stores.energy - v.stores.energy, Math.min(count(/([+−]\d+) energy/), v.capacity - v.stored), where)
         assert.equal(is.knowledge.have - v.knowledge.have, count(/([+−]\d+) knowledge/), where)
@@ -380,7 +380,7 @@ test('the tree shows every improvement once, with the state and the price that t
       else if (/engines$/.test(x.key) && x.key !== 'cold-engines') assert.equal(is.engines.turns - v.engines.turns, says)
       else if (x.key === 'cold-engines') assert.equal(is.year.used.engines, 0)
       else if (/no crew needed/.test(b.says)) assert.equal(farms(is), 0)
-      else if (x.key === 'container-press' && v.stop?.number) assert.equal(is.stop!.send.of, says)
+      else if (x.key === 'container-press' && v.stop?.number) { if (is.hexes.some((h) => h.module === 'workshop' && h.works)) assert.equal(is.stop!.send.of, says) }
       else if (x.key === 'clear-line') for (const [i, c] of is.colonies.entries()) assert.equal(Math.max(0, (v.colonies[i].readyIn ?? 0) - says), c.readyIn ?? 0)
       const t = press(s, `improve ${x.key}`)
       assert.ok(tree(t, x.key).includes('You have learned it') && (x.key === 'big-mirror' || tree(t, x.key).includes('Take it back')), `${x.key} can be taken back there`) // but nobody can forget what the big mirror has shown

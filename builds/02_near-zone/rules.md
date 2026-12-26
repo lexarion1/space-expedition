@@ -23,9 +23,9 @@ You command one city-ship of the company Halden. You leave Earth, fly to three s
 
 | Side | What counts | One star | Two stars | Three stars |
 |---|---|---|---|---|
-| The class | Children who still sit in the class | 15 | 19 | 23 |
-| The worlds | 2 points for each strong colony, 1 for each struggling one | 3 | 6 | 9 |
-| The ship | Crews aboard | 10 | 12 | 14 |
+| The class | Children who still sit in the class | 12 | 18 | 23 |
+| The worlds | 2 points for each strong colony, 1 for each struggling one | 2 | 4 | 7 |
+| The ship | Crews aboard | 8 | 12 | 16 |
 
 If nobody is left aboard, the run ends on that turn, and no side gets a star. Otherwise it would pay to let the ship die before it gets worse at home. A run that is over takes no commands, and one key starts a new one.
 
@@ -86,7 +86,7 @@ So something that reaches Earth on the turn on which you arrive still helps in t
 - you land,
 - a job is done, and you can pay for another room with something in it,
 - a room is ready or a crew has grown up, and now a free crew could start in a room that has none,
-- you can pay for an improvement that you could not pay for one turn before,
+- you can pay for an improvement of level 2, and one turn before you could pay for none of level 2. The same goes for level 3. So a flight does not stop for each price,
 - a colony has become ready that has sent nothing yet, and what it sends now would reach Earth before the run ends,
 - food or energy runs out next turn, and something on the ship helps against it before you land: a sealed container, a room without its crew, one that would be ready in time, or an improvement that you can pay for. It stops once, and again if it gets worse: more rooms go dark, the first crew would starve on this turn, or a new container could help. What runs out only on the turn on which you land can wait for the world,
 - it is the last turn on which a colony can still save a child: what you ask for now is there when you land,
@@ -196,15 +196,15 @@ From the second world on, a world makes you **one offer. Two sides want it, and 
 
 | Offer | Yes | No | Which worlds have it |
 |---|---|---|---|
-| The broken ship | 1 crew comes aboard, for 3 loads of this stop | 3 sealed containers | Any |
-| The sleepers | 2 crews come aboard | 2 steps less for Earth | Any |
+| The broken ship | 1 crew comes aboard, for 3 loads of this stop | 3 sealed containers, and 1 step less for Earth | Any |
+| The sleepers | 2 crews come aboard | 3 steps less for Earth | Any |
 | The mine | 2 steps less for Earth, and 1 crew stays here for good | Nothing | Any |
-| The silent station | 10 knowledge | 2 steps less for Earth | Any |
+| The silent station | 20 knowledge | 1 step less for Earth | Any |
 | The drifting engine | Each flight takes 1 turn less, for 12 materials | 15 energy | Any |
 | The slow freighter | 1 step less for Earth, 4 turns later, for 5 loads of this stop | Nothing | With that many loads, but not the sixth |
-| The quiet valley | 1 crew is born at once, for 5 loads of this stop | Nothing | With that many loads, and no asteroid |
-| The hungry village | It becomes a strong colony of yours, for 5 loads of this stop | 1 crew comes aboard | With that many loads and a flaw that kills, and no asteroid |
-| The lost settlers | 1 crew comes aboard | They stay as a struggling colony of yours, for 2 loads of this stop | With a flaw that kills, and no asteroid |
+| The quiet valley | 1 crew is born at once, for 5 loads of this stop | 1 step less for Earth | With that many loads, and no asteroid |
+| The hungry village | It becomes a strong colony of yours, for 5 loads of this stop | 3 crews come aboard | With that many loads and a flaw that kills, and no asteroid |
+| The lost settlers | 2 crews come aboard | They stay as a struggling colony of yours, for 2 loads of this stop | With a flaw that kills, and no asteroid |
 | The old garden | 2 flaws of this world less, for 15 materials | Nothing | With bad water, bad soil or a bad temperature, and no asteroid |
 
 - **They are dealt like cards.** The ten are shuffled before the run. When you land on a world, the offer that you flew past goes under the pile. Then each of the two next worlds gets the top one that fits it, first the left world, then the right one. Very rarely nothing fits, and then that world offers nothing. For what fits, the loads of a world are counted with its sun, but without probes.
@@ -215,9 +215,9 @@ From the second world on, a world makes you **one offer. Two sides want it, and 
 - **Crews who come aboard** need no free bed. Only a birth needs one, and the birth in the valley does not touch the clock.
 - **"Steps less for Earth"** fly home like a container, and do not count as the one of this stop. The freighter arrives as many turns after your answer as the table says, but never sooner than a container. 
 - **The drifting engine** adds up with better engines. Its energy goes into the hold, and what does not fit is lost.
-- **A colony from an offer** is a colony like any other: it writes, it can be asked, and it can be helped. The village has 2 crews, the settlers 1, and they live there already, so nothing kills them. If you also leave crews at this stop, the flaws kill from yours, and all who live are counted together.
+- **A colony from an offer** is a colony like any other: it writes, it can be asked, and it can be helped. The village has 4 crews, the settlers 1, and they live there already, so nothing kills them. If you also leave crews at this stop, the flaws kill from yours, and all who live are counted together.
 - **The crew in the mine** is no colony: it brings no point, it cannot be asked, and it writes only once, like all people of an offer.
-- **The old garden** takes away the first two flaws in this order: water, soil, temperature. If there is only one, it takes that. The world counts as it is then, also for what Earth looks for, and people who stay here already are counted again. The loads for these flaws go too, as far as you have not taken them yet.
+- **The old garden** takes away the first two flaws in this order: water, soil, temperature. If there is only one, it takes that. The world counts as it is then, also for what Earth looks for, and people who stay here already are counted again. Its loads stay as they were when you landed.
 
 ## The end of a run
 
@@ -243,6 +243,7 @@ You choose before turn 1.
 | A hurried colony sends everything at once, and stays struggling for good | One step [is missing](../../design/the-need.md#what-a-colony-sends), and comes later if somebody helps the colony | Five of seven AI actors found the same way out: hurry a colony, and heal it with the next container. Then the hardest question cost nothing. Three of them wished for a hurry that hurts |
 | How much a colony sends depends on how many live there | On whether it is strong | A container that makes 100 people strong for a moment brought 3 steps out of nothing |
 | Improvements for each kind of room | [Focus cards](../../design/focus-cards.md), and three branches of tech | 17 of 18 runs ended with the same card. The design says: then delete the cards |
+| A danger that landing maps make harmless is still there for Earth | It counts as good if your tech [has fixed it](../../design/the-need.md) | The maps show a way around it. The ground is as poor as before |
 | Knowledge waits until you pay with it | It goes into the next level [at once](../../design/economy.md#one-question-per-resource) | One thing less to choose in advance, and nothing gets lost |
 | A later campaign starts with less in store at home | Every campaign [starts at step 1](../../design/the-need.md#the-steps) | The first colony is a question from the start, and only a first campaign is gentle |
 | What Earth needs can be sent home straight from the hold | You need an [empty container](../../design/missions.md#an-empty-container-goes-home) | There are no missions here, so nobody would have empty ones |

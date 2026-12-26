@@ -23,7 +23,7 @@ A lab makes [knowledge](economy.md#one-question-per-resource). You pay with it f
 | Room | Level | Improvement | Knowledge | What it does |
 |---|---|---|---|---|
 | Homes | 2 | Double decks | 8 | Each homes holds 2 crews more |
-| Homes | 3 | Nursery | 14 | A new crew grows up every 4 turns |
+| Homes | 3 | Nursery | 14 | A new crew grows up every 5 turns |
 | Homes | 3 | Sleeping hall | 14 | Crews without work eat nothing |
 | Farm | 2 | Tall farms | 8 | Each farm makes 1 food more |
 | Farm | 3 | Harvest robots | 14 | Farms need no crew |
@@ -40,14 +40,14 @@ A lab makes [knowledge](economy.md#one-question-per-resource). You pay with it f
 | Antenna | 2 | Clear line | 8 | Colonies are ready 4 turns sooner |
 | Antenna | 3 | Good advice | 14 | Each delivery of a colony takes 1 step more off |
 | Antenna | 3 | Radio school | 14 | Each time children are lost, 1 child less is lost |
-| Lab | 2 | Second bench | 8 | Each lab makes 1 knowledge more |
+| Lab | 2 | Second bench | 10 | Each lab makes 1 knowledge more |
 | Lab | 3 | Field lab | 14 | Each landing brings 4 knowledge |
 | Lab | 3 | Seed boxes | 14 | A struggling colony gets strong by itself, 8 turns after you left it |
-| Engines | 2 | Ion engines | 8 | Each flight takes 1 turn less |
+| Engines | 2 | Ion engines | 12 | Each flight takes 1 turn less |
 | Engines | 3 | Star engines | 14 | Each flight takes 1 turn less again |
 | Engines | 3 | Cold engines | 14 | The engines use no energy |
 
-**Example:** on turn 5 the lab has gathered 8 knowledge. Tall farms feed the ship. Ion engines bring you to every world one turn sooner, and on Earth it gets worse by the turn. Or you save for a second lab first. One lab pays for five or six improvements in a run, and there are 24.
+**Example:** on turn 5 the lab has gathered 8 knowledge. Tall farms would feed the ship from today on. Or you wait two turns more, for Ion engines: they bring you to every world one turn sooner, and on Earth it gets worse by the turn. One lab pays for five or six improvements in a run, and there are 24.
 
 **Test:** if players always buy the same ones first, the prices are wrong. If they never go back to a run to try another branch, the tree is only a list.
 

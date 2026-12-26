@@ -672,10 +672,10 @@ test('you can take a load if at least a part of it fits, and the rest of it is l
 })
 
 // ------------------------------------------------------------------------------------------------ better rooms
-test('the tree: 24 improvements, one of level 2 for 8 knowledge and two of level 3 for 14 for each of eight kinds, and words for each of them', () => {
+test('the tree: 24 improvements, one of level 2 and two of level 3 for each of eight kinds, with their prices, and words for each of them', () => {
   const kinds = [...new Set(N.tree.map((x) => x.room))]
   assert.deepEqual([N.tree.length, kinds.sort()], [24, ['antenna', 'engines', 'farm', 'homes', 'lab', 'reactor', 'telescope', 'workshop']])
-  for (const kind of kinds) assert.deepEqual(N.tree.filter((x) => x.room === kind).map((x) => [x.level, x.price]), [[2, 8], ['a', 14], ['b', 14]])
+  for (const kind of kinds) assert.deepEqual(N.tree.filter((x) => x.room === kind).map((x) => [x.level, x.price]), [[2, ({ lab: 10, engines: 12 } as Record<string, number>)[kind] ?? 8], ['a', 14], ['b', 14]], kind)
   assert.deepEqual(Object.keys(LEARNED).sort(), N.tree.map((x) => x.key).sort())
 })
 
@@ -722,19 +722,19 @@ test('more beds, food, energy, knowledge and what a workshop saves: at once, for
   }
 })
 
-test('the nursery: a new crew every 4 turns, and a clock that is past it is full at the end of this turn', () => {
-  assert.equal(value('nursery'), 4)
+test('the nursery: a new crew every 5 turns, and a clock that is past it is full at the end of this turn', () => {
+  assert.equal(value('nursery'), 5)
   for (const waited of [0, 2, 3, 5]) {
     const run = until(start([], { flights: [9] }), 1 + waited)
     assert.equal(view(run).year.birthIn, N.birth - waited)
     Object.assign(run.stores, { food: 40, energy: 15, materials: 0 })
     learn(run, 'nursery')
-    const { turn } = run, first = turn + Math.max(1, 4 - waited)
+    const { turn } = run, first = turn + Math.max(1, 5 - waited)
     assert.deepEqual([view(run).year.birthIn, view(run).bornAt], [first - turn, first <= view(run).land ? first : null])
     until(run, first)
     assert.deepEqual([letters(run, 'born').map((m) => m.arrives), run.growth], [[first], 0])
-    until(run, first + 4)
-    assert.deepEqual(letters(run, 'born').map((m) => m.arrives), [first, first + 4])
+    until(run, first + 5)
+    assert.deepEqual(letters(run, 'born').map((m) => m.arrives), [first, first + 5])
   }
 })
 
@@ -877,12 +877,12 @@ test('a clear line: colonies are ready after 8 turns and not after 12, also thos
 
 test('good advice: 1 step more with each delivery of a colony that leaves after that, also if Earth takes it, and not with containers and offers', () => {
   const run = rich(calmly(go(onward(start(['', 'soil'], { offers: ['station'] })), 'leave 2'))), steps = () => [view(run).colonies.map((c) => c.ask.steps), view(run).stop!.offer!.steps]
-  assert.deepEqual(steps(), [[N.sends.wanted], 2])
+  assert.deepEqual(steps(), [[N.sends.wanted], O.station.steps])
   learn(run, 'good-advice')
   run.need = 5
-  assert.deepEqual(steps(), [[N.sends.wanted + 1], 2])
+  assert.deepEqual(steps(), [[N.sends.wanted + 1], O.station.steps])
   go(run, 'offer no', 'leave 2', 'home container', 'ask 1')
-  assert.deepEqual(flights(run), [[N.delay, 2], [N.delay, 1], [N.delay, N.sends.wanted + 1]])
+  assert.deepEqual(flights(run), [[N.delay, O.station.steps], [N.delay, 1], [N.delay, N.sends.wanted + 1]])
   Object.assign(run, { flying: [], need: 5 })
   while (!run.colonies[1].sent) next(run)
   assert.deepEqual(run.colonies[1].sent, { turn: run.turn, steps: N.sends.struggling + 1, hurried: true, taken: true })
@@ -1244,8 +1244,8 @@ test('a strong colony thanks you once with a sealed container, 8 turns after you
 test('every offer does what the table says, for both answers', () => {
   type Is = { crews?: number; containers?: number; steps?: number; wait?: number; loads?: number; materials?: number; energy?: number; knowledge?: number; faster?: number; points?: number }
   const all: Record<Offer, [Is, Is]> = {
-    wreck: [{ crews: 1, loads: -3 }, { containers: 3 }], sleepers: [{ crews: 2 }, { steps: 2 }], mine: [{ crews: -1, steps: 2 }, {}], station: [{ knowledge: 10 }, { steps: 2 }], engine: [{ faster: 1, materials: -12 }, { energy: 15 }],
-    freighter: [{ steps: 1, wait: 4, loads: -5 }, {}], valley: [{ crews: 1, loads: -5 }, {}], village: [{ points: 2, loads: -5 }, { crews: 1 }], settlers: [{ crews: 1 }, { points: 1, loads: -2 }], garden: [{ materials: -15, loads: -2 }, {}],
+    wreck: [{ crews: 1, loads: -3 }, { containers: 3, steps: 1 }], sleepers: [{ crews: 2 }, { steps: 3 }], mine: [{ crews: -1, steps: 2 }, {}], station: [{ knowledge: 20 }, { steps: 1 }], engine: [{ faster: 1, materials: -12 }, { energy: 15 }],
+    freighter: [{ steps: 1, wait: 4, loads: -5 }, {}], valley: [{ crews: 1, loads: -5 }, { steps: 1 }], village: [{ points: 2, loads: -5 }, { crews: 3 }], settlers: [{ crews: 2 }, { points: 1, loads: -2 }], garden: [{ materials: -15 }, {}],
   }
   for (const offer of OFFERS) for (const [i, answer] of (['yes', 'no'] as const).entries()) {
     const run = fill(at(offer)), look = () => { const v = view(run); return { crews: v.crews, containers: v.containers, loads: v.stop!.loads, materials: v.stores.materials, energy: v.stores.energy, knowledge: v.knowledge.have, faster: v.engines.turns, points: v.sides.worlds.count } }, before = look()
@@ -1298,7 +1298,7 @@ test('which worlds have which offer: loads are counted with the sun but without 
 })
 const O = N.offers
 /** Offers where a No brings something to somebody too. */
-const BOTH_SIDES: Offer[] = ['wreck', 'sleepers', 'station', 'engine', 'village', 'settlers']
+const BOTH_SIDES: Offer[] = ['wreck', 'sleepers', 'station', 'engine', 'valley', 'village', 'settlers']
 
 test('offers are dealt from one pile: each world gets the top one that fits it, the left one first, and the one you pass goes under the pile', () => {
   const offers = (run: Run) => view(run).stop!.next!.map((w) => w.offer), pile: Offer[] = ['garden', 'freighter', 'valley', 'village', 'wreck', 'mine']
@@ -1450,20 +1450,20 @@ test('the mine takes a crew like any other loss: those without work first. The c
 })
 
 test('who lives there already is not killed by a flaw, the flaws kill only yours, and all who live are counted together', () => {
-  const all: [Offer, string, number, number][] = [['village', 'yes', 1, 2], ['village', 'yes', 2, 2], ['village', 'yes', 3, 3], ['settlers', 'no', 1, 1], ['settlers', 'no', 2, 1], ['settlers', 'no', 3, 2]] // two flaws kill
+  const all: [Offer, string, number, number][] = [['village', 'yes', 1, 4], ['village', 'yes', 2, 4], ['village', 'yes', 3, 5], ['settlers', 'no', 1, 1], ['settlers', 'no', 2, 1], ['settlers', 'no', 3, 2]] // two flaws kill
   for (const [offer, say, left, alive] of all) for (const order of [[`leave ${left}`, `offer ${say}`], [`offer ${say}`, `leave ${left}`]]) {
     const run = go(at(offer), ...order), c = first(run)
     assert.deepEqual([run.colonies.length, c.left, c.natives, c.alive, c.state], [1, left, O[offer as 'village' | 'settlers'].alive, alive, alive > 1 ? 'strong' : 'struggling'], order.join())
   }
   const rays = go(calmly(start(['', 'soil gravity'], { offers: ['village'], suns: [['dead', 'dead']] }), 2), 'offer yes', 'leave 3')
-  assert.equal(first(rays).alive, 2, 'the rays do not kill them either')
+  assert.equal(first(rays).alive, O.village.alive, 'the rays do not kill them either')
 })
 
 test('a colony from an offer is a colony like any other: it writes, it thanks you, it can be asked and helped', () => {
   const village = go(at('village', 'gravity air'), 'offer yes'), { turn } = village
   assert.deepEqual([first(village).ask.steps, first(village).ask.after, first(village).wanted], [N.sends.wanted, 'struggling', true])
   calmUntil(village, turn + N.colonyNews)
-  assert.deepEqual(letters(village, 'colony').map((m) => [m.name, m.left, m.natives, m.alive, m.state, m.sent, m.arrives]), [['Left 2', 0, 2, 2, 'strong', turn, turn + N.colonyNews]])
+  assert.deepEqual(letters(village, 'colony').map((m) => [m.name, m.left, m.natives, m.alive, m.state, m.sent, m.arrives]), [['Left 2', 0, O.village.alive, O.village.alive, 'strong', turn, turn + N.colonyNews]])
   calmUntil(village, turn + N.thanksAfter)
   assert.equal(village.containers, N.thanks)
   calmUntil(village, turn + N.readyAfter)
@@ -1475,7 +1475,7 @@ test('a colony from an offer is a colony like any other: it writes, it thanks yo
   assert.equal(view(joined).stop!.offer!.points, 0, 'the page says what they would bring: two are strong already')
 })
 
-test('the old garden repairs the first two flaws of water, soil and temperature. World and people are counted again, and the supplies for these flaws go, as far as you have not taken them', () => {
+test('the old garden repairs the first two flaws of water, soil and temperature. World and people are counted again, and the supplies stay as they were when you landed', () => {
   const fix = ['water', 'soil', 'temperature'], wants: Record<Need, string[]> = { food: ['soil', 'water'], medicine: ['water', 'temperature'], room: ['air', 'gravity'] }
   for (const need of NEEDS) for (let mix = 0; mix < 32; mix++) for (const crews of [2, 4]) for (const order of [['offer yes', `leave ${crews}`], [`leave ${crews}`, 'offer yes']]) {
     const flaws: string[] = TRAITS.filter((_, i) => mix >> i & 1), mended = fix.filter((t) => flaws.includes(t)).slice(0, 2), rest = flaws.filter((t) => !mended.includes(t))
@@ -1484,17 +1484,17 @@ test('the old garden repairs the first two flaws of water, soil and temperature.
     assert.deepEqual(view(run).stop!.offer!.mends.map((i) => TRAITS[i]).sort(), [...mended].sort(), 'the page names them before you answer')
     go(run, ...order)
     const s = view(run).stop!, c = first(run), alive = crews - rest.filter((t) => t !== 'air').length
-    assert.deepEqual([TRAITS.filter((_, i) => s.world.traits[i]), s.deaths, s.loads, s.allLoads, run.visited], [rest, crews - alive, N.loads + rest.length, N.loads + rest.length, visited], text)
+    assert.deepEqual([TRAITS.filter((_, i) => s.world.traits[i]), s.deaths, s.loads, s.allLoads, run.visited], [rest, crews - alive, N.loads + flaws.length, N.loads + flaws.length, visited], text)
     assert.deepEqual([c.alive, c.state], [Math.max(0, alive), alive > 1 ? 'strong' : alive ? 'struggling' : 'dead'], text)
     assert.deepEqual([c.wanted, s.world.wanted], Array(2).fill(!wants[need].some((t) => rest.includes(t))), text)
     assert.deepEqual(s.offer!.mends, [], 'after that there is nothing more to repair')
   }
-  for (const [taken, stay] of [[3, 0], [4, 0], [5, 0]] as const) {
+  const both = [['load food 4', 'offer yes'], ['offer yes', 'load food 4']].map((order) => {
     const run = at('garden', 'water soil')
     Object.assign(run.stores, { food: 0, energy: 0, materials: 15 })
-    go(run, `load food ${taken}`, 'offer yes')
-    assert.equal(view(run).stop!.loads, stay, `${taken} of 5 were taken`)
-  }
+    return go(run, ...order)
+  })
+  assert.deepEqual(both.map((run) => [view(run).stop!.loads, view(run).stop!.allLoads, run.stores]), Array(2).fill([1, 5, { food: 20, energy: 0, materials: 0 }]), 'nobody wins anything by loading first')
   const maps = go(fill(learn(at('garden', 'water soil gravity'), 'landing-maps')), 'offer yes')
   assert.deepEqual([view(maps).stop!.deaths, view(maps).stop!.kills, view(maps).stop!.maps], [0, [], 4], 'then the maps go around the gravity')
 })
@@ -1603,7 +1603,7 @@ test('if Earth takes a delivery, the office says so at once. The colony writes n
 })
 
 test('the people of an offer write 3 turns after your answer, but not if a colony comes out of it, because that writes itself, and not if nothing has changed', () => {
-  const colony = ['village yes', 'settlers no'], nothing = ['mine no', 'valley no', 'freighter no', 'garden no']
+  const colony = ['village yes', 'settlers no'], nothing = ['mine no', 'freighter no', 'garden no']
   for (const offer of OFFERS) for (const answer of ['yes', 'no'] as const) {
     const run = go(fill(at(offer)), `offer ${answer}`), { turn } = run, what = `${offer} ${answer}`, both = () => [letters(run, 'echo').filter((m) => m.name === 'Left 2').map((m) => [m.offer, m.answer, m.sent, m.arrives]), letters(run, 'colony').length]
     calmUntil(run, turn + N.colonyNews - 1)
@@ -1611,7 +1611,7 @@ test('the people of an offer write 3 turns after your answer, but not if a colon
     calmly(run, 2)
     assert.deepEqual(both(), [[...colony, ...nothing].includes(what) ? [] : [[offer, answer, turn, turn + N.colonyNews]], colony.includes(what) ? 1 : 0], what)
   }
-  const silent = calmly(go(at('valley'), 'load food 2', 'leave 2')) // too few loads are left, so it needs no answer
+  const silent = calmly(go(at('freighter'), 'load food 2', 'leave 2')) // too few supplies are left for a Yes, and a No changes nothing, so it needs no answer
   assert.deepEqual([letters(silent, 'echo'), letters(silent, 'colony').length], [[], 1])
 })
 
@@ -1708,7 +1708,7 @@ test('what kills on a world, in one sentence', () => {
 
 // ------------------------------------------------------------------------------------------------ the end
 test('the stars of the three sides, just below and on each border', () => {
-  assert.deepEqual([N.stars, N.points], [{ class: [15, 19, 23], worlds: [3, 6, 9], ship: [10, 12, 14] }, [2, 1]])
+  assert.deepEqual([N.stars, N.points], [{ class: [12, 18, 23], worlds: [2, 4, 7], ship: [8, 12, 16] }, [2, 1]])
   const run = go(onward(start()), 'leave 1'), stars = (side: Side) => result(run)[side].stars, [one] = run.colonies
   for (const i of [0, 1, 2]) for (const enough of [0, 1]) {
     run.children = N.stars.class[i] - 1 + enough
@@ -1900,9 +1900,9 @@ test('a flight stops when a room is ready or a crew has grown up, and now a free
   }
 })
 
-test('a flight stops when you can pay for an improvement that you could not pay for one turn before', () => {
+test('a flight stops when you can pay for an improvement, and one turn before you could pay for none of that level', () => {
   const [two, three] = [2, 3].map((level) => N.tree.find((x) => (level === 2) === (x.level === 2))!.price), when = (from: number, price: number) => from + Math.ceil(price / N.lab)
-  assert.deepEqual(stops(start([], { flights: [8] })), [[when(1, two), 'learn'], [9, 'land']], 'once: all of level 2 costs the same, and level 3 needs level 2 first')
+  assert.deepEqual(stops(start([], { flights: [8] })), [[when(1, two), 'learn'], [9, 'land']], 'once, and not for each price of level 2. Level 3 needs level 2 first')
   const run = start([], { flights: [20] }), at = when(1, two)
   Object.assign(decide(run).stores, { food: 60, energy: 60, materials: 0 })
   assert.deepEqual([flyOn(run), run.turn], ['you have enough knowledge for an improvement', at])
@@ -2181,7 +2181,7 @@ test('a flight passes a turn only if there is nothing new to do on it', () => {
     const ready = isNew(run, 'ready')
     assert.ok(!letters(run, 'hungry').some((m) => m.died && m.arrives === v.turn), `${text}: a crew has starved`)
     assert.ok(!isNew(run, 'home'), `${text}: the teacher has written`)
-    assert.deepEqual([reasons(run, was), freshly(run, was, v), canLearn(run).filter((key) => was.tree.find((x) => x.key === key)!.problem)], [[], [], []], text)
+    assert.deepEqual([reasons(run, was), freshly(run, was, v), canLearn(run).filter((key) => { const { level } = v.tree.find((x) => x.key === key)!; return !was.tree.some((x) => !x.problem && (x.level === 2) === (level === 2)) })], [[], [], []], text) // one turn before you could pay for none of this level
     assert.ok(!ready || !canStart(run).length, `${text}: the ship is free and could build something`)
     assert.ok(!(ready || isNew(run, 'born')) || !canStaff(run).length, `${text}: a crew is free and a room waits`)
     assert.deepEqual(lastCalls(run, v).map((c) => c.name), [], `${text}: the last moment to ask them`)
@@ -2398,7 +2398,7 @@ const ONE: Module[] = ['workshop', 'telescope']
 
 test('300 random runs: nothing breaks, the page tells what will happen and no secret, and every run can be played again', (t) => {
   const count: Record<string, number> = {}, tick = (what: string) => { count[what] = (count[what] ?? 0) + 1 }
-  const aboard: Record<string, number> = { 'wreck yes': 1, 'sleepers yes': 2, 'mine yes': -1, 'valley yes': 1, 'village no': 1, 'settlers yes': 1 }
+  const aboard: Record<string, number> = { 'wreck yes': 1, 'sleepers yes': 2, 'mine yes': -1, 'valley yes': 1, 'village no': 3, 'settlers yes': 2 }
   const where = (list: { q: number; r: number }[]) => list.map((h) => `${h.q},${h.r}`).sort()
   const { lab, farm } = N
   t.after(() => Object.assign(N, { lab, farm }))
@@ -2484,7 +2484,7 @@ test('300 random runs: nothing breaks, the page tells what will happen and no se
         people += aboard[what] ?? 0
         if (v.home.flying.length > was.home.flying.length) due.push([v.home.flying.at(-1)!.due, was.stop!.offer!.steps])
         if (['village yes', 'settlers no'].includes(what)) { assert.equal(v.sides.worlds.count - was.sides.worlds.count, was.stop!.offer!.points, `${text}: the points`); tick(`they join ${was.stop!.colony ? `yours, +${was.stop!.offer!.points}` : 'nobody'}`) }
-        if (!['village yes', 'settlers no', 'mine no', 'valley no', 'freighter no', 'garden no'].includes(what)) post.push(['echo', was.stop!.world.name, outside])
+        if (!['village yes', 'settlers no', 'mine no', 'freighter no', 'garden no'].includes(what)) post.push(['echo', was.stop!.world.name, outside])
         tick(what)
       } else if (verb === 'ask') {
         const { ask, name } = was.colonies[Number(a) - 1], c = v.colonies[Number(a) - 1], f = v.home.flying.at(-1)!

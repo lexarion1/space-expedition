@@ -18,6 +18,8 @@ export const containers = (n: number) => s(n, 'container')
 /** "1 crew lives", "2 crews live" */
 export const crewsDo = (n: number, one: string, many: string) => `${crews(n)} ${n === 1 ? one : many}`
 export { s as count }
+/** The least and the most: 8 to 12. */
+const span = (all: number[]) => [...new Set([Math.min(...all), Math.max(...all)])].join(' to ')
 export const people = (n: number) => (n * N.crewSize).toLocaleString('en-US')
 const word = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five'][n] ?? `${n}`
 /** "air, water and soil" */
@@ -230,9 +232,9 @@ interface Answer { label: string; gains: Gain[] }
 const O = N.offers, get = (side: Gain['side'], text: string): Gain => ({ side, text, good: true }), pay = (side: Gain['side'], text: string): Gain => ({ side, text, good: false }), nothing: Gain[] = [{ side: 'nothing', text: 'Nothing changes', good: true }]
 /** What a world offers. far: one line on the card of the next world. yes and no: the words on the button, and what each side gets. */
 export const OFFER: Record<Offer, { name: string; far: string; story: string; yes: Answer; no: Answer }> = {
-  wreck: { name: 'The broken ship', far: `Broken ship: ${crews(O.wreck.crews)} (costs ${supplies(O.wreck.loads)}), or ${containers(O.wreck.containers)}`,
-    story: `A cargo ship lies on the plain, broken in two. ${cap(containers(O.wreck.containers))} in it are still closed, and next to it ${people(O.wreck.crews)} people wait, hungry and afraid. The wreck is sinking into the ground, and there is time to save the people or the cargo, not both.`,
-    yes: { label: 'Take the people', gains: [get('ship', `+${crews(O.wreck.crews)}`), pay('supplies', `−${supplies(O.wreck.loads)}`)] }, no: { label: 'Take the cargo', gains: [get('container', `+${containers(O.wreck.containers)}`)] } },
+  wreck: { name: 'The broken ship', far: `Broken ship: ${crews(O.wreck.crews)} (costs ${supplies(O.wreck.loads)}), or ${containers(O.wreck.containers)} and ${steps(O.wreck.steps)} for Earth`,
+    story: `A cargo ship lies on the plain, broken in two. ${cap(containers(O.wreck.containers))} in it are still closed, and one more has the name of Earth on it. Next to it ${people(O.wreck.crews)} people wait, hungry and afraid. The wreck is sinking into the ground, and there is time to save the people or the cargo, not both.`,
+    yes: { label: 'Take the people', gains: [get('ship', `+${crews(O.wreck.crews)}`), pay('supplies', `−${supplies(O.wreck.loads)}`)] }, no: { label: 'Take the cargo', gains: [get('container', `+${containers(O.wreck.containers)}`), get('class', `${steps(O.wreck.steps)} better on Earth`)] } },
   sleepers: { name: 'The sleepers', far: `Sleepers: ${crews(O.sleepers.crews)} or ${steps(O.sleepers.steps)} for Earth`,
     story: `${people(O.sleepers.crews)} people sleep in an old hall under the ground, next to their supplies. If you wake them, they need these supplies themselves. If they sleep on, Earth can have the supplies.`,
     yes: { label: 'Wake them', gains: [get('ship', `+${crews(O.sleepers.crews)}`)] }, no: { label: 'Let them sleep', gains: [get('class', `${steps(O.sleepers.steps)} better on Earth`)] } },
@@ -248,18 +250,18 @@ export const OFFER: Record<Offer, { name: string; far: string; story: string; ye
   freighter: { name: 'The slow freighter', far: `Freighter: ${steps(O.freighter.steps)} for Earth, ${turns(O.freighter.turns)} later (costs ${supplies(O.freighter.loads)})`,
     story: 'An old freighter is on its way to Earth, and half of it is empty. The captain would take something along, but is in no hurry.',
     yes: { label: 'Fill it up', gains: [get('class', `${steps(O.freighter.steps)} better on Earth, ${turns(O.freighter.turns)} later`), pay('supplies', `−${supplies(O.freighter.loads)}`)] }, no: { label: 'Keep the supplies', gains: nothing } },
-  valley: { name: 'The quiet valley', far: `Valley: ${crews(O.valley.crews)} (costs ${supplies(O.valley.loads)})`,
-    story: 'It is quiet here, and nobody wants to go on. Your people ask you for a few days here. There would be children. But nobody would carry supplies in that time.',
-    yes: { label: 'Stay for a while', gains: [get('ship', `+${crews(O.valley.crews)}`), pay('supplies', `−${supplies(O.valley.loads)}`)] }, no: { label: 'Keep loading', gains: nothing } },
+  valley: { name: 'The quiet valley', far: `Valley: ${crews(O.valley.crews)} (costs ${supplies(O.valley.loads)}), or ${steps(O.valley.steps)} for Earth`,
+    story: 'It is quiet here, and nobody wants to go on. Your people ask you for a few days without work. There would be children. But nobody would carry supplies in that time. Or everybody works these days, and fills a box for Earth.',
+    yes: { label: 'Stay for a while', gains: [get('ship', `+${crews(O.valley.crews)}`), pay('supplies', `−${supplies(O.valley.loads)}`)] }, no: { label: 'Work for Earth', gains: [get('class', `${steps(O.valley.steps)} better on Earth`)] } },
   village: { name: 'The hungry village', far: `Village: ${crews(O.village.crews)}, or a strong colony (costs ${supplies(O.village.loads)})`,
-    story: `${people(O.village.alive)} people live here already, and they have nothing left to eat. If you share what you find here, they stay, and they are your people. Or some of them leave with you, and the others walk on.`,
+    story: `${people(O.village.alive)} people live here already, and they have nothing left to eat. If you share what you find here, they stay, and they are your people. Or ${people(O.village.crews)} of them leave with you, and the others walk on.`,
     yes: { label: 'Share with them', gains: [get('worlds', `+${s(N.points[0], 'point')}, a strong colony`), pay('supplies', `−${supplies(O.village.loads)}`)] }, no: { label: 'Take some aboard', gains: [get('ship', `+${crews(O.village.crews)}`)] } },
   settlers: { name: 'The lost settlers', far: `Settlers: ${crews(O.settlers.crews)}, or a colony (costs ${supplies(O.settlers.loads)})`,
-    story: `${people(O.settlers.crews)} people are lost here, with tents and a broken truck. They would come with you. Or they stay here as your people, if you give them supplies.`,
+    story: `${people(O.settlers.crews)} people are lost here, with tents and a broken truck. They would come with you. Or ${people(O.settlers.alive)} of them stay here as your people, if you give them supplies, and the others walk on.`,
     yes: { label: 'Take them aboard', gains: [get('ship', `+${crews(O.settlers.crews)}`)] }, no: { label: 'Help them stay', gains: [get('worlds', `+${s(N.points[1], 'point')}, a struggling colony`), pay('supplies', `−${supplies(O.settlers.loads)}`)] } },
   garden: { name: 'The old garden', far: `Garden: up to ${word(O.garden.flaws)} dangers less (costs ${O.garden.materials} materials)`,
     story: 'Stone beds, a dry well, a gate that still opens. Somebody began to make this world kind, and never finished it. You could.',
-    yes: { label: 'Finish it', gains: [get('worlds', `up to ${word(O.garden.flaws)} ✕ less here`), pay('materials', `−${O.garden.materials} materials`), pay('supplies', 'the supplies for them')] }, no: { label: 'Leave it alone', gains: nothing } },
+    yes: { label: 'Finish it', gains: [get('worlds', `up to ${word(O.garden.flaws)} ✕ less here`), pay('materials', `−${O.garden.materials} materials`)] }, no: { label: 'Leave it alone', gains: nothing } },
 }
 /** What this answer brings now: Earth cannot store everything, and people who join a colony of yours bring fewer points. */
 export const offerGains = (v: View, side: 'yes' | 'no'): readonly Gain[] => {
@@ -276,16 +278,16 @@ export function offerNow(v: View): string {
   const aboard = `You have ${crews(v.crews)}, and beds for ${v.beds}.${v.crews + come > v.beds && !o.answer ? ' More can come aboard, but no new crew grows up until there is a free bed.' : ''}`, here = `This world has ${supplies(left)} for you.`
   const will = (step: number) => (step === N.lost.length - 1 ? 'as bad as it can get' : `“${N.needs[v.need].words[step]}”`), all = [...new Set((v.home.ahead ? [v.home.ahead] : v.stop!.next!.map((x) => x.home)).map((x) => will(x.step)))], home = `${homeAhead(v).when}, it will be ${all.join(' or ')} on Earth.`
   switch (o.what) {
-    case 'wreck': return `${aboard} ${here}`
+    case 'wreck': return `${aboard} ${here} ${home}`
     case 'sleepers': return `${aboard} ${home}`
     case 'mine': return `${home} You have ${crews(v.crews)}. ${v.idle ? `${v.idle} ${v.idle === 1 ? 'has' : 'have'} no work.` : 'Everybody has work.'}`
     case 'station': { const x = v.tree.filter((y) => y.state === 'open' && y.problem && y.price <= v.knowledge.have + O.station.knowledge).map((y) => y.name); return `You have ${v.knowledge.have} knowledge.${x.length && !o.answer ? ` With the books you could pay for ${list(x).replace(/ and ([^,]*)$/, ' or $1')}.` : ''} ${home}` }
     case 'engine': return `You have ${s(v.stores.materials, 'material')} and ${v.stores.energy} energy, and ${s(Math.max(0, v.capacity - v.stored), 'place is', 'places are')} free in the storage. No flight is ever shorter than ${turns(N.flight.min)}.`
-    case 'valley': return `${aboard} ${here}`
+    case 'valley': return `${aboard} ${here} ${home}`
     case 'village': return `${aboard} ${here}`
     case 'settlers': return `${aboard} ${here}`
     case 'freighter': return `${here} ${home}`
-    case 'garden': return o.mends.length ? `It would make the ${list(o.mends.map((i) => TRAITS[i]))} good, and then this world gives ${supplies(o.mends.length * N.flawLoads)} less. You need ${O.garden.materials} materials, and you have ${v.stores.materials}.` : ''
+    case 'garden': return o.mends.length ? `It would make the ${list(o.mends.map((i) => TRAITS[i]))} good. The supplies stay as they are. You need ${O.garden.materials} materials, and you have ${v.stores.materials}.` : ''
   }
 }
 
@@ -325,6 +327,7 @@ const ECHO: Partial<Record<`${Offer} ${'yes' | 'no'}`, { from: string; aboard: b
   'engine no': { from: 'The people at the engines', aboard: true, say: ['The engine from WORLD went cold when we took the last cable off. We said thank you. It seemed right.', 'The lamps burn with energy from WORLD now. Somebody says that they are warmer. They are not.'] },
   'mine yes': { from: 'The crew in the mine, on WORLD', aboard: false, say: ['It is warm down here, and the lamp is good. We hear your engines for a long time after you have gone.', 'The first wagon is up. We wrote your name on it, so they know who to thank, or to blame.'] },
   'valley yes': { from: 'A mother, aboard', aboard: true, say: ['She was born on the last morning there, and we named her WORLD.', 'Nine of them were born in one week. We have run out of blankets, and nobody minds.'] },
+  'valley no': { from: 'Your landing team', aboard: true, say: ['We filled the box for Earth in the quiet valley, and nobody sang. It is a good box.', 'Some of us still talk about the valley on WORLD, and about the days we did not take.'] },
   'village no': { from: 'The people from WORLD', aboard: true, say: ['We eat at the long table with your people. The children have already traded all their shoes.', 'We took the bell of the village with us. May we hang it up somewhere?'] },
   'settlers yes': { from: 'The lost settlers', aboard: true, say: ['We had packed for a whole world. Now we have one shelf, and we have never slept so well.', 'We parked the broken truck in your storage. Somebody will repair it. It gives us a reason to get up.'] },
   'freighter yes': { from: 'The captain of the freighter', aboard: false, say: ['Your boxes stand next to my bed, so I will not forget them. It is a slow ship, but it has never turned back.', 'I told them at the last station who filled my ship. They want to know what you look like.'] },
@@ -556,7 +559,7 @@ ${full ? `- Every run gives you one of ${word(Object.keys(SHIP).length)} ships: 
 - A sealed container flies to Earth or to a colony, or you open it for ${N.container} food, energy or materials.
 
 BETTER ROOMS
-Labs make knowledge, and you pay with it for improvements, on any turn. An improvement counts at once, for every room of its kind. Each kind has one for ${N.tree.find((x) => x.level === 2)!.price} knowledge. After that you pick one of two for ${N.tree.find((x) => x.level !== 2)!.price}, and the other one is closed.
+Labs make knowledge, and you pay with it for improvements, on any turn. An improvement counts at once, for every room of its kind. Each kind has one for ${span(N.tree.filter((x) => x.level === 2).map((x) => x.price))} knowledge. After that you pick one of two for ${N.tree.find((x) => x.level !== 2)!.price}, and the other one is closed.
 ${(Object.keys(MODULE) as (Kind | 'hull')[]).flatMap((k) => { const [a, b, c] = N.tree.filter((x) => x.room === k); return a ? [plain(`- ${cap(MODULE[k])}. ${a.name}: ${a.says}. Then ${b.name}: ${b.says}. Or ${c.name}: ${c.says}.`)] : [] }).join('\n')}
 
 THE WAY

@@ -290,13 +290,13 @@ const NONE: Gift = { crews: 0, units: 0, sealed: 0, steps: 0, know: 0, quick: 0,
 function gifts(offer: Offer): [yes: Gift, no: Gift] {
   const o = N.offers, g = (x: Partial<Gift>): Gift => ({ ...NONE, ...x })
   switch (offer) {
-    case 'wreck': return [g({ crews: o.wreck.crews, units: -o.wreck.loads * N.load }), g({ sealed: o.wreck.containers })]
+    case 'wreck': return [g({ crews: o.wreck.crews, units: -o.wreck.loads * N.load }), g({ sealed: o.wreck.containers, steps: o.wreck.steps })]
     case 'sleepers': return [g({ crews: o.sleepers.crews }), g({ steps: o.sleepers.steps })]
     case 'mine': return [g({ steps: o.mine.steps, crews: -o.mine.crews }), NONE]
     case 'station': return [g({ know: o.station.knowledge }), g({ steps: o.station.steps })]
     case 'engine': return [g({ quick: o.engine.turns, units: -o.engine.materials }), g({ units: o.engine.energy })]
     case 'freighter': return [g({ steps: o.freighter.steps, late: o.freighter.turns, units: -o.freighter.loads * N.load }), NONE]
-    case 'valley': return [g({ crews: o.valley.crews, units: -o.valley.loads * N.load }), NONE]
+    case 'valley': return [g({ crews: o.valley.crews, units: -o.valley.loads * N.load }), g({ steps: o.valley.steps })]
     case 'village': return [g({ here: o.village.alive, units: -o.village.loads * N.load }), g({ crews: o.village.crews })]
     case 'settlers': return [g({ crews: o.settlers.crews }), g({ here: o.settlers.alive, units: -o.settlers.loads * N.load })]
     case 'garden': return [g({ units: -o.garden.materials }), NONE]

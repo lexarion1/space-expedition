@@ -655,8 +655,6 @@ class Run:
                 self.flaws[TRAITS.index(x)] = False
             self.seen[f"offer: the garden takes {len(gone)}, and {len(bad(self.flaws, N.cures))} of them stay"] += 1
             self.seen["offer: the garden takes less than it could, and leaves a bad gravity"] += "gravity" in bad(self.flaws, N.deadly) and len(gone) < side["flaw"] and self.loads > len(gone)
-            self.seen["offer: the garden, and its loads are taken already"] += self.loads < N.flaw_loads * len(gone)
-            self.loads = max(0, self.loads - N.flaw_loads * len(gone))  # the loads for these flaws go too, as far as they are still here
             if c:  # people who stay here already are counted again
                 before = c.alive
                 self.count(c)
@@ -1459,7 +1457,7 @@ COVER = dict(  # everything that the recording has to contain, as Run.seen names
            + [f"at a {sun} sun the temperature is sure{x}" for sun in ("yellow", "red") for x in ("", ", also without a telescope")],
     offer=[f"{x} {answer}" for x in OFFERS for answer in ("yes", "no")]
           + ["Yes is not possible", "No is not possible", "No to what was not possible anyway", "needs no answer", "something from an asteroid", "more come aboard than there are beds",
-             "a birth while the clock runs", "a birth in a bed that was dark", "the garden after people stayed", "the garden takes less than it could, and leaves a bad gravity", "the garden, and its loads are taken already"]
+             "a birth while the clock runs", "a birth in a bed that was dark", "the garden after people stayed", "the garden takes less than it could, and leaves a bad gravity"]
           + [f"the garden takes {n}, and {m} of them stay" for n, m in [(n, 0) for n in range(1, GARDEN + 1)] + [(GARDEN, len(N.cures) - GARDEN)]],
     fit=["too few loads", "too few loads, and the sun is the reason", "enough loads because of the sun", "not on an asteroid", "no freighter for the sixth world",
          "no village or settlers where nothing kills", "no garden on a good world", "no garden where only gravity or air is bad", "a second time from under the pile", "only the one that you have just flown past"],

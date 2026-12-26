@@ -14,7 +14,7 @@ import { at, buttonsOf, chartOf, later, lostShip, minus, none, number, play, pre
 // ================================================================================================ what the page says comes true
 test('what the page says about the next landing comes true, if the player only flies on', () => {
   let n = 0, hungry = 0, gone = 0, taken = 0, stored = 0
-  for (const start of STARTS) for (const s of states(range(1, 10), start, 9)) {
+  for (const start of STARTS) for (const run of [states(range(1, 10), start, 9), states(range(1, 5), start, 9, { ...PLANS.giver, ask: 'now' })]) for (const s of run) {
     if (s.view.over) continue
     const t = ready(s), v = t.view, a = v.home.ahead!, page = words(earth(v)), from = v.stop && !v.stop.last ? sheet(t, { step: 'load' }) : ''
     const u = later(t)
@@ -203,7 +203,7 @@ test('when the next crew grows up, and if the homes are full then, comes true', 
     if (!said) seen.nobody++
     else if (born()) {
       seen[u.view.crews >= u.view.beds ? 'full' : 'room']++
-      if (!v.starve && !!said[2] !== u.view.crews >= u.view.beds) packed.push(`${at(s)}: “${said[0]}” Then there are ${u.view.crews} crews and ${u.view.beds} beds`)
+      if (!v.starve && !u.view.over && !!said[2] !== u.view.crews >= u.view.beds) packed.push(`${at(s)}: “${said[0]}” Then there are ${u.view.crews} crews and ${u.view.beds} beds`)
     }
   }
   none(wrong, all)
@@ -283,7 +283,7 @@ test('why a flight stopped stands over the ship in the same words, and it is tru
         else if (/runs out next turn$/.test(kind)) assert.ok(!short(v.turn) && short(v.turn + 1), at(s, why))
         else if (kind === 'the teacher has written') assert.ok(v.news.some((x) => x.type === 'home' && x.arrives === v.turn), at(s, why))
         else if (/a delivery ready for Earth$/.test(kind)) for (const name of m![1].split(' and ')) { const c = v.colonies.find((x) => x.name === name)!, t = later(s, `ask ${c.id}`); assert.ok(c.ready && t.view.colonies[c.id - 1].state === c.state && !was.colonies[c.id - 1].ready, at(s, why)) }
-        else if (kind === 'you have enough knowledge for an improvement') assert.ok(N.tree.some((x) => typeof s.after(`improve ${x.key}`) !== 'string') && was.tree.some((x, i) => x.problem && !v.tree[i].problem), at(s, why))
+        else if (kind === 'you have enough knowledge for an improvement') assert.ok(N.tree.some((x) => later(s).do(`improve ${x.key}`)) && was.tree.some((x, i) => x.problem && !v.tree[i].problem), at(s, why))
         else if (kind === 'your people can build again') assert.ok(v.news.some((x) => x.type === 'ready' && x.arrives === v.turn) && [...v.hexes, ...s.rim()].some((h) => s.options(h.q, h.r).some((o) => o.what !== 'hull' && typeof s.after(`build ${h.q},${h.r} ${o.what}`) !== 'string')), at(s, why))
         else if (kind === 'a crew is free, and a room waits for it') assert.ok(v.hexes.some((h) => !h.crew && typeof s.after(`crew ${h.q},${h.r} on`) !== 'string'), at(s, why))
         else {

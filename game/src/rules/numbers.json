@@ -6,19 +6,19 @@
  "worseEvery": 2,
  "stars": {
   "class": [
-   15,
-   19,
+   12,
+   18,
    23
   ],
   "worlds": [
-   3,
-   6,
-   9
+   2,
+   4,
+   7
   ],
   "ship": [
-   10,
+   8,
    12,
-   14
+   16
   ]
  },
  "points": [
@@ -547,8 +547,8 @@
    "room": "homes",
    "level": "a",
    "price": 14,
-   "value": 4,
-   "says": "A new crew grows up every 4 turns"
+   "value": 5,
+   "says": "A new crew grows up every 5 turns"
   },
   {
    "key": "sleeping-hall",
@@ -699,7 +699,7 @@
    "name": "Second bench",
    "room": "lab",
    "level": 2,
-   "price": 8,
+   "price": 10,
    "value": 1,
    "says": "Each lab makes 1 knowledge more"
   },
@@ -726,7 +726,7 @@
    "name": "Ion engines",
    "room": "engines",
    "level": 2,
-   "price": 8,
+   "price": 12,
    "value": 1,
    "says": "Each flight takes 1 turn less"
   },
@@ -870,19 +870,20 @@
   "wreck": {
    "crews": 1,
    "loads": 3,
-   "containers": 3
+   "containers": 3,
+   "steps": 1
   },
   "sleepers": {
    "crews": 2,
-   "steps": 2
+   "steps": 3
   },
   "mine": {
    "steps": 2,
    "crews": 1
   },
   "station": {
-   "knowledge": 10,
-   "steps": 2
+   "knowledge": 20,
+   "steps": 1
   },
   "engine": {
    "turns": 1,
@@ -896,15 +897,16 @@
   },
   "valley": {
    "crews": 1,
-   "loads": 5
+   "loads": 5,
+   "steps": 1
   },
   "village": {
    "loads": 5,
-   "crews": 1,
-   "alive": 2
+   "crews": 3,
+   "alive": 4
   },
   "settlers": {
-   "crews": 1,
+   "crews": 2,
    "loads": 2,
    "alive": 1
   },

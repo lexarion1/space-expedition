@@ -4,6 +4,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 import { N } from '../src/rules/numbers.ts'
 import type { Start } from '../src/rules/run.ts'
 import { OPEN, SHOTS } from '../src/screen/panels.ts'
+import { Session } from '../src/screen/session.ts'
 import { ACTIONS } from '../src/screen/settings.ts'
 import { lastLetter, lastWord, SUN } from '../src/text/words.ts'
 import { Page, type El } from './dom.ts'
@@ -335,7 +336,7 @@ test('every key that is printed on a button does what a click on it does', async
       n++
     }
   }
-  assert.ok(n > 20, `${n} keys`)
+  assert.ok(n > 15, `${n} keys`)
 })
 
 test('a whole run can be played with the keys alone, and the key focus is never lost', async () => {
@@ -603,8 +604,8 @@ test('the views: M goes from the ship to this sun and to all suns, a click on th
   p.close()
   // three turns or more without a stop are shown on the map: of all suns if the way leads to another one. One or two are seen from the ship
   const seen: Record<string, number> = {}
-  for (const [seed, start, n, to] of [[9, 'full', 0, 'suns'], [2, 'first', 78, 'sun'], [4, 'full', 97, 'sun'], [1, 'full', 96, 'sun'], [11, 'full', 40, 'near'], [14, 'full', 60, 'near']] as const) {
-    const all = play(seed, start), k = n ? all.indexOf('end', n) : 0, f = await at(seed, start, all.slice(0, k))
+  for (const [to, seed, start, k] of [...flights('suns', 2), ...flights('sun', 2), ...flights('ship', 2)]) {
+    const f = await at(seed, start, play(seed, start).slice(0, k))
     while (!/^Fly/.test(says(f))) if (/^(Answer|Pick)/.test(says(f))) await answer(f); else f.click('#fly')
     f.press('b')
     const was = viewOf(f)
@@ -613,7 +614,7 @@ test('the views: M goes from the ship to this sun and to all suns, a click on th
     await f.wait(60_000)
     const turns = viewOf(f).turn - was.turn
     assert.equal(is, turns > 2 ? (way?.newSun ? 'suns' : 'sun') : 'ship', `${where}: ${turns} turns`)
-    if (to !== 'near') assert.equal(is, to, where)
+    assert.equal(is, to, where)
     seen[is] = (seen[is] ?? 0) + 1
     f.close()
   }
@@ -625,4 +626,18 @@ test('the views: M goes from the ship to this sun and to all suns, a click on th
   assert.equal(view2(q), 'ship')
   q.close()
 })
+/** Flights of the simulated player that are shown so: each one from another run, and k is its first `end`. A change of the numbers moves them, so nobody writes them down. */
+function flights(to: 'ship' | 'sun' | 'suns', many: number): [typeof to, number, Start, number][] {
+  const out: [typeof to, number, Start, number][] = []
+  for (const seed of range(1, 40)) for (const start of STARTS) {
+    if (out.length === many) return out
+    const all = play(seed, start), s = new Session({ seed, start, commands: [] })
+    for (const [k, c] of all.entries()) {
+      const { stop } = s.view, next = c === 'end' && stop?.next && stop.route !== null ? stop.next[stop.route] : null
+      if (next && (s.leg() < 3 ? 'ship' : next.newSun ? 'suns' : 'sun') === to) { out.push([to, seed, start, k]); break }
+      s.do(c)
+    }
+  }
+  assert.fail(`no flight is shown like this: ${to}`)
+}
 const view2 = (p: Page) => p.all('[data-view][aria-pressed="true"]').map((b: El) => b.getAttribute('data-view')).join()

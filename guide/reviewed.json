@@ -6,7 +6,7 @@
   "design/war-taking-cradle.md": "0f8bb0f6bbe7"
  },
  "economy": {
-  "builds/02_near-zone/rules.md": "49a9cc98813d",
+  "builds/02_near-zone/rules.md": "02c82753931c",
   "design/city-ship.md": "7b76f9e91701",
   "design/economy.md": "512219c091af"
  },
@@ -49,7 +49,7 @@
  },
  "play": {
   "builds/01_paper-test/playtest.md": "e32c3377f0ae",
-  "builds/02_near-zone/rules.md": "49a9cc98813d",
+  "builds/02_near-zone/rules.md": "02c82753931c",
   "design/interface-rules.md": "b8c6feed2c3d",
   "design/interface.md": "4f7df8bd6914",
   "design/last-order-and-endings.md": "3bcdb82e164a",
@@ -66,7 +66,7 @@
   "design/overview.md": "42cd0bc2d407",
   "design/planets-and-colonies.md": "4b82a43e84f7",
   "design/star-map.md": "45d2f9f4c467",
-  "design/tech-and-scientists.md": "bf1ac19de8f7",
+  "design/tech-and-scientists.md": "94ed7cd1b379",
   "design/trust.md": "2970d2a0ca95",
   "design/war-fights.md": "776571c62be1"
  },
@@ -95,7 +95,7 @@
   "design/look-and-mood.md": "5220a1eb4344",
   "design/steam-page.md": "de8751a20338",
   "design/technical.md": "f003d7147f26",
-  "research/need-check.md": "42f171d391f0"
+  "research/need-check.md": "ad4846ed18f9"
  },
  "units": {
   "design/city-ship.md": "7b76f9e91701",
