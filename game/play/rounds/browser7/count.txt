@@ -1,0 +1,8 @@
+ada     run 1, seed 8741062 first: time, class 24 (3), worlds 2 (1), ship 16 (3), 80 commands. 2 of 5 pauses empty: turn 14, 22
+ada     run 2, seed 874434 full: stopped on turn 14, class 24 (3), worlds 1 (0), ship 7 (0), 42 commands. 1 of 5 pauses empty: turn 11
+ada     175 actions
+bo      run 1, seed 8741062 first: time, class 24 (3), worlds 4 (2), ship 14 (2), 76 commands. 0 of 5 pauses empty
+bo      257 actions
+cleo    run 1, seed 813893 full: time, class 23 (3), worlds 7 (3), ship 13 (2), 110 commands. 3 of 11 pauses empty: turn 10, 11, 15
+cleo    206 actions
+Together 6 of 26 pauses of a flight were empty.

@@ -116,7 +116,7 @@ Each change was tried in a simulation first. The [numbers of today](../builds/02
 | Every improvement of level 2 costs 8 | The lab costs 10, the engines 12 | They were the first purchase in up to 43 of 100 runs |
 | Nursery: a new crew every 4 turns | Every 5 turns | It was better than the Sleeping hall in 80 of 100 cases |
 | The old garden takes the supplies of its dangers with it | The supplies stay | Who loaded first and repaired then won 2 supplies |
-| A flight stops for each improvement that you can pay | Once for each level | With three prices it would stop on three turns, one after the other |
+| A flight stops for each improvement that you can pay | Only the first time, and not if one turn before you could pay for another one of its level | With three prices it would stop on three turns, one after the other. In 200 simulated runs the stops for knowledge fell from 4.4 to 2.1 per run, and the empty ones from 1.1 to 0.3 |
 
 What the version before had taught, on 2026-12-26: a hurry must not be healed at the same stop, help has to cost the one container of a world, and tearing down the workshop must not be the best opening.
 

@@ -43,8 +43,8 @@ Ask what happens to a player who misses it.
 | Bottom right | What comes next, and what can I do now? | One bright button, and around it what this moment allows |
 | Bottom, in the middle | What have I opened? | One question of a world, one room, or one sum. Never two at once |
 
-- **Every panel has a × and a round button with a key.** Both do the same. One more key hides everything but the world, and the same key brings it back.
-- **A panel never covers the thing that it speaks about.** When it opens, the ship or the map moves into the part that is still free.
+- **Every panel has a × and a round button with a key.** Both do the same. Only a question of a world is different: its round button closes it only if you have opened it with that button. One more key hides everything but the world, and any key brings it back.
+- **A panel never covers the thing that it speaks about.** The ship stays where it is and keeps its size. Only if the open room would be covered, it glides just far enough. The map moves into the part that is still free.
 - **What must be answered cannot be missed.** If its panel is closed, the bright button opens it.
 - **Nothing moves under the mouse.** What is new appears inside its own part, and buttons keep their places. So buttons stand above the text that changes, an open question never gets shorter, a line that is done stays where it was, with a ✓, and every room has its own place in the list of prices.
 - **Always the same five questions, with the same numbers.** One that does not exist here is grey and says why.
@@ -73,7 +73,7 @@ What is simple shows on the ship itself. What has a number or a reason stands ne
 - **The ring follows the moment:** the questions at a world, what you can do in a flight. The panel in the middle shows what you opened there, or the prices after a click on a room.
 - **What you would leave undone is said where you look:** right next to the bright button, and only when it would really fly.
 - **A line goes when its reason goes.** "You can open a container" is wrong as soon as it is open.
-- **Free places around the ship** stay in view, so that the ship never jumps. They are bright only while you can build there.
+- **Free places around the ship** stay in view, so that the ship never jumps. They are bright only while you can build there. A place behind an engine or the bridge shows its + only when you point at it, and then this part moves aside.
 - **Numbers for planning always stay.** A shooter hides them in quiet moments. Here the quiet moments are for planning.
 
 ## Menus
@@ -112,7 +112,7 @@ They are kept on this computer, and none of them changes a rule of the game.
 **If something needs a lesson, first make it clearer.** Go one step down this list only when the step above is not enough:
 
 1. **The screen shows it.** Only what you can do looks like a button, and one button is bright.
-2. **A hint at the place,** when the mouse rests there or the keys reach it.
+2. **A hint:** at the place when the mouse rests there, and in one quiet corner when the keys reach it.
 3. **The guide:** a light on one thing, a few words, one thing to do.
 4. **A page to read:** six pictures, and all rules behind a link.
 
@@ -122,7 +122,7 @@ For the guide:
 - **First only the ship and its food.** The rest of the screen waits.
 - **Never after the fact.** If the player has done it already, or its reason is gone, the note never comes.
 - **It never opens a question for the player.** A note about a question waits until that question is open, and it leaves with it. There is one exception, because it is the choice that nobody can take back: the first time that people can stay on a world, the guide opens "Who stays here?".
-- **At most three notes on one turn,** the most important first. The others wait for the next one.
+- **At most two notes on one turn,** the most important first. The others wait for the next one.
 - **Never before an answer.** If the game has asked something, the player answers first.
 - **One click ends it,** and the first screen offers a run without it.
 
@@ -135,10 +135,10 @@ For the guide:
 | Heavy | A child or a crew is lost, a side gets a star, a colony sends its delivery | The number jumps and says how much, and words about it stay in view |
 
 - **The bigger the event, the bigger the answer.** Nothing shakes, and nothing flies in front of a number that you need.
-- **After a loss the screen says three things:** what happened, why, and what helps. At the end of a run these are the stars of each side, one sentence for each, and one line that begins with "Next time".
+- **After a loss the screen says three things:** what happened, why, and what helps. At the end of a run these are the stars of each side, one sentence for each, and one decision that would have brought one more, or the sentence that no single one would have.
 - **A button that cannot be pressed says why,** in words next to it.
-- **Leaving people behind takes two clicks.** After that, and after everything else that weighs much, "Take it back" stands right there.
-- **A double click answers once.** The next question opens only after a short moment, and the second click never reaches another button.
+- **Leaving people behind takes two clicks.** After that, and after everything else that weighs much, "Take it back" stands right there until the turn ends. If more was done after it, the button says how much goes with it.
+- **A double click answers once.** The next question opens only after a short moment, and the second click never reaches another button. Only on + and − every click counts.
 - **Everything works without sound.** Later, sound is one more answer and never the only one.
 
 ## Mouse and keyboard
@@ -147,15 +147,15 @@ For the guide:
 - **The key stands on the button,** and it is the one that counts now, also after the player has changed it.
 - **A key does what its button says.** It never only points at the button. A button that has nothing to do shows no key.
 - **The map can be left alone.** Every world on it is also a card in the panel below, so nobody has to aim at a planet or to reach it with the keys.
-- **The same everywhere:** arrows move inside a group, Tab goes to the next part, Enter chooses, Esc goes back, numbers open the questions.
-- **The player always sees where the keys are.** When a button disappears, the focus goes to the next one near it.
+- **The same everywhere:** arrows move inside a group, Tab goes to the next part, Enter chooses, Esc goes back, numbers open the questions. While a note of the guide stands there, all of them stay with the note and with what it speaks about.
+- **The player always sees where the keys are.** When a button disappears, the focus goes to the next one near it, or to the next question that is still open. It never goes by itself to something that hurts somebody for good. After a page is closed it goes back to the button that opened it, and one key too many after a letter never ends a turn.
 - **Keyboards with other letters work too.** If a key writes no Latin letter, its place counts.
 - **A hint only adds.** What you must know stands on the screen without one.
-- **A hint comes when the mouse moves,** never because the page moved under it. It lies over nothing that you could choose, and it goes with its thing.
+- **A hint comes when the mouse moves or the keys reach a thing,** never because the page moved under it. With the keys it says nothing that the page says already. It lies over nothing that you could choose, and it goes with its thing.
 
 ## Letters without noise
 
-- **Nothing pops up over the game.** All messages arrive in one place, the newest on top.
+- **Only a letter from a person lies over the ship,** once and whole, after a landing. Enter or a click closes it, and it never stops the bright button. If several are new, the oldest comes first, and one Enter too many never flies. All messages stay in one place, the newest on top.
 - **A letter from a person comes first,** above what the ship reports: the teacher, and the people you left behind. It is what many players remember of a run.
 - **Everybody who writes has a face and a name,** and writes from one world only.
 - **The age stands there in words** that fit next to "new": "4 turns ago".
@@ -169,10 +169,12 @@ For the guide:
 |---|---|
 | ✓ | Good, or done |
 | ✕ | A danger for people, or not working |
+| ↓ | The bad side of a sun |
 | – | Not possible now |
 | ? | Not known yet |
 | ★ | How well one of the three sides does. Three are the most |
 | ● | You must do this before you fly |
+| + | A room fits here, or more help is possible |
 | ! | A colony that struggles, or something that needs you |
 | Gold | The one thing to do now, what you have picked, or what Earth looks for |
 | Light blue | The frame, and what you can press |

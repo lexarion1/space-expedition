@@ -15,10 +15,13 @@
         <div id="hexes" role="group" aria-label="Rooms. The arrow keys move between them"></div>
       </main>
       <header id="top" aria-label="Your stores and the turn"><svg class="frame" data-frame="top" aria-hidden="true"></svg><div class="in"></div></header>
-      <p id="strip" role="status"></p>
+      <div id="news">
+        <p id="strip" role="status"></p>
+        <section class="panel" id="post" aria-label="A new letter" aria-live="polite" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><div class="in"></div></section>
+      </div>
       <nav id="tools" aria-label="Menu and panels"></nav>
       <aside id="left">
-        <section class="panel" id="earth" aria-labelledby="t-earth"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-earth">Earth</h2><button type="button" class="x" data-go="earth" aria-label="Close Earth"></button><div class="in"></div></section>
+        <section class="panel" id="earth" aria-labelledby="t-earth"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-earth">Earth</h2><button type="button" class="x" data-go="earth" aria-label="Close Earth"></button><div class="in" data-scroll></div></section>
         <section class="panel" id="goals" aria-labelledby="t-goals"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-goals">Goals</h2><button type="button" class="x" data-go="goals" aria-label="Close the goals"></button><div class="in"></div></section>
         <section class="panel" id="colonies" aria-labelledby="t-colonies"><svg class="frame" data-frame="side" aria-hidden="true"></svg><h2 id="t-colonies">Your people</h2><button type="button" class="x" data-go="colonies" aria-label="Close your people"></button><div class="in" data-scroll></div></section>
       </aside>
@@ -27,9 +30,10 @@
         <section class="panel" id="chart" aria-label="The map"><svg class="frame" data-frame="map" aria-hidden="true"></svg><button type="button" class="x" data-go="chart" aria-label="Close the map"></button><div class="in"></div></section>
         <section class="panel" id="letters" aria-labelledby="t-letters"><svg class="frame" data-frame="letters" aria-hidden="true"></svg><h2 id="t-letters">Letters</h2><button type="button" class="x" data-go="letters" aria-label="Close the letters"></button><div class="in" data-scroll></div></section>
       </aside>
-      <section class="panel" id="console" aria-labelledby="t-console" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><h2 id="t-console"></h2><button type="button" class="x" data-go="close" aria-label="Close this"></button><div class="in"></div></section>
+      <section class="panel" id="console" aria-labelledby="t-console" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><h2 id="t-console"></h2><button type="button" class="x" data-go="close" aria-label="Close this"></button><div class="in" data-scroll></div></section>
       <section id="dial" aria-label="Your next step"></section>
-      <section class="panel" id="tree" aria-labelledby="t-tree" hidden><svg class="frame" data-frame="tree" aria-hidden="true"></svg><h2 id="t-tree">Better rooms</h2><button type="button" class="x" data-go="tree" aria-label="Close the better rooms"></button><div class="in"></div></section>
+      <section class="panel" id="tree" aria-labelledby="t-tree" hidden><svg class="frame" data-frame="tree" aria-hidden="true"></svg><h2 id="t-tree">Better rooms</h2><button type="button" class="x" data-go="tree" aria-label="Close the better rooms"></button><div class="in" data-scroll></div></section>
+      <div id="clocks" aria-hidden="true" hidden><div><i></i><small>On your ship</small><b id="clock-ship"></b></div><p>Any key goes on. Esc stops.</p><div class="out"><i></i><small>Outside, and on Earth</small><b id="clock-out"></b></div></div>
       <section class="panel" id="word" aria-label="The last message" hidden><svg class="frame" data-frame="console" aria-hidden="true"></svg><div class="in"></div></section>
     </div>
     <div id="spot" hidden></div>

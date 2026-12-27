@@ -1,12 +1,12 @@
 /** The guide of a first campaign. It points at one thing at a time and goes on when the player has done it. It changes no rule. */
 import { N } from '../rules/numbers.ts'
 import type { View } from '../rules/view.ts'
-import { crews, lasts, steps, turns } from '../text/words.ts'
+import { containers, crews, lasts, steps, turns } from '../text/words.ts'
 import { leaves, readyNow, type PanelId, type Step } from './panels.ts'
 import type { Session } from './session.ts'
 
-/** These worlds teach well: the first two suns are easy to understand, one world is kind and is also what Earth looks for, the other one costs a crew but lies at the better sun, and no asteroid comes early. test/guide.test.ts says it exactly. */
-export const GUIDED = 8741062
+/** These worlds teach well: the first two suns are easy to understand, one world is kind and is also what Earth looks for, the other one costs a crew but lies at the better sun, and no asteroid comes at all. Whichever way you go, people can stay on two of the worlds 3 to 5, and at most one crew dies there. test/guide.test.ts says it exactly. */
+export const GUIDED = 8687651075
 
 /** Parts of the page that come later, so that a new player sees a few things first. rim: the places around the ship where it could grow. */
 export type Hidden = 'earth' | 'goals' | 'right' | 'dial' | 'tools' | 'rim'
@@ -17,6 +17,8 @@ export interface Tip {
   /** The question that it is about. In the first stop the note opens it. Later the note waits until the player gets there, if it does not lead. */
   step?: Step
   leads?: boolean
+  /** It fits this question too. */
+  also?: Step
   /** Panels that have to be open for it. */
   open?: PanelId[]
   /** What it points at, as a CSS selector. The first one that is on the page counts. */
@@ -25,6 +27,10 @@ export interface Tip {
   /** Words on the button. Without one, the tip waits until the player has done it. */
   next?: string
   done?: (c: State) => boolean
+  /** Only this ends it: the bright button leads to its question, and does not fly. */
+  holds?: boolean
+  /** Words on a button for a player who has done a part of it, and wants no more. '': not yet. */
+  enough?: (c: State) => string
   when?: (c: State) => boolean
   hide?: Hidden[]
 }
@@ -35,21 +41,21 @@ const early: Hidden[] = ['right', 'dial', 'tools', 'rim']
 
 const FIRST: Tip[] = [
   { id: 'class', open: ['earth'], at: () => ['#earth'], next: 'Next', hide: ['goals', ...early],
-    text: ({ v }) => `<b>You leave this class behind: ${N.children} children.</b> Every ${turns(v.home.every)} it gets one step worse on Earth. If you land while it is in a red step, children are lost.` },
+    text: ({ v }) => `<b>You leave this class behind: ${N.children} children.</b> Every ${turns(v.home.every)} it gets one step worse on Earth. Each time your ship reaches a new world, the children are counted: in a red step some are lost. Earth has enough for the first turns.` },
   { id: 'goals', open: ['goals'], at: () => ['#goals'], next: 'Next', hide: early,
     text: () => '<b>Three sides want what you have:</b> the class, the new worlds, and your own ship. The numbers under each line show when it wins a star.' },
   { id: 'food', at: () => ['#store-food'], next: 'Next', hide: early,
     text: ({ v }) => `<b>Your people eat more than your farms make.</b> The food ${lasts(v, 'food') || 'gets less on every turn'}.` },
   { id: 'plus', at: empty, hide: early, done: (c) => !!c.menu || works(c.v) || !empty(c).length,
-    text: () => 'One more farm helps. This room is empty: <b>click it.</b>' },
+    text: () => 'One more farm helps. This room is empty: <b>choose it.</b>' },
   { id: 'farm', at: (c) => ['#console [data-do$=" farm"]', ...empty(c)], hide: early, done: (c) => works(c.v) || !empty(c).length,
     text: () => '<b>Build a farm.</b> A free crew starts there by itself.' },
-  { id: 'world', step: 'next', at: () => sheet('next'), hide: ['right', 'tools'], done: ({ v }) => v.stop?.route !== null,
+  { id: 'world', step: 'next', at: () => sheet('next'), hide: ['right', 'tools'], done: ({ v }) => v.stop?.route !== null, holds: true,
     text: () => '<b>Where to? Pick a world.</b> ✓ is good for people. Each ✕ kills one crew that you leave there, but bad air kills nobody. ? means that you cannot see it yet.' },
-  { id: 'load', step: 'load', at: () => sheet('load'), hide: ['right', 'tools'], done: ({ v }) => !v.stop?.loads || v.stored >= v.capacity,
+  { id: 'load', step: 'load', at: () => sheet('load'), hide: ['right', 'tools'], done: ({ v }) => !v.stop?.loads || v.stored >= v.capacity, holds: true, enough: ({ v }) => (v.stop!.loads < v.stop!.allLoads ? 'That is enough' : ''),
     text: () => 'Now take supplies for the way. <b>Take what you like, or press “Pack for me”.</b>' },
   { id: 'fly', at: () => ['#fly'], hide: ['right'], done: ({ v }) => v.turn > 1,
-    text: () => '<b>Off you go.</b> Turns pass by themselves, and the flight stops when there is something for you to do.' },
+    text: () => '<b>Off you go.</b> Turns pass by themselves, and the flight stops when there is something for you to do. You can close the page at any time: your run is kept.' },
 ]
 
 const fresh = (c: State, ...types: View['news'][number]['type'][]) => c.v.news.some((m) => m.arrives > c.s.since && types.includes(m.type))
@@ -66,8 +72,8 @@ const LATER: Tip[] = [
     text: () => '<b>There is not enough energy.</b> A dark room is of no use on this turn. The workshop goes dark first, and the farms last.' },
   { id: 'stay', step: 'stay', leads: true, at: () => sheet('stay'), next: 'I decide', when: ({ v }) => !!v.stop?.number && !v.colonies.length && v.stop.deaths <= 2 && v.crews > v.stop.deaths + 2 + N.mustStay,
     text: ({ v }) => `<b>Here you can leave people, for good.</b> If ${crews(2)} live, the colony is strong, and in ${turns(N.readyAfter)} it can send Earth a delivery. ${v.stop!.deaths ? `Here ${crews(v.stop!.deaths)} would die, so leave ${v.stop!.deaths + 2}.` : 'Here nobody would die.'}` },
-  { id: 'send', step: 'send', at: () => sheet('send'), next: 'I decide', when: ({ v }) => !!v.stop?.number && v.stop.send.left > 0 && !v.stop.send.given.length && (!v.stop.send.hold || !v.stop.send.container) && !v.home.flying.length,
-    text: ({ v }) => `<b>${v.stop!.send.of === 1 ? 'One container' : `${v.stop!.send.of} containers`} can leave from each world.</b> For Earth it makes it ${steps(N.containerSteps)} better. That is as much as ${turns(v.home.every)} make it worse.` },
+  { id: 'send', step: 'load', also: 'send', at: (c) => sheet(c.step === 'send' ? 'send' : 'load'), next: 'I decide', when: ({ s, v }) => !!v.stop?.number && v.stop.send.left > 0 && (v.stop.loads > 0 || !v.stop.send.hold || !v.stop.send.container) && !s.saved.commands.some((c) => c.startsWith('home')), // before you load: later there may be nothing left for it
+    text: ({ v }) => `<b>${v.stop!.send.of === 1 ? 'One container' : containers(v.stop!.send.of)} can leave from each world.</b> For Earth it takes ${N.container} of your ${v.home.store}, and makes it ${steps(N.containerSteps)} better. That is as much as ${turns(v.home.every)} make it worse. So load enough for it.` },
   { id: 'learn', at: () => ['[data-go="tree"]'], next: 'Got it', when: ({ v }) => learnable(v).length > 0 && !v.tree.some((x) => x.state === 'learned'),
     text: () => '<b>Your lab has found something out.</b> Here you can pay for a better kind of room. All rooms of that kind get better at once, for good.' },
   { id: 'ready', step: 'send', at: ({ v }) => [`#near-${readyNow(v)[0]?.id}`, '#can-ask', ...sheet('send')], next: 'I decide', when: ({ v }) => readyNow(v).length > 0,
@@ -119,7 +125,7 @@ export class Guide {
     if (!this.on || c.v.over) return null
     while (this.#at < FIRST.length && (FIRST[this.#at].done?.(c) || c.v.turn > 1)) this.#at++
     if (this.#at < FIRST.length) return FIRST[this.#at]
-    const here = (t: Tip) => !t.step || !c.v.stop || t.step === c.step || (!!t.leads && t !== this.#now)
+    const here = (t: Tip) => !t.step || !c.v.stop || t.step === c.step || (!!t.also && t.also === c.step) || (!!t.leads && t !== this.#now)
     if (this.#now && (c.v.turn !== this.#turn || c.s.saved.commands.length !== this.#done || !here(this.#now) || !this.#now.when!(c))) this.#end(this.#now) // the player has done something, or has gone on
     if (c.menu || c.tree !== null) return null // an open page covers what a tip would point at
     const next = this.#now ?? (c.v.turn === this.#turn && this.#count >= MOST ? null : LATER.find((t) => !this.#seen.has(t.id) && here(t) && t.when!(c)) ?? null)

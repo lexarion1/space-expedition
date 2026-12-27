@@ -80,6 +80,7 @@ export class El {
   querySelector(q: string) { const s = select(q); for (const e of this.all()) if (s.some((x) => fits(x, e, this))) return e; return null }
   addEventListener(type: string, fn: Listener, more: boolean | { capture?: boolean } = false) { this.listeners.push({ type, fn, capture: typeof more === 'object' ? !!more.capture : more }) }
   focus() { doc?.focus(this) }
+  click() { if (!this.disabled) doc?.fire(this, 'click', { detail: 0 }) }
   animate() { return {} }
   scrollIntoView() {}
   scrollBy() {}
@@ -347,11 +348,11 @@ export class Page {
       this.#doc.fire(at, 'pointerdown', { button: 0, buttons: 1, clientX: 5, clientY: 5, pointerId: 1 })
       at.focus()
       this.#doc.fire(at, 'pointerup', {})
-      if (at.isConnected) this.#doc.fire(at, 'click', { detail: i })
+      if (at.isConnected) { const r = at.getBoundingClientRect(); this.#doc.fire(at, 'click', { detail: i, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 }) }
     }
   }
-  /** A click on empty space. */
-  clickWorld() { const w = this.one('#world')!; this.#doc.fire(w, 'pointerdown', { button: 0, clientX: 5, clientY: 5, pointerId: 1 }); this.#doc.fire(w, 'pointerup', {}); this.#doc.fire(w, 'click', { detail: 1 }) }
+  /** A click on empty space. It takes the focus from everything. */
+  clickWorld() { const w = this.one('#world')!; this.#doc.fire(w, 'pointerdown', { button: 0, clientX: 5, clientY: 5, pointerId: 1 }); this.#doc.activeElement = this.#doc.body; this.#doc.fire(w, 'pointerup', {}); this.#doc.fire(w, 'click', { detail: 1 }) }
   /** The mouse moves onto something. */
   point(e: El) { const b = e.getBoundingClientRect(); this.#doc.fire(e, 'pointermove', { clientX: b.x + Math.random(), clientY: b.y + 1, buttons: 0 }) }
   wheel(deltaY: number) { this.#doc.fire(this.one('#world')!, 'wheel', { deltaY, deltaMode: 0, clientX: 700, clientY: 400 }) }

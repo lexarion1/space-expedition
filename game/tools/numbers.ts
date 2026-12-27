@@ -80,7 +80,7 @@ function suns() {
     row('yellow', 'Yellow sun', { loads: -number(/(\d+) supply less on each of its worlds/), cold: false }),
     row('red', 'Red sun', { flight: -number(/The flight to its second world takes (\d+) turn less/), cold: true }),
     row('blue', 'Blue sun', { reactor: number(/Each reactor makes (\d+) energy more/), flight: number(/The flight to its second world takes (\d+) turn more/) }),
-    row('two', 'Two suns', { farm: number(/Each farm makes (\d+) food more/), beds: -number(/each homes holds (\d+) crew less/) }),
+    row('two', 'Two suns', { farm: number(/Each farm makes (\d+) food more/), beds: -number(/each (?:room of )?homes holds (\d+) crew less/) }),
     row('dead', 'Dead sun', { loads: number(/(\d+) supplies more on each of its worlds/), rays: number(/Its rays kill (\d+) crew more/) }),
     row('young', 'Young sun', { lab: number(/Each lab makes (\d+) knowledge more/), dust: true }),
   ])

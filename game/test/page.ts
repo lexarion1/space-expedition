@@ -7,7 +7,7 @@ import { act, newRun, Refusal, replay, type Run, type Start } from '../src/rules
 import { view, type View } from '../src/rules/view.ts'
 import { howToPlay } from '../src/screen/howto.ts'
 import { ask, classPage, endOfRun, keysPage, menu, rules, settingsPage, title } from '../src/screen/pages.ts'
-import { chartMap, colonies, consoleOf, dialOf, earth, goals, hexes, HOLE_SIZE, letters, map, missing, newUi, SHOTS, stepsOf, strip, sunSize, tipOf, tools, top, tree, views, worldSize, type Step, type Ui } from '../src/screen/panels.ts'
+import { chartMap, colonies, consoleOf, dialOf, earth, goals, hexes, HOLE_SIZE, letters, map, missing, newUi, OPEN, post, SHOTS, stepsOf, strip, sunSize, tipOf, tools, top, tree, views, worldSize, type Step, type Ui } from '../src/screen/panels.ts'
 import { Session, type Saved } from '../src/screen/session.ts'
 import { chart, system } from '../src/screen/system.ts'
 import { lastWord } from '../src/text/words.ts'
@@ -86,6 +86,8 @@ export function lostShip(seed: number, start: Start, room: Module = 'farm'): Ses
 export const place = (q: number, r: number) => ({ x: 600 + q * 60 + r * 30, y: 300 + r * 52, size: 34 })
 export const ui = (x: Partial<Ui> = {}): Ui => ({ ...newUi(), ...x })
 export const opened = (s: Session): Step[] => stepsOf(s).filter((x) => !x.no).map((x) => x.id)
+/** With the panel of Earth closed. */
+export const blind = (x: Partial<Ui> = {}): Ui => ({ ...newUi({ ...OPEN, earth: false }), ...x })
 /** What stands in the console when a question or a menu is open. */
 export const sheet = (s: Session, x: Partial<Ui>): string => { const c = consoleOf(s, ui(x)); return c ? `<h2>${c.title}</h2>${c.art}<div>${c.body}</div>` : '' }
 export const chartOf = (s: Session, shot: typeof SHOTS[number], area = { x: 300, y: 90, w: 840, h: 480 }) => chart(system(s.view, s.passed), shot, area, 16, { world: worldSize(s.view), sun: sunSize(s.view), hole: HOLE_SIZE })
@@ -96,7 +98,7 @@ export const tips = (html: string) => [...html.matchAll(/data-tip="([^"]*)"/g)].
 export function draw(s: Session, few = false): Record<string, string> {
   const v = s.view, out: Record<string, string> = {
     top: top(s), earth: earth(v), goals: goals(v), colonies: colonies(s, ui()), letters: letters(s, ui()), 'letters, all open': letters(s, ui({ mail: { people: true, earth: true, ship: true } })), chart: chartMap(s), tools: tools(s, ui(), false), 'tools, hidden': tools(s, ui(), true),
-    strip: strip(v, s.why, false), under: strip(v, '', true), hexes: hexes(s, place, null, null), 'hexes, one open': hexes(s, place, '2,0', '3,0', false), dial: dialOf(s, false, ui()), flying: dialOf(s, true, ui()),
+    post: post(s, ui({ post: v.news.map((_, i) => i).slice(-1) })), 'tools, no Earth': tools(s, blind(), false), 'dial, no Earth': dialOf(s, false, blind()), strip: strip(v, s.why, false), under: strip(v, '', true), hexes: hexes(s, place, null, null), 'hexes, one open': hexes(s, place, '2,0', '3,0', false), dial: dialOf(s, false, ui()), flying: dialOf(s, true, ui()),
     tree: tree(s, ''), menu: menu(v), ask: ask(v, false) + ask(v, true), title: title(true, v) + title(false, v), class: classPage(v), word: `<p>${lastWord(v)}</p>`,
   }
   for (const shot of SHOTS) { out[`views, ${shot}`] = views(shot, true); out[`map, ${shot}`] = map(s, chartOf(s, shot)); out[`strip, ${shot}`] = strip(v, '', false, shot) }

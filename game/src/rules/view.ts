@@ -5,10 +5,11 @@
  */
 import { N, type Improvement, type Kind, type Level, type Module, type Need, type Ship, type Store, type Sun } from './numbers.ts'
 import {
-  act, ask, BUILDABLE, bedsAt, beds, capacity, colonyHere, counting, dangers, delay, faster, forecast, given, has, helpProblem, hexAt, homeAhead, idle, improvement, known, lastStop, loadsOf, makes, mayLeave, mends, needsCrew, nextWorse, offerAsks, offerProblem, offerWorth, outlook, price, readyIn, result, secrets, sendProblem, shipTurn, step, stored, touches, travel, trip, wantedStore, ways, works,
+  act, ask, BUILDABLE, bedsAt, beds, capacity, colonyHere, counting, dangers, delay, edge, faster, forecast, given, has, helpProblem, hexAt, homeAhead, idle, improvement, known, lastStop, loadsOf, makes, mayLeave, mends, needsCrew, nextWorse, offerAsks, offerProblem, offerWorth, outlook, price, readyIn, result, secrets, sendProblem, shipTurn, step, stored, touches, travel, trip, wantedStore, ways, works,
   type Ahead, type Ask, type Colony, type Flying, type LogLine, type Message, type Run, type Side, type State, type Trip, type Way, type Year,
 } from './run.ts'
 import type { Offer } from './world.ts'
+import { hindsight, type Missed } from './hindsight.ts'
 
 /** One of the two next worlds, or the one you fly to. */
 export interface Glimpse {
@@ -18,8 +19,10 @@ export interface Glimpse {
   loads: number | null // supplies there, if you know enough to tell. null: you cannot tell yet
   turns: number; land: number // length of the flight with the engines of today, and the turn on which you land
   hole: boolean; outside: number // past the black hole? and how many turns pass outside until you land
+  edge: [number, number] // the first and the last turn on which you can reach the edge this way, with the engines of today. Between the last two worlds they are the same
   home: Ahead // Earth when you land there, if you change nothing else
   ready: string[] // colonies that are not ready now and will be when you land there
+  late: boolean // a delivery of people whom you leave there cannot be ready and reach Earth before the edge, as far as you can tell. If you hurry them it can
 }
 /** later: it needs level 2 first. closed: you took the other one. problem: why `improve` would be refused now. */
 export interface TreeNode extends Improvement { state: 'learned' | 'open' | 'later' | 'closed'; problem: string | null }
@@ -30,7 +33,7 @@ export interface OfferView { what: Offer; answer: 'yes' | 'no' | null; yes: stri
 export interface ColonyView {
   id: number // for the commands
   name: string; stop: number; turn: number; left: number; natives: number; alive: number; state: State; wanted: boolean; here: boolean
-  ask: Ask
+  ask: Ask; late: boolean // its delivery cannot be ready and reach Earth before the edge, as far as you can tell
   ready: boolean; readyIn: number | null // turns outside until its delivery is ready, 0: it is. null: it has sent it, or nobody lives there
   waits: number | null // turns outside for which its delivery has been ready. null: it is not, or it has been sent
   sent: Colony['sent']; hurried: boolean // hurried: it never gets well again
@@ -55,7 +58,7 @@ export interface View {
   makes: Record<Module, number> // what one room makes, saves, holds or shows now, with the sun and with all that you have learned
   sun: Sun | null // null: still at our own sun
   suns: { pair: [Sun, Sun] | null; picked: 0 | 1 | null }[] // the three choices of a sun. pair null: nobody has seen them yet. picked: where you flew, or null
-  engines: { turns: number } // how many turns every flight is shorter now
+  engines: { turns: number; found: boolean } // how many turns every flight is shorter now. found: the drifting engine is built in
   crews: number; idle: number; beds: number; year: Year
   land: number // the turn of the next landing. While two routes are open, it is the longer one. All that follows looks ahead until then
   readonly bornAt: number | null // the turn on which the next crew grows up, if the player changes nothing
@@ -77,10 +80,20 @@ export interface View {
   news: Message[]; readonly coming: Coming[]; places: Place[] // places: the stops where you have been, the one you fly to if it is picked, and the edge as the last one
   visited: { name: string; traits: boolean[]; given: string[]; rock: boolean; sun: Sun | null }[] // every world as it was when you landed, Earth first
   sides: Record<Side, { count: number; stars: number }> // as it stands now
+  readonly missed: Missed | null // after the end: the one other decision that would have changed the most
   log: LogLine[] // your own ship, turn by turn
 }
 
 const wantedBy = (run: Run, traits: readonly (boolean | null)[]) => { const x = N.needs[run.setup.need].wants.map((i) => traits[i]); return x.includes(true) ? false : x.includes(null) ? null : true }
+
+/** Turns outside from now to the edge on this way, at the most: a flight that you do not see yet counts as long as it can be. */
+function toTheEdge(run: Run, side = run.route): number {
+  if (side === null && ways(run)) return Math.max(toTheEdge(run, 0), toTheEdge(run, 1))
+  const { land, left, pace } = trip(run, side), hole = run.stop < N.worlds - 2 && !run.setup.systems.slice(0, Math.floor(run.stop / 2) + 1).flat().some((x) => x.hole) // you still fly to another sun after that, and nobody has seen the black hole yet
+  return left * pace + edge(run, side)[1] - land + (hole ? N.flight.hole * N.holeTime - Math.max(...N.flight.sun) : 0)
+}
+/** Is the delivery of people too late who settled, or will settle, on this turn outside? A clear line, which you can still learn on every turn, makes it ready sooner. Near the edge everything needs the full time to Earth. */
+const tooLate = (run: Run, out: number, side = run.route) => !run.over && Math.max(0, out + N.readyAfter - N.tree.find((x) => x.key === 'clear-line')!.value - run.outside) + N.delay > toTheEdge(run, side)
 
 function glimpse(run: Run, w: Way, side: 0 | 1): Glimpse {
   const traits = known(run, w), t = trip(run, side), outside = t.left * t.pace, sure = traits.filter((x) => x !== null)
@@ -88,8 +101,8 @@ function glimpse(run: Run, w: Way, side: 0 | 1): Glimpse {
   return {
     name: w.world.name, sun: w.sun, newSun: w.newSun, rock: w.world.rock, traits, wanted: wantedBy(run, traits), offer: run.ahead[side] ?? null,
     loads: sure.length < traits.length ? null : loadsOf(sure, w.sun) + (probes ? N.tree.find((x) => x.key === 'survey-probes')!.value : 0),
-    turns: run.flight?.of ?? t.left, land: t.land, hole: w.hole, outside, home: homeAhead(run, t),
-    ready: run.colonies.filter((c) => c.state !== 'dead' && !c.sent && readyIn(run, c) > 0 && readyIn(run, c) <= outside).map((c) => c.name),
+    turns: run.flight?.of ?? t.left, land: t.land, hole: w.hole, outside, edge: edge(run, side), home: homeAhead(run, t),
+    ready: run.colonies.filter((c) => c.state !== 'dead' && !c.sent && readyIn(run, c) > 0 && readyIn(run, c) <= outside).map((c) => c.name), late: tooLate(run, run.outside + outside, side),
   }
 }
 
@@ -101,7 +114,7 @@ function colonyView(run: Run, c: Colony, i: number, takes: string | null): Colon
   const end = run.over ? 0 : t.left * t.pace + (lastStop(run) ? 0 : run.stop === N.worlds - 1 ? Math.max(N.flight.min, N.flight.edge - faster(run)) : Infinity) // turns outside until the edge, if you can tell
   return {
     id: i + 1, name: c.name, stop: c.stop, turn: c.turn, left: c.left, natives: c.natives, alive: c.alive, state: c.state, wanted: c.wanted, here: colonyHere(run) === c,
-    ask: ask(run, c), ready: wait === 0, readyIn: wait, waits: wait === 0 ? 0 - readyIn(run, c) : null, sent: c.sent && { ...c.sent }, hurried: !!c.sent?.hurried,
+    ask: ask(run, c), late: tooLate(run, c.out), ready: wait === 0, readyIn: wait, waits: wait === 0 ? 0 - readyIn(run, c) : null, sent: c.sent && { ...c.sent }, hurried: !!c.sent?.hurried,
     help: helpProblem(run, c), helped: c.helped, thanked: c.thanked,
     thanksAt: !c.thanked && !c.helped && (c.state === 'strong' || grows) && gift > 0 && gift < end && (takes !== c.name || at <= t.land) ? at : null,
   }
@@ -117,7 +130,7 @@ const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b)
 
 export function view(run: Run): View {
   const y = forecast(run), job = run.jobs[0], t = run.turn, here = colonyHere(run), last = lastStop(run), way = trip(run), to = run.over ? null : ways(run)
-  const routes = to && run.atStop ? [glimpse(run, to[0], 0), glimpse(run, to[1], 1)] as [Glimpse, Glimpse] : null, picked = to && run.route !== null ? routes?.[run.route] ?? glimpse(run, to[run.route], run.route) : null
+  const routes = to && run.atStop ? [glimpse(run, to[0], 0), glimpse(run, to[1], 1)] as [Glimpse, Glimpse] : null, picked = to && run.route !== null ? routes?.[run.route] ?? glimpse(run, to[run.route], run.route) : null, end = run.over ? null : edge(run)
   const arrival = (x: Trip) => ({ turn: x.land, ...homeAhead(run, x) }), both = ([0, 1] as const).map((i) => arrival(trip(run, i)))
   const ahead = run.over ? { ...arrival(way), lost: 0, takes: null } : !routes || run.route !== null || same(both[0], both[1]) ? arrival(way) : null
   const colonies = run.colonies.map((c, i) => colonyView(run, c, i, ahead?.takes ?? null)), coming: Coming[] = [], danger = dangers(run), send = mayLeave(run)
@@ -127,16 +140,16 @@ export function view(run: Run): View {
   for (const c of colonies) if (c.thanksAt) coming.push({ turn: c.thanksAt, what: 'thanks', name: c.name })
   // Simulated players look at a ship thousands of times and rarely ask how long it will last, so that is worked out only then. The copy keeps it true when the run goes on.
   const then: Run = { ...run, stores: { ...run.stores }, hexes: run.hexes.map((h) => ({ ...h })), jobs: [...run.jobs], learned: [...run.learned] }
-  let later: ReturnType<typeof outlook> | undefined
+  let later: ReturnType<typeof outlook> | undefined, missed: Missed | null | undefined
   const see = () => (later ??= outlook(then)), sorted = () => { const at = see().born; return [...coming, ...(at ? [{ turn: at, what: 'born' } as const] : [])].filter((c) => c.turn > t && c.turn <= way.land).sort((a, b) => a.turn - b.turn) }
   const places: Place[] = run.visited.map((w, i) => ({ kind: i ? 'world' : 'earth', number: i, turn: w.turn, name: w.name, colony: colonies.find((c) => c.stop === i)?.id ?? null, sun: w.sun, rock: w.rock }))
   if (picked) places.push({ kind: 'world', number: run.stop + 1, turn: way.land, name: picked.name, colony: null, sun: picked.sun, rock: picked.rock })
-  places.push({ kind: 'edge', number: N.worlds + 1, turn: last || run.over === 'time' ? way.land : null, name: null, colony: null, sun: null, rock: false })
+  places.push({ kind: 'edge', number: N.worlds + 1, turn: run.over === 'time' ? way.land : end && end[0] === end[1] ? end[0] : null, name: null, colony: null, sun: null, rock: false })
   return {
     seed: run.seed, start: run.start, ship: run.setup.ship, need: run.setup.need, turn: t, outside: run.outside, over: run.over, delay: delay(run), travel: travel(run),
     stores: { ...run.stores }, capacity: capacity(run), stored: stored(run), containers: run.containers,
     knowledge: { have: run.knowledge, each: y.knowledge }, tree: nodes(run), levels: levels(run), makes: makes(run),
-    sun: run.sun, suns: run.setup.systems.map((pair, i) => ({ pair: run.stop >= 2 * i ? [pair[0].sun, pair[1].sun] : null, picked: run.picks[i] ?? null })), engines: { turns: faster(run) },
+    sun: run.sun, suns: run.setup.systems.map((pair, i) => ({ pair: run.stop >= 2 * i ? [pair[0].sun, pair[1].sun] : null, picked: run.picks[i] ?? null })), engines: { turns: faster(run), found: run.drift > 0 },
     crews: run.crews, idle: idle(run), beds: beds(run), year: y, land: way.land,
     get bornAt() { return see().born },
     get short() { const x = see(); return { food: x.food.short, energy: x.energy.short } },
@@ -159,7 +172,7 @@ export function view(run: Run): View {
     flight: run.flight && !run.over ? { turn: way.land, world: picked, hole: run.flight.hole, left: way.left, of: run.flight.of } : null,
     home: { need: run.setup.need, store: wantedStore(run), step: step(run), stored: Math.max(0, -run.need), every: N.worseEvery, next: nextWorse(run), children: run.children, ahead, flying: run.flying.map((f) => ({ ...f, arrives: shipTurn(run, f.due) })), counts: run.counts.map((c) => ({ ...c })) },
     colonies, news: [...run.news].reverse(), get coming() { return sorted() }, places,
-    visited: run.visited.map((w) => ({ name: w.name, traits: [...w.flaws], given: [...w.given], rock: w.rock, sun: w.sun })), sides: result(run), log: run.log.map((x) => ({ ...x })),
+    visited: run.visited.map((w) => ({ name: w.name, traits: [...w.flaws], given: [...w.given], rock: w.rock, sun: w.sun })), sides: result(run), get missed() { return missed === undefined ? (missed = hindsight(then)) : missed }, log: run.log.map((x) => ({ ...x })),
   }
 }
 
@@ -235,10 +248,32 @@ function lastCall(run: Run, v: View): string | null {
 /** Colonies that have become ready on this turn, and that you can ask now. */
 const freshlyReady = (run: Run) => run.colonies.filter((c) => c.state !== 'dead' && !c.sent && readyIn(run, c) <= 0 && readyIn(run, c) + run.ticks > 0 && !ask(run, c).problem).map((c) => c.name)
 
+/** Does this improvement do anything for the ship as it flies now, or on the way that is left? If not, no flight stops for it. Why it does nothing stands on its card: see helpsWhen(). */
+function matters(run: Run, x: Improvement, v: View): boolean {
+  const rooms = v.hexes.filter((h) => h.module === x.room), ahead = v.flight?.world
+  switch (x.key) {
+    case 'double-decks': return v.crews >= v.beds
+    case 'nursery': return v.crews < v.beds
+    case 'sleeping-hall': return v.idle > 0
+    case 'harvest-robots': case 'self-running-core': return rooms.some((h) => h.crew || h.waits)
+    case 'clear-line': return v.colonies.some((c) => c.readyIn)
+    case 'big-mirror': return run.stop < N.worlds - 1 && rooms.some((h) => h.works && !h.dim) && !(ahead?.newSun && N.suns[ahead.sun].dust) // on the way to the last world nobody picks another one
+    case 'ion-engines': case 'star-engines': return run.stop < N.worlds - 1 || N.flight.edge - faster(run) > N.flight.min
+    default: return x.room === 'antenna' || x.room === 'engines' || rooms.some((h) => (h.works || h.crew) && !h.dark)
+  }
+}
+/** Something new to learn: you can pay for an improvement that helps, and that is new, as run.payable says. Not if one turn before you could pay for another one of its level: the prices differ, and a flight must not stop on three turns, one after the other. After the last world nothing is worth a stop. */
+const learns = (run: Run, v: View, was?: View) => !lastStop(run) && v.tree.some((x) => run.payable[x.key] === v.turn && !x.problem && matters(run, x, v) && !was?.tree.some((y) => !y.problem && (y.level === 2) === (x.level === 2) && matters(run, y, was)))
+/** A container has come in flight. Could your people start a room with the materials in it, and only with them? */
+function unpacks(run: Run): boolean {
+  const came = run.news.reduce((n, m) => n + (m.type === 'thanks' && m.arrives === run.turn ? m.containers : 0), 0)
+  if (!came || run.containers !== came || run.jobs.length || startable(run).length) return false
+  const copy = structuredClone(run)
+  try { act(copy, 'open materials') } catch { return false }
+  return startable(copy).length > 0
+}
 /** Why a flight stops. */
-export type Reason = 'over' | 'land' | 'starved' | 'food' | 'energy' | 'ask' | 'teacher' | 'ready' | 'learn' | 'build' | 'staff'
-/** Can you pay for an improvement of level 2, or for one of level 3? The prices differ, and a flight must not stop for each of them, one turn after the other. */
-const payable = (v: View, two: boolean) => v.tree.some((x) => !x.problem && (x.level === 2) === two)
+export type Reason = 'over' | 'land' | 'starved' | 'food' | 'energy' | 'ask' | 'teacher' | 'ready' | 'learn' | 'build' | 'gift' | 'staff'
 /**
  * Every reason to stop a flight on this turn, the most urgent one first. None: there is nothing new to do. was: the turn before.
  * No letter stops it but one: the teacher, when a chair stays empty. All the others wait until it stops anyway.
@@ -249,7 +284,7 @@ export function reasons(run: Run, was?: View): Reason[] {
   if (v.stop) return ['land']
   const is: [Reason, unknown][] = [
     ['starved', hungry?.type === 'hungry' && hungry.died], ['food', runsShort(run, v, 'food', was)], ['energy', runsShort(run, v, 'energy', was)], ['ask', lastCall(run, v)],
-    ['teacher', fresh('home')], ['ready', freshlyReady(run).length], ['learn', [true, false].some((two) => payable(v, two) && !(was && payable(was, two)))], ['build', fresh('ready') && can.build], ['staff', (fresh('ready') || fresh('born')) && can.staff],
+    ['teacher', fresh('home')], ['ready', freshlyReady(run).length], ['learn', learns(run, v, was)], ['build', fresh('ready') && can.build], ['gift', unpacks(run)], ['staff', (fresh('ready') || fresh('born')) && can.staff],
   ]
   return is.filter(([, yes]) => yes).map(([r]) => r)
 }
@@ -268,6 +303,7 @@ export function inWords(run: Run, why: readonly Reason[], v = view(run)): string
       case 'ready': { const all = freshlyReady(run); return all.length ? `${all.join(' and ')} ${all.length === 1 ? 'has' : 'have'} a delivery ready for Earth` : null }
       case 'learn': return canDo(run, v).learn ? 'you have enough knowledge for an improvement' : null
       case 'build': return canDo(run, v).build ? 'your people can build again' : null
+      case 'gift': return unpacks(run) ? 'a container has come, and its materials pay for a room' : null
       case 'staff': return canDo(run, v).staff ? 'a crew is free, and a room waits for it' : null
       default: { const at = v.short[r]; return at === null || at > v.turn + 1 ? null : at === v.turn ? `there is not enough ${r} for this turn` : `${r} runs out next turn` }
     }

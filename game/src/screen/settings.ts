@@ -25,18 +25,20 @@ export const FIXED: [string, string][] = [
 /** text: how big, 1 is normal. pace: milliseconds for one turn of a flight. calm: less movement, or null for what the computer says. names: a name on every room, and not only where the mouse is. */
 export interface Settings { text: number; pace: number; calm: boolean | null; names: boolean; keys: Record<Action, string> }
 export const TEXT: [string, number][] = [['Normal', 1], ['Large', 1.15], ['Larger', 1.3]]
-export const PACE: [string, number][] = [['Slow', 650], ['Normal', 330], ['Fast', 140], ['At once', 0]]
+export const PACE: [string, number][] = [['Slow', 1700], ['Normal', 1000], ['Fast', 140], ['At once', 0]]
 
 const names = Object.keys(ACTIONS) as Action[]
 const first = () => Object.fromEntries(names.map((a) => [a, ACTIONS[a].key])) as Record<Action, string>
-export const settings: Settings = { text: 1, pace: 330, calm: null, names: false, keys: first() }
+export const settings: Settings = { text: 1, pace: 1000, calm: null, names: false, keys: first() }
+/** How long each turn of a flight is seen, in milliseconds. A long flight takes no more time than one of five turns. past: how many turns the whole way past the black hole has: that way is one picture of four to five seconds. */
+export const turnTime = (turns: number, past = 0) => Math.round(settings.pace * (past ? 4.6 / past : Math.min(1, 5 / Math.max(1, turns))))
 
 /** Take over what was kept. Whatever is broken or unknown stays as it was at first. */
 export function load(kept: string | null) {
   let x: Partial<Settings> = {}
   try { x = Object(JSON.parse(kept ?? '{}')) } catch { /* not ours */ }
   settings.text = TEXT.some(([, n]) => n === x.text) ? x.text! : 1
-  settings.pace = PACE.some(([, n]) => n === x.pace) ? x.pace! : 330
+  settings.pace = PACE.some(([, n]) => n === x.pace) ? x.pace! : 1000
   settings.calm = typeof x.calm === 'boolean' ? x.calm : null
   settings.names = x.names === true
   const mine = names.map((a) => x.keys?.[a]).filter(Boolean), free = 'abcdefghijklmnopqrstuvwxyz'.split('').filter((k) => !mine.includes(k) && !names.some((a) => ACTIONS[a].key === k))

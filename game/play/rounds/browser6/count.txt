@@ -1,0 +1,22 @@
+jules   run 1, seed 897788 full: time, class 24 (3), worlds 8 (3), ship 12 (2), 87 commands. 6 of 12 pauses empty: turn 5, 11, 13, 14, 16, 23
+jules   run 2, seed 158624 full: stopped on turn 10, class 24 (3), worlds 2 (1), ship 7 (0), 35 commands. 1 of 4 pauses empty: turn 9
+jules   210 actions
+kofi    run 1, seed 8741062 first: time, class 24 (3), worlds 4 (2), ship 14 (2), 73 commands. 3 of 8 pauses empty: turn 21, 23, 24
+kofi    run 2, seed 240629 full: stopped on turn 6, class 24 (3), worlds 0 (0), ship 9 (1), 17 commands. 1 of 2 pauses empty: turn 5
+kofi    205 actions
+lena    run 1, seed 626004 full: time, class 23 (3), worlds 6 (2), ship 8 (1), 84 commands. 4 of 12 pauses empty: turn 12, 15, 20, 23
+lena    run 2, seed 281478 full: stopped on turn 22, class 23 (3), worlds 7 (3), ship 3 (0), 70 commands. 4 of 6 pauses empty: turn 5, 11, 16, 18
+lena    210 actions
+nadia   run 1, seed 106142 full: time, class 21 (2), worlds 3 (1), ship 13 (2), 84 commands. 2 of 6 pauses empty: turn 14, 19
+nadia   run 2, seed 638392 full: time, class 23 (3), worlds 8 (3), ship 5 (0), 76 commands. 2 of 7 pauses empty: turn 9, 19
+nadia   199 actions
+omar    run 1, seed 8741062 first: time, class 24 (3), worlds 4 (2), ship 13 (2), 92 commands. 4 of 9 pauses empty: turn 13, 20, 24, 25
+omar    run 2, seed 118282 full: stopped on turn 12, class 24 (3), worlds 2 (1), ship 9 (1), 41 commands. 1 of 3 pauses empty: turn 11
+omar    201 actions
+ruth    run 1, seed 8741062 first: time, class 24 (3), worlds 4 (2), ship 16 (3), 79 commands. 2 of 9 pauses empty: turn 21, 29
+ruth    run 2, seed 675662 full: stopped on turn 19, class 24 (3), worlds 1 (0), ship 12 (2), 47 commands. 2 of 7 pauses empty: turn 12, 16
+ruth    194 actions
+sam     run 1, seed 9976 full: time, class 23 (3), worlds 5 (2), ship 8 (1), 90 commands. 3 of 11 pauses empty: turn 12, 16, 27
+sam     run 2, seed 242084 full: stopped on turn 9, class 24 (3), worlds 0 (0), ship 9 (1), 34 commands. 2 of 4 pauses empty: turn 3, 7
+sam     159 actions
+Together 37 of 100 pauses of a flight were empty.

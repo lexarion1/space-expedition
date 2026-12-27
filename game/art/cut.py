@@ -2,7 +2,7 @@
 
     /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 -I cut.py [PART ...]
 
-PART is halls, hull, crew, parts, sheets, scenes or skies. Without one it cuts everything, in about a minute. OUT=FOLDER writes to another place, to try something."""
+PART is halls, hull, crew, parts, sheets, scenes, skies or fine. Without one it cuts everything, in about a minute. OUT=FOLDER writes to another place, to try something."""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -94,9 +94,13 @@ def hull():
     save(atlas([boxed(load(f'part/engines_{l}'), 1024, 1024, .98) for l in LEVELS], 2, 1024), 'engines', 86); save(atlas([boxed(load(f'part/{n}'), 1024, 1024, .98) for n in ('bow', 'tanks', 'radiator')], 2, 1024), 'hull', 86)
 def crew():
     """The people who walk (base/crew.py), each with a soft shadow at the feet."""
-    b = oiio.ImageBuf(str(HERE / 'base/crew.png')); s = b.spec(); a = np.asarray(b.get_pixels(oiio.FLOAT), np.float32).reshape(s.height, s.width, -1).copy(); n = a.shape[1] // 32; y, x = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32)
-    x, y = (x % n + .5) / n - .5, (y % n + .5) / n - .5; dark = np.clip(1 - np.hypot(x / .17, (y - .235) / .085), 0, 1) ** .7 * .62; dark *= np.arange(a.shape[0])[:, None] // n < 18
-    a[..., :3] = np.clip(a[..., :3] * 1.55, 0, .82) ** .86; al = a[..., 3]; out = al + dark * (1 - al); a[..., :3] = np.where(out[..., None] > 1e-4, a[..., :3] * al[..., None] / np.maximum(out, 1e-4)[..., None], 0); a[..., 3] = out; save(square(a), 'crew', 92)
+    who = {n: load(f'crew/{n}') for n in ('mechanic', 'pilot', 'science', 'garden', 'cook', 'child')}
+    def other(p, low, high, to, grey=1): # the same person in other clothes: colours between low and high, on a circle of 0 to 1, become another one
+        c = p[..., :3]; top, bot = c.max(-1), c.min(-1); d = np.maximum(top - bot, 1e-6); r, g, b = c[..., 0], c[..., 1], c[..., 2]; h = np.where(top == r, (g - b) / d % 6, np.where(top == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+        k = (np.clip((h - low) / .02, 0, 1) * np.clip((high - h) / .02, 0, 1) * np.clip((top - bot) / np.maximum(top, 1e-6) / .15, 0, 1))[..., None]; to = np.array(to, np.float32); q = p.copy(); q[..., :3] = c * (1 - k) + (top[..., None] * to * grey) * k; return q
+    a = np.concatenate([*who.values(), other(who['pilot'], .47, .68, (1, .93, .82), 1.25), other(who['child'], .1, .19, (.36, .72, .78))], 0); n = a.shape[1] // 32; y, x = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32); a[..., :3] = np.where(a[..., 3:] > 1e-4, a[..., :3] / np.maximum(a[..., 3:], 1e-4), 0) # they come multiplied with their alpha
+    x, y = (x % n + .5) / n - .5, (y % n + .5) / n - .5; dark = np.clip(1 - np.hypot(x / .27, (y - .325) / .14), 0, 1) ** .7 * .66; dark *= np.isin(np.arange(a.shape[0])[:, None] // n // 4, (5, 7)) * -.2 + 1
+    c = np.clip(a[..., :3] * 1.06, 0, 1); c = c * .45 + c * c * (3 - 2 * c) * .55; g = c.mean(-1, keepdims=True); a[..., :3] = np.clip(g + (c - g) * 1.12, 0, 1); al = a[..., 3]; out = al + dark * (1 - al); a[..., :3] = np.where(out[..., None] > 1e-4, a[..., :3] * al[..., None] / np.maximum(out, 1e-4)[..., None], 0); a[..., 3] = out; save(square(a), 'crew', 92)
 def parts():
     save(atlas([boxed(load('part/shuttle'), 512, 512, .96), boxed(load('part/pod'), 512, 512, .96)], 2, 512), 'parts', 88)
     who = [] # the people who stay on a world: one row in coats, one in suits
@@ -113,9 +117,24 @@ def scenes():
     for n in 'key end'.split(): save(resize(load(f'key/{n}', 3), 2048, 1024), n, 84); save(resize(load(f'depth/depth_{n}', 3), 1024, 512), f'{n}_d', 90)
     for n in 'full empty'.split(): save(resize(load(f'class/class_{n}', 3), 1024, 1024), f'class_{n}', 86)
     save(resize(load('depth/depth_class_full', 3), 512, 512), 'class_d', 80)
+def blur(a, much): # the picture goes on at its edges
+    f = np.exp(-2 * (np.pi * much) ** 2 * (np.fft.fftfreq(a.shape[0])[:, None] ** 2 + np.fft.rfftfreq(a.shape[1])[None] ** 2)); return np.fft.irfft2(np.fft.rfft2(a) * f, a.shape)
+FINE = {'rock': (1000, 160), 'ice': (640, 300), 'taiga': (760, 180), 'green': (800, 380), 'steppe': (700, 330), 'desert': (760, 215), 'scorched': (900, 380)} # where on its map the ground is most like itself
+def fine():
+    """What the ground looks like from near by: only the small things of a piece of its map, grey, and it goes on at all four edges. The shader lays it over the ground under the ship, finer than the map itself is."""
+    n, m = 512, 96
+    for name, (x, y) in FINE.items():
+        a = load(f'map/map_{name}', 3)[..., :3] @ np.float32([.3, .59, .11]); a = a - blur(a, 14); a = a / (blur(a * a, 60) ** .5 + .012); a = np.clip(a[y:y + n + m, x:x + n + m], -3, 3) # everywhere the same contrast
+        t = np.linspace(0, np.pi / 2, m, dtype=np.float32); up, down = np.sin(t), np.cos(t) # both weights squared make one, so the seam is not paler than the rest
+        a[:, :m] = a[:, :m] * up + a[:, n:] * down; a = a[:, :n]; a[:m] = a[:m] * up[:, None] + a[n:] * down[:, None]; a = a[:n]
+        save(np.repeat((.5 + a / 6)[..., None], 3, 2), f'fine_{name}', 80)
+    r = np.random.default_rng(4); k = np.hypot(np.fft.fftfreq(n)[:, None], np.fft.rfftfreq(n)[None]) * n; puff = 0 # clouds: heaps on heaps, each of them round above and torn below
+    for size, much in ((6, 1.), (12, .62), (25, .4), (50, .26), (100, .16)):
+        g = np.fft.irfft2(np.fft.rfft2(r.standard_normal((n, n))) * np.exp(-((k - size) / (size * .45)) ** 2), (n, n)); puff = puff + much * (1 - np.abs(g / g.std()) * .9)
+    puff = (puff - puff.mean()) / puff.std(); save(np.repeat((.5 + puff / 6)[..., None], 3, 2).astype(np.float32), 'fine_clouds', 80)
 def skies():
     save(resize(load('space/space_a', 3), 2048, 1024), 'space_a', 96)
     for n in 'earth green ocean steppe desert ice taiga scorched rock clouds'.split(): save(tile(resize(load('map/clouds' if n == 'clouds' else f'map/map_{n}', 3), 2048, 1024)), f'map_{n}', 76)
 if __name__ == '__main__':
-    for part in (halls, hull, crew, parts, sheets, scenes, skies):
+    for part in (halls, hull, crew, parts, sheets, scenes, skies, fine):
         if part.__name__ in ONLY or not ONLY: part()

@@ -1,0 +1,6 @@
+dana    run 1, seed 8687651075 first: time, class 23 (3), worlds 6 (2), ship 11 (1), 72 commands. 1 of 4 pauses empty: turn 15
+dana    run 2, seed 418422 full: stopped on turn 11, class 24 (3), worlds 2 (1), ship 9 (1), 40 commands. 1 of 2 pauses empty: turn 9
+dana    168 actions
+eli     run 1, seed 400697 full: time, class 23 (3), worlds 8 (3), ship 12 (2), 84 commands. 3 of 6 pauses empty: turn 9, 12, 14
+eli     298 actions
+Together 5 of 12 pauses of a flight were empty.

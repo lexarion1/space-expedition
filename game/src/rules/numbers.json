@@ -539,7 +539,7 @@
    "level": 2,
    "price": 8,
    "value": 2,
-   "says": "Each homes holds 2 crews more"
+   "says": "Each room of homes holds 2 crews more"
   },
   {
    "key": "nursery",
@@ -806,7 +806,7 @@
   "two": {
    "name": "Two suns",
    "good": "Each farm makes 1 food more",
-   "bad": "It never gets dark, so each homes holds 1 crew less",
+   "bad": "It never gets dark, so each room of homes holds 1 crew less",
    "loads": 0,
    "flight": 0,
    "farm": 1,

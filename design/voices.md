@@ -34,10 +34,12 @@ The player reads this game more than they watch it. So every piece of news has a
 |---|---|
 | Twelve people, each from one world only: a farmer, a doctor, a cook, a girl of 8 | Seven letters each: they are well, they struggle, a thank-you, your help has come, you asked, you hurried them, the last one |
 | People you met through an [offer](../builds/02_near-zone/rules.md#offers) | Two sentences for each answer that you would hear of |
-| The teacher | After a loss, and after every delivery that has arrived |
+| The teacher | After a loss, after every delivery that has arrived, and once at the end |
+| Your ship | Three ways to tell each of the ten offers, and three to tell of each sun. Six offers have three more, for worlds where nobody can sit in the open: under a dome, in a cave or in half a wreck |
+| The unknown sender, at the edge | Three sentences for each of the eight things that it may know about you |
 
 - **A letter says what the rules did, and one small thing more.** "The pump breaks every night. Every morning I repair it."
-- **Nobody writes the same letter twice in one run,** and in the next run other people write. A test in the [game](../game/CONTEXT.md) checks it.
+- **Nobody writes the same letter twice in one run,** and in the next run other people write. An offer, a sun, the last letter and the message at the edge are never told in the words of the run before. Tests in the [game](../game/CONTEXT.md) check it.
 
 ## Three questions the story has to answer
 

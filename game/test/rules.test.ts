@@ -6,7 +6,7 @@ import { N, type Module, type Need, type Store, type Sun } from '../src/rules/nu
 import { BUILDABLE, CREWED, STORES, WORST, act, capacity, forecast, hexAt, newRun, price, Refusal, replay, result, stored, TWO_SIDED, undo, type Hex, type Message, type Run, type Side, type Start, type State } from '../src/rules/run.ts'
 import { canDo, flyOn, inWords, needsYou, options, reasons, rim, tryOut, view, type View } from '../src/rules/view.ts'
 import { dice, makeSetup, NAMES, NEEDS, OFFERS, SHIPS, shuffled, SUNS, TRAITS, type Offer, type Setup, type System, type World } from '../src/rules/world.ts'
-import { dangerLine, lastLetter, lastWord, LEARNED, nextTime, review, sight, SIDES, SUN, tell, verdict } from '../src/text/words.ts'
+import { dangerLine, helpsWhen, lastLetter, lastWord, LEARNED, nextTime, remember, review, sight, SIDES, spoken, SUN, tell, verdict } from '../src/text/words.ts'
 
 // ------------------------------------------------------------------------------------------------ a way made by hand
 const bad = (traits: string) => TRAITS.map((t) => traits.includes(t))
@@ -1690,7 +1690,7 @@ test('every letter has words, nobody says a thing twice in a run, and no text ca
     for (const text of [lastLetter(v), lastWord(v), verdict(v), nextTime(v) ?? '', ...SIDES.map((x) => review(v, x))]) assert.ok(!/undefined|NaN/.test(text), text)
     for (const text of [lastLetter(v), lastWord(v)]) texts.add(text)
   }
-  for (const text of [...texts, ...Object.values(SUN).flatMap((x) => [x.name, x.good, x.bad, x.sight]), ...Object.values(LEARNED)]) assert.ok(!/\bstars?\b/i.test(text), text)
+  for (const text of [...texts, ...Object.values(SUN).flatMap((x) => [x.name, x.good, x.bad, ...x.sights]), ...Object.values(LEARNED)]) assert.ok(!/\bstars?\b/i.test(text), text)
   for (const type of ['home', 'fed', 'taken', 'colony', 'thanks', 'mended', 'sent', 'echo', 'lost', 'slower', 'ready', 'born', 'hungry', 'dark']) assert.ok(seen.has(type), `${type}: ${[...seen]}`)
 })
 
@@ -1747,16 +1747,30 @@ test('if nobody is left aboard, the run ends on that turn, and no side gets a st
   assert.equal(lastWord(run), '')
 })
 
-test('the message without a name knows one thing that you did. The first case that fits is the one', () => {
-  const end = (run: Run) => { while (!run.over) { run.need = Math.min(run.need, 3); next(run) } return lastWord(run) }, lose = (run: Run) => { run.need = 4; onward(run); return run }
+test('the message without a name knows one thing that you did. The first case that fits is the one, and in the next run it says it in another way', () => {
+  const end = (run: Run) => { while (!run.over) { run.need = Math.min(run.need, 3); next(run) } return run }, lose = (run: Run) => { run.need = 4; onward(run); return run }
   const offers = (offer: Offer, say: string) => go(fill(at(offer, 'water soil', { offers: [offer] })), `offer ${say}`)
-  const all: [string, () => string][] = [
-    ['garden', () => end(offers('garden', 'yes'))], ['is quiet now', () => end(next(go(next(go(offers('sleepers', 'no'), 'leave 3')), 'ask 1')))], ['let them sleep', () => end(offers('sleepers', 'no'))], ['books', () => end(offers('station', 'yes'))],
-    ['dark place', () => end(start([], { holes: [1] }))], ['Not one chair', () => { const run = start(); while (!run.over) { run.need = 0; next(run) } return lastWord(run) }],
-    ['a light on Left 1', () => end(go(lose(start()), 'leave 2'))], ['Nobody lives on my worlds', () => end(lose(start()))],
+  const all: [string, () => Run, string?][] = [
+    ['garden', () => end(offers('garden', 'yes'))], ['gone', () => end(next(go(next(go(offers('sleepers', 'no'), 'leave 3')), 'ask 1'))), ' 2'], ['sleepers', () => end(offers('sleepers', 'no'))], ['books', () => end(offers('station', 'yes'))],
+    ['hole', () => end(start([], { holes: [1] }))], ['class', () => { const run = start(); while (!run.over) { run.need = 0; next(run) } return run }],
+    ['lives', () => end(go(lose(start()), 'leave 2')), 'Left 1'], ['nobody', () => end(lose(start()))],
   ]
-  const said = all.map(([words, make]) => { const text = make(); assert.match(text, new RegExp(words)); return text })
-  assert.equal(new Set(said).size, all.length)
+  const said = new Set<string>()
+  for (const [about, make, name = ''] of all) {
+    const run = make()
+    let was: string[] = []
+    for (let i = 0; i < 12; i++) {
+      remember(was)
+      run.seed = i
+      const text = lastWord(run), now = spoken().filter((x) => x.startsWith('voice'))
+      assert.ok(now.length === 1 && now[0].startsWith(`voice ${about} `) && !was.includes(now[0]), `${about}: ${now}, after ${was}`)
+      assert.ok(text.includes(name) && text === lastWord(run), text)
+      said.add(text)
+      was = now
+    }
+  }
+  remember([])
+  assert.equal(said.size, 3 * all.length, [...said].join(' | '))
   assert.equal(lastWord(start()), '', 'not before the edge')
 })
 
@@ -1839,7 +1853,7 @@ test('undo takes back one step of every kind, but not the end of a turn and not 
 })
 
 // ------------------------------------------------------------------------------------------------ fly on
-const REASONS: [string, RegExp][] = [['land', /^you reach/], ['over', /run is over/], ['build', /build again/], ['crew', /a room waits/], ['food', /food/], ['energy', /energy/], ['ask', /last moment/], ['starved', /crew has starved/], ['teacher', /teacher/], ['ready', /delivery ready/], ['learn', /enough knowledge/]]
+const REASONS: [string, RegExp][] = [['land', /^you reach/], ['over', /run is over/], ['build', /build again/], ['crew', /a room waits/], ['food', /food/], ['energy', /energy/], ['ask', /last moment/], ['starved', /crew has starved/], ['teacher', /teacher/], ['ready', /delivery ready/], ['learn', /enough knowledge/], ['gift', /container has come/]]
 /** The reasons in this sentence, in one word each: the most urgent one, and then the last moment to ask. */
 const kinds = (why: string) => why.split(/, and (?=this is the last moment)/).map((x) => REASONS.find(([, is]) => is.test(x))?.[0] ?? x)
 /** Fly to the next world with these stores, and nobody does anything on the way: the turn of every stop, and its reasons in one word each. */
@@ -1900,22 +1914,53 @@ test('a flight stops when a room is ready or a crew has grown up, and now a free
   }
 })
 
-test('a flight stops when you can pay for an improvement, and one turn before you could pay for none of that level', () => {
+test('a flight stops when you can pay for an improvement that helps, and for the same one again only after you have bought something', () => {
   const [two, three] = [2, 3].map((level) => N.tree.find((x) => (level === 2) === (x.level === 2))!.price), when = (from: number, price: number) => from + Math.ceil(price / N.lab)
-  assert.deepEqual(stops(start([], { flights: [8] })), [[when(1, two), 'learn'], [9, 'land']], 'once, and not for each price of level 2. Level 3 needs level 2 first')
-  const run = start([], { flights: [20] }), at = when(1, two)
-  Object.assign(decide(run).stores, { food: 60, energy: 60, materials: 0 })
-  assert.deepEqual([flyOn(run), run.turn], ['you have enough knowledge for an improvement', at])
-  act(run, 'improve clear-line')
-  const all: number[] = []
-  while (!run.atStop) if (kinds(flyOn(run))[0] === 'learn') all.push(run.turn)
-  assert.deepEqual(all, [when(at, two), when(at, three)], 'the next one of level 2, and then the first one of level 3')
+  assert.deepEqual(stops(start([], { flights: [8] })), [[when(1, two), 'learn'], [9, 'land']], 'once, and not for each price of level 2, one turn after the other. Level 3 needs level 2 first')
+  const from = (...learned: string[]) => { const run = start([], { flights: [40] }); Object.assign(run, { learned }); Object.assign(decide(run).stores, { food: 90, energy: 90, materials: 0 }); return run }, says = 'you have enough knowledge for an improvement'
+  /** Fly on, buy these at the next stops, one at each, and then nothing more: the turns of all stops. */
+  const buys = (run: Run, ...keys: string[]) => { const all: number[] = []; for (let why = flyOn(run); !run.atStop; why = flyOn(run)) if (why === says) { all.push(run.turn); if (keys.length) { const key = keys.shift()!; if (key) act(run, `improve ${key}`) } } return all }
+  const at = when(1, two), then = when(1, three)
+  assert.deepEqual(buys(from()), [at], 'whoever buys nothing hears it once')
+  assert.deepEqual(buys(from(), 'clear-line'), [at, when(at, two), when(at, three)], 'the knowledge is gone, so level 2 is new again, and then the first one of level 3. After that nothing')
+  assert.deepEqual(buys(from('clear-line', 'tall-farms')), [at, then], 'level 2, and level 3')
+  assert.deepEqual(buys(from('clear-line', 'tall-farms'), '', 'radio-school'), [at, then, when(then, three)], 'who has bought one of level 3 has passed over the cheaper ones')
+  assert.deepEqual(buys(from('clear-line'), '', 'radio-school'), [at, then, when(then, two)], 'but if nothing else is left, they are new again')
+})
+
+test('a flight stops for a container that comes on the way, if your people can start a room only with what is in it', () => {
+  const due = 1 + PACE + N.thanksAfter, fly = (materials: number, sealed = 0) => { const run = dull(calmly(go(onward(start([], { flights: [5, 5, 9] })), 'leave 2'))); run.need = -2; run.containers = sealed; Object.assign(decide(run).stores, { food: 30, energy: 15, materials }); return run }
+  const run = fly(0)
+  assert.deepEqual([flyOn(run), run.turn], ['a container has come, and its materials pay for a room', due])
+  assert.ok(run.containers === N.thanks && !canStart(run).length)
+  act(run, 'open materials')
+  assert.ok(canStart(run).length && !inWords(run, ['gift']), 'now they can, and the reason is gone')
+  for (const [text, other] of [['there was a container aboard before, so nothing is new', fly(0, 1)], ['they could start one without it', fly(20)]] as const) assert.notEqual((flyOn(other), other.turn), due, text)
+})
+
+test('no flight stops for an improvement that changes nothing any more', () => {
+  const tells = (stop: number, learned: string[], knowledge: number, drift = 0) => {
+    const run = fill(calmly(start([], { flights: [6, 6, 6, 6, 6, 6] }), stop))
+    Object.assign(run, { learned, payable: {}, knowledge: -999, drift })
+    decide(run)
+    act(run, 'end')
+    run.knowledge = knowledge - view(run).knowledge.each
+    const was = view(run)
+    assert.ok(was.knowledge.each > 0 && was.tree.every((x) => x.problem), 'nothing can be paid for one turn before')
+    act(run, 'end')
+    assert.ok(view(run).tree.some((x) => !x.problem), `${knowledge} knowledge are enough for something`)
+    return reasons(run, was).includes('learn')
+  }
+  const rest = (...but: string[]) => N.tree.filter((x) => !but.includes(x.key)).map((x) => x.key), price = (key: string) => N.tree.find((x) => x.key === key)!.price
+  assert.deepEqual([N.worlds - 1, N.worlds].map((stop) => tells(stop, rest('good-advice', 'radio-school'), price('good-advice'))), [true, false], 'after the last world nothing is worth a stop')
+  assert.deepEqual([N.worlds - 2, N.worlds - 1].map((stop) => tells(stop, rest('big-mirror', 'survey-probes', 'landing-maps'), price('big-mirror'))), [true, false], 'on the way to the last world there is no other world to look at')
+  assert.deepEqual([0, N.flight.edge - N.flight.min].map((drift) => tells(N.worlds - 1, rest('ion-engines', 'star-engines', 'cold-engines'), price('ion-engines'), drift)), [true, false], 'the last flight cannot get any shorter')
 })
 
 test('a flight stops when a colony has become ready that has sent nothing yet, and what it sends now reaches Earth before the end', () => {
   const run = dull(calmly(go(onward(start([], { flights: [5, 5, 9] })), 'leave 2'))), due = 1 + PACE + N.readyAfter
   run.need = -2
-  assert.deepEqual(stops(run), [[due, 'ready'], [1 + 2 * PACE + 9, 'land']])
+  assert.deepEqual(stops(run), [[1 + PACE + N.thanksAfter, 'gift'], [due, 'ready'], [1 + 2 * PACE + 9, 'land']])
   for (const sent of [true, false]) for (const [flights, tells] of [[[5, 5, 5, 5, 3, 9], true], [[5, 5, 5, 5, 5, 3], false]] as const) { // left on world 4 at turn 21, ready on turn 33. World 6 is on turn 33, or on turn 29 and the edge on 32
     const run = dull(go(calmly(start([], { flights: [...flights] }), 4), 'leave 2', ...(sent ? ['ask 1'] : [])))
     const all: string[] = []
@@ -2065,7 +2110,7 @@ test('a flight stops when a crew has starved and when the teacher writes that a 
   }
 })
 
-test('all other letters and containers wait for the next stop', () => {
+test('all other letters wait for the next stop, and so does a container that changes nothing', () => {
   const all: [Message['type'][], (run: Run) => Run][] = [ // what comes in the next flight, and what you do before it
     [['colony', 'sent', 'fed'], (run) => go(run, 'leave 2', 'ask 1', 'home container')],
     [['colony', 'mended'], (run) => go(run, 'leave 1', 'help 1 container')],
@@ -2077,7 +2122,7 @@ test('all other letters and containers wait for the next stop', () => {
     run.need = -N.storedSteps
     run.containers = 0
     const { land } = view(decide(run))
-    assert.deepEqual(stops(run), [[land, 'land']], types.join())
+    assert.deepEqual(stops(run, types[0] === 'thanks' ? { materials: 20 } : {}), [[land, 'land']], types.join())
     for (const type of types) assert.ok(letters(run, type).some((m) => m.arrives > from && m.arrives < land), `${type} came in flight`)
   }
 })
@@ -2150,7 +2195,8 @@ test('every stop in flight has something that you can do now, or a loss that has
       else if (kind === 'teacher') assert.ok(isNew(run, 'home') && v.home.children < N.children, text)
       else if (kind === 'build') assert.ok(isNew(run, 'ready') && canStart(run).length, text)
       else if (kind === 'crew') assert.ok((isNew(run, 'ready') || isNew(run, 'born')) && canStaff(run).length, text)
-      else if (kind === 'learn') assert.ok(canLearn(run).some((key) => was.tree.find((x) => x.key === key)!.problem), text)
+      else if (kind === 'learn') assert.ok(run.stop < N.worlds && canLearn(run).some((key) => run.payable[key] === v.turn && was.tree.find((x) => x.key === key)!.problem && !helpsWhen(v, v.tree.find((x) => x.key === key)!).off), text)
+      else if (kind === 'gift') assert.ok(isNew(run, 'thanks') && !was.containers && !canStart(run).length && canStart(opened(run, 'materials')).length, text)
       else if (kind === 'ready') assert.ok(freshly(run, was, v).length && freshly(run, was, v).every((name) => why.includes(name)), text)
       else if (kind === 'ask') {
         const calls = lastCalls(run, v), said: number = Number(why.match(/saves (\d+) child/)![1])
@@ -2169,7 +2215,7 @@ test('every stop in flight has something that you can do now, or a loss that has
       }
     }
   }
-  for (const [kind] of REASONS.slice(2)) assert.ok(count[kind] > 15, `${kind}: ${JSON.stringify(count)}`)
+  for (const [kind] of REASONS.slice(2)) assert.ok(count[kind] > (kind === 'gift' ? 2 : 15), `${kind}: ${JSON.stringify(count)}`)
   assert.ok(count['a container helps'] > 60 && count['a crew helps'] > 15 && count['two reasons'] > 15 && count['an improvement helps'] > 15, JSON.stringify(count))
 })
 
@@ -2181,7 +2227,8 @@ test('a flight passes a turn only if there is nothing new to do on it', () => {
     const ready = isNew(run, 'ready')
     assert.ok(!letters(run, 'hungry').some((m) => m.died && m.arrives === v.turn), `${text}: a crew has starved`)
     assert.ok(!isNew(run, 'home'), `${text}: the teacher has written`)
-    assert.deepEqual([reasons(run, was), freshly(run, was, v), canLearn(run).filter((key) => { const { level } = v.tree.find((x) => x.key === key)!; return !was.tree.some((x) => !x.problem && (x.level === 2) === (level === 2)) })], [[], [], []], text) // one turn before you could pay for none of this level
+    assert.deepEqual([reasons(run, was), freshly(run, was, v)], [[], []], text)
+    if (run.stop < N.worlds - 1) for (const x of v.tree) if (!x.problem && run.payable[x.key] === v.turn && !helpsWhen(v, x).off) assert.ok(was.tree.some((y) => !y.problem && (y.level === 2) === (x.level === 2)), `${text}: ${x.name} is new and helps`) // one turn before you could already pay for another one of its level
     assert.ok(!ready || !canStart(run).length, `${text}: the ship is free and could build something`)
     assert.ok(!(ready || isNew(run, 'born')) || !canStaff(run).length, `${text}: a crew is free and a room waits`)
     assert.deepEqual(lastCalls(run, v).map((c) => c.name), [], `${text}: the last moment to ask them`)
@@ -2227,11 +2274,12 @@ test('every reason why a flight stopped goes when you have done something about 
       else if (kind === 'crew') while (canStaff(after).length && view(after).idle) act(after, canStaff(after)[0])
       else if (kind === 'ask' || kind === 'ready') for (const c of view(after).colonies) attempt(after, `ask ${c.id}`)
       else if (kind === 'learn') while (canLearn(after).length) act(after, `improve ${canLearn(after)[0]}`)
+      else if (kind === 'gift') Object.assign(after, opened(after, 'materials'))
       else fill(after)
       assert.equal(left(after).includes(kind), kind === 'starved' || kind === 'teacher', `${text}, after ${after.commands.at(-1)}`)
     }
   }
-  for (const [kind] of REASONS.slice(2)) assert.ok(seen[kind] > 15, `${kind}: ${JSON.stringify(seen)}`)
+  for (const [kind] of REASONS.slice(2)) assert.ok(seen[kind] > (kind === 'gift' ? 2 : 15), `${kind}: ${JSON.stringify(seen)}`)
 })
 
 // ------------------------------------------------------------------------------------------------ what the page says about the turns to come
@@ -2424,7 +2472,7 @@ test('300 random runs: nothing breaks, the page tells what will happen and no se
         assert.equal(y.born, y.birthIn === 1)
         if (was.turn < was.land) assert.deepEqual([was.short.food === was.turn, was.short.energy === was.turn], [y.hungry, was.stores.energy + y.made.energy < y.used.modules + y.used.engines], `${text}: a store that is empty was announced`)
         const line = v.log[was.turn - 1]
-        assert.deepEqual({ ...line, bought: line.bought.map((x) => x.split(' ').at(-1)) }, { turn: was.turn, ...v.stores, knowledge: was.knowledge.have + was.knowledge.each, crews: v.crews, hull: was.hexes.length, step: was.home.step, children: was.home.children, bought, hungry: y.hungry, dark: y.dark.length }, text)
+        assert.deepEqual({ ...line, bought: line.bought.map((x) => x.split(' ').at(-1)) }, { began: line.began, turn: was.turn, ...v.stores, knowledge: was.knowledge.have + was.knowledge.each, crews: v.crews, hull: was.hexes.length, step: was.home.step, children: was.home.children, bought, hungry: y.hungry, dark: y.dark.length }, text)
         bought = []
         if (was.stop?.colony && !ended.has(was.stop.world.name)) post.push(['colony', was.stop.world.name, outside])
         if (v.over === 'lost') break
@@ -2532,7 +2580,7 @@ test('300 random runs: nothing breaks, the page tells what will happen and no se
         assert.ok(known >= sure && known <= most, `${text}: ${known} of ${w.name}`)
         if (v.hexes.some((h) => h.module === 'telescope' && !h.dim)) assert.equal(known, most, text)
       }
-      if (i % 7 === 0) assert.deepEqual(view(otherwise(run, v)), v, `${text}: the page shows something that the player cannot know`)
+      if (i % 7 === 0) assert.deepEqual({ ...view(otherwise(run, v)), missed: null }, { ...v, missed: null }, `${text}: the page shows something that the player cannot know`) // missed: what would have been, and that is no secret after the end
       if (before && command !== 'end' && command !== 'improve big-mirror') assert.deepEqual(undo(run), before, `${text}, taken back`)
     }
     for (const type of ['thanks', 'born', 'hungry', 'dark', 'lost', 'mended', 'home', 'fed', 'slower', 'sent', 'echo'] as const) if (letters(run, type).length) tick(type)

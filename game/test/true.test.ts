@@ -1,14 +1,14 @@
 /** What the page says before the player decides comes true: if it names a turn, a number or a loss, the rules do exactly that when the player flies on. */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PLAN, PLANS } from '../play/player.ts'
+import { CARELESS, PLAN, PLANS } from '../play/player.ts'
 import { N } from '../src/rules/numbers.ts'
 import { type Store } from '../src/rules/run.ts'
 import type { View } from '../src/rules/view.ts'
-import { TRAITS } from '../src/rules/world.ts'
-import { colonies, dialOf, earth, leads, map, strip, sunShort, tipOf, top } from '../src/screen/panels.ts'
+import { OFFERS, TRAITS } from '../src/rules/world.ts'
+import { colonies, dialOf, earth, leads, map, offerFar, strip, sunShort, tipOf, tools, top, tree, worth } from '../src/screen/panels.ts'
 import { Session } from '../src/screen/session.ts'
-import { askWords, cap, children, crews, list, lostNames, lostNow, noBirth, shortage, SIDE, stepName, steps, SUN, tell, turns } from '../src/text/words.ts'
+import { askWords, cap, children, crews, crewsDo, helpsWhen, howTo, improvementLine, list, lostNames, lostNow, noBirth, OFFER, offerGains, offerNow, shortage, SIDE, starving, stepName, steps, SUN, tell, turns, wantedLine } from '../src/text/words.ts'
 import { at, buttonsOf, chartOf, later, lostShip, minus, none, number, play, press, range, ready, sheet, STARTS, states, ui, WAYS, words } from './page.ts'
 
 // ================================================================================================ what the page says comes true
@@ -22,7 +22,7 @@ test('what the page says about the next landing comes true, if the player only f
     if (u.view.over === 'lost') continue
     const w = u.view, count = w.home.counts.at(-1)!, names = lostNames(w).slice(N.children - v.home.children), short = w.log.some((l) => l.turn >= v.turn && l.hungry), takes = w.colonies.find((c) => c.sent?.taken && c.sent.turn === a.turn)?.name
     assert.deepEqual([w.turn, count.turn, count.step, v.home.children - w.home.children, w.home.stored], [a.turn, a.turn, a.step, a.lost, a.stored], at(s, 'the count'))
-    assert.ok(page.includes(`${w.over ? 'At the edge' : 'When you land'} ${stepName(v.need, count.step)} `), at(s, page))
+    assert.ok(page.includes(`${w.over ? 'At the edge' : v.stop ? 'At your next landing' : 'When you land'} ${stepName(v.need, count.step)} `), at(s, page))
     assert.match(page, a.lost ? new RegExp(`${a.lost} child(ren)? will be lost`) : /Nobody will be lost/, at(s))
     assert.equal(number(page, /Earth will have (\d+) steps? in store/), a.stored, at(s, page))
     assert.equal(page.match(/Earth will take a delivery from (\w+)/)?.[1], takes, at(s, 'what Earth takes'))
@@ -58,7 +58,7 @@ test('what the card of a next world says comes true: its sun, the turn, the supp
     if (w.newSun) for (const x of sunShort(v.sun!)) assert.ok(said.includes(x), where)
     if (/Past the black hole/.test(said)) { add('hole'); assert.equal(number(said, /for you, (\d+) outside/), v.outside - was.outside, where); assert.ok(v.outside - was.outside > v.turn - was.turn) } else assert.equal(v.outside - was.outside, v.turn - was.turn, where)
     if (w.rock) { add('rock'); assert.match(said, /An asteroid: it kills most people/, where); assert.ok(st.world.rock && st.world.traits.every(Boolean) && plate.includes('asteroid'), where) }
-    else { assert.ok(!st.world.rock && !/asteroid/i.test(said + plate), where); assert.equal(said.match(/[✓✕?](?= )/g)!.slice(w.newSun ? 2 : 0).length >= TRAITS.length, true, where) }
+    else { assert.ok(!st.world.rock && !/asteroid/i.test(said + plate), where); assert.equal(said.match(/[✓✕?](?= )/g)!.slice(w.newSun ? 1 : 0).length >= TRAITS.length, true, where) }
     for (const [i, x] of w.traits.entries()) if (x !== null) assert.equal(x, st.world.traits[i], `${where}: ${TRAITS[i]}`)
     if (!w.rock) assert.deepEqual([...b.inner.matchAll(/<b class="\w+" role="img" aria-label="([^"]*)"/g)].map((m) => m[1]).slice(-TRAITS.length), w.traits.map((x, i) => (x === null ? 'not known yet' : !x ? 'good' : TRAITS[i] === 'air' ? 'bad, but your domes keep it out' : 'danger')), `${where}: the signs`)
     if (w.loads === null) { add('unknown'); assert.match(said, /\? supplies/, where) } else { add('loads'); assert.equal(st.allLoads, w.loads, where); assert.equal(number(said, /(\d+) suppl(?:y|ies)(?! more| less)/), w.loads, where) }
@@ -95,18 +95,18 @@ test('a shortage: the page says on which turn food or energy ends, and how many 
   const look = (s: Session) => {
     if (s.view.over) return
     const t = ready(s), v = t.view, said = shortage(v), land = v.home.ahead!.turn, html = dialOf(t, false, ui()), u = later(t), first = (what: 'hungry' | 'dark') => u.view.log.find((l) => l.turn >= v.turn && l[what])?.turn
-    const flies = !v.stop || !leads(t, null), note = words(html.match(/<p class="note"[^>]*>(.*?)<\/p>/)![1]), line1 = words(top(t))
+    const flies = !v.stop || !leads(t, null), note = words(html.match(/<p class="note"[^>]*>(.*?)<\/p>/)![1]).replace(/^The edge: turn \d+\. /, ''), line1 = words(top(t))
     while (!u.view.over && u.view.turn < land) u.fly()
     const w = u.view, line = (what: string, turn: number | undefined, then: string) => (turn ? `${what} ends ${turn === v.turn ? 'this turn' : `on turn ${turn}`}, and ${v.places.at(-1)!.turn === land ? 'you reach the edge' : 'you land'} on turn ${land}: ${then}.` : ''), food = first('hungry'), energy = first('dark')
-    const starved = v.crews + w.news.filter((m) => m.type === 'born' && m.arrives > v.turn).length - w.crews, is = [line('Food', food, starved ? (w.over === 'lost' ? 'everybody will starve, and the run is over' : `${crews(starved)} will starve`) : 'hungry, but nobody dies'), line('Energy', energy, 'rooms go dark')].filter(Boolean).join(' ')
+    const starved = v.crews + w.news.filter((m) => m.type === 'born' && m.arrives > v.turn).length - w.crews, is = [line('Food', food, starved ? (w.over === 'lost' ? 'everybody will starve, and the run is over' : `${crews(starved)} will starve`) : 'hungry, but nobody dies on your ship'), line('Energy', energy, 'rooms go dark')].filter(Boolean).join(' ')
     all++
     if (said !== is) wrong.push(`${at(s)}: “${said}”, but it is “${is}”`)
     if (flies && is) { // the plate in the corner says the most urgent part, and the hint on the button says all
       const turn = food ?? energy, when = turn === v.turn ? 'this turn' : `on turn ${turn}`
-      if (note !== (food ? `Food ends ${when}: ${starved ? (w.over === 'lost' ? 'everybody' : crews(starved)) + ' will starve' : 'hungry, but nobody dies'}.` : `Energy ends ${when}: rooms go dark.`)) wrong.push(`${at(s)}: next to the button stands “${note}”, but it is “${is}”`)
+      if (note !== (food ? `Food ends ${when}: ${starved ? (w.over === 'lost' ? 'everybody' : crews(starved)) + ' will starve' : 'hungry, but nobody dies on your ship'}.` : `Energy ends ${when}: rooms go dark.`)) wrong.push(`${at(s)}: next to the button stands “${note}”, but it is “${is}”`)
       assert.ok(html.includes(`data-tip="${is}"`), at(s, 'the hint of the button'))
     } else if (flies) assert.doesNotMatch(note, /ends|starve/, at(s))
-    for (const [what, turn] of [['food', food], ['energy', energy]] as const) if (turn === undefined) assert.ok(new RegExp(`${v.stores[what]} [+−±]\\d+ (enough|none at landing|dark at landing)`).test(line1), at(s, `${what}: ${line1}`)); else assert.ok(turn === v.turn ? /too little/.test(line1) : turn === v.turn + 1 ? /ends next turn/.test(line1) : line1.includes(`ends on turn ${turn}`), at(s, `${what} ends on turn ${turn}: ${line1}`))
+    for (const [what, turn] of [['food', food], ['energy', energy]] as const) if (turn === undefined) assert.ok(new RegExp(`${v.stores[what]} [+−±]\\d+ (enough|low at landing|dark at landing)`).test(line1), at(s, `${what}: ${line1}`)); else assert.ok(turn === v.turn ? /too little/.test(line1) : turn === v.turn + 1 ? /ends next turn/.test(line1) : line1.includes(`ends on turn ${turn}`), at(s, `${what} ends on turn ${turn}: ${line1}`))
     for (const [what, x] of Object.entries({ food, starve: starved, energy, none: !is })) if (x) seen[what as 'food']++
   }
   for (const start of STARTS) {
@@ -263,6 +263,286 @@ test('the advice in "Take supplies" asks for no more than this world has and tha
   assert.ok(seen.one > 30 && seen.both > 2 && seen.all > 2, JSON.stringify(seen))
 })
 
+test('a world that Earth looks for: with one crew there you read what two would send, and it is true', () => {
+  let one = 0, two = 0, late = 0
+  for (const start of STARTS) for (const s of states(range(1, 20), start, 0)) {
+    const v = s.view, st = v.stop
+    if (!st?.world.wanted || st.colony !== null || v.crews - N.mustStay < st.deaths + 2) continue
+    const [a, b] = [1, 2].map((n) => { const t = s.after(`leave ${st.deaths + n}`); return typeof t === 'string' ? null : t.colonies.find((c) => c.here)! })
+    if (!a || !b || a.alive !== 1 || a.sent || b.sent) continue
+    assert.equal(wantedLine(a), `If 2 crews live here${b.late ? ' and you hurry them' : ''}, they send ${steps(b.ask.steps)}, because Earth looks for such a world.`, at(s, 'a wanted world')); one++
+    if (b.late) { assert.equal(b.ask.hurried, true, at(s, 'nothing is ready in time, so they have to hurry')); late++ }
+    assert.ok(b.ask.steps > a.ask.steps && wantedLine(b) === 'Earth looks for such a world.'); two++
+    assert.ok(words(sheet(s, { step: 'stay', stay: st.deaths + 1 })).includes(wantedLine(a)) && !words(sheet(s, { step: 'stay', stay: st.deaths + 2 })).includes('If 2 crews'))
+    const far = press(s, `leave ${st.deaths + 1}`)
+    assert.ok(words(colonies(far, ui({ colony: a.id }))).includes(wantedLine(a)))
+  }
+  assert.ok(one > 10 && two === one && late > 3, `${one} worlds, ${late} of them too late for a delivery that nobody hurries`)
+})
+
+test('a world whose people cannot be ready for Earth before the edge: the page says so, and that a hurried delivery still arrives, and what it brings and costs. It does, and the gold stays', () => {
+  const seen: Record<string, number> = {}, add = (x: string) => { seen[x] = (seen[x] ?? 0) + 1 }
+  for (const start of STARTS) for (const s of states(range(1, 22), start, 1e9)) {
+    const v = s.view, st = v.stop
+    if (!st?.number) continue
+    // the cards of the next worlds, their hints, and the names on the map
+    if (st.next) {
+      const html = sheet(s, { step: 'next' }), cards = html.split('data-do="route ').slice(1), late = st.next.filter((w) => w.late), key = words(html.match(/<p class="key">.*?<\/p>/)![0])
+      for (const [i, w] of st.next.entries()) {
+        const name = tipOf(s, `world ${st.number + 1}-${i}`)
+        if (w.wanted) { add(w.late ? 'late card' : 'gold card'); assert.match(cards[i], /class="wants"/); assert.match(cards[i], /Earth looks for such a world/, at(s, w.name)); assert.match(name, w.late ? /looks for this one, but only a hurried delivery arrives in time\./ : /looks for this one\./, at(s, w.name)) }
+      }
+      if (late.length) assert.ok(key.includes(`From ${late.length > 1 ? 'there' : late[0].name} only a hurried delivery arrives in time.`), at(s, key)); else assert.doesNotMatch(key, /hurried/, at(s))
+      assert.match(key, /^Yellow: Earth looks for/, at(s, 'what yellow means'))
+    }
+    if (st.colony !== null || v.crews - N.mustStay <= st.deaths || st.offer?.asks) continue
+    // the page of who stays: play every way to the edge, and see if they ever have something for Earth, and what comes if they hurry at once
+    for (const n of [1, 2].filter((x) => v.crews - N.mustStay >= st.deaths + x)) {
+      const html = sheet(s, { step: 'stay', stay: st.deaths + n }), facts = words(html.match(/<ul class="facts">.*?<\/ul>/s)![0]), said = facts.match(/Ready too late for Earth\. If you hurry them: (\d+) steps?, −(\d+) points?/), never = /would be ready too late for Earth/.test(facts)
+      const ends: string[] = (st.next ? ['route left', 'route right'] : [null]).map((r) => {
+        const t = later(s, `leave ${st.deaths + n}`, ...(r ? [r] : [])), id = t.view.colonies.length
+        for (; !t.view.over; t.fly()) { t.do('improve clear-line'); const c = t.view.colonies.find((x) => x.id === id)!; if (c.sent || (c.ready && !c.ask.problem)) return c.sent?.hurried ? 'taken' : 'in time' } // sent: Earth took it on a landing, ready or not
+        return t.view.over!
+      })
+      assert.match(html, /class="wants"/, at(s, 'what Earth looks for is gold, always'))
+      if (st.world.wanted) assert.match(words(html), said && n === 1 ? /If 2 crews live here and you hurry them, they send/ : /If 2 crews live here|Earth looks for such a world/, at(s))
+      if (!said && !never) { add('in time'); assert.ok(ends.some((x) => x !== 'time') && !/too late/.test(facts), at(s, facts)); continue } // or Earth takes it before that, or nobody is left aboard
+      assert.ok(!ends.includes('in time'), at(s, facts))
+      const t = later(s, `leave ${st.deaths + n}`), c = t.view.colonies.at(-1)!
+      if (never) { add('never'); assert.notEqual(c.state, 'strong', at(s, facts)); continue }
+      const { count } = t.view.sides.worlds
+      assert.ok(t.do(`ask ${c.id}`), at(s, t.note))
+      const is = t.view.colonies.at(-1)!
+      assert.deepEqual([is.sent!.steps, count - t.view.sides.worlds.count, is.state], [Number(said![1]), Number(said![2]), 'struggling'], at(s, facts))
+      const flies = () => t.view.home.flying.some((x) => x.of === c.name)
+      assert.ok(flies(), at(s))
+      t.end(); assert.ok(!flies(), at(s, 'it is on Earth before the edge')); add('hurried')
+    }
+  }
+  assert.ok(['late card', 'gold card', 'hurried', 'never', 'in time'].every((x) => seen[x] > 5), JSON.stringify(seen))
+})
+
+/** The same moment with an answer to the offer of this world. */
+const answered = (s: Session) => (!s.view.stop?.offer?.asks ? s : press(s, typeof s.after('offer no') === 'string' ? 'offer yes' : 'offer no'))
+test('at the last sun, "Who stays here" says when the next crew grows up, or that none does before the edge, and that comes true', () => {
+  const seen: Record<string, number> = {}
+  for (const start of STARTS) for (const plan of [undefined, CARELESS]) for (const x of states(range(1, plan ? 18 : 30), start, 1e9, plan)) if (x.view.stop?.number) {
+    const s = answered(x), v = s.view, st = v.stop!
+    if (v.crews - N.mustStay <= st.deaths || st.colony !== null) continue
+    const stay = st.deaths + 1, said = words(sheet(s, { step: 'stay', stay }).match(/<ul class="facts">.*?<\/ul>/s)![0]), on = number(said, /The next one (?:grows|can grow) up on turn (\d+)/), can = /can grow/.test(said), long = /only on the longer way/.test(said), no = /No new crew grows up before the edge/.test(said)
+    if (st.number < N.worlds - 1) { assert.ok(!on && !no, at(s, said)); continue }
+    const born = (st.next ? ['route left', 'route right'] : [null]).map((r) => {
+      const t = later(s, `leave ${stay}`, ...(r ? [r] : []))
+      while (!t.view.over) {
+        if (t.view.stop?.offer?.asks) assert.ok(t.do('offer no') || t.do('offer yes')) // who comes aboard there is not born
+        const was = t.view.crews
+        t.fly()
+        if (t.view.crews > was) return t.view.turn
+      }
+      return 0
+    })
+    assert.doesNotMatch(said, /before you land/, at(s, 'what counts here is the edge, not the landing'))
+    if (/if food and energy last/.test(said)) { seen.short = (seen.short ?? 0) + 1; assert.ok(can && (v.short.food ?? v.short.energy) !== null, at(s, said)) }
+    const key = can ? 'can' : no ? 'none' : on ? 'on' : 'why'
+    seen[key] = (seen[key] ?? 0) + 1
+    if (can) { assert.ok(born.every((x) => !x || x >= on), at(s, `${said}, and it was turn ${born}`)); if (long) assert.ok(born.includes(0), at(s, said)); if (born.includes(on)) seen.came = (seen.came ?? 0) + 1 } else if (key !== 'why') for (const x of born) assert.equal(x, on, at(s, `${said}, and it was turn ${born}`))
+  }
+  assert.ok(seen.on > 9 && seen.can > 9 && seen.none > 3 && seen.came > 9 && seen.short > 2, JSON.stringify(seen))
+})
+
+test('the old garden counts the maps that you have: what it says about the people comes true, and it saves nobody who lives anyway', () => {
+  const seen = { saves: 0, less: 0, same: 0, maps: 0 }
+  for (const start of STARTS) for (const seed of range(1, 90)) {
+    const t = later({ saved: { seed, start, commands: [] } } as unknown as Session)
+    for (const c of play(seed, start)) {
+      if (c.startsWith('offer') && t.view.stop?.offer?.what === 'garden') {
+        const line = offerNow(t.view), was = t.view.stop.deaths, maps = t.view.stop.maps !== null
+        while (t.view.stores.materials < N.offers.garden.materials && t.do('load materials'));
+        if (!t.do('offer yes')) break
+        const is = t.view.stop!.deaths, still = crewsDo(is, 'still dies', 'still die'), where = at(t as unknown as Session, `${was} would die, then ${is}: ${line}`)
+        if (is === was) { seen.same++; if (maps) seen.maps++; assert.ok(line.includes(is ? `but then ${still} here, as now` : 'nobody dies here anyway'), where) } else { if (is) seen.less++; else seen.saves++; assert.ok(line.includes(is ? `and then ${still} here` : 'and then nobody dies here'), where) }
+        break
+      }
+      t.do(c)
+    }
+  }
+  assert.ok(seen.saves > 5 && seen.less > 3 && seen.maps > 0, JSON.stringify(seen))
+})
+
+test('where two crews or more would die, the page says that Landing maps make one danger harmless, as long as you can still learn them. And they do', () => {
+  let said = 0, bought = 0
+  for (const start of STARTS) for (const x of states(range(1, 40), start, 1e9)) if (x.view.stop?.number) {
+    const s = answered(x), v = s.view, st = v.stop!
+    if (v.crews <= N.mustStay || st.colony !== null) continue
+    const maps = v.tree.find((y) => y.key === 'landing-maps')!, line = words(sheet(s, { step: 'stay' })), says = /If you learn Landing maps, one danger kills nobody\./.test(line)
+    assert.equal(says, st.deaths > 1 && ['open', 'later'].includes(maps.state) && !helpsWhen(v, maps).off, at(s, `${st.deaths} die, maps ${maps.state}: ${line}`))
+    if (says) said++
+    const t = later(s)
+    if (!says || !t.do('improve landing-maps')) continue
+    bought++
+    assert.ok(t.view.stop!.deaths < st.deaths && t.view.stop!.maps !== null, at(s, line))
+  }
+  assert.ok(said > 15 && bought > 1, `${said} times said, ${bought} times learned`)
+})
+
+test('the card of a next world names both answers of its offer, with all that they bring and cost, unless one of them changes nothing', () => {
+  const NOUN: [RegExp, string][] = [[/crew/, 'crew|stays there'], [/suppl/, 'suppl'], [/step/, 'step'], [/container/, 'container'], [/knowledge/, 'knowledge'], [/turns? shorter/, 'turns? shorter'], [/materials/, 'materials'], [/energy/, 'energy']]
+  for (const x of OFFERS) for (const answer of [OFFER[x].yes, OFFER[x].no]) for (const g of answer.gains) {
+    const card = offerFar(x)
+    if (/colony/.test(g.text)) { assert.match(card, /colony/, `${x}: ${g.text}`); continue }
+    if (/✕ less/.test(g.text)) { assert.match(card, /dangers? less/, x); continue }
+    if (g.text === 'Nothing changes') continue
+    const n = g.text.match(/\d+/)![0], noun = NOUN.find(([re]) => re.test(g.text))
+    assert.ok(noun, `${x}: ${g.text}`)
+    assert.match(card, new RegExp(`\\b${n} (${noun[1]})`), `${x}: “${g.text}” is not on the card “${card}”`)
+  }
+})
+
+test('the two sides of a sun have the same signs on the card, on the map and in the hint, and never the ✕ that kills people. The card has the hint', () => {
+  let n = 0
+  for (const start of STARTS) for (const s of states(range(1, 9), start, 1e9)) for (const w of s.view.stop?.next ?? []) if (w.newSun) {
+    const [good, bad] = sunShort(w.sun), card = sheet(s, { step: 'next' }).match(new RegExp(`<span class="sunline" data-tip="sun ${w.sun}">.*?</span></span>`))?.[0] ?? '', plate = words(map(s, chartOf(s, 'suns'))), tip = words(tipOf(s, `sun ${w.sun}`))
+    assert.equal(words(card), `✓ ${good} ↓ ${bad}`, at(s, 'the card'))
+    if (plate.includes(good)) { n++; assert.ok(plate.includes(`✓ ${good} ↓ ${bad}`), at(s, plate)) } // a small map has no room for it
+    assert.ok(tip.includes(`✓ ${SUN[w.sun].good}. ↓ ${SUN[w.sun].bad}.`), tip)
+  }
+  assert.ok(n > 20, `${n} suns`)
+})
+
+test('what can be learned now is one number everywhere: on the button of the tree, in the hint of the knowledge, and on its page', () => {
+  const seen = new Set<number>()
+  for (const start of STARTS) for (const s of states(range(1, 12), start, 3)) {
+    const v = s.view, n = worth(v).length, page = words(sheet(s, { menu: 'knowledge' })), badge = tools(s, ui(), false).match(/data-go="tree"[^>]*>.*?<\/button>/s)![0]
+    if (v.over) continue
+    seen.add(n)
+    assert.ok(page.includes(n ? `${n} ${n === 1 ? 'helps' : 'help'} you now` : 'Nothing helps you now'), at(s, page))
+    assert.equal(number(badge.replace(/aria-label="[^"]*"/, ''), /class="badge[^"]*">(\d+)</), n, at(s, badge))
+  }
+  assert.ok(seen.size > 4 && seen.has(0), [...seen].join())
+})
+
+test('one colony: the reason why nothing can be done stands there once', () => {
+  let n = 0
+  const look = (s: Session) => { for (const c of s.view.colonies) {
+    const card = colonies(s, ui({ colony: c.id })).match(/<div class="card">.*/s)![0], all = [...card.matchAll(/<p class="why">(.*?)<\/p>/gs)].map((m) => words(m[1]))
+    assert.ok(all.every(Boolean) && new Set(all).size === all.length, at(s, `${c.name}: ${all.join(' | ')}`))
+    if (c.state === 'struggling' && !c.sent && !c.hurried && c.help && c.help === c.ask.problem) { n++; assert.ok(all.includes(c.help), at(s, 'the reason itself')) }
+  } }
+  for (const start of STARTS) for (const s of states(range(1, 25), start, 1e9)) {
+    look(s)
+    const st = s.view.stop // people who settle before you have answered the offer of their world: nobody can ask them or help them yet
+    if (st?.offer?.asks && typeof s.after(`leave ${st.deaths + 1}`) !== 'string') look(press(s, `leave ${st.deaths + 1}`))
+  }
+  assert.ok(n > 3, `${n} times one reason for both`)
+})
+
+test('the drifting engine on the last world: only the last flight gets shorter, and the numbers are those of that flight', () => {
+  const seen: number[] = []
+  for (const seed of range(1, 400)) {
+    const t = later({ saved: { seed, start: 'full', commands: [] } })
+    for (const c of play(seed, 'full')) {
+      const st = t.view.stop
+      if (st?.last && st.offer?.what === 'engine' && !st.offer.yes && !st.offer.answer) {
+        const s = new Session({ seed, start: 'full', commands: [...t.saved.commands] }), v = s.view, no = s.after('offer no'), yes = s.after('offer yes')
+        if (typeof no === 'string' || typeof yes === 'string') break
+        const saves = no.land - yes.land, said = offerGains(v, 'yes').map((g) => g.text).join(), line = offerNow(v)
+        assert.ok(said.includes(saves ? `only the last flight ${turns(saves)} shorter` : 'no flight shorter any more'), `${said}, and it is ${saves}`)
+        assert.ok(line.endsWith(saves ? 'Only the last flight is left.' : `No flight is ever under ${turns(yes.land - v.turn)}.`) && line.length < 105, line)
+        seen.push(saves)
+        break
+      }
+      if (st?.last) break
+      t.do(c)
+    }
+  }
+  assert.ok(seen.length > 2 && seen.some(Boolean), seen.join())
+})
+
+test('who starves: a crew that is born before the food ends counts too, for the plate and for the hint of the bright button', () => {
+  const s = new Session({ seed: 19, start: 'full', commands: play(19, 'full').slice(0, 20) }), v = { ...s.view, crews: 3, starve: 3, short: { food: s.view.turn + 1, energy: null } }
+  for (const [bornAt, says] of [[null, 'everybody will starve'], [v.turn + 1, '3 crews will starve'], [v.turn + 2, 'everybody will starve']] as const) { assert.equal(starving({ ...v, bornAt }), says); assert.ok(shortage({ ...v, bornAt }).includes(`: ${says}${says.startsWith('every') ? ', and the run is over' : ''}.`), shortage({ ...v, bornAt })) }
+  assert.equal(starving({ ...v, starve: 0, bornAt: null }), '')
+})
+
+const told = (t: ReturnType<typeof tell>) => `${t.from}: ${t.text} (${t.gain})`
+test('a letter stays as it came: what it says about the ship and about Earth is what was true on its day', () => {
+  let letters = 0, fed = 0, store = 0, empty = 0
+  for (const start of STARTS) for (const seed of range(1, 21)) {
+    const s = new Session({ seed, start, commands: [] }), came = new Map<string, string>(), step = new Map<number, number>()
+    for (const c of play(seed, start)) {
+      s.do(c)
+      const v = s.view, waits = (what: string) => v.hexes.some((h) => h.module === what && h.waits)
+      if (c !== 'end') { for (const m of v.news) assert.equal(told(tell(v, m)), came.get(JSON.stringify(m)), at(s, 'an old letter has changed')); continue }
+      step.set(v.turn, v.home.step)
+      for (const m of v.news) {
+        const key = JSON.stringify(m), t = tell(v, m), { gain } = t, here = at(s, `${t.text} (${gain})`)
+        if (came.has(key)) { assert.equal(told(t), came.get(key), here); continue }
+        came.set(key, told(t)); letters++
+        if (m.type === 'ready' && m.what !== 'hull') { const none = /It has no crew/.test(t.text); assert.ok(none === m.empty && (!none || waits(m.what)) && !(none && m.staffed), here); if (none) empty++ }
+        if (m.type !== 'fed') continue
+        fed++
+        assert.doesNotMatch(gain, /\bnow\b/, here)
+        assert.match(gain, new RegExp(`on turn ${m.sent}\\b`), here)
+        const [, better, from, to] = gain.match(/^(\d) steps? better on turn \d+: from “([^”]+)” to “([^”]+)”/) ?? [], names = N.needs[v.need].words, stored = Number(gain.match(/(\d) steps? (?:in|went into) store/)?.[1] ?? 0)
+        if (better) { assert.equal(names.indexOf(from as never) - names.indexOf(to as never), Number(better), here); if (v.news.filter((x) => x.type === 'fed' && x.sent === m.sent).length === 1 && v.outside === v.turn - 1) assert.equal(names[step.get(m.sent)!], to, here) } else assert.ok(gain.startsWith(`It was “${names[0]}”`), here)
+        if (stored) store++
+        assert.ok(Number(better ?? 0) + stored <= m.steps, here)
+      }
+    }
+  }
+  assert.ok(letters > 500 && fed > 60 && store > 2 && empty > 5, `${letters} letters, ${fed} from the teacher, ${store} with something in store, ${empty} rooms without a crew`)
+})
+
+test('what you learn counts at once, but faster engines from the next start on and faster hands from the next job on, and the card says so once, as it is at this moment', () => {
+  const seen: Record<string, number> = {}, jobs = (v: View) => v.coming.filter((x) => x.what === 'job').map((x) => x.turn), add = (x: string) => { seen[x] = (seen[x] ?? 0) + 1 }
+  for (const start of STARTS) for (const s of states(range(1, 24), start, 3, PLANS.engineer)) for (const x of s.view.over ? [] : s.view.tree) if (!x.problem) {
+    const v = s.view, w = later(s, `improve ${x.key}`).view, { text, off } = helpsWhen(v, x), here = at(s, `${x.name}: ${text}`), then = (n: number) => Math.max(N.flight.min, n - 1)
+    assert.doesNotMatch(improvementLine(x), /next (flight|job|start|turn)|counts from/, 'the moment stands only in one place')
+    if (x.room === 'engines' && x.key !== 'cold-engines') {
+      if (v.stop) {
+        const now = v.stop.next?.map((y) => y.turns) ?? [v.land - v.turn], new_ = w.stop!.next?.map((y) => y.turns) ?? [w.land - w.turn]
+        assert.deepEqual(new_, now.map(then), `${here}: before you leave, the next flight is the one that begins now`)
+        assert.match(text, String(new_) === String(now) ? /^no flight is under/ : v.stop.last ? /^for your last flight/ : /^from the flight you pick now/, here)
+        add(v.stop.last ? 'last start' : 'start')
+      } else {
+        assert.equal(w.land, v.land, here)
+        const to = N.worlds - v.visited.length + 1
+        assert.match(text, !to ? /^this is your last flight$/ : to === 1 && then(N.flight.edge - v.engines.turns) === N.flight.edge - v.engines.turns ? /^your last flight cannot/ : /^not this flight/, here)
+        add(to ? 'flight' : 'last flight')
+      }
+      assert.equal(w.engines.turns, v.engines.turns + 1)
+    } else if (x.key === 'fast-hands') {
+      assert.deepEqual(jobs(w), jobs(v), here)
+      if (!off && !/turn on$/.test(text)) { assert.match(text, /^from the next job on/, here); add('hands') }
+      if (jobs(v).length) add('job')
+    } else assert.doesNotMatch(text, /flight|job/, here)
+    if (x.key === 'tall-farms' && v.year.food < w.year.food) add('farm')
+  }
+  assert.ok(['start', 'last start', 'flight', 'last flight', 'hands', 'farm'].every((x) => seen[x] > 3), JSON.stringify(seen))
+  for (const text of [tree(new Session({ seed: 1, start: 'full', commands: [] }), ''), howTo('full')]) assert.match(text, /Only faster engines wait for the next start, and faster hands for the next job/)
+})
+
+test('a room whose crew begins on the next turn is never said to have no crew, and what helps from the next turn on really does', () => {
+  let soon = 0, none = 0
+  for (const start of STARTS) for (const s of states(range(1, 30), start, 3)) {
+    const v = s.view
+    for (const m of ['workshop', 'lab', 'farm', 'reactor'] as const) {
+      const all = v.hexes.filter((h) => h.module === m), said = v.tree.filter((x) => x.room === m && x.state !== 'learned' && x.state !== 'closed').map((x) => ({ x, ...helpsWhen(v, x) }))
+      for (const { x, text, off } of said) {
+        const here = at(s, `${x.name}: ${text}`)
+        if (/no crew/.test(text)) { assert.ok(off && all.length && !all.some((h) => h.crew), here); none++ }
+        if (!/^works from the next turn on$/.test(text)) continue
+        assert.ok(!off && all.some((h) => h.crew) && !all.some((h) => h.works && !h.dim), here)
+        const w = later(s, ...(v.stop?.next && v.stop.route === null ? ['route left'] : []), ...(v.stop?.offer?.asks ? ['offer no'] : []))
+        if (!w.do('end')) continue
+        soon++
+        assert.ok(w.view.over || w.view.hexes.some((h) => h.module === m && h.works && !h.dim), here)
+      }
+    }
+  }
+  assert.ok(soon > 20 && none > 5, `${soon} from the next turn on, ${none} without a crew`)
+})
+
 test('why a flight stopped stands over the ship in the same words, and it is true', () => {
   const seen: Record<string, number> = {}
   for (const start of STARTS) for (const [seed, commands] of [...[PLANS.captain, WAYS[3], { ...PLAN, ask: 'never' as const }].flatMap((plan) => range(1, 6).map((seed) => [seed, play(seed, start, plan)] as const)), ...range(1, 4).map((seed) => [seed, lostShip(seed, start, seed % 2 ? 'farm' : 'reactor').saved.commands] as const)]) {
@@ -272,7 +552,7 @@ test('why a flight stopped stands over the ship in the same words, and it is tru
       const was = s.view, why = s.step(was.turn), v = s.view
       if (!why) continue
       const log = (turn: number) => { const t = later(s); while (t.view.turn <= turn && !t.view.over) t.fly(); return t.view.log.find((l) => l.turn === turn)! }, short = (turn: number) => (why.includes('food') ? log(turn).hungry : log(turn).dark > 0)
-      if (!v.stop && !v.over) assert.ok(why === s.why && words(strip(v, why, false)).endsWith(`${cap(why)}.`), at(s, why))
+      if (!v.stop && !v.over) assert.ok(why === s.why && words(strip(v, why, false)).includes(cap(why)), at(s, why))
       for (const one of why.split(/, and (?=this is the last moment)/)) {
         const m = one.match(/^you reach (.+)$/) ?? one.match(/^this is the last moment to ask (.*): it saves (\d+) child(?:ren)?$/) ?? one.match(/^(.+) (?:has|have) a delivery ready for Earth$/), kind = m ? one.replace(m[1], 'X').replace(/\d+ child(ren)?/, 'N') : one
         seen[kind] = (seen[kind] ?? 0) + 1
@@ -283,7 +563,8 @@ test('why a flight stopped stands over the ship in the same words, and it is tru
         else if (/runs out next turn$/.test(kind)) assert.ok(!short(v.turn) && short(v.turn + 1), at(s, why))
         else if (kind === 'the teacher has written') assert.ok(v.news.some((x) => x.type === 'home' && x.arrives === v.turn), at(s, why))
         else if (/a delivery ready for Earth$/.test(kind)) for (const name of m![1].split(' and ')) { const c = v.colonies.find((x) => x.name === name)!, t = later(s, `ask ${c.id}`); assert.ok(c.ready && t.view.colonies[c.id - 1].state === c.state && !was.colonies[c.id - 1].ready, at(s, why)) }
-        else if (kind === 'you have enough knowledge for an improvement') assert.ok(N.tree.some((x) => later(s).do(`improve ${x.key}`)) && was.tree.some((x, i) => x.problem && !v.tree[i].problem), at(s, why))
+        else if (kind === 'you have enough knowledge for an improvement') assert.ok(v.tree.some((x) => !x.problem && !helpsWhen(v, x).off && later(s).do(`improve ${x.key}`)) && was.tree.some((x, i) => x.problem && !v.tree[i].problem), at(s, why))
+        else if (kind === 'a container has come, and its materials pay for a room') assert.ok(!was.containers && v.containers && v.news.some((x) => x.type === 'thanks' && x.arrives === v.turn), at(s, why))
         else if (kind === 'your people can build again') assert.ok(v.news.some((x) => x.type === 'ready' && x.arrives === v.turn) && [...v.hexes, ...s.rim()].some((h) => s.options(h.q, h.r).some((o) => o.what !== 'hull' && typeof s.after(`build ${h.q},${h.r} ${o.what}`) !== 'string')), at(s, why))
         else if (kind === 'a crew is free, and a room waits for it') assert.ok(v.hexes.some((h) => !h.crew && typeof s.after(`crew ${h.q},${h.r} on`) !== 'string'), at(s, why))
         else {

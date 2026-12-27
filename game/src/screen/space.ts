@@ -4,10 +4,11 @@
  */
 import Phaser from 'phaser'
 import type { Sun } from '../rules/numbers.ts'
-import { airOf, AIR, LIGHT, type Look } from './looks.ts'
+import { dice } from '../rules/world.ts'
+import { airOf, AIR, BELT, boulder, LIGHT, ROCKS, SAME, skyAt, stones, warmth, type Ground, type Look, type Sky, type Stone } from './looks.ts'
 import { LAYER, type Pen } from './pen.ts'
-import { HOLE, PLANE, PLANET, REACH, ROCK, SKY, SUNS } from './space-shaders.ts'
-import { along, arc, ball, BIG, between, gone, holeSize, pass, pose, project, shipSpot, stand, sunlight, sunSize, type Box, type Chart, type Point, type Pose, type Seen, type SunSpot, type System, type Way, type World } from './system.ts'
+import { COMET, HOLE, PLANE, PLANET, REACH, ROCK, SKY, SUNS } from './space-shaders.ts'
+import { along, arc, ball, below, BIG, between, gone, holeSize, pass, passer, pose, project, shipSpot, small, stand, sunlight, sunSize, TALL, type Box, type Chart, type Passer, type Point, type Pose, type Seen, type SunSpot, type System, type Way, type World } from './system.ts'
 
 type Quad = Phaser.GameObjects.Shader
 type Place = { x: number; y: number; size: number }
@@ -22,40 +23,43 @@ function leave(near: Place, far: Place, t: number): Place {
 }
 
 // ---------------------------------------------------------------------------------------------- quads that the stage uses too
-/** The sky, or a piece of it for a small window. size: of the sky in pixels, if it is not the size of the quad. hole: a black hole that bends it: its place on the quad from the upper left corner, and the radius of its black disc. */
-export function skyQuad(pen: Pen, more: () => { run?: number; speed?: number; dim?: number; fade?: number; size?: [number, number]; hole?: { x: number; y: number; r: number } | null } = () => ({})): Quad {
+/** The sky, or a piece of it for a small window. size: of the sky in pixels, if it is not the size of the quad. hole: a black hole that bends it: its place on the quad from the upper left corner, and the radius of its black disc. skies: the one here, the one where you fly, and how much of that you see already. */
+export function skyQuad(pen: Pen, more: () => { run?: number; speed?: number; dim?: number; fade?: number; size?: [number, number]; hole?: { x: number; y: number; r: number } | null; skies?: [Sky, Sky, number] } = () => ({})): Quad {
   let there = pen.need('space_a')
   const quad: Quad = pen.quad('Sky', SKY, ['uSky'], [there ? 'space_a' : '__WHITE'], () => {
-    const m = more(), [w, h] = m.size ?? [quad.displayWidth, quad.displayHeight]
+    const m = more(), [w, h] = m.size ?? [quad.displayWidth, quad.displayHeight], [a, b, blend] = m.skies ?? [SAME, SAME, 0]
     if (!there && pen.need('space_a')) { there = true; quad.setTextures(['space_a']) }
-    return { uSize: [w, h], uRun: m.run ?? 0, uSpeed: m.speed ?? 0, uDim: m.dim ?? 1, uFade: there ? m.fade ?? 1 : 0, uHole: m.hole ? [m.hole.x, h - m.hole.y, m.hole.r * 1.55] : [0, 0, 0] }
+    return { uSize: [w, h], uRun: m.run ?? 0, uSpeed: m.speed ?? 0, uDim: m.dim ?? 1, uFade: there ? m.fade ?? 1 : 0, uHole: m.hole ? [m.hole.x, h - m.hole.y, m.hole.r * 1.55] : [0, 0, 0], uTurnA: a.turn, uTurnB: b.turn, uShift: [...a.shift, ...b.shift], uTintA: a.tint, uTintB: b.tint, uBlend: blend }
   })
   return quad
 }
+const GAS = [1, 0.62, 0.33] // the light of what falls into a black hole
+/** What the ground looks like from near by, if it is not a picture of its own: fine_NAME. */
+const FINE: Partial<Record<Ground, string>> = { earth: 'steppe', ocean: 'rock' }
 /** A world. at: where the middle of the ball is, in heights of the quad from its middle. radius: in half heights. back: with a piece of sky behind it. warm: the colour of its sun. lean: how far it leans towards you, as an angle: for a world that is so big that you only see its upper side. A quad made for an asteroid stays one. */
 export function planetQuad(pen: Pen, look: () => Look, more: () => { at?: number[]; radius: number; back?: number; clouds?: number; fade: number; lamp?: number; sun?: number[]; lit?: number; warm?: number[]; lean?: number }): Quad {
   if (look().ground === 'stone') {
-    const seed = look().spin
-    const pits = Array.from({ length: 5 }, (_, i) => { const a = i * 2.39996 + seed * 40, y = 1 - (2 * (i + 0.5)) / 5, r = Math.sqrt(1 - y * y), far = 0.9 - 0.12 * ((i * 0.37 + seed) % 1), big = [0.22, 0.42, 0.6, 0.32, 0.26][i]; return [Math.cos(a) * r * far, y * far * 0.8, Math.sin(a) * r * far, big] }).flat()
-    let there = pen.need('map_rock')
-    const quad: Quad = pen.quad('Rock', ROCK, ['uMap'], [there ? 'map_rock' : '__WHITE'], () => {
+    const seed = look().spin, { form, pits, tone } = boulder(seed)
+    let there = pen.need('map_rock', 'fine_rock')
+    const quad: Quad = pen.quad('Rock', ROCK, ['uMap', 'uFine'], there ? ['map_rock', 'fine_rock'] : ['__WHITE', '__WHITE'], () => {
       const m = more(), t = pen.now.time
-      if (!there && pen.need('map_rock')) { there = true; quad.setTextures(['map_rock']) }
-      return { uShape: [quad.displayWidth / quad.displayHeight, 1], uAt: m.at ?? [0, 0], uRadius: m.radius * 0.78, uPixels: quad.displayHeight * pen.now.ratio, uSun: m.sun ?? [-0.62, 0.55, 0.56], uWarm: m.warm ?? [1, 1, 1], uTurn: [0.3 + 0.32 * Math.sin(t * 0.031 + seed * 9), seed * 11 + t * 0.04, 0.3 * Math.cos(t * 0.023 + seed * 5)], 'uPits[0]': pits, uSeed: seed * 17, uLit: m.lit ?? 1, uBack: m.back ?? 0, uFade: there ? m.fade : 0 }
+      if (!there && pen.need('map_rock', 'fine_rock')) { there = true; quad.setTextures(['map_rock', 'fine_rock']) }
+      return { uShape: [quad.displayWidth / quad.displayHeight, 1], uAt: m.at ?? [0, 0], uRadius: m.radius * 0.78, uPixels: quad.displayHeight * pen.now.ratio, uSun: m.sun ?? [-0.62, 0.55, 0.56], uWarm: m.warm ?? look().warm, uTurn: [0.3 + 0.32 * Math.sin(t * 0.031 + seed * 9), seed * 11 + t * 0.02, 0.3 * Math.cos(t * 0.023 + seed * 5)], uForm: form, 'uPits[0]': pits, uTone: tone, uSeed: seed * 17, uLit: m.lit ?? 1, uBack: m.back ?? 0, uFade: there ? m.fade : 0 }
     })
     return quad
   }
   const key = (l: Look) => (l.hidden ? 'map_clouds' : `map_${l.ground}`) // what nobody knows is not even loaded
-  let map = pen.need(key(look()), 'map_clouds') ? key(look()) : '', veil = look().hidden ? 1 : 0, clouds = look().clouds
-  const quad: Quad = pen.quad('World', PLANET, ['uMap', 'uClouds'], map ? [map, 'map_clouds'] : ['__WHITE', '__WHITE'], () => {
-    const l = look(), m = more(), pixels = quad.displayHeight * pen.now.ratio, want = key(l), step = pen.now.still ? 1 : 1 - Math.exp(-pen.now.ms / 900)
-    if (want !== map && pen.need(want, 'map_clouds')) { map = want; quad.setTextures([want, 'map_clouds']) }
-    if (map === want) { veil += ((l.hidden ? 1 : 0) - veil) * step; clouds += ((m.clouds ?? l.clouds) - clouds) * step } // the clouds open only when the ground below them is the right one
-    const sky = l.tone.map((x) => 0.35 + 0.4 * x), air = airOf(l)
+  let map = pen.need(key(look()), 'map_clouds') ? key(look()) : '', near = '', veil = look().hidden ? 1 : 0, clouds = look().clouds
+  const quad: Quad = pen.quad('World', PLANET, ['uMap', 'uClouds', 'uFine', 'uPuff'], [map || '__WHITE', map ? 'map_clouds' : '__WHITE', '__WHITE', '__WHITE'], () => {
+    const l = look(), m = more(), pixels = quad.displayHeight * pen.now.ratio, want = key(l), fine = `fine_${FINE[l.ground] ?? l.ground}`, step = pen.now.still ? 1 : 1 - Math.exp(-pen.now.ms / 900)
+    if (want !== map && pen.need(want, 'map_clouds')) { map = want; quad.setTextures([want, 'map_clouds', '__WHITE', '__WHITE']); near = '' }
+    if (map && near !== fine && !l.hidden && pixels * m.radius > 500 && pen.need(fine, 'fine_clouds')) { near = fine; quad.setTextures([map, 'map_clouds', fine, 'fine_clouds']) } // only for a big one
+    if (map === want) { veil = pen.now.still ? (l.hidden ? 1 : 0) : fit(veil + ((l.hidden ? 1 : -1) * Math.min(pen.now.ms, 60)) / 2200, 0, 1); clouds += ((m.clouds ?? l.clouds) - clouds) * step } // the clouds open only when the ground below them is the right one
+    const sky = l.tone.map((x) => 0.35 + 0.4 * x), air = airOf(l), sun = m.sun ?? [-0.62, 0.55, 0.56], side = Math.hypot(sun[0], sun[1]) || 1
     return {
       uShape: [quad.displayWidth / quad.displayHeight, 1], uAt: m.at ?? [0, 0], uRadius: m.radius, uPixels: pixels, uDetail: pixels * m.radius < 90 ? -0.6 : 0,
-      uSun: m.sun ?? [-0.62, 0.55, 0.56], uWarm: m.warm ?? [1, 1, 1], uAir: air.map((x, i) => mix(x, sky[i], veil)), uSpin: l.spin + pen.now.time * 0.0035, uTilt: l.tilt, uLean: m.lean ?? 0, uCloud: fit(clouds, 0, 0.98), uVeil: veil, uHaze: l.haze, uRing: l.ring ? 1 : 0,
-      uLamp: [0.18, 0.62, m.lamp ?? 0, l.spin * 40], uBack: m.back ?? 0, uLit: m.lit ?? 1, uTone: l.tone, uFade: map ? m.fade : 0,
+      uSun: sun, uWarm: (m.warm ?? l.warm).map((x) => mix(x, 1, veil * 0.6)), uAir: air.map((x, i) => mix(x, sky[i], veil)), uSpin: l.spin + pen.now.time * 0.0035, uTilt: l.tilt, uLean: m.lean ?? 0, uCloud: fit(clouds, 0, 0.98), uVeil: veil, uHaze: l.haze, uRing: l.ring ? 1 : 0,
+      uLamp: [...(m.lean ? [sun[0] < 0 ? 0.44 : -0.44, 0.8] : [(-0.8 * sun[0]) / side, (-0.8 * sun[1]) / side]), m.lamp ?? 0, l.ground === 'earth' ? 1 : 0], uRough: near ? 1 : 0, uBack: m.back ?? 0, uLit: m.lit ?? 1, uTone: l.tone, uFade: map ? m.fade : 0,
     }
   })
   return quad
@@ -66,7 +70,43 @@ export function sunQuad(pen: Pen, sun: () => Sun | 'ours', more: () => { size: n
   return quad
 }
 
+// ---------------------------------------------------------------------------------------------- the belt of stones around our own sun
+const WIDE = 64 // the pixels of a picture
+/** Small pictures of stones that the sun lights from the right, a little from above: a row of sharp ones, and one of the same out of focus, as a camera sees what is too near. */
+function rocks(scene: Phaser.Scene) {
+  if (scene.textures.exists('rocks')) return
+  const t = scene.textures.createCanvas('rocks', ROCKS * WIDE, 2 * WIDE)!, d = dice(5, 'rocks'), all = t.context.createImageData(ROCKS * WIDE, 2 * WIDE), blur = 6
+  for (let n = 0; n < ROCKS; n++) {
+    const waves = [2, 3, 4, 5, 7].map((k) => [k, (0.2 * d()) / Math.sqrt(k), d() * 6.3]), lean = d() * 3.14, flat = 0.55 + 0.35 * d(), pits = Array.from({ length: 7 }, () => { const a = d() * 6.3, r = Math.sqrt(d()) * 0.8; return [r * Math.cos(a), r * Math.sin(a), 0.12 + 0.24 * d()] }), sharp = new Float32Array(WIDE * WIDE * 2)
+    for (let j = 0; j < WIDE; j++) for (let i = 0; i < WIDE; i++) {
+      const x = ((i + 0.5) / WIDE - 0.5) * 2.7, y = (0.5 - (j + 0.5) / WIDE) * 2.7, u = x * Math.cos(lean) + y * Math.sin(lean), v = (y * Math.cos(lean) - x * Math.sin(lean)) / flat, a = Math.atan2(v, u), edge = 0.86 * (1 + waves.reduce((sum, [k, big, at]) => sum + big * Math.cos(k * a + at), 0)), far = Math.hypot(u, v) / edge
+      let [nx, ny] = [x * 0.92, y * 0.92]
+      for (const [px, py, big] of pits) { const dx = u - px, dy = v - py, q = Math.hypot(dx, dy) / big; if (q < 1.25) { const k = 2.6 * q * (q < 1 ? -1 : 0.8) * Math.exp(-q * q); nx += k * (dx * Math.cos(lean) - dy * Math.sin(lean)) / big; ny += k * (dx * Math.sin(lean) + dy * Math.cos(lean)) / big } }
+      const nz = Math.sqrt(Math.max(0.03, 1 - far * far)), long = Math.hypot(nx, ny, nz), light = Math.max(0, (nx * 0.83 + ny * 0.34 + nz * 0.44) / long)
+      sharp[(j * WIDE + i) * 2] = (0.035 + 0.96 * light) * fit((1 - far) * 14 + 0.5, 0, 1)
+      sharp[(j * WIDE + i) * 2 + 1] = fit((1 - far) * 14 + 0.5, 0, 1)
+    }
+    for (let j = 0; j < WIDE; j++) for (let i = 0; i < WIDE; i++) for (const soft of [0, 1]) {
+      let c = 0, a = 0, k = 0
+      for (let y = soft ? -blur : 0; y <= (soft ? blur : 0); y++) for (let x = soft ? -blur : 0; x <= (soft ? blur : 0); x++) if (x * x + y * y <= blur * blur) {
+        k++
+        if (i + x < 0 || j + y < 0 || i + x >= WIDE || j + y >= WIDE) continue
+        const o = ((j + y) * WIDE + i + x) * 2
+        c += sharp[o]; a += sharp[o + 1]
+      }
+      const o = ((j + soft * WIDE) * ROCKS * WIDE + n * WIDE + i) * 4
+      all.data[o] = all.data[o + 1] = all.data[o + 2] = a ? 255 * Math.sqrt(c / a) : 0
+      all.data[o + 3] = (255 * a) / k
+    }
+    for (const soft of [0, 1]) t.add(`${soft}${n}`, 0, n * WIDE, soft * WIDE, WIDE, WIDE)
+  }
+  t.context.putImageData(all, 0, 0)
+  t.refresh()
+}
+
 // ---------------------------------------------------------------------------------------------- the space of a run
+/** What passes by just now, and how much of it is there. */
+interface Passing { what: Passer; key: string; quad: Quad; at: Place; sun: number[]; shown: number }
 /** One world. shown: how much of it is there. lit: how bright it is. */
 interface Globe { world: World; quad: Quad | null; stone: boolean; r: number; big: boolean; shown: number; lit: number; at: Place; sun: number[]; warm: number[] }
 /** One sun, with the lines around it. */
@@ -88,18 +128,26 @@ export class Space {
   #map = 0 // 0: you are at your ship. 1: you look at a map
   #turn = 1 // where the ship is, also between two turns
   #speed = 0
+  #ahead = 0 // how much of the next turn has passed already, 0 to 1
   #ended: number | null = null // since when the run is over
   #globes = new Map<string, Globe>()
   #stars = new Map<string, Star>()
   #hole: Quad | null = null
   #dark: { x: number; y: number; r: number } | null = null // the black hole in the window
   #lines: Phaser.GameObjects.Graphics
+  #mark: Phaser.GameObjects.Graphics // you are here
+  #skies: { key: string; here: Sky; there: Sky } | undefined
+  #blend = 0
   #flat: Phaser.GameObjects.Graphics | null = null // without WebGL: everything is a disc
   #beyond: Phaser.GameObjects.Image
   #flash: Phaser.GameObjects.Image
   #crates: { body: Phaser.GameObjects.Image | null; light: Phaser.GameObjects.Image; at: Point }[] = []
   #letters: { name: string; out: boolean; t: number; ship: () => Point }[] = []
   #rays: Phaser.GameObjects.Graphics | null = null
+  #belt: { all: (Stone & { body?: Phaser.GameObjects.Image })[]; from: string } = { all: [], from: '' } // from: where the eye was when they were laid out
+  #stay = { at: '', sec: 0 } // how long you have been at this place
+  #passer: Passing | null = null
+  #shade = 0 // how much of the sun a moon hides
 
   constructor(pen: Pen) {
     this.#pen = pen
@@ -112,6 +160,7 @@ export class Space {
       t.refresh()
     }
     this.#lines = scene.add.graphics().setDepth(LAYER.world + 6)
+    this.#mark = scene.add.graphics().setDepth(LAYER.near - 1)
     this.#beyond = this.#glow(LAYER.world + 4)
     this.#flash = this.#glow(LAYER.ship - 3)
   }
@@ -126,6 +175,7 @@ export class Space {
     const was = this.#chart
     if (c.system.lost && was && was.system.seed === c.system.seed && was.system.turn <= c.system.turn) c = { ...c, system: { ...was.system, turn: c.system.turn } } // your ship stays where it was, somewhere on its way
     const s = c.system, { still } = this.#pen.now, fresh = !was || was.system.seed !== s.seed || was.system.turn > s.turn, goal = c.shot === 'ship' ? 0 : 1
+    if (!was || was.system.turn !== s.turn) this.#ahead = 0
     this.#chart = c
     if (fresh) { this.#clear(); this.#turn = s.turn; this.#speed = 0; this.#late = null }
     const flown = was && !fresh && was.system.at < s.at ? was.system.ways.find((w) => w.on) : null
@@ -164,10 +214,12 @@ export class Space {
     if (!now.still) this.#run += (ms / 1000) * ((now.bare || !c?.system.ways.some((w) => w.on && w.from < c.system.turn) ? 5 : 26) + 900 * now.fast)
     this.#heaven()
     this.#lines.clear().setVisible(on)
+    this.#mark.clear().setVisible(on)
     this.#dark = null
     if (!c || !this.#pose) return
     const s = this.#late ?? c.system, way = s.ways.find((w) => w.on)
-    const goal = this.#late ? way!.end : s.turn, pull = way?.hole ? 3.6 : 6.5, dt = ms / 1000 // like a spring without any swing: it starts softly and stops softly. Past the black hole it takes its time
+    this.#ahead = now.turn && way && !this.#late ? Math.min(1, this.#ahead + now.ms / now.turn) : 0 // it glides on between two turns
+    const goal = this.#late ? way!.end : Math.min(way?.end ?? s.turn, s.turn + this.#ahead), pull = way?.hole ? 3.6 : 6.5, dt = ms / 1000 // like a spring without any swing: it starts softly and stops softly. Past the black hole it takes its time
     this.#speed += (pull * pull * (goal - this.#turn) - 2 * pull * this.#speed) * dt
     this.#turn = now.still ? goal : this.#turn + this.#speed * dt
     if (now.still || Math.abs(goal - this.#turn) + Math.abs(this.#speed) < 0.002) { this.#turn = goal; this.#speed = 0 }
@@ -175,9 +227,11 @@ export class Space {
     this.#camera(c, ms)
     const t = gone(s, this.#turn), map = this.#map, pose1 = this.#pose!, flat = this.#pen.deep ? null : (this.#flat ??= p.scene.add.graphics().setDepth(LAYER.world + 8))
     flat?.clear().setVisible(on)
+    this.#between(s, t)
     this.#black(c, s, t, map, pose1, on)
     this.#sunny(c, s, t, map, pose1, on, soon)
     this.#balls(c, s, t, map, pose1, on, soon)
+    this.#passing(c, s, map, on, ms)
     this.#layers(pose1)
     this.#paths(c, s, map, pose1, on)
     this.#freight(c, pose1, on, soon(150))
@@ -185,11 +239,18 @@ export class Space {
   }
 
   // ---------------------------------------------------------------------------------------------- the sky
+  /** The sky of the sun where you are goes over into the one of the sun where you fly. */
+  #between(s: System, t: number) {
+    const sky = (id: string) => { const i = s.suns.findIndex((x) => x.id === id), x = s.suns[i]; return skyAt(s.seed, i, x.role === 'ours' ? 'ours' : x.sun ?? 'yellow') }
+    const to = s.ways.find((x) => x.on)?.to?.star ?? s.star, key = `${s.seed} ${s.star} ${to}`
+    if (key !== this.#skies?.key) this.#skies = { key, here: sky(s.star), there: sky(to) }
+    this.#blend = to === s.star ? 0 : ease(fit(t * 1.6 - 0.3, 0, 1))
+  }
   #heaven() {
     const p = this.#pen, { w, h } = p.now.size
     if (!this.#sky) {
       if (!p.need('space_a')) return
-      this.#sky = p.deep ? skyQuad(p, () => ({ run: this.#run, speed: p.now.fast, hole: this.#dark })) : p.scene.add.image(0, 0, 'space_a').setOrigin(0)
+      this.#sky = p.deep ? skyQuad(p, () => ({ run: this.#run, speed: p.now.fast, hole: this.#dark, skies: this.#skies && [this.#skies.here, this.#skies.there, this.#blend] })) : p.scene.add.image(0, 0, 'space_a').setOrigin(0)
       this.#sky.setDepth(LAYER.sky)
     }
     if (this.#sky instanceof Phaser.GameObjects.Shader) p.lay(this.#sky, w / 2, h / 2, w, h)
@@ -210,7 +271,7 @@ export class Space {
 
   // ---------------------------------------------------------------------------------------------- the suns
   #sunny(c: Chart, s: System, t: number, map: number, now: Pose, on: boolean, soon: (t: number) => number) {
-    const p = this.#pen, a = this.#area, { w, h } = p.now.size, shot = c.shot === 'ship' ? 'sun' : c.shot, k = this.#small(a, c.rem)
+    const p = this.#pen, a = this.#area, { w, h } = p.now.size, shot = c.shot === 'ship' ? 'sun' : c.shot, k = small(a, c.rem)
     let best = -1
     for (const x of this.#stars.values()) {
       const { sun } = x, seen = project(sun, now), kind = sun.role === 'ours' ? 'ours' : sun.sun, near = stand(s, sun.id, a, c.rem, t)
@@ -226,7 +287,7 @@ export class Space {
         const l = this.light, col = LIGHT[kind], q = soon(200)
         l.x = x.at.x; l.y = x.at.y
         l.color = l.color.map((v, i) => mix(v, col[i], q)) as [number, number, number]
-        l.power = mix(l.power, fit(0.35 + 0.65 * (near.size / Math.max(1, stand({ ...s, ways: [] }, s.star, a, c.rem, 0)?.size ?? 1)), 0.35, 1), q)
+        l.power = mix(l.power, (1 - 0.35 * this.#shade) * fit(0.35 + 0.65 * (near.size / Math.max(1, stand({ ...s, ways: [] }, s.star, a, c.rem, 0)?.size ?? 1)), 0.35, 1), q)
       }
       if (!p.deep) { if (inside) this.#disc(x, kind); this.#ellipses(x, now, map); x.dot.setVisible(false); continue }
       const wake = sun.role === 'passed' ? 0.6 : 1, breath = p.now.still ? 1 : 0.86 + 0.14 * Math.sin(p.now.time * 1.3 + sun.x * 9 + sun.y * 5)
@@ -240,16 +301,32 @@ export class Space {
         x.quad.setVisible(inside)
         if (inside) p.lay(x.quad, x.at.x, x.at.y, 2 * x.r * REACH[kind])
       }
-      this.#rings(x, c, s, t, map, now, on, soon)
+      this.#rings(x, s, t, map, now, on, soon)
     }
-    if (this.#dark && map < 0.5 && s.ways.find((q) => q.on)?.hole) { const l = this.light, q = ease(Math.sin(Math.PI * t) * 1.5); l.x = mix(l.x, this.#dark.x, q); l.y = mix(l.y, this.#dark.y, q); l.color = l.color.map((v, i) => mix(v, [1, 0.8, 0.58][i], q)) as [number, number, number]; l.power = Math.max(l.power, q) }
+    if (this.#dark && map < 0.5 && s.ways.find((q) => q.on)?.hole) { const l = this.light, q = ease(Math.sin(Math.PI * t) * 1.5), hot = this.#hot()!; l.x = mix(l.x, hot.x, q); l.y = mix(l.y, hot.y, q); l.color = l.color.map((v, i) => mix(v, GAS[i], q)) as [number, number, number]; l.power = Math.max(l.power, 1.8 * q) }
   }
-  #small(a: Box, rem: number) { return fit(Math.min(a.w / (62 * rem), a.h / (36 * rem)), 0.62, 1.2) }
+  /** From your ship you see the stones of the belt one by one. On a map they are only dots, and PLANE draws them. */
+  #stones(x: Star, now: Pose, map: number, on: boolean) {
+    const p = this.#pen, much = on && p.deep ? x.shown * fit(1 - map * 3, 0, 1) * fit(x.lines / 0.2, 0, 1) : 0, { w, h } = p.now.size, belt = this.#belt, from = much < 0.01 ? '' : [...Object.values(now), x.at.x, much, w, h].map((n) => n.toFixed(4)).join()
+    if (from === belt.from) return
+    belt.from = from
+    if (!from) { for (const o of belt.all) o.body?.destroy(); belt.all = []; return }
+    if (!belt.all.length) { rocks(p.scene); belt.all = stones() }
+    const eye = { x: now.x + now.far * Math.cos(now.pitch) * Math.sin(now.yaw), y: now.y - now.far * Math.cos(now.pitch) * Math.cos(now.yaw) }
+    for (const o of belt.all) {
+      const at = { x: x.sun.x + o.x, y: x.sun.y + o.y }, seen = project(at, now), y = seen.y - o.high * Math.cos(now.pitch) * seen.size, real = 2.7 * o.size * seen.size, big = Math.max(real, 2.2), inside = !seen.behind && seen.deep > 0.12 && seen.x > -big && seen.x < w + big && y > -big && y < h + big
+      if (!inside) { o.body?.setVisible(false); continue }
+      const [ax, ay, bx, by] = [x.sun.x - at.x, x.sun.y - at.y, eye.x - at.x, eye.y - at.y], face = 0.5 + (0.5 * (ax * bx + ay * by)) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1), light = 0.3 + 0.7 * face // behind the sun you see their bright side, and before it the dark one
+      o.body ??= p.scene.add.image(0, 0, 'rocks', `0${o.look}`).setDepth(LAYER.world + 5).setAngle(o.turn)
+      o.body.setVisible(true).setFrame(`${real > 17 ? 1 : 0}${o.look}`).setFlipX(seen.x > x.at.x).setPosition(seen.x, y).setDisplaySize(big, big).setTint(color(o.tone, light)).setAlpha(much * Math.min(1, (real / big) ** 1.4) * fit((seen.deep - 0.12) * 6, 0, 1))
+    }
+  }
   /** The lines around a sun, on which its worlds are. */
-  #rings(x: Star, c: Chart, s: System, t: number, map: number, now: Pose, on: boolean, soon: (t: number) => number) {
+  #rings(x: Star, s: System, t: number, map: number, now: Pose, on: boolean, soon: (t: number) => number) {
     const p = this.#pen, { sun } = x, { w, h } = p.now.size, here = sun.id === s.star, known = sun.role !== 'dark'
     const want = !known ? 0 : mix(here ? 0.32 * fit(1 - t * 4, 0, 1) : 0, sun.role === 'passed' ? 0.28 : here || sun.role === 'next' ? 1 : 0.62, map)
     x.lines += (want - x.lines) * soon(120)
+    if (sun.role === 'ours') this.#stones(x, now, map, on)
     if (!on || x.lines < 0.01) { x.plane?.setVisible(false); return }
     const around = Array.from({ length: 12 }, (_, i) => project({ x: sun.x + 3.4 * Math.cos((i * Math.PI) / 6), y: sun.y + 3.4 * Math.sin((i * Math.PI) / 6) }, now)), wide = around.some((q) => q.behind || q.deep < 0.6)
     const left = wide ? 0 : fit(Math.min(...around.map((q) => q.x)), 0, w), right = wide ? w : fit(Math.max(...around.map((q) => q.x)), 0, w), top = wide ? 0 : fit(Math.min(...around.map((q) => q.y)), 0, h), low = wide ? h : fit(Math.max(...around.map((q) => q.y)), 0, h)
@@ -259,7 +336,7 @@ export class Space {
       return {
         uSize: [q.displayWidth, q.displayHeight], uFrom: [q.x - q.displayWidth / 2, size.h - (q.y + q.displayHeight / 2)], uEye: [m.x - x.sun.x, m.y - x.sun.y, m.yaw, m.pitch], uLens: [m.far, m.px, size.h - m.py, m.lens],
         'uRing[0]': Array.from({ length: 4 }, (_, i) => (x.sun.rings[i] ? [x.sun.rings[i], (ahead && i ? 1.15 : 0.72) * x.lines, 0, ahead && i ? 0.7 : 0] : [0, 0, 0, 0])).flat(),
-        uBelt: ours ? [2.15, 2.75] : [90, 91], uDust: 0.62 * x.lines, uWarm: LIGHT[x.sun.sun ?? 'ours'], uFade: x.shown,
+        uBelt: ours ? BELT : [90, 91], uFar: this.#map, uDust: 0.62 * x.lines, uWarm: LIGHT[x.sun.sun ?? 'ours'], uFade: x.shown,
       }
     }).setDepth(LAYER.world + 5)
     x.plane.setVisible(true)
@@ -268,7 +345,7 @@ export class Space {
 
   // ---------------------------------------------------------------------------------------------- the worlds
   #balls(c: Chart, s: System, t: number, map: number, now: Pose, on: boolean, soon: (t: number) => number) {
-    const p = this.#pen, a = this.#area, { w: W, h: H } = p.now.size, { eye } = p.now, way = s.ways.find((w) => w.on), shot = c.shot, k = this.#small(a, c.rem), far = ease(map)
+    const p = this.#pen, a = this.#area, { w: W, h: H } = p.now.size, { eye } = p.now, way = s.ways.find((w) => w.on), shot = c.shot, k = small(a, c.rem), far = ease(map)
     const last = s.worlds.find((w) => w.stop === s.at && (w.role === 'here' || w.role === 'been')), near = new Set([s.star, way?.to?.star])
     for (const g of this.#globes.values()) {
       const w = g.world, big = w.id === last?.id || w.id === way?.to?.id, seen = project(w, now), sun = s.suns.find((x) => x.id === w.star)!, want = c.worlds.find((x) => x.world.id === w.id)?.r ?? ball(w, seen, shot === 'ship' ? 'sun' : shot, c.rem, k)
@@ -278,19 +355,23 @@ export class Space {
       g.lit += (this.#lit(w, s) - g.lit) * soon(350)
       g.shown += ((big || (near.has(w.star) && !seen.behind && !s.over) ? (big ? 1 : this.#beside(seen, map)) : far) - g.shown) * (big ? soon(90) : soon(map > 0.5 ? 120 : 260))
       let at: Place = { x: seen.x, y: seen.y, size: g.r }, from = sunlight(w, sun, now)
-      const lit = this.#stars.get(w.star)!, warm = LIGHT[lit.kind ?? w.sun ?? 'ours'], full = big && map < 1
+      const lit = this.#stars.get(w.star)!, warm = warmth(lit.kind ?? w.sun ?? 'ours'), full = big && map < 1
       if (full) { // near your ship it is big: right below you, or it comes from the right and goes to the left
-        const next = w.id === way?.to?.id, x = next ? ease((t - 0.34) / 0.66) : 1 - ease(t * 1.5), out = 1 - x, rock = w.look.ground === 'stone', most = Math.max(W * 0.56, a.w * 0.62, a.h * 0.95) * (rock ? 0.84 : 1), size = s.over ? 0 : most * (0.07 + 0.93 * x * x * x)
-        const top = a.y + a.h * 0.735 // its horizon, below the middle of the ship
-        const place = { size, x: a.x + a.w * (0.46 + (next ? 0.6 : -0.74) * out) - eye.x * 9, y: mix(a.y + a.h * (next ? 0.4 : 0.55), top + most * (rock ? 0.65 : 1), x) + eye.y * 7 }
-        at = leave(place, at, map)
-        const dx = this.light.x - at.x, dy = at.y - this.light.y, n = Math.hypot(dx, dy) || 1
-        from = [mix((dx / n) * 0.88, from[0], map), mix((dy / n) * 0.88, from[1], map), mix(rock ? 0.26 : 0.4, from[2], map)]
-        if (x < 0.002 && map < 0.002) at.size = 0
+        const next = w.id === way?.to?.id, rock = w.look.ground === 'stone', big = below(a, W, t, next, rock), gone = next ? t <= 0.34 : t >= 0.66
+        at = leave({ size: s.over ? 0 : big.size, x: big.x - eye.x * 9, y: big.y + eye.y * 7 }, at, map)
+        const side = fit((this.light.x - at.x) / (a.w * 0.3), -1, 1), up = (rock ? 0.4 : 0.24) + 0.4 * (1 - Math.abs(side)), n = Math.hypot(side, up) // the sun stands behind it: one half of what you see is day, and it is night on the side away from the sun
+        from = [mix(side / n, from[0], map), mix(up / n, from[1], map), mix(rock ? 0.26 : 0.14, from[2], map)]
+        if (gone && map < 0.002) at.size = 0
       }
       g.at = at
       g.sun = from
-      g.warm = [0, 1, 2].map((i) => mix(1, warm[i], 0.62))
+      const hot = map < 0.5 ? this.#hot() : null
+      g.warm = warm
+      if (hot && at.size) { // a black hole gives light too, or its gas does
+        const x = hot.x - at.x, y = at.y - hot.y, d = Math.hypot(x, y), q = 0.85 * ease((7 - d / (this.#dark!.r + at.size * 0.5)) / 3) * (1 - ease(map * 2)), n = Math.hypot(x, y, 0.35 * d) || 1
+        g.sun = from.map((v, i) => mix(v, [x / n, y / n, 0.35 * d / n][i], q)) as [number, number, number]
+        g.warm = warm.map((v, i) => mix(v, 1.25 * GAS[i], q))
+      }
       const visible = on && g.shown > 0.004 && at.size > 0.4 && at.x > -at.size * 2.4 && at.x < W + at.size * 2.4 && at.y > -at.size * 2.4 && at.y < H + at.size * 2.4
       if (!p.deep) { if (visible) this.#plain(g); continue }
       if (!visible) { g.quad?.setVisible(false); continue }
@@ -305,7 +386,7 @@ export class Space {
   #black(c: Chart, s: System, t: number, map: number, now: Pose, on: boolean) {
     const p = this.#pen, a = this.#area, past = s.ways.find((w) => w.on)?.hole ? pass(a, t) : null
     if (!s.hole || !on || (map < 0.004 && (!past || t <= 0 || t >= 1))) { this.#hole?.setVisible(false); return }
-    const seen = project(s.hole, now), far = { x: seen.x, y: seen.y, size: holeSize(seen, c.shot === 'ship' ? 'sun' : c.shot, c.rem, this.#small(a, c.rem)) }
+    const seen = project(s.hole, now), far = { x: seen.x, y: seen.y, size: holeSize(seen, c.shot === 'ship' ? 'sun' : c.shot, c.rem, small(a, c.rem)) }
     const at = past && t > 0 && t < 1 ? leave({ ...past, x: past.x - p.now.eye.x * 5, y: past.y + p.now.eye.y * 4 }, far, map) : { ...far, size: far.size * ease(map * 1.4) }
     if (at.size < 0.5) { this.#hole?.setVisible(false); return }
     this.#dark = { x: at.x, y: at.y, r: at.size }
@@ -316,8 +397,47 @@ export class Space {
     p.lay(this.#hole, at.x, at.y, at.size * wide, at.size * high)
   }
 
+  /** The brightest place of its gas is on the left, where the gas runs towards you. */
+  #hot() { const d = this.#dark; return d && { x: d.x - 1.7 * d.r, y: d.y - 0.3 * d.r } }
   /** Near the black hole you see no other sun and no small world: their light is bent away with the sky. 0 to 1. */
   #beside(p: Point, map: number) { const d = map < 0.5 ? this.#dark : null; return d ? ease((Math.hypot(p.x - d.x, p.y - d.y) / d.r - 1.7) / 1.2) : 1 }
+
+  /** Now and then something passes while your ship stands at a world. It means nothing, and with "Less movement" nothing comes. */
+  #passing(c: Chart, s: System, map: number, on: boolean, ms: number) {
+    const p = this.#pen, a = this.#area, { rem } = c, { x: X, y: Y } = this.light, here = `${s.seed} ${s.at}`, still = p.now.still || !p.deep
+    if (this.#stay.at !== here) this.#stay = { at: here, sec: 0 }
+    const stay = on && !s.over && !this.#late && !s.ways.some((w) => w.on && w.from < s.turn) && !p.now.turn, star = s.suns.find((x) => x.id === s.star)!
+    if (stay) this.#stay.sec += ms / 1000
+    const what = still || !stay ? null : passer(s.seed, s.at, star.sun, this.#stay.sec), key = what ? `${here} ${what.kind} ${what.roll[0]}` : ''
+    let q = this.#passer
+    this.#shade = 0
+    if (q && (still || (q.key !== key && q.shown < 0.01))) { q.quad.destroy(); q = this.#passer = null }
+    if (!q && what && map < 0.5) {
+      const look: Look = { ground: what.kind === 'stone' ? 'stone' : 'rock', hidden: false, clouds: 0, haze: 0, size: 1, ring: false, spin: what.roll[1], tilt: 0.3, tone: [1, 1, 1], warm: warmth(star.sun ?? 'ours'), day: [1, 1, 1], fog: [0, 0, 0, 0] }
+      const made: Passing = q = this.#passer = { what, key, at: { x: 0, y: 0, size: 1 }, sun: [0, 0, 1], shown: 0, quad: what.kind === 'comet'
+        ? p.quad('Comet', COMET, [], [], () => { const d = Math.hypot(made.at.x - X, made.at.y - Y) || 1; return { uWay: [(made.at.x - this.light.x) / d, (this.light.y - made.at.y) / d], uFade: made.shown } })
+        : planetQuad(p, () => look, () => ({ radius: 0.8, fade: made.shown, sun: made.sun, lit: what.kind === 'stone' ? 0.62 : 1 })) }
+      q.quad.setDepth(what.kind === 'comet' ? LAYER.world + 7 : LAYER.world + 70)
+    }
+    if (!q) return
+    if (what && q.key === key) q.what = what
+    const { kind, way, roll: [i, j, k] } = q.what, edge = ease(Math.min(way, 1 - way) * (kind === 'moon' ? 5 : 8))
+    if (kind === 'moon') { // across the sun, a little above or below its middle
+      const r = this.#stars.get(s.star)!.r, size = Math.max(0.28 * rem, r * (0.2 + 0.16 * i)), wide = r * 2 + 4.6 * rem, tip = (j - 0.5) * 0.9, u = (2 * way - 1) * (k < 0.5 ? 1 : -1), off = (i - 0.5) * r * 0.7
+      q.at = { x: X + u * wide * Math.cos(tip) - off * Math.sin(tip), y: Y + u * wide * Math.sin(tip) + off * Math.cos(tip), size }
+      const dx = X - q.at.x, dy = q.at.y - Y, n = Math.hypot(dx, dy) || 1, over = fit(n / (r * 1.6), 0, 1)
+      q.sun = [(dx / n) * over, (dy / n) * over, -0.55] // the sun is behind it: you see its dark side, and a thin bright edge
+      this.#shade = q.shown * fit((r + size - n) / (2 * size), 0, 1)
+    } else if (kind === 'stone') { // through the sky above your ship
+      const u = j < 0.5 ? 1 - way : way
+      q.at = { x: a.x + a.w * mix(-0.04, 1.04, u), y: a.y + a.h * (0.05 + 0.1 * i) + a.h * 0.07 * (k - 0.5) * u, size: rem * (0.8 + 0.7 * k) }
+      const dx = X - q.at.x, dy = q.at.y - Y, n = Math.hypot(dx, dy) || 1
+      q.sun = [(dx / n) * 0.9, (dy / n) * 0.9, 0.3]
+    } else q.at = { x: a.x + a.w * (0.2 + 0.16 * i) + rem * 2.4 * (way - 0.5), y: a.y + a.h * (0.06 + 0.1 * j) + rem * 0.9 * (0.5 - way), size: rem * (5.5 + 2.5 * k) }
+    q.shown += ((q.key === key ? edge * (kind === 'comet' ? 0.8 : 1) : 0) * fit(1 - map * 4, 0, 1) - q.shown) * (1 - Math.exp(-ms / 260))
+    q.quad.setVisible(on && q.shown > 0.004)
+    p.lay(q.quad, q.at.x, q.at.y, (2 * q.at.size) / (kind === 'comet' ? 1 : kind === 'stone' ? 0.8 * 0.78 : 0.8))
+  }
 
   /** What is nearer stands in front. */
   #layers(now: Pose) {
@@ -357,6 +477,15 @@ export class Space {
         if (q.behind) continue
         g.fillStyle(0x05070d, strong * 0.9).fillCircle(q.x, q.y, r + 1.6).fillStyle(col, strong * (past ? 0.45 : 1)).fillCircle(q.x, q.y, r)
         if (w.hole) g.lineStyle(1, 0xffc890, strong * 0.8).strokeCircle(q.x, q.y, r + 3.2) // here two turns pass outside
+      }
+    }
+    if (c.shot === 'suns') { // your ship is small here, so a mark says where you are
+      const { x, y, w } = this.ship(), g = this.#mark, a = ease(far * 3 - 2), top = y - w * TALL - (0.42 + (still ? 0 : 0.1 * Math.sin(time * 2.2))) * rem, half = 0.44 * rem, high = 0.6 * rem
+      const tip = [{ x, y: top }, { x: x - half, y: top - high }, { x, y: top - high * 0.72 }, { x: x + half, y: top - high }] as Phaser.Math.Vector2[]
+      g.lineStyle(3.4, 0x05070d, 0.8 * a).strokePoints(tip, true).fillStyle(0xffffff, a).fillPoints(tip, true)
+      for (const [from, to] of [[200, 340], [20, 160]]) {
+        const arc = Array.from({ length: 25 }, (_, i) => { const u = ((from + ((to - from) * i) / 24) * Math.PI) / 180; return { x: x + w * 0.55 * Math.cos(u), y: y + w * TALL * Math.sin(u) } }) as Phaser.Math.Vector2[]
+        g.lineStyle(3.4, 0x05070d, 0.5 * a).strokePoints(arc).lineStyle(1.4, 0xffffff, 0.85 * a).strokePoints(arc)
       }
     }
     // the edge: a dashed line that nobody has drawn
@@ -401,11 +530,11 @@ export class Space {
     const { x, y, w } = shipSpot(s, this.#pose, c.shot === 'ship' ? 'sun' : c.shot, this.#area, c.rem, this.#turn), first = this.#move?.first ? Math.max(0.001, ease((this.#move.t - 0.34) / 0.3)) : 1 // at the start of a run it rises from Earth when the camera comes near
     return { x, y, w: w * first }
   }
-  /** Where a world is in the window now. What lies outside is at the edge, and what lies behind you is on the left: from there you come. */
+  /** Where a world is in the window now, for a big one a place on its ground: an asteroid is flatter than a ball. What lies outside is at the edge, and what lies behind you is on the left: from there you come. */
   spot(name: string): Point | null {
     const g = [...this.#globes.values()].find((x) => x.world.name === name), { w, h } = this.#pen.now.size, a = this.#area
     if (!g || !this.#pose) return null
-    const q: Seen = project(g.world, this.#pose), p = g.big && this.#map < 0.5 ? { x: g.at.x, y: g.at.y - g.at.size * 0.86 } : q.behind ? { x: -14, y: a.y + a.h * 0.3 } : q
+    const q: Seen = project(g.world, this.#pose), p = g.big && this.#map < 0.5 ? { x: g.at.x, y: g.at.y - g.at.size * (g.stone ? 0.58 : 0.86) } : q.behind ? { x: -14, y: a.y + a.h * 0.3 } : q
     return { x: fit(p.x, -14, w + 14), y: fit(p.y, -14, h + 14) }
   }
   /** A letter is light. It runs from the world where it was written to your ship, or the other way when you write. wait: it leaves that much later, in seconds. ship: where the ship is. */
@@ -436,7 +565,7 @@ export class Space {
     if (kind === 'young') g.lineStyle(r * 0.7, 0xb8683a, 0.55 * a).strokeEllipse(X, Y, r * 5.6, r * 2)
     if (kind === 'dead') g.lineStyle(1.5, 0x9fc4f0, 0.7 * a).lineBetween(X - r * 14, Y + r * 6, X + r * 14, Y - r * 6)
     g.fillStyle(col, 0.22 * a).fillCircle(X, Y, r * 1.8).fillStyle(kind === 'red' ? 0xc8401c : kind === 'yellow' || kind === 'ours' ? 0xffe2a6 : col, a)
-    if (kind === 'two') g.fillCircle(X - r * 0.6, Y, r * 0.84).fillStyle(0xcfe0ff, a).fillCircle(X + r * 0.86, Y, r * 0.62)
+    if (kind === 'two') g.fillCircle(X - r * 0.8, Y, r * 0.74).fillStyle(0xcfe0ff, a).fillCircle(X + r, Y, r * 0.53)
     else g.fillCircle(X, Y, r)
   }
   #ellipses(x: Star, now: Pose, map: number) {

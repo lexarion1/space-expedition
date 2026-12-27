@@ -65,7 +65,7 @@ Which traits a telescope shows first is rolled for each world. What you have alr
 
 - **The need** decides which store Earth wants from you, and which worlds it looks for: see [the need](../../design/the-need.md#what-earth-looks-for) and [containers](../../design/missions.md#an-empty-container-goes-home).
 - **A [first campaign](#the-two-starts)** is always about food, with the known ship.
-- **A new run brings something new:** on the screen it never has the need or the ship of the run before it. A first campaign and the same worlds again are what they are.
+- **A new run brings something new:** on the screen it never has the need or the ship of the run before it, and never the known ship together with food. Of many ways it takes the one that has least in common with your last two runs: other offers, other suns, other worlds. A first campaign and the same worlds again are what they are.
 
 ## One turn
 
@@ -86,7 +86,7 @@ So something that reaches Earth on the turn on which you arrive still helps in t
 - you land,
 - a job is done, and you can pay for another room with something in it,
 - a room is ready or a crew has grown up, and now a free crew could start in a room that has none,
-- you can pay for an improvement of level 2, and one turn before you could pay for none of level 2. The same goes for level 3. So a flight does not stop for each price,
+- you can pay for an improvement that helps, and one turn before you could pay for none of its level that helps. It stops for the same one again only after you have bought something: what you could pay for before, and now not any more, is new again. It never stops for one that costs less than the one you have just bought, as long as another one is open that costs as much. It never stops after the last world, and not for an improvement that does nothing for the ship as it is or in the rest of the run: a room that you do not have, a big mirror on the way to the last world, or faster engines if the last flight is already as short as it can be,
 - a colony has become ready that has sent nothing yet, and what it sends now would reach Earth before the run ends,
 - food or energy runs out next turn, and something on the ship helps against it before you land: a sealed container, a room without its crew, one that would be ready in time, or an improvement that you can pay for. It stops once, and again if it gets worse: more rooms go dark, the first crew would starve on this turn, or a new container could help. What runs out only on the turn on which you land can wait for the world,
 - it is the last turn on which a colony can still save a child: what you ask for now is there when you land,
@@ -94,7 +94,7 @@ So something that reaches Earth on the turn on which you arrive still helps in t
 
 If several of these come on one turn, you read the most urgent one, and also the last moment to ask a colony, because that does not come back.
 
-All other letters wait until the flight stops, and are marked there as new. A container that comes in flight is aboard at once, but it does not stop you either, unless food or energy is short. What a shortage will cost stands on the screen before you leave a world.
+All other letters wait until the flight stops, and are marked there as new. A container that comes in flight is aboard at once, but it does not stop you either, unless food or energy is short, or your people are free and can start a room only with the materials in it. What a shortage will cost stands on the screen before you leave a world.
 
 ## The need at home
 
@@ -156,7 +156,7 @@ As in [the need](../../design/the-need.md#the-steps), but it gets worse by the t
 
 The [improvements](../../design/tech-and-scientists.md#improvements) are the ones of the design, all 24 of them. They take the place of the focus cards.
 
-- **You buy an improvement on any turn,** if you have enough knowledge. It counts at once. Knowledge at launch is 0.
+- **You buy an improvement on any turn,** if you have enough knowledge. It counts at once, but faster engines count from the next start on, so at a world for the flight you pick there, and Fast hands from the next job on. Knowledge at launch is 0.
 - **More beds, food, energy or knowledge, and what a workshop saves,** count for each such room, and add up with what the sun does. Homes never hold less than nobody.
 - **A room that needs no crew any more** lets its crew go at once, and works without one. It uses its energy on every turn, like a telescope. A job that builds such a room takes no crew when it is ready.
 - **The nursery** counts like the time for a new crew in the design. If the clock is already past it, the crew comes at the end of this turn, if the clock runs on it.

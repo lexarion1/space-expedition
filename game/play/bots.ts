@@ -220,7 +220,7 @@ async function main() {
     const [f] = await pool([{ job: { kind: 'flights' }, games, part: 5 }]), per = (k: string) => round((f[k] ?? 0) / f.runs, 1)
     sums.flights = f
     say(`What stops a flight, for one run, and how often the planner then changes nothing. ${per('in flight')} of ${per('turns')} turns are in flight, and on ${per('without a stop')} of them it did something without being stopped`)
-    show(Object.fromEntries(['all', 'starved', 'food', 'energy', 'ask', 'teacher', 'ready', 'learn', 'build', 'staff'].filter((k) => f[`${k}|n`]).map((k) => [k, { stops: per(`${k}|n`), 'nothing to do %': pct((f[`${k}|nothing`] ?? 0) / f[`${k}|n`]) }])))
+    show(Object.fromEntries(['all', 'starved', 'food', 'energy', 'ask', 'teacher', 'ready', 'learn', 'build', 'gift', 'staff'].filter((k) => f[`${k}|n`]).map((k) => [k, { stops: per(`${k}|n`), 'nothing to do %': pct((f[`${k}|nothing`] ?? 0) / f[`${k}|n`]) }])))
   }
   if (part('choices')) {
     const table = (names: string[], [a, b]: string[]) => show(Object.fromEntries(names.filter((k) => c[`${k}|n`]).map((k) => [k, { cases: c[`${k}|n`], [`${a} better %`]: pct(one(k, 'a')), 'same %': pct(one(k, 'even')), [`${b} better %`]: pct(one(k, 'b')), [`${a}, of those that matter %`]: pct(matter(k)), [`${a} brings`]: round(one(k, 'diff')), 'planner right %': pct(one(k, 'right')) }])))

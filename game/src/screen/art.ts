@@ -1,7 +1,6 @@
 /** Which picture shows what. It needs no browser, so the tests can read it too. Every picture lies in public/art. */
 import type { Kind, Level, Module } from '../rules/numbers.ts'
 import type { Offer } from '../rules/world.ts'
-import type { GROUNDS } from './looks.ts'
 
 // ---------------------------------------------------------------------------------------------- the rooms
 export const KINDS = ['homes', 'farm', 'reactor', 'workshop', 'telescope', 'antenna', 'lab'] as const satisfies readonly Module[]
@@ -28,7 +27,6 @@ const cell = (i: number, cols: number, rows: number) => `background-position:${(
 export const icon = (name: IconName, label = '') => `<i class="icon" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} style="${cell(ICONS.indexOf(name), 4, 4)}"></i>`
 
 /** Everybody who writes letters has a face: 4 in a row, 3 rows. */
-export const FACES = 12
 export const face = (i: number, more = '') => `<i class="face ${more}" aria-hidden="true" style="${cell(i, 4, 3)}"></i>`
 /** Whoever writes after an offer has the picture of that offer. */
 export const offerFace = (what: Offer) => `<i class="face" aria-hidden="true" style="background:url(art/offer_${what}.webp) center / cover"></i>`
@@ -58,6 +56,3 @@ export const SEATS = PLACES.map(([head, left, right, a, b, c, d], i) => {
   const top = [[left, shoulders + 8], [head - wide, shoulders - 6], [head - wide, hair + 14], [head - wide * 0.5, hair], [head + wide * 0.5, hair], [head + wide, hair + 14], ...(i === ARM ? [[head + 6, shoulders - 10], [710, 344], [734, 344], [735, shoulders]] : []), [head + wide, shoulders - 6], [right, shoulders + 8]]
   return { child: far([...top, [right, back], [left, back]]), seat: far([...top, [right, back - 6], [b + 7, back - 4], [d + 7, front], [d + 4, floor], [c - 4, floor], [c - 7, front], [a - 7, back - 4], [left, back - 6]]), candle: far([[(a + b + c + d) / 4, back * 0.62 + front * 0.38]])[0], size: 0.6 + Math.floor(i / 6) * 0.2 }
 })
-
-/** Every picture that a window of the page can show, by the word in its data-art. */
-export type Art = 'class' | 'home' | 'key' | 'end' | `offer:${Offer}` | `land:${typeof GROUNDS[number]}` | `room:${RoomArt}` | `ball:${string}` | `sun:${string}`

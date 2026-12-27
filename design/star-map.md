@@ -41,7 +41,7 @@ A run has every kind of sun once, in another order. You fly to three of the six.
 | Yellow sun | The temperature is right on its worlds | 1 supply less on each of its worlds |
 | Red sun | The flight to its second world takes 1 turn less | It is too cold on its worlds |
 | Blue sun | Each reactor makes 1 energy more | The flight to its second world takes 1 turn more |
-| Two suns | Each farm makes 1 food more | It never gets dark, so each homes holds 1 crew less |
+| Two suns | Each farm makes 1 food more | It never gets dark, so each room of homes holds 1 crew less |
 | Dead sun | 2 supplies more on each of its worlds | Its rays kill 1 crew more on each of its worlds |
 | Young sun | Each lab makes 1 knowledge more | Dust hides its worlds. A telescope shows nothing before you land |
 
@@ -93,10 +93,11 @@ The map shows the whole run from the first turn, and it fills with light as you 
 |---|---|
 | Suns in the dark, each in its own color | A sun with a name plate is one that you know. The others are far lights |
 | A sun with lines around it, and worlds on the lines | One system. You see its worlds when you are there, or when you can fly there |
-| Two bright worlds with name plates | Your choice. The plate shows the length of the flight, the offer, and what the sun does |
+| Two bright worlds with name plates | Your choice. The plate shows the length of the flight, the offer, and what the sun does. Where there is no room for all of it at one of the two, both show only the name and the turns |
 | Dots on the way to them | One dot is one turn |
 | A thin gold line behind your ship | The way you have flown, from Earth through every world where you landed |
-| A black disc with a glowing ring that bends the light behind it | The black hole |
+| A black disc with a glowing ring that bends the light behind it, and a plate with its name | The black hole. If your way leads past it, the plate says both times |
+| An arrow and two arcs around a small ship | You are here |
 | ✓, ! or ✕ next to a name | How your people there are, as far as you know |
 | A small container with a light | It flies home |
 | A spark that runs to your ship | A letter arrives: blue from your people, gold from Earth. It shows only when it is there, so nobody learns early that one is on its way |

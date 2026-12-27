@@ -17,12 +17,13 @@ A lab makes [knowledge](economy.md#one-question-per-resource). You pay with it f
 
 - **Three steps for each kind of room.** Every kind starts on level 1. Level 2 is open from the first turn. Level 3 needs level 2, and there are two of them. **You pick one, and the other one is closed for this run.**
 - **An improvement stays.** It counts for every room of its kind, also for those that you build later.
+- **Two kinds wait a little.** Faster engines count from the next flight on: the flight that you are on gets no shorter. Fast hands count from the next job on.
 - **It works only through a room that works.** Without a telescope that works, better telescopes do nothing. The antenna and the engines are always there.
 - **Knowledge has no weight.** It takes no room in the hold, and it never gets lost.
 
 | Room | Level | Improvement | Knowledge | What it does |
 |---|---|---|---|---|
-| Homes | 2 | Double decks | 8 | Each homes holds 2 crews more |
+| Homes | 2 | Double decks | 8 | Each room of homes holds 2 crews more |
 | Homes | 3 | Nursery | 14 | A new crew grows up every 5 turns |
 | Homes | 3 | Sleeping hall | 14 | Crews without work eat nothing |
 | Farm | 2 | Tall farms | 8 | Each farm makes 1 food more |

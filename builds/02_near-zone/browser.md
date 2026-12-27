@@ -61,7 +61,7 @@ All six said it in some form, and it is about the rules:
 
 **What was done:** since 2026-12-25 every world from the second stop on makes [one offer with a price](rules-race.md#offers), and Ostara builds faster. That is meant for the first three rows. Six new actors played that: see [stage 2 with offers](browser-offers.md). The next world became a choice, Ostara did not become a danger, and the long stretches stayed.
 
-The guided run always uses the same worlds, and Ostara may be weak in them. But the [rounds by text](actors.md) say the same about other worlds.
+In that round the guided run always used the same worlds, and Ostara may have been weak in them. But the [rounds by text](actors.md) say the same about other worlds.
 
 **What they loved:** "They planted a tree for each of them" (the best moment for three, noticed by five), Captain Oss and the warm coffee, the first container, and "claim now or wait" the first time.
 

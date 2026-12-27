@@ -55,7 +55,7 @@ The mouse does everything, and so does the keyboard. The key stands on its butto
 | 1 to 5 | The five round buttons around the bright one |
 | T | Better rooms: what your labs can learn |
 | R, G, C, L | Open or close a panel: Earth, goals, your people, letters |
-| X | Hide all panels, and show them again |
+| X | Hide all panels and signs. Any key brings them back, and M still changes the view |
 | N | Show a name on every room |
 | Arrows, Tab, Enter | Move inside a part of the screen, go to the next part, choose |
 | H | How to play |

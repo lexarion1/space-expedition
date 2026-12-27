@@ -20,6 +20,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from math import fsum
 from pathlib import Path
 from statistics import mean
 from types import SimpleNamespace
@@ -39,7 +40,7 @@ OFFERS = dict(wreck="The broken ship", sleepers="The sleepers", mine="The mine",
               valley="The quiet valley", village="The hungry village", settlers="The lost settlers", garden="The old garden")
 WORDS = dict(one=1, two=2, three=3, first=1, second=2, third=3, fourth=4, fifth=5, sixth=6)
 EFFECTS = dict(  # what a sun or an improvement changes, and how the design says it. Without a number it is a yes
-    homes=r"each homes holds (\d+) crews? (?:more|less)", farm=r"each farm makes (\d+) food more", reactor=r"each reactor makes (\d+) energy more", lab=r"each lab makes (\d+) knowledge more",
+    homes=r"each (?:room of )?homes holds (\d+) crews? (?:more|less)", farm=r"each farm makes (\d+) food more", reactor=r"each reactor makes (\d+) energy more", lab=r"each lab makes (\d+) knowledge more",
     loads=r"(\d+) suppl(?:y|ies) (?:more|less)", inner=r"the flight to its second world takes (\d+) turns? (?:more|less)", flight=r"each flight takes (\d+) turns? less",
     warm=r"the temperature is right", cold=r"it is too cold", dust=r"dust hides its worlds", rays=r"its rays kill (\d+) crew more", maps=r"(\d+) danger kills nobody",
     robots=r"farms need no crew", core=r"reactors need no crew", hall=r"crews without work eat nothing", glide=r"the engines use no energy", nursery=r"a new crew grows up every (\d+) turns",
@@ -1583,9 +1584,9 @@ def record(count, path, tries=240):
                 others = Counter(x for j, (_, run) in enumerate(chosen) if j != i for x in run)
                 worth = {x: (1 + 1 / often[x]) * (1 if not others[x] else .1 * (others[x] == 1)) for x in often}
                 if i != fixed:
-                    chosen[i] = max(some, key=lambda t: (sum(worth[x] for x in t[1]), t[0] == chosen[i][0]))
+                    chosen[i] = max(some, key=lambda t: (fsum(worth[x] for x in t[1]), t[0] == chosen[i][0]))
         return chosen
-    chosen = improve([max(some, key=lambda t: sum(1 / often[x] for x in t[1])) for some in covers])
+    chosen = improve([max(some, key=lambda t: fsum(1 / often[x] for x in t[1])) for some in covers])  # fsum: sum() depends on the order, and a set has another one every time
     for x in misses(chosen):  # what is still nowhere gets a place, and the others move
         for i, t in [(i, t) for i, some in enumerate(covers) for t in some if x in t[1]][:5]:
             other = improve([*chosen[:i], t, *chosen[i + 1:]], i)

@@ -8,7 +8,7 @@
  * Everything that is not aboard goes by the time outside: here such a moment is always called `out` or `due`.
  */
 import { N, type Improvement, type Module, type Store, type Sun } from './numbers.ts'
-import { makeSetup, sure, TRAITS, type Offer, type Setup, type World } from './world.ts'
+import { makeSetup, sure, SUNS, TRAITS, type Offer, type Setup, type World } from './world.ts'
 
 export type { Store }
 export type Start = 'first' | 'full'
@@ -40,7 +40,7 @@ export interface Flying { sent: number; out: number; due: number; steps: number;
 export type Message = { sent: number; arrives: number; out: number; due: number } & Words
 type Words =
   | { type: 'home'; step: number; lost: number; left: number } // the teacher, after children were lost. left: children who still come
-  | { type: 'fed'; steps: number; what: Flying['what']; of?: string; step: number } // the teacher, when something has arrived
+  | { type: 'fed'; steps: number; what: Flying['what']; of?: string; was: number; step: number } // the teacher, when something has arrived. was: the need just before that, below 0 it was stored
   | { type: 'taken'; name: string; state: State } // the office: Earth has taken a delivery
   | { type: 'colony'; name: string; left: number; natives: number; alive: number; state: State } // the first letter of a colony
   | { type: 'thanks'; name: string; containers: number }
@@ -50,18 +50,19 @@ type Words =
   | { type: 'lost'; name: string } // a colony that died of a hurry
   | { type: 'slower'; delay: number }
   | { type: 'grown'; name: string } // the seed boxes have made this colony strong
-  | { type: 'ready'; what: Module | 'hull'; staffed: boolean }
+  | { type: 'ready'; what: Module | 'hull'; staffed: boolean; empty: boolean } // empty: it needs a crew, and nobody was free
   | { type: 'born'; crews: number }
   | { type: 'hungry'; died: boolean; free: number }
   | { type: 'dark'; modules: Module[] }
-/** One line for each turn, as economy.md asks. */
-export interface LogLine { turn: number; food: number; energy: number; materials: number; knowledge: number; crews: number; hull: number; step: number; children: number; bought: string[]; hungry: boolean; dark: number }
+/** One line for each turn, as economy.md asks: how it stood when the turn was over. began: and when it began. */
+export interface LogLine { began: { food: number; energy: number; materials: number; crews: number; hull: number }; turn: number; food: number; energy: number; materials: number; knowledge: number; crews: number; hull: number; step: number; children: number; bought: string[]; hungry: boolean; dark: number }
 
 export interface Run {
   seed: number; start: Start; setup: Setup; commands: string[]
   turn: number; outside: number; ticks: number; over: false | 'time' | 'lost' // ticks: how many turns passed outside when this turn began
   hexes: Hex[]; jobs: Job[]; crews: number; stores: Record<Store, number>; containers: number
   knowledge: number; learned: string[] // the keys of the improvements, in the order in which you bought them
+  payable: Record<string, number> // the turn on which you could pay for this improvement for the first time, or for the first time after a purchase: see forget()
   drift: number // turns that the drifting engine takes off each flight
   growth: number; hungry: number
   stop: number // 0 on Earth, then the number of the last world you reached
@@ -116,6 +117,13 @@ function improve(run: Run, x: Improvement) {
   for (const h of run.hexes) if (h.crew && !needsCrew(run, h.module)) h.crew = h.steady = false
   if (run.atStop && run.stop > 0 && served(run, 'telescope')) prepare(run)
   look(run)
+}
+/** Note what you can pay for now and never could before. */
+function notice(run: Run) { for (const x of N.tree) if (!(x.key in run.payable) && !improvement(run, x).problem) run.payable = { ...run.payable, [x.key]: run.turn } }
+/** After a purchase the knowledge is gone, so what you cannot pay for any more is new again as soon as you can. What costs less than the one you bought stays known: you have just passed it over. Only if nothing else is open, it is new again too. */
+function forget(run: Run, bought: Improvement) {
+  const least = N.tree.some((x) => x.price >= bought.price && improvement(run, x).state === 'open') ? bought.price : 0
+  run.payable = Object.fromEntries(Object.entries(run.payable).filter(([key]) => { const x = IMPROVEMENTS.get(key)!; return x.price < least || !improvement(run, x).problem }))
 }
 /** Survey probes and landing maps: they work on the turn on which you land, and at once if you buy them here. */
 function prepare(run: Run) {
@@ -188,6 +196,21 @@ export function trip(run: Run, side = run.route): Trip {
   const [a, b] = all.map((w) => to(short(run, w.length), w.hole))
   return side !== null ? [a, b][side] : b.left > a.left || (b.left === a.left && b.pace < a.pace) ? b : a
 }
+/** The first and the last turn on which you can reach the edge on this route, with the engines of today. Flights that you do not see yet count with the shortest and the longest that is possible. From the choice of the last world on both are the same. */
+export function edge(run: Run, side = run.route): [number, number] {
+  const { land } = trip(run, side), next = side === null ? null : ways(run)?.[side]
+  if (run.over || lastStop(run)) return [land, land]
+  if (!next) { const [a, b] = [edge(run, 0), edge(run, 1)]; return [Math.min(a[0], b[0]), Math.max(a[1], b[1])] }
+  const seen = run.setup.systems.slice(0, Math.floor(run.stop / 2) + 1).flat(), dark = seen.some((x) => x.hole) ? [] : [N.flight.hole] // the suns and the black hole that you have seen
+  const later = [...N.flight.world].flatMap((n) => SUNS.filter((x) => !seen.some((y) => y.sun === x)).map((x) => n + N.suns[x].flight))
+  let [first, last] = [land, land]
+  for (let stop = run.stop + 1; stop <= N.worlds; stop++) {
+    const all = stop === N.worlds ? [N.flight.edge] : stop % 2 === 0 ? [...N.flight.sun, ...dark] : stop === run.stop + 1 ? N.flight.world.map((n) => n + N.suns[next.sun].flight) : later
+    first += short(run, Math.min(...all))
+    last += short(run, Math.max(...all))
+  }
+  return [first, last]
+}
 /** Turns outside until the run ends, if that is known: from the last world on. */
 const untilEnd = (run: Run) => { const t = trip(run); return run.over || lastStop(run) ? t.left * t.pace : Infinity }
 /** The turn of the ship on which this moment outside comes, as far as you can tell now. */
@@ -211,7 +234,7 @@ export function newRun(seed: number, start: Start, setup: Setup = makeSetup(seed
     seed, start, setup, commands: [], turn: 0, outside: 0, ticks: 0, over: false,
     hexes: ship.layout.map((h) => ({ ...h, crew: false, steady: false, dim: false, since: 0 })), jobs: [],
     crews: ship.crews, stores: { food: ship.food, energy: N.energy, materials: N.materials }, containers: 0,
-    knowledge: 0, learned: [...ship.learned], drift: 0, growth: 0, hungry: 0,
+    knowledge: 0, learned: [...ship.learned], payable: {}, drift: 0, growth: 0, hungry: 0,
     stop: -1, sun: null, picks: [], route: null, flight: null, world: { name: 'Earth', rock: false, flaws: TRAITS.map(() => false), look: [] },
     atStop: false, loads: 0, allLoads: 0, probes: false, maps: false, read: 0, pile: [...setup.offers], ahead: [], offer: null, answer: null,
     need: N.startStep[start], children: N.children, flying: [], counts: [], visited: [], colonies: [], mail: [], news: [], log: [],
@@ -282,8 +305,9 @@ function tick(run: Run) {
   if (run.outside % N.worseEvery === 0) run.need = Math.min(WORST, run.need + 1)
   for (const f of run.flying.filter((x) => x.due === run.outside)) {
     run.flying.splice(run.flying.indexOf(f), 1)
-    run.need = relieve(run.need, f.steps)
-    write(run, { type: 'fed', steps: f.steps, what: f.what, ...(f.of ? { of: f.of } : {}), step: step(run) }, delay(run))
+    const was = run.need
+    run.need = relieve(was, f.steps)
+    write(run, { type: 'fed', steps: f.steps, what: f.what, ...(f.of ? { of: f.of } : {}), was, step: step(run) }, delay(run))
   }
 }
 
@@ -583,7 +607,7 @@ function finish(run: Run) {
     let h = hexAt(run, j.q, j.r)
     if (!h) run.hexes.push(h = { q: j.q, r: j.r, module: null, crew: false, steady: false, dim: false, since: t })
     if (j.what !== 'hull') Object.assign(h, { module: j.what, since: t, crew: needsCrew(run, j.what) && idle(run) > 0, steady: false, dim: false })
-    write(run, { type: 'ready', what: j.what, staffed: h.crew })
+    write(run, { type: 'ready', what: j.what, staffed: h.crew, empty: !h.crew && needsCrew(run, j.what) })
   }
 }
 
@@ -600,7 +624,7 @@ function beginTurn(run: Run, y?: Year) {
   if (!run.flight || run.flight.land === run.turn) arrive(run)
   readMail(run)
   if (run.over) return
-  run.log.push({ turn: run.turn, food: 0, energy: 0, materials: 0, knowledge: 0, crews: 0, hull: 0, step: step(run), children: run.children, bought: [], hungry: false, dark: 0 })
+  run.log.push({ began: { ...run.stores, crews: run.crews, hull: run.hexes.length }, turn: run.turn, food: 0, energy: 0, materials: 0, knowledge: 0, crews: 0, hull: 0, step: step(run), children: run.children, bought: [], hungry: false, dark: 0 })
   look(run)
 }
 
@@ -814,6 +838,7 @@ export function act(run: Run, command: string): void {
       const x = IMPROVEMENTS.get(a) ?? no('Say which improvement, for example tall-farms.'), { problem } = improvement(run, x)
       if (problem) no(problem)
       improve(run, x)
+      forget(run, x)
       run.log.at(-1)!.bought.push(x.name.toLowerCase())
       break
     }
@@ -832,5 +857,6 @@ export function act(run: Run, command: string): void {
       run.route = a === 'left' ? 0 : 1
       break
   }
+  if (['end', 'improve', 'offer'].includes(verb)) notice(run)
   run.commands.push(words.join(' '))
 }

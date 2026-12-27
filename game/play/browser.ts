@@ -4,7 +4,8 @@
  *   node play/browser.ts setup DIR URL NAME...     make a folder with a seat for everybody. It must not exist yet. NAME=1280x720 gives a seat another window
  *   node DIR/seat.ts NAME open|look                what an actor uses, and nothing else. It prints the path of a picture
  *                    NAME click X Y | hover X Y | scroll X Y DOWN | key F     and after it, in quotes, what they think
- *   node play/browser.ts count DIR                 play every run again: its stars, and the pauses on which a player could only press on
+ *   node play/browser.ts count DIR                 play every run again: its stars, and the pauses on which a player could only press on.
+ *                                                DIR: the seats, or a round in play/rounds/ with a runs.json, as long as the rules have not changed since
  *
  * Needs a Chrome without a window: Chrome --headless=new --remote-debugging-port=9333 --user-data-dir=SOME_EMPTY_FOLDER about:blank
  * Freeze the game for a round (npx vite build --outDir ...) and serve that copy: the seats must all play the same version.
@@ -20,6 +21,9 @@ interface Seat { url: string; size: [number, number]; target?: string; start: nu
 /** What the page showed after an action. asks: the open question at the bottom. next: what the big button does now. view: how far you look. open: the panels that are open. */
 interface Seen { sides: string; dialog: string; asks: string; next: string; strip: string; coach: string; view: string; open: string }
 interface Line extends Seen { n: number; s: number; what: string; at: unknown; hit: string; turn: number; say: string }
+/** Is this still the run from before? One press on Undo can take back a whole pack of loads, but never the end of a turn. So up to there everything stays the same. */
+const goesOn = (was: Saved | undefined, now: Saved | undefined) => !!was && !!now && was.seed === now.seed && was.start === now.start
+  && was.commands.slice(0, was.commands.lastIndexOf('end') + 1).every((c, i) => now.commands[i] === c)
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 
 async function connect(url: string) {
@@ -91,9 +95,8 @@ async function play([name, what = 'look', ...rest]: string[]) {
   for (let i = 0; i < 20 && await js(`document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().endTime < 9e4)`); i++) await sleep(100) // no picture in the middle of a movement
   const shot = join(dir, `${String(++seat.n).padStart(3, '0')}.png`)
   writeFileSync(shot, Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  const { run, ...seen } = await js(READ) as Seen & { run: Saved }, last = seat.runs.at(-1)
-  const same = last && last.seed === run.seed && last.start === run.start && run.commands.length >= last.commands.length - 1 // one undo takes one command back
-  if (same) seat.runs[seat.runs.length - 1] = run
+  const { run, ...seen } = await js(READ) as Seen & { run: Saved }
+  if (goesOn(seat.runs.at(-1), run)) seat.runs[seat.runs.length - 1] = run
   else if (run.commands.length) seat.runs.push(run)
   appendFileSync(join(dir, 'log.jsonl'), JSON.stringify({ n: seat.n, s: Math.round((Date.now() - seat.start) / 1000), what, at: what === 'key' ? rest[0] : at, hit, turn: 1 + run.commands.filter((c) => c === 'end').length, ...seen, say } satisfies Line) + '\n')
   writeFileSync(file, JSON.stringify(seat))
@@ -105,9 +108,13 @@ async function play([name, what = 'look', ...rest]: string[]) {
 /** Every run again. A pause is a turn on which a flight stopped. It is empty if the player did nothing there but press on. */
 async function count([dir]: string[]) {
   const { act, newRun } = await import('../src/rules/run.ts'), { needsYou, view } = await import('../src/rules/view.ts'), sum = [0, 0]
-  for (const name of readdirSync(dir).filter((n) => existsSync(join(dir, n, 'seat.json')))) {
-    const seat = JSON.parse(readFileSync(join(dir, name, 'seat.json'), 'utf8')) as Seat
-    for (const [i, g] of seat.runs.entries()) {
+  const read = (...file: string[]) => readFileSync(join(dir, ...file), 'utf8')
+  const seats: [string, Saved[], number][] = existsSync(join(dir, 'runs.json'))
+    ? Object.entries(JSON.parse(read('runs.json')) as Record<string, Saved[]>).map(([n, runs]) => [n, runs, read(`${n}.jsonl`).trim().split('\n').length])
+    : readdirSync(dir).filter((n) => existsSync(join(dir, n, 'seat.json'))).map((n) => { const s = JSON.parse(read(n, 'seat.json')) as Seat; return [n, s.runs, s.n] })
+  for (const [name, kept, actions] of seats) {
+    const runs = kept.filter((g, i) => !goesOn(g, kept[i + 1])) // up to round 6 a seat kept a run twice after such an Undo
+    for (const [i, g] of runs.entries()) {
       const run = newRun(g.seed, g.start), all: number[] = [], empty: number[] = []
       let stopped = false, did = false
       for (const c of g.commands) {
@@ -121,9 +128,9 @@ async function count([dir]: string[]) {
       const v = view(run), sides = (['class', 'worlds', 'ship'] as const).map((x) => `${x} ${v.sides[x].count} (${v.sides[x].stars})`).join(', ')
       sum[0] += all.length
       sum[1] += empty.length
-      console.log(`${name.padEnd(8)}run ${i + 1}, seed ${g.seed} ${g.start}: ${v.over ?? `stopped on turn ${v.turn}`}, ${sides}, ${g.commands.length} commands. ${empty.length} of ${all.length} pauses empty${empty.length ? `: turn ${empty.join(', ')}` : ''}`)
+      console.log(`${name.padEnd(8)}run ${i + 1}, seed ${g.seed} ${g.start}: ${v.over || `stopped on turn ${v.turn}`}, ${sides}, ${g.commands.length} commands. ${empty.length} of ${all.length} pauses empty${empty.length ? `: turn ${empty.join(', ')}` : ''}`)
     }
-    console.log(`${name.padEnd(8)}${seat.n} actions`)
+    console.log(`${name.padEnd(8)}${actions} actions`)
   }
   console.log(`Together ${sum[1]} of ${sum[0]} pauses of a flight were empty.`)
 }

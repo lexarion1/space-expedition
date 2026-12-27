@@ -10,8 +10,8 @@ import { lookOf } from '../src/screen/looks.ts'
 import { nextStep, readyNow, type Step } from '../src/screen/panels.ts'
 import { Session } from '../src/screen/session.ts'
 import { steps, turns } from '../src/text/words.ts'
-import { Page } from './dom.ts'
-import { FORBIDDEN, later, play, press, range, ready, STARTS, words } from './page.ts'
+import { El, Page } from './dom.ts'
+import { FORBIDDEN, later, none, play, press, range, ready, sheet, STARTS, words } from './page.ts'
 
 afterEach(Page.shut)
 
@@ -80,6 +80,28 @@ test('the worlds of the guide teach well: the first choice can be seen, one kind
   }
   const stars = [PLAN, PLANS.teacher, PLANS.founder, PLANS.captain].map((plan) => { const v = later({ saved: { seed: GUIDED, start: 'first', commands: play(GUIDED, 'first', plan) } }).view; return v.over === 'lost' ? 0 : v.sides.class.stars + v.sides.worlds.stars + v.sides.ship.stars })
   assert.ok(Math.max(...stars) >= 6, `who plays well gets many stars here: ${stars}`)
+})
+
+test('whichever way a plain player takes, people can stay on two of the worlds 3 to 5, and the grounds change on the way', () => {
+  const wrong: string[] = []
+  for (const way of range(0, 31)) {
+    const s = open(), ground = new Map<number, string>()
+    let kind = 0
+    assert.ok(s.do('build 2,1 farm'))
+    while (!s.view.over) {
+      const { stop, crews } = s.view, n = stop?.number ?? 0
+      if (stop) {
+        if (n) ground.set(n, lookOf(GUIDED, stop.world.name, stop.world.traits).ground)
+        if (n >= 3 && n <= 5 && !stop.world.rock && stop.deaths <= 1 && crews >= stop.deaths + 2 + N.mustStay) kind++
+        if (stop.offer && !stop.offer.answer) assert.ok(s.do('offer yes') || s.do('offer no'), s.note)
+        if (stop.next) assert.ok(s.do(`route ${(way >> n) & 1 ? 'right' : 'left'}`))
+        s.pack()
+      }
+      assert.ok(s.do('end'), s.note)
+    }
+    if (ground.size !== 6 || kind < 2 || new Set(ground.values()).size < 4) wrong.push(`way ${way}: ${kind} worlds, ${[...ground.values()]}`)
+  }
+  none(wrong, 32)
 })
 
 // ================================================================================================ later
@@ -189,19 +211,34 @@ test('a note about a question waits until that question is open, and leaves with
   const s = open(), guide = new Guide(true, { at: 99, seen: LATER.map((t) => t.id).filter((x) => !['stay', 'send'].includes(x)) })
   assert.ok(s.do('build 2,1 farm') && s.do('route left') && s.pack())
   while (!s.view.stop?.number) s.fly()
-  while (s.view.stop!.send.hold) assert.ok(s.do('load food') || s.do('load materials'), 'a container for Earth can be filled here')
   if (s.view.stop!.offer?.asks) assert.ok(s.do('offer no') || s.do('offer yes'))
   let step: Step | null = 'load'
   const id = () => { const c = state(s, step), t = guide.tip(c); if (t) guide.show(t, c); return t?.id ?? null }, about = (x: Step) => LATER.filter((t) => t.step === x).map((t) => t.id)
   assert.equal(id(), 'stay', 'the first time you can leave people, the note leads there')
+  step = 'stay'
   guide.next(state(s, step))
-  assert.ok(!about('send').includes(id()!), 'at the supplies nobody talks about containers')
-  step = 'send'
-  assert.equal(id(), 'send')
   step = 'load'
-  assert.ok(!about('send').includes(id()!), 'who goes on without an answer to the note has seen it')
-  step = 'send'
-  assert.notEqual(id(), 'send')
+  assert.equal(id(), 'send', 'whoever loads has to know that a container can leave, before the supplies are gone')
+  step = 'stay'
+  assert.ok(!about('load').includes(id()!), 'the note leaves with its question')
+  step = 'load'
+  assert.notEqual(id(), 'send', 'who goes on without an answer to the note has seen it')
+})
+
+test('the note about containers comes at the first world where one can leave, before anything is loaded there', () => {
+  for (const seed of [GUIDED, 1, 2, 3, 4, 5, 6, 7]) for (const plan of [PLAN, PLANS.giver, PLANS.teacher, PLANS.founder]) {
+    const all = [...notes(seed, play(seed, 'first', plan))], note = all.find((x) => x.t.id === 'send'), first = play(seed, 'first', plan).findIndex((c) => c.startsWith('home'))
+    if (!note) { assert.ok(first < 0, `world ${seed}: a container has left, and nobody has said what it does`); continue }
+    assert.ok(first < 0 || note.commands.length <= first, `${note.at}: it comes too late`)
+    assert.equal(note.now.v.stop!.number, 1, note.at)
+  }
+})
+
+test('nobody who plays with the keys is told to click, and the first run says that it is saved', () => {
+  const s = open()
+  for (const t of [...FIRST, ...LATER.filter((x) => x.when!(state(s)))]) assert.doesNotMatch(words(t.text(state(s))), /click/i, t.id)
+  assert.match(FIRST.map((t) => words(t.text(state(s)))).join(' '), /You can close the page at any time: your run is kept/)
+  for (const { list } of heard()) for (const { text, at } of list) assert.doesNotMatch(text, /click/i, at)
 })
 
 test('who has done a thing already gets no note about it, also if the note stands there', () => {
@@ -239,6 +276,44 @@ test('every note points at something that is on the page, and does not cover the
   assert.deepEqual(LATER.map((t) => t.id).filter((x) => !seen.has(x)), [], 'notes that never came')
 })
 
+test('whoever closes the question about the next world while its note stands there is led back to it by the bright button', async () => {
+  const p = await Page.open()
+  p.click('[data-start="guide"]')
+  for (let i = 0; i < 9 && note(p) !== 'world'; i++) p.click(p.seen('#coach [data-go="tip"]')[0] ?? { plus: '#hexes [data-hex="2,1"]', farm: '#console [data-do$=" farm"]' }[note(p)!]!)
+  assert.equal(note(p), 'world')
+  p.click('#console .x')
+  assert.equal(p.text('#says'), 'Next: pick a world', 'the words')
+  p.click('#fly')
+  assert.match(p.text('#t-console'), /^Which (sun|world) next/, 'and what it does')
+  assert.ok(note(p) === 'world' && !p.saved.commands.some((c) => c === 'end'), 'nothing flies')
+  p.close()
+})
+
+test('the card of the guide lies neither on the news at the top nor on the title of the open question, also with larger text in a small window', async () => {
+  const p = await Page.open(), own = El.prototype.getBoundingClientRect, seen: string[] = []
+  // where these things stand in a window of 1280 x 720 with text at 130 %
+  const AT: [string, number[]][] = [['#strip', [372, 94, 537, 60]], ['#console', [17, 365, 902, 338]], ['#console > h2', [52, 365, 243, 32]], ['#console > .x', [861, 376, 24, 24]], ['#console [data-do$=" farm"]', [245, 440, 160, 90]], ['#console [data-go="pack"]', [654, 439, 245, 87]], ['#top', [190, 0, 905, 90]], ['#tools', [17, 94, 330, 40]], ['#earth', [17, 160, 340, 140]], ['#goals', [17, 314, 340, 36]], ['#dial', [933, 360, 330, 340]], ['#fly', [1040, 445, 120, 120]], ['#letters', [933, 145, 330, 205]], ['#coach', [0, 0, 396, 216]]]
+  Object.assign(globalThis, { innerWidth: 1280, innerHeight: 720 })
+  El.prototype.getBoundingClientRect = function () { const at = AT.find(([q]) => this.matches(q)); if (!at) return own.call(this); const [x, y, width, height] = at[1]; return { x, y, width, height, left: x, top: y, right: x + width, bottom: y + height } as DOMRect }
+  p.click('[data-start="guide"]')
+  for (let i = 0; i < 90 && seen.length < 14; i++) {
+    const id = note(p)
+    if (id && !seen.includes(id)) {
+      seen.push(id)
+      const [x, y] = [p.one('#coach')!.style.left, p.one('#coach')!.style.top].map((z) => parseFloat(String(z)))
+      for (const [q, [bx, by, w, h]] of AT.slice(0, 3).filter(([q]) => q !== '#console' && p.seen(q).length)) assert.ok(x >= bx + w || x + 396 <= bx || y >= by + h || y + 216 <= by, `${id}: the card at ${x}, ${y} lies on ${q}`)
+    }
+    const does = id && !p.seen('#coach [data-go="tip"]').length ? { plus: '#hexes [data-hex="2,1"]', farm: '#console [data-do$=" farm"]', world: '#console [data-do^="route"]', load: '#console [data-go="pack"]' }[id] : null
+    if (does) p.click(does)
+    else if (id && id !== 'fly') p.click('#coach [data-go="tip"]')
+    else if (/^(Answer|Pick)/.test(p.text('#says')) && p.seen('#console [data-do^="offer no"], #console [data-do^="route"]').length) { p.click(p.seen('#console [data-do^="offer no"], #console [data-do^="route"]')[0]); await p.wait(2000) }
+    else if (p.seen('#fly').length) { p.click('#fly'); await p.wait(60_000) }
+  }
+  El.prototype.getBoundingClientRect = own
+  p.close()
+  assert.ok(['farm', 'world', 'load', 'learn', 'send'].every((x) => seen.includes(x)), `${seen}`)
+})
+
 test('one click ends the guide for good, everything is on the page then, and the run goes on', async () => {
   const store = new Map<string, string>()
   let p = await Page.open(store)
@@ -268,6 +343,69 @@ test('whoever comes back in the first stop goes on with the note where they were
   p = await Page.open(store)
   p.click('[data-go="resume"]')
   assert.equal(note(p), was)
+  p.close()
+})
+
+/** The guide with everything done that comes before this note. */
+async function until(id: string): Promise<Page> {
+  const p = await Page.open()
+  p.click('[data-start="guide"]')
+  for (const [n, q] of [['class', '#coach [data-go="tip"]'], ['goals', '#coach [data-go="tip"]'], ['food', '#coach [data-go="tip"]'], ['plus', '#hexes [data-hex="2,1"]'], ['farm', '#console [data-do$=" farm"]'], ['world', '#console [data-do="route left"]']]) { if (note(p) === id) break; assert.equal(note(p), n); p.click(q) }
+  assert.equal(note(p), id)
+  return p
+}
+test('while the note about supplies stands there the bright button leads to them and never flies, and whoever has taken enough can say so', async () => {
+  for (const key of [true, false]) {
+    const p = await until('load'), bright = () => (key ? p.press('f') : p.click('#fly')), was = p.saved.commands.length
+    if (!key) p.click('#console .x')
+    assert.match(p.text('#says'), key ? /^Take supplies/ : /^Next: supplies/, 'its words say so')
+    for (let i = 0; i < 3; i++) { bright(); await p.wait(3000); assert.match(p.text('#t-console'), /^Take supplies/); assert.equal(p.saved.commands.length, was, 'nothing has happened') }
+    assert.equal(p.all('#coach [data-go="tip"]').length, 0, 'nothing is taken yet')
+    p.click('#console [data-do="load food"]')
+    assert.equal(note(p), 'load')
+    assert.equal(p.text('#coach [data-go="tip"]'), 'That is enough')
+    if (key) p.press('f'); else p.click('#coach [data-go="tip"]')
+    assert.equal(note(p), 'fly')
+    bright()
+    await p.wait(60_000)
+    assert.ok(p.saved.commands.includes('end'), 'and then it flies')
+    p.close()
+  }
+})
+
+test('while a note stands there Tab goes round between its buttons and what it speaks about, and Enter never opens what lies in the dark', async () => {
+  for (const id of ['class', 'goals', 'food', 'plus', 'farm', 'world', 'load']) {
+    const p = await until(id), LIT: Record<string, string> = { class: '#earth', goals: '#goals', food: '#store-food', plus: '[data-hex="2,1"]', farm: '#console [data-do$=" farm"]', world: '#console', load: '#console' }, ring = new Set<unknown>()
+    for (const more of [{}, { shiftKey: true }]) for (let i = 0; i < 14; i++) { p.press('Tab', more); ring.add(p.focus); assert.ok(p.focus.closest(`${LIT[id]}, #coach`), `${id}: the ring stands on ${p.focus.tag} ${p.focus.id} ${p.focus.textContent}`) }
+    assert.ok(ring.size >= 2 && ring.size < 14, `${id}: it goes round ${ring.size} things`)
+    const dark = p.buttons().find((b) => !b.closest(`${LIT[id]}, #coach`))
+    if (dark) {
+      const before = [p.saved.commands.length, p.text('#t-console'), note(p)]
+      dark.focus()
+      p.press('Enter')
+      assert.deepEqual([p.saved.commands.length, p.text('#t-console'), note(p)], before, `${id}: ${dark.id || dark.textContent} lies in the dark`)
+      assert.ok(p.focus.closest(`${LIT[id]}, #coach`), `${id}: and the ring goes back to the light`)
+    }
+    p.close()
+  }
+})
+
+test('the ring of the keys is never lost when a note goes away', async () => {
+  const p = await until('load')
+  p.press('f')
+  for (let i = 0; i < 9 && p.focus.getAttribute('data-go') !== 'pack'; i++) p.press('Tab')
+  p.press('Enter')
+  assert.equal(note(p), 'fly')
+  p.press('f')
+  await p.wait(60_000)
+  for (let i = 0; i < 60 && !later({ saved: p.saved }).view.over; i++) {
+    assert.notEqual(p.focus.tag, 'body', `on turn ${later({ saved: p.saved }).view.turn}, after ${p.saved.commands.at(-1)}`)
+    const says = p.text('#says')
+    if (p.seen('#post').length || p.one('#coach [data-go="tip"]')?.checkVisibility()) { p.press('Enter'); await p.wait(2000); continue }
+    if (/^(Answer|Pick)/.test(says)) { p.press('f'); for (let k = 0; k < 20 && !/^(offer|route)/.test(p.focus.getAttribute('data-do') ?? ''); k++) p.press('Right'); p.press('Enter'); await p.wait(2000); continue }
+    p.press('f')
+    await p.wait(60_000)
+  }
   p.close()
 })
 
@@ -307,4 +445,30 @@ test('pack for me: the ship takes all that fits, and lands without hunger, in ev
       s = new Session(t.saved)
     }
   }
+})
+
+test('pack for me leaves no warning that another mix of the same supplies could avoid, up to the turn on which you land, and the line under it names the real order', () => {
+  const bad = (x: Session) => (['food', 'energy'] as const).filter((k) => x.view.low[k] < 0 || x.dry[k])
+  let all = 0, sent = 0
+  for (let seed = 1; seed <= 12; seed++) for (const start of STARTS) {
+    const s = open(seed, start)
+    for (const c of ['', ...play(seed, start)]) {
+      if (c) s.do(c)
+      const st = s.view.stop
+      if (!st || s.view.over || (c && c !== 'end') || !st.loads) continue
+      const line = words(sheet(s, { step: 'load' })).match(/“Pack for me”: ([^.]*)\./)?.[1], t = press(s), where = `world ${seed} ${start}, turn ${s.view.turn}`
+      if (!t.packing().length) continue
+      all++
+      assert.equal(line, `enough to ${st.last ? 'reach the edge' : 'land safely'}, ${st.number && st.send.left ? 'then a container for Earth, ' : ''}then materials`, where)
+      t.pack()
+      if (st.number && t.view.stop!.send.given.length > st.send.given.length) sent++
+      if (!bad(t).length) continue
+      for (let food = 0; food <= st.loads; food++) for (let energy = 0; energy <= st.loads - food; energy++) {
+        const u = press(s)
+        if ([...Array(food).fill('load food'), ...Array(energy).fill('load energy')].every((x) => u.do(x))) assert.ok(bad(u).length, `${where}: ${food} food and ${energy} energy would be enough, and “Pack for me” leaves a warning about ${bad(t)}`)
+      }
+    }
+  }
+  assert.ok(all > 60, `${all} times`)
+  assert.equal(sent, 0, 'it only packs: whether a container leaves is for the player to say')
 })
